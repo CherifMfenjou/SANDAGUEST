@@ -1,0 +1,157 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+\usepackage{geometry}
+\geometry{top=1.6cm,bottom=1.8cm,left=1.8cm,right=1.8cm}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{tcolorbox}
+
+% Couleurs TAG Services
+\definecolor{tagred}{RGB}{165, 15, 21}
+\definecolor{tagdark}{RGB}{30, 41, 59}
+\definecolor{lightgray}{RGB}{248, 250, 252}
+\definecolor{bordergray}{RGB}{226, 232, 240}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=tagred,
+    urlcolor=tagred,
+    citecolor=tagdark
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\raisebox{-0.2\height}{\includegraphics[height=0.7cm]{logo_tag_services.png}}\hspace{0.8em}{\small\bfseries\color{tagdark}TAG SERVICES $\cdot$ DOSSIER DE CANDIDATURE EXPERT}}
+\rhead{\small\color{tagdark}Appel à Experts IA $\times$ Épidémiologie}
+\lfoot{\tiny\color{gray}MFENJOU Anas Cherif $\cdot$ Ingénieur DevOps \& Étudiant-Chercheur en IA $\cdot$ TAG Services}
+\rfoot{\tiny\color{gray}Page \thepage\ sur 2}
+\renewcommand{\headrulewidth}{0.6pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+\begin{document}
+
+% ENTETE OFFICIEL
+\begin{minipage}[c]{0.28\textwidth}
+    \includegraphics[width=\textwidth]{logo_tag_services.png}
+\end{minipage}
+\hfill
+\begin{minipage}[c]{0.68\textwidth}
+    \raggedleft
+    {\large\bfseries\color{tagred} TAG SERVICES}\\[0.15em]
+    {\footnotesize\color{tagdark} Digitalisation $\cdot$ Cloud $\cdot$ DevOps $\cdot$ Data \& Intelligence Artificielle}\\[0.1em]
+    {\scriptsize Quartier Bastos, 78205 Yaoundé, Cameroun}\\[0.1em]
+    {\scriptsize Site web : \url{https://tag-service.com/} $\cdot$ Contact d'entreprise : \texttt{info@tag-service.com}}
+\end{minipage}
+
+\vspace{0.8em}
+{\color{tagred}\hrule height 1.5pt}
+\vspace{1.0em}
+
+\begin{center}
+    {\LARGE\bfseries\color{tagdark} FICHE OFFICIELLE DE POSITIONNEMENT}\\[0.3em]
+    {\large\bfseries\color{tagred} Candidature à l'Appel à Experts}\\[0.3em]
+    {\normalsize\textbf{Programme de Webinaires : « IA $\times$ Données $\times$ Épidémiologie » (15 Épisodes)}}
+\end{center}
+
+\vspace{0.8em}
+
+\begin{tcolorbox}[colback=lightgray,colframe=tagred,boxrule=0.8pt,arc=3pt,title={\bfseries\color{white} Informations Officielles du Candidat}]
+\begin{itemize}\setlength{\itemsep}{0.3em}
+    \item \textbf{Nom et Prénom :} \textbf{MFENJOU Anas Cherif}
+    \item \textbf{Fonction actuelle :} \textbf{Ingénieur DevOps \& Étudiant-Chercheur en Intelligence Artificielle}
+    \item \textbf{Organisation d'attache :} \textbf{TAG Services} (\url{https://tag-service.com/})
+    \item \textbf{Téléphone personnel direct :} \textbf{+237 657 09 73 69}
+    \item \textbf{Téléphones entreprise :} +237 696 32 45 88 / +237 698 94 38 63
+    \item \textbf{Courriels :} \texttt{info@tag-service.com} / \texttt{cherifmfenjou@gmail.com}
+    \item \textbf{Localisation :} Yaoundé, Cameroun
+    \item \textbf{Disponibilité confirmée :} Samedis de 10h00 à 12h00 GMT+1 (selon le calendrier des sessions)
+\end{itemize}
+\end{tcolorbox}
+
+\vspace{0.8em}
+
+\section*{1. Grille de Remplissage de la Fiche (Page 16 du Document Officiel)}
+
+Le tableau ci-dessous reproduit fidèlement la structure à 4 colonnes prescrite à la page 16 du document de cadrage du programme :
+
+\begin{table}[h!]
+\centering
+\small
+\renewcommand{\arraystretch}{1.35}
+\begin{tabularx}{\textwidth}{|>{\bfseries\hsize=0.75\hsize}X|>{\hsize=1.15\hsize}X|>{\hsize=1.2\hsize}X|>{\hsize=0.9\hsize}X|}
+\hline
+\rowcolor{tagred}
+\textcolor{white}{\textbf{Nom et prénom}} & 
+\textcolor{white}{\textbf{Fonction / Organisation}} & 
+\textcolor{white}{\textbf{Webinaire(s) souhaité(s)}} & 
+\textcolor{white}{\textbf{Coordonnées \& Disponibilité}} \\
+\hline
+MFENJOU Anas Cherif & 
+Ingénieur DevOps \& Étudiant-Chercheur en Intelligence Artificielle\newline
+\textbf{TAG Services}\newline
+(\url{https://tag-service.com/}) & 
+\textbf{Webinaire 3 (Prioritaire) :} « \emph{Garbage in, garbage out : la qualité des données} »\newline\newline
+\textbf{Options complémentaires :}\newline
+$\bullet$ \textbf{Webinaire 8 :} « \emph{Prédire les épidémies} »\newline
+$\bullet$ \textbf{Webinaire 2 :} « \emph{LLM pour l'épidémiologiste} »\newline
+$\bullet$ \textbf{Webinaire 1 :} « \emph{L'épidémiologiste augmenté} » & 
+\textbf{TAG Services}\newline
+Bastos, Yaoundé, Cameroun\newline
+Tél perso : \textbf{+237 657 09 73 69}\newline
+Tél bureau : +237 696 32 45 88\newline
+Email : \texttt{info@tag-service.com}\newline\newline
+\textbf{Disponibilité :}\newline
+Samedis 10h–12h GMT+1 \\
+\hline
+\end{tabularx}
+\end{table}
+
+\newpage
+
+\section*{2. Motivation et Justification Scientifique de mon Positionnement}
+
+En tant qu'\textbf{Ingénieur DevOps} chez \textbf{TAG Services} et \textbf{Étudiant-Chercheur en Intelligence Artificielle} (spécialisé en apprentissage distribué, modélisation mathématique et biostatistique), je candidate à l'animation des sessions techniques avec une triple compétence rare et indispensable en santé publique numérique :
+
+\begin{enumerate}\setlength{\itemsep}{0.25em}
+    \item \textbf{Rigueur méthodologique et mathématique :} Ma formation avancée en mathématiques appliquées et probabilités me permet de manipuler avec précision les fondements théoriques (théorie des données manquantes selon Rubin, modélisation mécaniste par équations différentielles, quantification stochastique des incertitudes).
+    \item \textbf{Maîtrise DevOps et industrialisation des pipelines de données :} En tant qu'ingénieur DevOps, je ne conçois pas l'IA comme un exercice théorique isolé, mais comme une chaîne automatisée, reproductible et robuste (pipelines CI/CD, conteneurisation Docker, validation de schémas de données en amont, monitoring de la dérive des données et déploiement souverain sécurisé en environnement local).
+    \item \textbf{Ancrage territorial et opérationnel au Cameroun :} Membre de l'équipe \textbf{TAG Services} à Yaoundé, je développe des solutions logicielles et d'IA adaptées aux réalités des systèmes d'information sanitaire locaux (faible bande passante, discontinuité des remontées de districts ruraux, impératif strict de souveraineté et de confidentialité des données patients).
+\end{enumerate}
+
+\vspace{0.4em}
+
+\section*{3. Détail de mes Contributions Prévues par Webinaire}
+
+\begin{itemize}\setlength{\itemsep}{0.35em}
+    \item \textbf{Webinaire 3 [Prioritaire] — « Garbage in, garbage out : la qualité des données » :}
+    Démonstration théorique et simulation Python de la supériorité opérationnelle d'une base de données représentative à 70\,\% sur une base à 95\,\% souffrant de biais de sélection urbain (chute de l'AUC de 0,88 à 0,63 en déploiement réel). Livrable : Restitution de la « Checklist AI-ready health data » en 20 critères d'audit.
+
+    \item \textbf{Webinaire 8 — « Prédire les épidémies : Modèles mécanistes et IA » :}
+    Approche hybride mécaniste + Machine Learning : intégration d'un système différentiel $SIWR$ avec des algorithmes d'apprentissage supervisé (XGBoost / LSTM résiduel) pour capter la dynamique biologique et les covariables environnementales (pluviométrie, mobilité), avec quantification rigoureuse des intervalles de prédiction à 95\,\%.
+
+    \item \textbf{Webinaire 2 — « ChatGPT, Claude, Gemini… pour la santé publique » :}
+    Paradigme sécurisé « Code-to-Data » : démonstration de l'utilisation des LLM pour générer des scripts Python/R d'audit et d'analyse sans fuite de données nominatives. Livrable : Kit complet des 20 Prompts Professionnels pour l'épidémiologiste.
+
+    \item \textbf{Webinaire 1 — « L'épidémiologiste augmenté par l'IA » :}
+    Cartographie des flux de travail et formalisation des 10 tâches épidémiologiques automatisables dès aujourd'hui (triage de 300 notifications hebdo, déduplication, contrôle d'intégrité, génération automatique de bulletins épidémiologiques).
+\end{itemize}
+
+\vspace{0.8em}
+
+\begin{flushright}
+    Fait à Yaoundé, le 17 novembre 2026\\[0.3em]
+    \textbf{MFENJOU Anas Cherif}\\[0.15em]
+    {\footnotesize Ingénieur DevOps \& Étudiant-Chercheur en Intelligence Artificielle}\\[0.1em]
+    {\footnotesize\textbf{TAG Services} (Yaoundé, Cameroun)}
+\end{flushright}
+
+\end{document}

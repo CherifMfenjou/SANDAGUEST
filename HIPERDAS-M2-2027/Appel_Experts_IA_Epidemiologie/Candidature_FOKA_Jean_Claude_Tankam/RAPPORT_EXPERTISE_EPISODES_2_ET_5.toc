@@ -1,0 +1,18 @@
+\babel@toc {french}{}\relax 
+\contentsline {section}{\numberline {1}PARTIE I : Mon Profil Professionnel et ma Vision Technologique}{3}{section.1}%
+\contentsline {subsection}{\numberline {1.1}1. Présentation de mon Profil et Fonctions au sein de TAG Services}{3}{subsection.1.1}%
+\contentsline {subsection}{\numberline {1.2}2. Pourquoi mon Profil est Idéal pour les Épisodes 2 et 5}{3}{subsection.1.2}%
+\contentsline {section}{\numberline {2}PARTIE II : Analyse Stratégique des Webinaires 2 et 5}{4}{section.2}%
+\contentsline {subsection}{\numberline {2.1}1. Continuité Logique entre l'Outil (Épisode 2) et l'Organisation (Épisode 5)}{4}{subsection.2.1}%
+\contentsline {subsection}{\numberline {2.2}2. Grille de Positionnement Synthétique}{4}{subsection.2.2}%
+\contentsline {section}{\numberline {3}PARTIE III : Rapport Technique Exhaustif : Épisode 2}{5}{section.3}%
+\contentsline {subsection}{\numberline {3.1}Thème : « ChatGPT, Claude, Gemini… que peut réellement faire un LLM pour la santé publique ? »}{5}{subsection.3.1}%
+\contentsline {subsubsection}{\numberline {3.1.1}1. Réponses Détaillées aux 5 Questions Clés de l'Expert}{5}{subsubsection.3.1.1}%
+\contentsline {subsubsection}{\numberline {3.1.2}2. Cas Pratique Résolu : Analyse d'un Dataset Choléra au Cameroun}{6}{subsubsection.3.1.2}%
+\contentsline {subsubsection}{\numberline {3.1.3}3. Livrable Opérationnel : Le Kit des 20 Prompts Professionnels}{6}{subsubsection.3.1.3}%
+\contentsline {section}{\numberline {4}PARTIE IV : Rapport Technique Exhaustif : Épisode 5}{7}{section.4}%
+\contentsline {subsection}{\numberline {4.1}Thème : « Construire une organisation de santé publique « AI-ready » »}{7}{subsection.4.1}%
+\contentsline {subsubsection}{\numberline {4.1.1}1. Réponses Détaillées aux 5 Questions Clés de l'Expert}{7}{subsubsection.4.1.1}%
+\contentsline {subsubsection}{\numberline {4.1.2}2. Cas Pratique Résolu : Modélisation du PHEOC Camerounais Augmenté}{8}{subsubsection.4.1.2}%
+\contentsline {subsubsection}{\numberline {4.1.3}3. Livrable Opérationnel : Le Modèle de Maturité « AI-Ready PHEOC »}{8}{subsubsection.4.1.3}%
+\contentsline {section}{\numberline {5}PARTIE V : Conclusion et Engagement de TAG Services}{9}{section.5}%

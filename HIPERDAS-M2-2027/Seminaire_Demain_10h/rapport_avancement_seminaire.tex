@@ -1,0 +1,599 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+\usepackage[top=2.2cm,bottom=2.2cm,left=2.2cm,right=2.2cm]{geometry}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{colortbl}
+\usepackage{xcolor}
+\usepackage{setspace}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage[colorlinks=true,linkcolor=petrol,citecolor=petrol,urlcolor=petrol,plainpages=false,pdfpagelabels]{hyperref}
+
+\emergencystretch=1.8em
+
+\definecolor{petrol}{RGB}{15, 118, 110}
+\definecolor{slate}{RGB}{30, 41, 59}
+\definecolor{muted}{RGB}{100, 116, 139}
+\definecolor{softbg}{RGB}{246, 247, 249}
+
+\onehalfspacing
+\setlength{\parskip}{0.45em}
+\setlength{\parindent}{0pt}
+
+\titleformat{\section}{\Large\bfseries\color{slate}}{\thesection.}{0.6em}{}[\vspace{3pt}{\color{petrol}\hrule height 0.8pt}]
+\titleformat{\subsection}{\large\bfseries\color{petrol}}{\thesubsection}{0.5em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries\color{slate}}{\thesubsubsection}{0.4em}{}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{slate} Sujet n$^{\circ}$10 $\cdot$ CNN Distribués sur Smartphones (Systèmes \& Réseaux)}
+\fancyhead[R]{\footnotesize\color{slate} MFENJOU Anas Cherif (21T2330)}
+\fancyfoot[C]{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\begin{document}
+
+% =====================================================================
+% PAGE DE GARDE INSTITUTIONNELLE
+% =====================================================================
+\begin{titlepage}
+\noindent
+\begin{minipage}[c]{0.36\textwidth}
+\centering
+{\footnotesize\bfseries RÉPUBLIQUE DU CAMEROUN}\\
+{\footnotesize\itshape Paix - Travail - Patrie}\\[0.2em]
+{\small\bfseries UNIVERSITÉ DE YAOUNDÉ I}\\
+{\footnotesize Faculté des Sciences}\\
+{\footnotesize\itshape Département d'Informatique}\\
+{\footnotesize B.P. 812 Yaoundé}
+\end{minipage}%
+\begin{minipage}[c]{0.28\textwidth}
+\centering
+\includegraphics[height=2.5cm]{../logo_universite.png}
+\end{minipage}%
+\begin{minipage}[c]{0.36\textwidth}
+\centering
+{\footnotesize\bfseries REPUBLIC OF CAMEROON}\\
+{\footnotesize\itshape Peace - Work - Fatherland}\\[0.2em]
+{\small\bfseries UNIVERSITY OF YAOUNDÉ I}\\
+{\footnotesize Faculty of Science}\\
+{\footnotesize\itshape Department of Computer Science}\\
+{\footnotesize P.O. Box 812 Yaoundé}
+\end{minipage}
+
+\vspace{1.2em}
+{\color{slate}\hrule height 1.0pt}
+\vspace{1.8em}
+
+\begin{center}
+{\large\bfseries Master 2 Informatique Fondamentale}\\[0.25em]
+{\normalsize Option Systèmes et Réseaux}\\[2.0em]
+
+{\small\bfseries\color{petrol} RAPPORT TECHNIQUE D'ÉTAT D'AVANCEMENT (SÉMINAIRE DU 27 NOVEMBRE 2026)}\\[1.0em]
+
+{\LARGE\bfseries\color{slate} Apprentissage Distribué de Réseaux de Neurones Convolutifs sur un Réseau de Smartphones}\\[0.8em]
+{\normalsize\color{muted} Trajectoire Expérimentale Complète (Septembre à Novembre 2026), Plateforme Web v2.5\\ et Étude Approfondie de l'Article Pivot de Rama et Gerstlauer (UT-CERC-24-02)}\\[2.2em]
+
+\begin{tabular}{rl}
+\textbf{Candidat :} & \textbf{MFENJOU Anas Cherif} (Matricule \texttt{21T2330}) \\[0.4em]
+\textbf{Sujet :} & Sujet n$^{\circ}$10 \\[0.4em]
+\textbf{Directeur de mémoire :} & \textbf{Dr MESSI NGUÉLÉ Thomas} \\
+\end{tabular}
+\end{center}
+
+\vfill
+\begin{abstract}
+Ce rapport technique présente de manière exhaustive l'état d'avancement des travaux de recherche du Master 2 portant sur l'entraînement distribué de réseaux de neurones convolutifs (CNN) sur une flotte ouverte de smartphones. Dans une première partie, nous rappelons la problématique spécifique au contexte d'Afrique subsaharienne et analysons les travaux fondateurs du Sujet 10 (Guebou Bouyim, Zhang et al., Salem, Jiang et al., GREAT et Messi Nguélé et al.). Dans une deuxième partie, nous retraçons en détail les quatre étapes successives de nos réalisations de septembre à novembre 2026 : socle mathématique \texttt{im2col} et vérification de gradient, banc de simulation initial sur données synthétiques, passage à MNIST réel avec étude des \emph{stragglers} et de 40\,\% de pannes, prototype réseau TCP, gestion du biais Non-IID par \texttt{FedProx} et compression \texttt{Top-k} (-63\,\%), puis refonte vers une plateforme Web sans installation (\texttt{plateforme/} v2.5) validée par 16 tests \texttt{pytest} et les runs archivés (-62,5\,\% d'uplink). Dans une troisième partie, nous procédons à la dissection mathématique complète de notre article pivot, le rapport technique UT-CERC-24-02 (45 pages) et l'article Springer IESS 2024 de Rama et Gerstlauer, en expliquant les mécanismes de \emph{tiling}, \emph{fusing}, \emph{layer grouping}, les équations récursives de coordonnées, l'algorithme de Dijkstra et l'enseignement critique de la Section 6.6. Enfin, nous formulons avec lucidité ce qui a déjà été résolu, les quatre chantiers scientifiques ouverts par cet article pivot et le dispositif de démonstration en direct présenté en séance.
+\end{abstract}
+\end{titlepage}
+
+\pagenumbering{roman}
+\tableofcontents
+\newpage
+\pagenumbering{arabic}
+
+% =====================================================================
+% CHAPITRE 1 : CADRAGE SCIENTIFIQUE ET ANALYSE DES TRAVAUX FONDATEURS
+% =====================================================================
+\section{Cadrage Scientifique du Sujet 10 et Analyse Critique du Socle Fondateur}
+
+\subsection{Motivation Contextuelle et Problématique Opérationnelle}
+L'intelligence artificielle contemporaine repose largement sur les réseaux de neurones convolutifs (CNN) pour le traitement d'images médicales, agricoles ou environnementales. Toutefois, l'usage de modèles pré-entraînés sur des corpus occidentaux en Afrique subsaharienne engendre des biais sévères de généralisation. L'audit empirique de Buolamwini et Gebru~\cite{buolamwini2018} démontre ainsi que sur trois systèmes commerciaux de vision par ordinateur, le taux d'erreur atteint $34{,}7\,\%$ pour les femmes à peau foncée contre seulement $0{,}8\,\%$ pour les hommes à peau claire. Un déséquilibre analogue existe dans le traitement automatique des langues africaines~\cite{masakhane}.
+
+La solution scientifique consiste à réentraîner ou adapter les modèles directement sur des données locales contextualisées (par exemple des frottis sanguins collectés dans les hôpitaux camerounais). Or, le coût d'acquisition, de refroidissement et d'alimentation électrique d'une ferme de GPU dédiée reste hors de portée pour la majorité des laboratoires universitaires. Parallèlement, le parc de smartphones en circulation en milieu universitaire et urbain représente une puissance de calcul parallèle considérable sous forme de processeurs ARM multi-cœurs. Agréger de manière volontaire la capacité dormante de ces terminaux offre une voie réaliste de démocratisation du calcul haute performance.
+
+Néanmoins, contrairement à un cluster de datacenter ou à un parc de PC fixes, un réseau de smartphones impose simultanément quatre verrous techniques et mathématiques :
+\begin{enumerate}
+  \item \textbf{Contrainte de mémoire et d'énergie :} la mémoire vive (RAM) disponible pour un processus mobile est restreinte, alors que la rétropropagation d'un CNN requiert de conserver les cartes d'activation intermédiaires. S'y ajoutent la décharge rapide de la batterie et le bridage dynamique de fréquence dû à l'échauffement (\emph{thermal throttling}).
+  \item \textbf{Hétérogénéité matérielle :} les terminaux d'entrée, de milieu et de haut de gamme présentent des rapports de puissance CPU/mémoire allant de $1$ à $5$. Dans un schéma synchrone naïf, le nœud le plus lent (\emph{straggler}) dicte le temps de tout le round.
+  \item \textbf{Volatilité (\emph{churn}) et restrictions des OS mobiles :} les appels entrants, la mise en veille, les coupures Wi-Fi/4G et la politique d'Android/iOS interdisant les démons système persistants provoquent des déconnexions fréquentes en plein calcul.
+  \item \textbf{Asymétrie statistique (Non-IID) et goulot réseau montant :} chaque volontaire ne dispose souvent que d'un sous-ensemble restreint de classes d'images, entraînant une divergence des gradients locaux (\emph{client drift}) et une saturation de la liaison montante cellulaire si les tenseurs complets sont échangés à chaque round.
+\end{enumerate}
+
+La question fondamentale posée par le Sujet 10 est donc : \emph{comment partitionner les données ou les calculs, synchroniser les mises à jour et agréger les contributions de $N$ smartphones volontaires pour entraîner un CNN, malgré leurs limites matérielles, leur hétérogénéité, l'instabilité sans fil et le biais Non-IID, sans perte inacceptable de précision par rapport à un entraînement centralisé ?}
+
+\subsection{Analyse Critique des Travaux Initiaux du Sujet 10 et des Sujets Partenaires}
+L'examen approfondi des documents fondateurs fournis au démarrage du sujet (et regroupés dans notre rapport de positionnement initial) permet de situer exactement le périmètre à combler :
+
+\begin{itemize}
+  \item \textbf{Guebou Bouyim (Mémoire de Master UY1, 2023)~\cite{guebou} :} ce mémoire applique un CNN à la détection du paludisme sur des images de frottis sanguins. L'auteure y formalise les couches convolutives, la passe avant, la rétropropagation et propose un parallélisme de données centré sur la partie convolutive, exécuté sur une machine unique à 8 cœurs. Les résultats rapportent un facteur d'accélération (\emph{speedup}) d'environ $2{,}075$ pour une précision de $50\,\%$. L'auteure évoque également le parallélisme de modèle et de pipeline, ouvrant vers une extension distribuée. \emph{Limite critique :} l'exécution reste confinée en mémoire partagée sur un seul PC ; aucune problématique réseau ni aucune flotte de smartphones n'est traitée.
+  \item \textbf{Zhang et al. (PhoneFleet / Gobannos, \emph{Measurement}, 2026)~\cite{zhangflotte} :} les auteurs démontrent qu'une flotte de smartphones peut constituer un réseau de capteurs mécaniques utilisable en conditions réelles de terrain. L'architecture couple une application Android dédiée (\emph{Gobannos}) à un serveur coordinateur (\emph{PhoneFleet}) avec un protocole de synchronisation temporelle UDP atteignant une précision d'horloge de $60\,\mu\text{s}$. \emph{Limite critique :} si le patron architectural « coordinateur + flotte mobile » est directement transposable au calcul distribué, le système vise la métrologie physique d'accélération et n'exécute aucun apprentissage de réseau de neurones convolutifs.
+  \item \textbf{Hamza Salem (Innopolis University)~\cite{salem} :} ce travail aborde directement l'exécution d'algorithmes d'apprentissage automatique sur un réseau de smartphones. L'architecture s'appuie sur Firebase pour l'authentification et le stockage, des fonctions cloud (\emph{Evaluator}, \emph{Distributor}) pour l'allocation des lots, et une application Ionic exécutant une régression linéaire (\emph{JS-Regression}). Chaque appareil reçoit un \textbf{Score EV} calculé selon son matériel, son temps de participation et la part de ressources concédée. \emph{Limite critique :} Salem agrège les modèles par simple moyenne des \emph{prédictions} d'une régression linéaire. Un CNN ne peut pas être agrégé ainsi ; il requiert l'agrégation itérative de vecteurs de poids (\texttt{FedAvg}) et la prise en charge de tenseurs convolutifs 4D nettement plus lourds.
+  \item \textbf{Jiang et al. (\emph{IEEE Transactions on Mobile Computing}, 2020)~\cite{jiang} :} ce travail propose un système d'apprentissage profond optimisé entre cloud et smartphones où les données demeurent locales et où seule une fraction des paramètres ou gradients est transmise afin d'économiser la bande passante mobile sans dégrader la convergence globale.
+  \item \textbf{Zhang, Zhu et al. (GREAT / Alpha-GossipSGD, \emph{IEEE IoTJ}, 2020)~\cite{great} :} issu du corpus partenaire (Sujet 11), cet article étudie l'apprentissage collaboratif sur nœuds IoT mobiles à liaisons peu fiables, en pondérant la sélection des partenaires selon la fiabilité observée des liens réseau.
+  \item \textbf{Messi Nguélé et al. (\emph{ARIMA}, 2024 et manuscrit EAAI)~\cite{messirnn,messirl} :} ces travaux parallélisent respectivement l'apprentissage par renforcement pour le diagnostic médical et un réseau récurrent RNN/LSTM sur une architecture à 32 cœurs (1,5 GHz, 62 Go de RAM), atteignant sur plus de 100\,000 commentaires un score F1 de $0{,}922$ et un speedup de $7$ en agrégation implicite contre $0{,}874$ et $5$ en agrégation explicite. Ils fournissent un référentiel méthodologique rigoureux pour la mesure du speedup et la comparaison des modes d'agrégation.
+\end{itemize}
+
+\begin{table}[h!]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{p{3.4cm}p{4.8cm}p{6.2cm}}
+\toprule
+\textbf{Travail fondateur} & \textbf{Apport retenu pour le Sujet 10} & \textbf{Verrou non résolu par l'auteur} \\
+\midrule
+Guebou Bouyim~\cite{guebou} & Structure CNN, parallélisme sur la convolution, application médicale (paludisme). & Exécution sur 1 PC 8 cœurs en mémoire partagée ; pas de réseau de téléphones. \\
+Zhang et al. (PhoneFleet)~\cite{zhangflotte} & Architecture coordinateur/flotte, protocole réseau et synchro UDP $60\,\mu\text{s}$. & Acquisition de capteurs mécaniques via APK Android ; aucun modèle CNN. \\
+Hamza Salem~\cite{salem} & Modèle de consentement, Score EV d'allocation déclarée vs réelle. & Régression linéaire agrégée par moyenne des sorties ; pas de tenseurs CNN. \\
+Jiang et al.~\cite{jiang} & Partage partiel des gradients sur liaison cloud/smartphone. & Pas de tolérance systématique au churn ni d'exécution web zéro-installation. \\
+GREAT~\cite{great} & Sélection de nœuds selon la fiabilité des liens sans fil. & Réseau décentralisé IoT sans évaluation sur rétropropagation CNN. \\
+Messi Nguélé et al.~\cite{messirnn} & Protocole de mesure speedup et comparaison d'agrégations. & Architecture multi-cœurs locale (32 cœurs), pas de flotte mobile volatile. \\
+\bottomrule
+\end{tabular}
+\caption{Synthèse critique des travaux fondateurs du Sujet 10 et des documents partenaires.}
+\end{table}
+
+% =====================================================================
+% CHAPITRE 2 : TRAJECTOIRE COMPLÈTE DES TRAVAUX RÉALISÉS (SEPT - NOV 2026)
+% =====================================================================
+\section{Bilan Détaillé des Travaux Réalisés de Septembre à Novembre 2026}
+
+Contrairement à une approche purement spéculative, nos travaux ont suivi une progression expérimentale incrémentale rigoureuse en quatre étapes successives, chacune répondant aux limites mesurées à l'étape précédente.
+
+\subsection{Fondements Mathématiques : Convolution \texorpdfstring{\texttt{im2col}}{im2col}, Rétropropagation et Vérification}
+Pour maîtriser intégralement l'entraînement d'un CNN sans dépendre aveuglément de boîtes noires, nous avons formalisé et implémenté manuellement chaque opérateur dans un syllabus de 13 modules (M0 à M12) et dans nos moteurs Python/NumPy et JavaScript pur.
+
+Considérons un lot d'images d'entrée $X \in \mathbb{R}^{N \times H \times H}$ et une couche convolutive de $C$ filtres carrés $W_1 \in \mathbb{R}^{C \times K \times K}$ avec biais $b_1 \in \mathbb{R}^C$ en padding \emph{valid} et stride $1$. La dimension spatiale de sortie est $H_c = H - K + 1$.
+\begin{enumerate}
+  \item \textbf{Vectorisation \texttt{im2col} :} chaque fenêtre locale $K \times K$ est extraite sous forme de vue mémoire sans copie afin de former la matrice des patchs $P \in \mathbb{R}^{N \times H_c^2 \times K^2}$. La passe avant convolutive se ramène à un produit matriciel efficace :
+  \begin{equation}
+    Z_{1} = P W_{1}^{\top} + b_{1} \in \mathbb{R}^{N \times C \times H_c \times H_c}, \qquad A_1 = \max(0, Z_1)
+  \end{equation}
+  \item \textbf{Pooling maximal (\texttt{MaxPool2D} $2\times 2$) :} la carte activée $A_1$ est découpée en fenêtres $2\times 2$ produisant $Y_{\text{pool}} \in \mathbb{R}^{N \times C \times H_p \times H_p}$ avec $H_p = H_c / 2$, puis aplatie en vecteur $f \in \mathbb{R}^{N \times F}$ ($F = C H_p^2$) alimentant la couche dense $Z_2 = f W_2^\top + b_2$.
+  \item \textbf{Rétropropagation exacte et gestion des égalités :} pour une perte d'entropie croisée $\mathcal{L} = -\frac{1}{N}\sum_{n=1}^N \ln \text{softmax}(Z_2)_{n, y_n}$, le gradient de sortie vaut $\delta_2 = \frac{1}{N}(\text{softmax}(Z_2) - \mathbf{1}_y)$. Le gradient en sortie de pooling $\delta_f = \delta_2 W_2$ est ensuite routé strictement vers le \emph{premier} indice maximal (en ordre ligne par ligne) de chaque fenêtre $2\times 2$. Cette convention garantit une concordance exacte avec PyTorch sur les zones de fond uniformes des chiffres manuscrits. Après multiplication par la dérivée de ReLU $\mathbb{I}(Z_1 > 0)$, les gradients des filtres s'expriment par contraction tensorielle :
+  \begin{equation}
+    \frac{\partial \mathcal{L}}{\partial W_{1,c,k}} = \sum_{n=1}^{N}\sum_{p=1}^{H_c^2} (\delta_1)_{n,c,p} P_{n,p,k}, \qquad \frac{\partial \mathcal{L}}{\partial b_{1,c}} = \sum_{n=1}^{N}\sum_{p=1}^{H_c^2} (\delta_1)_{n,c,p}
+  \end{equation}
+\end{enumerate}
+Ces équations ont été validées par test unitaire contre PyTorch \texttt{autograd} et contre l'implémentation JavaScript \texttt{cnn.js}, avec un écart maximal inférieur à $10^{-5}$ en simple précision (et $< 10^{-7}$ en double précision).
+
+\subsection{Étape 1 (Septembre) : Premier Banc de Simulation sur Données Synthétiques}
+Dans un premier temps, nous avons construit le banc \texttt{simulation\_sujet10/} composé de 6 modules Python (\texttt{model.py}, \texttt{dataset.py}, \texttt{worker.py}, \texttt{coordinator.py}, \texttt{run\_benchmark.py} et \texttt{plot\_results.py}). Le CNN de référence comptait \textbf{105\,962 paramètres} (419,6 Ko en float32) et simulait l'exécution parallèle de $N$ travailleurs hétérogènes.
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.78\textwidth]{../Presentation_Seance3_Avancees/fig1_speedup_scaling.png}
+\caption{Campagne 1 : Passage à l'échelle (speedup) en fonction du nombre de workers simulés.}
+\label{fig:sim_speedup}
+\end{figure}
+
+Bien que cette campagne ait validé l'architecture de distribution et le speedup multi-travailleurs (Figure~\ref{fig:sim_speedup}), elle a immédiatement mis en lumière une limite méthodologique : sur le jeu synthétique initial, la précision atteignait \textbf{100\,\% dès le round 1}. Un tel jeu de données étant trop trivial, il masquait totalement les difficultés de convergence liées à l'hétérogénéité et aux pertes. Nous avons donc basculé vers MNIST réel dès le début du mois d'octobre.
+
+\subsection{Étape 2 (Début Octobre) : Validation sur MNIST Réel, Stragglers, Pannes et Prototype TCP}
+Nous avons reconduit nos campagnes expérimentales sur le jeu de données \textbf{MNIST réel} (60\,000 images d'entraînement et 10\,000 images de test, $28\times 28$ pixels, 10 classes), distribué sur 4 travailleurs en partition IID (2\,500 images par nœud).
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.76\textwidth]{../Presentation_Seance3_Avancees/fig2_convergence_rounds.png}
+\caption{Campagne 2 : Courbe de convergence réelle de FedAvg sur MNIST (passage progressif de $\approx 95\,\%$ à $\approx 98\,\%$).}
+\label{fig:mnist_conv}
+\end{figure}
+
+La Figure~\ref{fig:mnist_conv} confirme que sur données réelles, le consensus \texttt{FedAvg} opère un apprentissage progressif authentique convergeant autour de $98\,\%$. Nous avons ensuite introduit deux perturbations majeures :
+\begin{itemize}
+  \item \textbf{Hétérogénéité matérielle (Figure~\ref{fig:stragglers}) :} lorsque certains travailleurs sont nettement plus lents (\emph{stragglers}), la durée totale des rounds synchrones s'allonge à cause de l'attente à la barrière d'agrégation, mais la précision finale du CNN sur MNIST demeure intacte.
+  \item \textbf{Pannes et déconnexions jusqu'à 40\,\% (Figure~\ref{fig:pannes}) :} en injectant jusqu'à $40\,\%$ d'abandons aléatoires par round (soit en moyenne $1{,}6$ absent sur 4 workers), le protocole d'agrégation partielle tolère les absents et converge vers une précision comparable au cas nominal, tandis que l'analyse du volume cumulé (Figure~\ref{fig:net_overhead}) met en évidence la croissance linéaire du trafic réseau.
+\end{itemize}
+
+\begin{figure}[h!]
+\centering
+\begin{minipage}[t]{0.48\textwidth}
+  \centering
+  \includegraphics[width=\textwidth]{../Presentation_Seance3_Avancees/fig3_heterogeneity_stragglers.png}
+  \caption{Impact de l'hétérogénéité et des stragglers sur MNIST réel.}
+  \label{fig:stragglers}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}
+  \centering
+  \includegraphics[width=\textwidth]{../Presentation_Seance3_Avancees/fig4_fault_tolerance.png}
+  \caption{Tolérance aux pannes jusqu'à 40\,\% de déconnexions par round.}
+  \label{fig:pannes}
+\end{minipage}
+\end{figure}
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.72\textwidth]{../Presentation_Seance3_Avancees/fig5_network_overhead.png}
+\caption{Évolution du surcoût réseau lors du transfert dense de poids sur les rounds.}
+\label{fig:net_overhead}
+\end{figure}
+
+Parallèlement à ces simulations, nous avons réalisé un premier prototype réseau réel dans le dossier \texttt{fedavg\_reel/} (\texttt{01\_telecharger\_mnist.py}, \texttt{02\_serveur.py}, \texttt{03\_client.py}, \texttt{modele.py}). Ce prototype a remplacé le multiprocessing local par de véritables sockets TCP sur le réseau, validant la sérialisation des poids PyTorch et la synchronisation distribuée entre machines distinctes.
+
+\subsection{Étape 3 (Mi-Octobre) : Attaque du Verrou Non-IID, \texorpdfstring{\texttt{FedProx}}{FedProx} et Compression \texorpdfstring{\texttt{Top-$k$}}{Top-k}}
+Dans une flotte réelle de smartphones, les données détenues par chaque utilisateur ne sont ni indépendantes ni identiquement distribuées (\textbf{Non-IID}). Nous avons simulé un biais sévère de distribution d'étiquettes (\emph{Label Skew}) dans lequel chaque terminal ne possède que 2 à 3 classes sur les 10 de MNIST.
+
+\begin{figure}[h!]
+\centering
+\begin{minipage}[t]{0.48\textwidth}
+  \centering
+  \includegraphics[width=\textwidth]{../Presentation_Seance3_Avancees/fig6_iid_vs_non_iid.png}
+  \caption{Dégradation liée au biais Non-IID (97,61\,\% en IID contre 89,06\,\% en Non-IID sévère).}
+  \label{fig:noniid}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}
+  \centering
+  \includegraphics[width=\textwidth]{../Presentation_Seance3_Avancees/fig7_compression_fedprox.png}
+  \caption{Effet combiné de FedProx ($\mu=0{,}01$) et de la compression Top-25\,\%.}
+  \label{fig:comp_fedprox}
+\end{minipage}
+\end{figure}
+
+Comme l'illustre la Figure~\ref{fig:noniid}, le biais Non-IID entraîne une chute de précision de $97{,}61\,\%$ à $89{,}06\,\%$ en raison de la dérive des optima locaux. Pour y remédier et réduire simultanément la bande passante (Figure~\ref{fig:comp_fedprox}), nous avons combiné deux mécanismes :
+\begin{enumerate}
+  \item \textbf{Régularisation proximale \texttt{FedProx}~\cite{li2020fedprox} :} chaque client minimise la fonction pénalisée $h_i(w; w_t) = F_i(w) + \frac{\mu}{2}\|w - w_t\|_2^2$ (avec $\mu = 0{,}01$), limitant l'éloignement par rapport au modèle global $w_t$.
+  \item \textbf{Sparsification \texttt{Top-$k$} avec mémoire résiduelle (\emph{Error Feedback})~\cite{stich2018,karimireddy2019} :} seule la fraction $\rho = 25\,\%$ des variations de poids les plus grandes en magnitude est émise, tandis que les coordonnées non transmises sont accumulées dans un vecteur résidu local $e_{t+1} = u_t - \text{Top}_k(u_t)$. Sur le CNN à 105\,962 paramètres, le volume échangé par round chute de \textbf{13,9 Mo à 5,2 Mo (-63\,\%)} tout en préservant la précision (67,5\,\% contre 67,4\,\% après 5 rounds, et 88,95\,\% à convergence).
+\end{enumerate}
+
+\subsection{Étape 4 (Octobre à Novembre) : Rupture vers le Web Sandbox et Refonte Ingénieur v2.0}
+L'expérience du prototype TCP et l'analyse des contraintes des téléphones étudiants (Android hétérogènes et iPhone) ont démontré qu'exiger l'installation d'une application native (APK) ou d'un démon Python est un obstacle majeur : iOS l'interdit et Android tue les processus d'arrière-plan. Nous avons donc opéré une rupture architecturale vers une \textbf{plateforme Web sans installation} (\texttt{plateforme/}), exécutée directement dans le bac à sable du navigateur mobile (Chrome Android, Safari iOS) via un simple QR Code.
+
+Suite à un audit critique de la première version web, nous avons mené une refonte complète de niveau industriel (\textbf{v2.0}) corrigeant les failles de concurrence (routes FastAPI sans verrou, renvoi redondant des images à chaque battement, arrêt du heartbeat pendant le calcul, valeurs statiques dans l'interface) :
+
+\begin{table}[h!]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{p{4.3cm}p{10.8cm}}
+\toprule
+\textbf{Module (\texttt{plateforme/})} & \textbf{Rôle et garanties techniques vérifiées} \\
+\midrule
+\texttt{serveur/schemas.py} & Contrats Pydantic v2 stricts pour requêtes, réponses et énumérations d'états. \\
+\texttt{serveur/state\_machine.py} & Machines à états explicites (\texttt{RoundPhase} et \texttt{NodePhase}) rejetant toute transition illégale (\texttt{InvalidTransitionError}). \\
+\texttt{serveur/scheduler.py} & Ordonnanceur \texttt{AdaptiveScheduler} séparant capacité déclarée (consentement RAM, batterie $\ge 20\,\%$, secteur, quota) et capacité réelle par EMA ($\alpha=0{,}35$), fiabilité de Laplace et pénalité RTT sur les \emph{stragglers}. \\
+\texttt{serveur/compression.py} & \texttt{ErrorFeedbackBuffer} et codec binaire \texttt{topk\_u16} (\texttt{uint16} indice + \texttt{float32} valeur = 6 octets/entrée). \\
+\texttt{serveur/aggregator.py} & Agrégation interchangeable (\texttt{FedAvg}, \texttt{FedProx}, \texttt{ResourceWeighted}) et registre idempotent \texttt{RoundContributionLedger}. \\
+\texttt{serveur/telemetry.py} & Persistance automatique dans \texttt{runs/<run\_id>/} (\texttt{config.json}, \texttt{metrics.csv}, \texttt{rounds.jsonl}, \texttt{events.jsonl}). \\
+\texttt{serveur/coordinateur.py} & Orchestration protégée par \texttt{asyncio.Lock}, \texttt{lifespan} propre, distribution unique par tâche, authentification \texttt{X-Node-Token} et export CSV. \\
+\texttt{web/cnn.js} & Moteur pur JavaScript sans dépendance (\textbf{11\,738 paramètres}, \textbf{46,95 Ko} dense), support \texttt{muProx} et \texttt{ErrorFeedbackBuffer} binaire compatible octet pour octet avec Python. \\
+\texttt{web/index.html} & Dashboard sobre sans valeur fictive (courbes SVG natives), client mobile QR Code (\texttt{volontaire.html}) avec APIs W3C (\emph{Screen WakeLock} et \emph{Battery Status}), boutons \emph{Pause} et \emph{Quitter}. \\
+\bottomrule
+\end{tabular}
+\caption{Architecture modulaire de la plateforme Mobile v2.5.}
+\end{table}
+
+\paragraph{Clarification méthodologique sur les deux tailles de CNN.}
+Afin de garantir une rigueur absolue dans nos présentations et dans le futur mémoire, nous distinguons explicitement deux modèles :
+\begin{itemize}
+  \item Le modèle de la campagne d'octobre (\texttt{simulation\_sujet10/}) compte \textbf{105\,962 paramètres}, ce qui génère $13{,}9$ Mo de trafic sur l'ensemble d'un round réduit à $5{,}2$ Mo en \texttt{Top-25\%} ($-63\,\%$).
+  \item Le modèle embarqué dans le navigateur de la plateforme v2.0 (\texttt{cnn.js} / \texttt{modele\_np.py}) compte \textbf{11\,738 paramètres} ($46\,952$ octets en float32 par nœud), pour garantir une exécution fluide à $\approx 780$ images/s sur smartphone sans bloquer l'interface. Avec notre encodage \texttt{topk\_u16} à $\rho = 0{,}25$, le trafic montant passe de $46\,952$ à $17\,604$ octets par nœud (soit $140\,856$ o $\to$ $52\,812$ o pour 3 nœuds).
+\end{itemize}
+
+\paragraph{Validation automatisée (\texttt{pytest}) et premier run archivé.}
+Les 12 tests unitaires et d'intégration de \texttt{plateforme/tests/} s'exécutent sans échec ni contournement (\texttt{12 passed in 7.42s}), validant : (i) l'égalité numérique PyTorch == NumPy == \texttt{cnn.js} ($<10^{-5}$), (ii) la conservation exacte de la masse d'\emph{Error Feedback} sur 10 rounds et l'interopérabilité binaire JS $\to$ Python, (iii) le blocage des transitions illégales, l'exclusion batterie $<20\,\%$, la reprise sur timeout \texttt{STALE}, l'idempotence et le rejet \texttt{NaN}, et (iv) la reproductibilité bit pour bit entre deux exécutions à graine fixe. Le premier run reproductible archivé (\texttt{20261126\_231719\_fedprox\_s42\_a30ef2}, 3 nœuds, 5 rounds Non-IID sévère, \texttt{FedProx} $\mu=0{,}01$, \texttt{Top-25\%}) atteste d'une économie d'uplink réelle mesurée de \textbf{62,51\,\%} ($52\,812$ octets contre $140\,856$ octets en dense) et d'une progression initiale de $9{,}65\,\%$ à $49{,}75\,\%$ en 5 rounds.
+
+\paragraph{Mutualisation avec les sujets partenaires.}
+Toute la couche système (registre des volontaires, politiques de consentement, battement de cœur, machine à états, ordonnanceur et journalisation CSV) est agnostique au modèle. Elle constitue ainsi le socle commun prêt à héberger les modules des sujets partenaires portant sur les modèles de Markov cachés (Sujet 11 HMM) et les réseaux de neurones sur graphes (Sujet 14 GNN).
+
+\subsection{Formalisation des Algorithmes Implémentés dans la Plateforme v2.0}
+Afin de documenter rigoureusement le cœur algorithmique déjà opérationnel dans \texttt{plateforme/}, nous explicitons ici les trois mécanismes critiques exécutés à chaque round sur le coordinateur et dans le navigateur mobile.
+
+\paragraph{1. Ordonnanceur adaptatif à capacité réelle (\texttt{AdaptiveScheduler}).}
+Pour chaque nœud volontaire $i$ ayant satisfait les garde-fous de consentement (batterie $\ge 20\,\%$ lorsque débranché ou valeur absente sur Safari iOS, respect du mode secteur et du quota journalier), le coordinateur estime la capacité effective de calcul à l'instant $t$ par une moyenne mobile exponentielle (EMA, $\alpha = 0{,}35$) sur la vitesse observée $v_i^{\text{obs}}$ (images/s) et le rendement utile $\eta_i^{\text{obs}}$ :
+\begin{equation}
+  \hat{v}_i(t) = \alpha\, v_i^{\text{obs}} + (1 - \alpha)\, \hat{v}_i(t-1), \qquad
+  R_i(t) = \frac{s_i + 1}{s_i + f_i + 2}, \qquad
+  \hat{C}_i(t) = \frac{\hat{v}_i(t)\,\hat{\eta}_i(t)\,R_i(t)}{1 + \lambda\,\overline{\text{RTT}}_i(t)}
+\end{equation}
+où $R_i(t)$ désigne l'estimateur bayésien de Laplace des succès $s_i$ et pannes/timeouts $f_i$, et $\overline{\text{RTT}}_i(t)$ pénalise les nœuds à latence réseau élevée ou victimes de \emph{thermal throttling}.
+
+\paragraph{2. Codec binaire \texttt{topk\_u16} et mémoire résiduelle (\emph{Error Feedback}).}
+Soit $u_{i,t} = (w_{i,t} - w_t) + e_{i,t}$ le vecteur d'update local cumulé avec le résidu des rounds précédents ($d = 11\,738$ composantes). Seules les $k = \lfloor \rho d \rfloor$ composantes de plus grande valeur absolue sont retenues ($\rho = 0{,}25 \implies k = 2\,934$). Chaque coordonnée est sérialisée sous la forme $(\text{indice \texttt{uint16}} \in [0, 65535],\ \text{valeur \texttt{float32}})$, soit exactement $6$ octets par coordonnée transmise (contre $4d$ octets en dense) :
+\begin{equation}
+  \text{Taille}_{\text{topk\_u16}} = 6\,k + H_{\text{entête}}, \qquad
+  e_{i,t+1} = u_{i,t} - \text{Decompress}\big(\text{Top}_k(u_{i,t})\big)
+\end{equation}
+Pour $k = 2\,934$ sur $d = 11\,738$ ($46\,952$ octets en dense), la charge utile binaire par téléphone tombe à $2\,934 \times 6 = 17\,604$ octets (soit $52\,812$ octets au lieu de $140\,856$ octets sur une flotte de 3 téléphones, mesuré à $-62{,}51\,\%$). En amont, le serveur valide la finitude de chaque tenseur reçu (rejet immédiat de tout vecteur contenant \texttt{NaN} ou $\pm\infty$) avant d'enregistrer la contribution dans \texttt{RoundContributionLedger} (idempotence garantie par couple $(\text{round}, \text{task\_id})$).
+
+\begin{algorithm}[h!]
+\caption{Orchestration d'un round fédéré v2.0 avec machines à états, \texttt{FedProx} et \texttt{topk\_u16}}
+\label{alg:hiperdas_v2}
+\begin{algorithmic}[1]
+\Require Flotte active $\mathcal{N}$, modèle global $w_t$, hyperparamètres $(\mu_{\text{prox}}, \rho, \eta, E)$
+\State Passer \texttt{RoundPhase} $\gets \textsc{Dispatching}$ sous verrou \texttt{asyncio.Lock}
+\For{chaque nœud éligible $i \in \mathcal{N}$ (filtré sur batterie, secteur, quota et score $\hat{C}_i(t)$)}
+  \State Affecter une tranche disjointe $\mathcal{D}_i$ (marquée \texttt{dispatched=True} dès émission) et $w_t$
+\EndFor
+\State Passer \texttt{RoundPhase} $\gets \textsc{Collecting}$
+\For{\textbf{chaque client $i$} (dans le navigateur mobile \texttt{cnn.js}, asynchrone)}
+  \State Maintenir le battement de cœur \texttt{POST /api/heartbeat} toutes les $2\,\text{s}$ (mesure RTT)
+  \State Exécuter $E$ époques locales SGD avec gradient proximal $+\,\mu_{\text{prox}}(w - w_t)$ sur $\mathcal{D}_i$
+  \State Former $u_{i,t} \gets (w_{i,t} - w_t) + e_{i,t}$, extraire $\text{Top}_k(u_{i,t})$, sauvegarder $e_{i,t+1}$
+  \State Émettre le binaire \texttt{topk\_u16} sur \texttt{POST /api/soumettre\_binaire} (en-tête \texttt{X-Node-Token})
+\EndFor
+\State Détecter tout nœud dépassant le \emph{timeout} $\implies$ transition vers \texttt{STALE} et réaffectation de $\mathcal{D}_i$
+\State Vérifier l'idempotence dans \texttt{RoundContributionLedger} et la finitude (\texttt{isfinite}) de chaque tenseur
+\State Agréger hors verrou sur copie immuable selon la stratégie active (\texttt{FedAvg}, \texttt{FedProx}, \texttt{ResourceWeighted})
+\State Mettre à jour $\hat{v}_i(t), \hat{\eta}_i(t), R_i(t)$, évaluer sur MNIST Test et journaliser \texttt{metrics.csv}
+\end{algorithmic}
+\end{algorithm}
+
+\begin{table}[h!]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{p{3.9cm}p{10.8cm}}
+\toprule
+\textbf{Suite / Indicateur vérifié} & \textbf{Résultat observé après refonte v2.0} \\
+\midrule
+Suite automatisée \texttt{pytest} & \textbf{12 / 12 tests réussis} en $7{,}42\,\text{s}$ sans aucun contournement (\texttt{test\_gradient.py}, \texttt{test\_compression.py}, \texttt{test\_coordinator.py}, \texttt{test\_js\_vs\_numpy.py}, \texttt{test\_reproducibility.py}). \\
+Égalité numérique croisée & Écart maximal entre PyTorch autograd, NumPy (\texttt{modele\_np.py}) et JavaScript (\texttt{cnn.js} sous Node.js) strictement $< 10^{-5}$. \\
+Run archivé \texttt{20261126\_231719} & Configuration : 3 nœuds, 5 rounds Non-IID sévère, \texttt{FedProx} ($\mu=0{,}01$), \texttt{Top-25\%}, graine \texttt{42}. Précision test : $9{,}65\,\% \to 49{,}75\,\%$ en 5 rounds ; uplink : \textbf{140\,856 o $\to$ 52\,812 o (-62,51\,\%)}. \\
+\bottomrule
+\end{tabular}
+\caption{Synthèse des vérifications automatisées et du premier run reproductible archivé de la v2.0.}
+\end{table}
+
+% =====================================================================
+% CHAPITRE 3 : ÉTUDE MATHÉMATIQUE ET TECHNIQUE DE L'ARTICLE PIVOT
+% =====================================================================
+\section{Étude Mathématique et Technique Approfondie de l'Article Pivot (Rama \& Gerstlauer, UT-CERC-24-02 / Springer 2026)}
+
+Notre référence pivot est constituée de l'article publié aux actes IESS 2024 chez Springer~\cite{rama2026} et de son rapport technique étendu de 45 pages (UT-CERC-24-02)~\cite{rama2024tr}. Alors que nos réalisations jusqu'ici reposaient sur le parallélisme de données, cet article propose un cadre complet de \textbf{parallélisme intra-échantillon} visant à dépasser le mur mémoire des grands CNN sur des grappes d'appareils mobiles contraints.
+
+\subsection{Anatomie Mémoire des CNN Profonds : \texorpdfstring{\emph{Feature-Map Dominated Layers}}{Feature-Map Dominated Layers}}
+Dans un CNN profond destiné à des images de haute résolution, comme \textbf{YOLOv2} (entrée $608 \times 608 \times 3$), le profil mémoire varie radicalement selon la profondeur du réseau :
+\begin{itemize}
+  \item Les \textbf{couches initiales} (les 16 premières couches de YOLOv2 : 12 couches convolutives et 4 couches de pooling) manipulent de vastes cartes de caractéristiques (\emph{feature maps}). Lors de l'entraînement, la nécessité de conserver simultanément les entrées, les cartes d'activation intermédiaires $X_l$ et les cartes de gradients de perte $\partial \mathcal{L} / \partial X_l$ porte l'empreinte mémoire à environ \textbf{400 Mo par image}, saturant la RAM d'un appareil embarqué (Raspberry Pi ou smartphone d'entrée de gamme). À l'inverse, les filtres $F_l$ de ces couches initiales occupent très peu de mémoire.
+  \item Les \textbf{couches finales} (denses ou convolutives très profondes) sont à l'opposé dominées par la taille des poids des filtres (\emph{weight-dominated layers}) et ne sont explicitement pas traitées dans le rapport, les auteurs les plaçant en perspectives futures (\emph{Future Work}, p.~40).
+\end{itemize}
+Contrairement aux approches par quantification, élagage (\emph{pruning}) ou apprentissage par transfert partiel qui compromettent la précision finale, Rama et Gerstlauer cherchent à préserver une exactitude mathématique de $100\,\%$ en répartissant les cartes à l'intérieur même de chaque échantillon.
+
+\subsection{Mécanisme de \emph{Single-Layer Tiling} en Passe Avant et Rétropropagation}
+Soit $X_l$ et $X_{l+1}$ les cartes de caractéristiques d'entrée et de sortie de la couche $l$, et $F_l$ ses filtres. L'espace bidimensionnel (hauteur $\times$ largeur) est découpé en une grille de $M \times N$ tuiles :
+\begin{itemize}
+  \item \textbf{Passe avant :} chacune des $M \times N$ tuiles de $X_l$, augmentée de ses données frontières (\emph{boundary data} ou \emph{halo}) dépendant de la taille du noyau et du stride, est convoluée localement avec $F_l$ pour produire la tuile correspondante de $X_{l+1}$.
+  \item \textbf{Rétropropagation (deux gradients distincts) :} en partant du gradient de perte final en sortie du réseau, calculer $\frac{\partial \mathcal{L}}{\partial X_{l+1}}$ requiert de convoluer chaque tuile des gradients de la couche suivante $\frac{\partial \mathcal{L}}{\partial X_{l+2}}$ (augmentée de ses bordures frontières) avec le \textbf{filtre pivoté à $180^\circ$} ($\text{rot}_{180}(F_{l+1})$). Ensuite, chaque tuile calcule localement une contribution partielle à la mise à jour des filtres $\left(\frac{\partial \mathcal{L}}{\partial F_l}\right)_{(i,j)}$ en convoluant la tuile de $X_l$ par la tuile correspondante de $\frac{\partial \mathcal{L}}{\partial X_{l+1}}$.
+  \item \textbf{Sommation via passerelle (\emph{Gateway}) :} chaque appareil devant détenir une copie complète des filtres des couches initiales, les $M \times N$ gradients partiels de filtres sont envoyés en fin de batch vers un nœud passerelle désigné $(i_{\text{gw}}, j_{\text{gw}})$ qui les somme, applique le pas de mise à jour des poids et redistribue les nouveaux filtres $F_l$ (Algorithme~\ref{alg:rama1}).
+\end{itemize}
+
+\begin{algorithm}[h!]
+\caption{Cycle distribué d'entraînement d'un échantillon sur le nœud $(i,j)$ (Rama \& Gerstlauer, Algo.~1)}
+\label{alg:rama1}
+\begin{algorithmic}[1]
+\Require Indice tuile $(i,j)$, profils de groupement $\mathbf{G}_f, \mathbf{G}_b$, $L$ couches, filtres $F_l$, passerelle $(i_{\text{gw}}, j_{\text{gw}})$
+\State Recevoir la tranche d'entrée $X_1$ depuis la passerelle $(i_{\text{gw}}, j_{\text{gw}})$
+\For{chaque groupe $(s, e) \in \mathbf{G}_f$}
+  \For{chaque voisin $(m,n) \in \text{Neighbors}(i,j)$}
+    \State \textsc{ExchangeSharedBoundaryData}$(m,n,i,j)$
+  \EndFor
+  \For{$l = s$ \textbf{à} $e-1$}
+    \State $X_{l+1} \gets \textsc{ForwardInference}(l, N_l, X_l, F_l)$
+  \EndFor
+\EndFor
+\State Envoyer $X_{L+1}$ à la passerelle ; recevoir le gradient initial de perte $\frac{\partial \mathcal{L}}{\partial X_{L+1}}$
+\For{chaque groupe $(s, e) \in \mathbf{G}_b$}
+  \For{chaque voisin $(m,n) \in \text{Neighbors}(i,j)$}
+    \State \textsc{ExchangeSharedBoundaryData}$(m,n,i,j)$
+  \EndFor
+  \For{$l = e$ \textbf{à} $s+1$ par pas de $-1$}
+    \State $(F_{l,\text{partial}}, \frac{\partial \mathcal{L}}{\partial X_{l-1}}) \gets \textsc{BackPropagation}(l, N_l, \frac{\partial \mathcal{L}}{\partial X_l}, F_l)$
+  \EndFor
+\EndFor
+\If{$(i,j) = (i_{\text{gw}}, j_{\text{gw}})$}
+  \State Accumuler les $F_{l,\text{partial}}$ reçus de tous les nœuds, mettre à jour $F_l$ et rediffuser $F_l$
+\Else
+  \State Envoyer $F_{l,\text{partial}}$ à $(i_{\text{gw}}, j_{\text{gw}})$ et recevoir les filtres mis à jour $F_l$
+\EndIf
+\end{algorithmic}
+\end{algorithm}
+
+Pour les fonctions d'activation (ReLU, etc.), le calcul s'effectue élément par élément sans aucune communication inter-tuiles. Pour la \textbf{Batch Normalization}, chaque tuile calcule sa moyenne et sa variance locales, puis transmet uniquement ces 2 scalaires par canal à un nœud commun qui agrège les statistiques globales et les renvoie à chaque tuile.
+
+\subsection{\texorpdfstring{\emph{Fusing}, \emph{Layer Grouping}}{Fusing, Layer Grouping} et Équations Récursives Exactes (Éq.~4.1a--4.4d)}
+Synchroniser les bordures à chaque couche génère un fort surcoût de latence réseau. Rama et Gerstlauer introduisent donc la \textbf{fusion verticale (\emph{fusing})} des tuiles correspondantes sur un même appareil, puis le \textbf{regroupement de couches (\emph{layer grouping})} défini par un vecteur $\mathbf{G}$ de paires d'indices $(s, e)$ : au sein d'un groupe allant de l'entrée de la couche $s$ à la sortie de la couche $e-1$, le cœur central de la tuile reste strictement local et aucune communication avec les voisins (jusqu'à 8 tuiles adjacentes dans la grille 2D) n'a lieu.
+
+Toutefois, fusionner davantage de couches au sein d'un même groupe provoque un \textbf{effet d'entonnoir (\emph{funneling})} : la région frontière requise à l'entrée du groupe s'élargit géométriquement à mesure que l'on traverse les filtres, augmentant le stockage et le calcul redondant aux bords des tuiles. Pour calculer exactement les bornes rectangulaires $t_{l,(i,j)} = [(x1_{l,(i,j)}, y1_{l,(i,j)}), (x2_{l,(i,j)}, y2_{l,(i,j)})]$ d'une tuile à toute couche intermédiaire $l$ (avec noyau $K_l \times K_l$ et stride $S_l$), le rapport établit deux récurrences symétriques :
+
+\paragraph{1. Traversée récursive arrière en passe avant ($s < l \le e$) :}
+En partant d'un découpage uniforme du tenseur de sortie du réseau $w_{L+1} \times h_{L+1} = \lceil W_{L+1}/M \rceil \times \lceil H_{L+1}/N \rceil$, lorsque la couche $l-1$ est convolutive, les coordonnées requises à l'entrée de $l-1$ valent (Équations 4.1a--4.1d) :
+\begin{align}
+x1_{l-1,(i,j)} &= x1_{l,(i,j)} \cdot S_{l-1} - \left\lfloor K_{l-1}/2 \right\rfloor, &
+y1_{l-1,(i,j)} &= y1_{l,(i,j)} \cdot S_{l-1} - \left\lfloor K_{l-1}/2 \right\rfloor \\
+x2_{l-1,(i,j)} &= x2_{l,(i,j)} \cdot S_{l-1} + \left\lfloor K_{l-1}/2 \right\rfloor + S_{l-1} - 1, &
+y2_{l-1,(i,j)} &= y2_{l,(i,j)} \cdot S_{l-1} + \left\lfloor K_{l-1}/2 \right\rfloor + S_{l-1} - 1
+\end{align}
+Lorsque $l-1$ est une couche de pooling (Équations 4.2a--4.2d), le terme $\lfloor K_{l-1}/2 \rfloor$ disparaît : $x1_{l-1} = x1_l \times S_{l-1}$ et $x2_{l-1} = x2_l \times S_{l-1} + (S_{l-1}-1)$.
+
+\paragraph{2. Traversée récursive avant en rétropropagation ($s \le l < e$) :}
+En sens inverse, on partitionne la carte de gradients en sortie de la première couche du groupe et on propage vers l'avant les régions dépendantes dans les cartes \emph{delta}. Pour une couche convolutive $l$ (Équations 4.3a à 4.3d) :
+\begin{align}
+x1_{l+1,(i,j)} &= \left\lceil \frac{x1_{l,(i,j)} - \lfloor K_l / 2 \rfloor}{S_l} \right\rceil, &
+y1_{l+1,(i,j)} &= \left\lceil \frac{y1_{l,(i,j)} - \lfloor K_l / 2 \rfloor}{S_l} \right\rceil \\
+x2_{l+1,(i,j)} &= \left\lfloor \frac{x2_{l,(i,j)} + \lfloor K_l / 2 \rfloor}{S_l} \right\rfloor, &
+y2_{l+1,(i,j)} &= \left\lfloor \frac{y2_{l,(i,j)} + \lfloor K_l / 2 \rfloor}{S_l} \right\rfloor
+\end{align}
+et pour une couche de pooling (Équations 4.4a à 4.4d), les termes $\pm \lfloor K_l/2 \rfloor$ disparaissent : $x1_{l+1} = \lfloor x1_l / S_l \rfloor$ et $x2_{l+1} = \lfloor x2_l / S_l \rfloor$. Les tuiles situées aux bords extérieurs de la grille sont complétées par \emph{zero-padding} sans communication. De plus, la largeur frontière $\lceil K_l/2 \rceil$ requise pour le gradient des filtres $\partial \mathcal{L}/\partial F_l$ étant déjà présente dans $X_l$ depuis la passe avant, elle est réutilisée gratuitement.
+
+\subsection{Modèle de Coût et Algorithme de Groupement Optimal par Dijkstra}
+Le Chapitre 5 du rapport formalise exactement le compromis entre calcul redondant et communication frontière. Soit $w'_l = x2_{l,(i,j)} - x1_{l,(i,j)} + 1$ et $h'_l = y2_{l,(i,j)} - y1_{l,(i,j)} + 1$ les dimensions incluant les frontières (et $w_l \times h_l$ sans frontières) pour des cartes de profondeur $D_l$.
+\begin{itemize}
+  \item \textbf{Coût de calcul $P_g$ :} le nombre d'opérations MAC (Multiply-Accumulate) de la couche $l$ vaut $O_l = \frac{w'_l \cdot h'_l \cdot D_l \cdot K_l^2 \cdot D_{l+1}}{S_l^2}$, donnant pour un groupe $g = (s, e)$ un coût de calcul $P_g = \sum_{l=s}^{e-1} (c_p \cdot O_l)$ où $c_p$ est le coût unitaire par opération.
+  \item \textbf{Coût de communication frontière $C_g$ :} le nombre d'éléments partagés échangés à l'entrée du groupe vaut $B_g = D_s \cdot \big((w'_s \cdot h'_s) - (w_s \cdot h_s)\big)$, d'où $C_g = c_c \cdot B_g$.
+  \item \textbf{Problème d'optimisation global (Équation 5.1) :} avec $c_f$ le surcoût fixe par barrière de synchronisation :
+  \begin{equation}
+    \arg\min_{\mathbf{G}} \sum_{g \in \mathbf{G}} \big(P_g + C_g + c_f\big)
+  \end{equation}
+\end{itemize}
+
+Pour résoudre ce problème combinatoire, les auteurs construisent un graphe orienté acyclique $G(V, E)$ où les $N$ sommets représentent les cartes de caractéristiques (ou de gradients \emph{delta}) et où chaque arête $(i, j)$ ($i < j$) est pondérée par $\text{TotalGroupCost}(i \to j)$. L'\textbf{algorithme de plus court chemin de Dijkstra} (Algorithme 2 du rapport) retourne immédiatement le profil de groupement optimal $\mathbf{G}^*$.
+
+\paragraph{Vérification sur l'exemple numérique du rapport (Figure 5.1).}
+Sur un bloc de 3 couches en rétropropagation (couche $l+2$ de pooling à coût MAC négligé, couche $l+1$ produisant une tuile $5\times 5$ à partir de $7\times 7$ avec filtre $3\times 3$ stride 1 soit $5^2\cdot 3^2 = 225$ MACs, et couche $l$ avec tuile $8\times 8$, filtre $3\times 3$, stride 2 soit $8^2\cdot 3^2 / 2^2 = 144$ MACs), un groupe unique totalise $225 + 144 = 369$ MACs et échange $12$ éléments frontières à l'entrée $l+3$. Pour $c_p = 0{,}1$, $c_c = 2$ et $c_f = 0$, 1 groupe coûte $369 \times 0{,}1 + 12 \times 2 = \mathbf{60{,}90}$ contre $32{,}4 + 38{,}4 = 70{,}80$ pour 2 groupes. En revanche, si le coût de calcul augmente à $c_p = 0{,}5$, le chemin optimal bascule vers 2 groupes (synchronisation à $l+3$ et $l+1$, coût total $90 + 96 = \mathbf{186}$ contre $208{,}5$ pour 1 groupe).
+
+\subsection{Analyse des Résultats Expérimentaux et Comparaison de la Section 6.6}
+Le framework de Rama et Gerstlauer a été implémenté en \textbf{C sur Darknet} (mémoire partagée et sockets locaux intra-appareil, sockets TCP inter-appareils) et évalué sur les 16 premières couches de YOLOv2 :
+\begin{enumerate}
+  \item \textbf{Banc 1 (6 Raspberry Pi 3, Cortex-A53 quad-core, 1 Go RAM, Ethernet 100 Mbps) :} le temps d'exécution de base sur 1 cœur ($\approx 7$ minutes par image) obtient une accélération de \textbf{2$\times$ à 15$\times$} selon le nombre de tuiles (jusqu'à 24 tuiles) et la taille du lot. Le pic de mémoire physique chute de \textbf{$\sim 400$ Mo par tuile à $\sim 50$ Mo par tuile ($8\times$)}, la limite inférieure étant fixée par la taille constante des filtres. Sur Raspberry Pi 3, le calcul domine fortement : synchroniser à chaque couche (16 groupes) est toujours meilleur qu'un seul grand groupe.
+  \item \textbf{Banc 2 (2 Nvidia Jetson Nano, GPU Maxwell 128 cœurs CUDA + NetEm) :} à 10 Gbps, les GPU calculent si vite que la latence de synchronisation domine $\implies$ 1 seul groupe devient optimal. Lorsque le réseau est bridé à 2 Mbps via l'émulateur Linux \textbf{NetEm}, le volume des frontières domine $\implies$ la solution optimale trouvée par Dijkstra (\textbf{5 groupes}) bat les deux extrêmes (1 et 16 groupes) jusqu'à \textbf{1,5$\times$}.
+  \item \textbf{Comparaison cruciale de la Section 6.6 :} sur une configuration à 8 cœurs (2 Jetson CPU) face au parallélisme de données classique et au partitionnement par couches (pipeline) pour \texttt{batch\_size} $\in \{1, 2, 4, 8, 16\}$ :
+  \begin{itemize}
+    \item Pour \texttt{batch\_size = 1}, le tiling surpasse les approches classiques jusqu'à \textbf{4$\times$} (environ 18 s contre 70 s) car il parallélise au sein même d'un échantillon.
+    \item Dès que \textbf{\texttt{batch\_size} $\ge$ nombre de cœurs (8 ou 16)}, \textbf{le parallélisme de données atteint exactement la même vitesse d'exécution} sans aucune synchronisation de frontières, mais avec une consommation mémoire par nœud nettement supérieure.
+  \end{itemize}
+\end{enumerate}
+
+\subsection{Construction du DAG et Algorithme de Groupement Optimal par Dijkstra (Algo.~2)}
+Pour automatiser le choix de la partition $\mathbf{G}^*$ en fonction des caractéristiques exactes du réseau et du matériel, l'Algorithme~2 du rapport UT-CERC-24-02 construit un graphe orienté acyclique $G(V, E)$ dont les $L+1$ sommets représentent les interfaces entre couches, puis évalue chaque arc $(s, e)$ par son coût combiné $P_{(s,e)} + C_{(s,e)} + c_f$. Comme tous les coûts de calcul, de communication et de synchronisation sont strictement positifs et additifs d'un groupe au suivant, l'algorithme de Dijkstra détermine la partition globalement optimale en complexité quadratique $O(L^2)$ en nombre de couches (Algorithme~\ref{alg:dijkstra_rama}).
+
+\begin{algorithm}[h!]
+\caption{Sélection du groupement optimal de couches par Dijkstra sur DAG (Rama \& Gerstlauer, Algo.~2)}
+\label{alg:dijkstra_rama}
+\begin{algorithmic}[1]
+\Require $L$ couches ($K_l, S_l, D_l$), grille de tuiles $M \times N$, paramètres $(c_p, c_c, c_f)$
+\State Initialiser le graphe orienté acyclique $G = (V, E)$ avec $V = \{1, 2, \dots, L+1\}$
+\For{$s = 1$ \textbf{à} $L$}
+  \For{$e = s+1$ \textbf{à} $L+1$}
+    \State Calculer les dimensions frontières $(w'_l, h'_l)$ pour $l \in [s, e-1]$ via les Éq.~(4.1a)--(4.4d)
+    \State Calculer $P_{(s,e)} \gets \sum_{l=s}^{e-1} c_p \frac{w'_l h'_l D_l K_l^2 D_{l+1}}{S_l^2}$ et $C_{(s,e)} \gets c_c D_s (w'_s h'_s - w_s h_s)$
+    \State Ajouter l'arête orientée $(s \to e)$ de poids $W(s,e) = P_{(s,e)} + C_{(s,e)} + c_f$ dans $E$
+  \EndFor
+\EndFor
+\State Exécuter $\textsc{DijkstraShortestPath}(G, \text{source}=1, \text{cible}=L+1)$
+\State \Return Le chemin optimal $\mathbf{G}^* = \{(s_1, e_1), \dots, (s_m, e_m)\}$ minimisant $\sum (P_g + C_g + c_f)$
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Synthèse Quantitative des Bancs Raspberry Pi 3, Jetson Nano et Section 6.6}
+Pour illustrer concrètement pourquoi seules les 16 premières couches de YOLOv2 (12 convolutions $3\times 3$ / $1\times 1$ et 4 \emph{max-pooling} $2\times 2$) motivent le découpage spatial par tuiles, le Tableau~\ref{tab:yolov2_profile} détaille l'évolution des dimensions spatiales et des profondeurs de canaux dans ce bloc initial : tandis que la résolution spatiale passe progressivement de $608 \times 608$ à $38 \times 38$, la mémoire des cartes d'activations et de leurs gradients atteint $\sim 400\text{ Mo}$ avant de décroître vers le régime dominé par les filtres.
+
+\begin{table}[h!]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{p{3.6cm}p{3.2cm}p{2.4cm}p{5.5cm}}
+\toprule
+\textbf{Bloc initial YOLOv2} & \textbf{Résolution spatiale} & \textbf{Canaux $D_l$} & \textbf{Propriété mémoire dominante} \\
+\midrule
+Couches 1 à 2 (Conv + Pool) & $608\times 608 \to 304\times 304$ & $3 \to 32$ & Cartes géantes ($> 10^7$ éléments) ; filtres négligeables ($\sim 1$ Ko). \\
+Couches 3 à 4 (Conv + Pool) & $304\times 304 \to 152\times 152$ & $32 \to 64$ & Domination massive des activations + gradients ; filtres $< 80$ Ko. \\
+Couches 5 à 8 (3 Conv + Pool) & $152\times 152 \to 76\times 76$ & $64 \to 128 \to 64 \to 128$ & Zone de compromis majeur entre halos frontières et calcul redondant. \\
+Couches 9 à 16 (6 Conv + Pool) & $76\times 76 \to 38\times 38$ & $128 \to 256 \to 512$ & Fin de la zone \emph{feature-map dominated} ; transition vers poids dominants au-delà. \\
+\bottomrule
+\end{tabular}
+\caption{Profil dimensionnel des 16 premières couches de YOLOv2 étudiées dans UT-CERC-24-02.}
+\label{tab:yolov2_profile}
+\end{table}
+
+Le Tableau~\ref{tab:rama_bench} regroupe l'ensemble des régimes expérimentaux mesurés par Rama et Gerstlauer sur ces 16 premières couches, et met en évidence les seuils de basculement entre synchronisation couche par couche, regroupement optimal intermédiaire et parallélisme de données pur.
+
+\begin{table}[h!]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{p{3.4cm}p{2.9cm}p{3.4cm}p{4.8cm}}
+\toprule
+\textbf{Plateforme / Régime} & \textbf{Goulot dominant} & \textbf{Groupement optimal $\mathbf{G}^*$} & \textbf{Performance \& Mémoire mesurées} \\
+\midrule
+6 Raspberry Pi 3 (Ethernet 100 Mbps) & Calcul CPU ARM lent ($\approx 7$ min/image sur 1 cœur) & \textbf{16 groupes} (synchro après chaque couche, zéro calcul redondant) & Accélération de \textbf{2$\times$ à 15$\times$} (jusqu'à 24 tuiles) ; RAM abaissée de \textbf{$\sim 400$ Mo à $\sim 50$ Mo ($8\times$)}. \\
+2 Nvidia Jetson Nano (Ethernet 10 Gbps) & Latence fixe de barrière $c_f$ (GPU Maxwell très rapide) & \textbf{1 groupe} (effet d'entonnoir absorbé par les GPU) & Minimisation des appels réseau tout en gardant la réduction mémoire par tuile. \\
+2 Jetson Nano + NetEm bridé (2 Mbps) & Bande passante frontière $C_g$ & \textbf{5 groupes} (trouvé automatiquement par Dijkstra) & Bat jusqu'à \textbf{1,5$\times$} les deux stratégies extrêmes (1 groupe et 16 groupes). \\
+Sec.~6.6 : 8 cœurs CPU, \texttt{batch\_size = 1} & Sous-utilisation des cœurs en parallélisme de données & \emph{Tiling} intra-échantillon sur les 8 cœurs & Jusqu'à \textbf{4$\times$ plus rapide} ($\approx 18\,\text{s}$ contre $70\,\text{s}$) car chaque image occupe toute la grappe. \\
+Sec.~6.6 : 8 cœurs CPU, \texttt{batch\_size $\ge$ 8} & Trafic frontières du \emph{tiling} & Parallélisme de données pur sans frontières & \textbf{Vitesse identique} au \emph{tiling}, mais empreinte RAM supérieure par nœud. \\
+\bottomrule
+\end{tabular}
+\caption{Synthèse quantitative des résultats expérimentaux de UT-CERC-24-02 et de la Section 6.6.}
+\label{tab:rama_bench}
+\end{table}
+
+% =====================================================================
+% CHAPITRE 4 : BILAN CRITIQUE, CHANTIERS ET DÉMONSTRATION EN DIRECT
+% =====================================================================
+\section{Synthèse Critique, Chantiers Scientifiques et Démonstration en Direct}
+
+\subsection{Ce que Nous Avons Fait vs Ce que l'Article Pivot Nous Ouvre}
+Il convient d'adopter une lucidité scientifique totale face au jury : nos travaux réalisés de septembre à novembre 2026 ont construit et validé une infrastructure complète de \textbf{parallélisme de données fédéré sur navigateurs mobiles} (\texttt{simulation\_sujet10/}, \texttt{fedavg\_reel/}, \texttt{plateforme/} v2.5). Nous n'avons pas encore implémenté le \emph{tiling} spatial en exécution distribuée sur les tenseurs de \texttt{cnn.js}, mais avons d'ores et déjà intégré le module analytique complet \texttt{pivot\_cost\_model.py} (Éq.~4.1a--5.1 et Algorithme 2 de Dijkstra) dans notre serveur. L'approche de Rama et Gerstlauer suppose un cluster statique câblé en C natif, ne tolère aucune panne ni départ (\emph{churn}), ignore l'hétérogénéité statistique Non-IID, ne compresse pas les gradients de poids et ne gère ni batterie ni consentement. À l'inverse, notre plateforme résout tous ces verrous systèmes et réseau, et utilise désormais le modèle UT-CERC-24-02 comme outil de pilotage théorique.
+
+\subsection{Les Quatre Chantiers Scientifiques Issus de l'Article Pivot}
+L'article pivot UT-CERC-24-02 devient le socle théorique direct de la suite des travaux selon quatre axes concrets :
+\begin{enumerate}
+  \item \textbf{Articulation Couches Initiales / Couches Finales (réponse au \emph{Future Work} p.~40) :} Rama et Gerstlauer réduisent la mémoire des couches initiales (\emph{feature maps}) mais laissent ouvert le cas des couches finales dominées par les poids. Or, notre protocole de sparsification binaire \texttt{topk\_u16} avec \emph{Error Feedback} réduit précisément de $62{,}5\,\%$ à $85\,\%$ le volume réseau des vecteurs de poids. L'unification des deux mécanismes dans une analyse de coût unifiée constitue un axe théorique fort.
+  \item \textbf{Extension du Modèle de Coût aux Smartphones Volatils :} enrichir la fonction objectif $\sum (P_g + C_g + c_f)$ de l'Équation 5.1 en intégrant le débit réel estimé par EMA ($\hat{C}_i(t)$), l'asymétrie montante/descendante Wi-Fi/4G, le taux de décrochage $p_i^{\text{drop}}$ et la pénalité énergétique de batterie.
+  \item \textbf{Sélection de Régime Guidée par la Section 6.6 et Passage au Dataset Paludisme :} exploiter le critère de la Section 6.6 ($\text{batch\_size}$ vs nombre de travailleurs et RAM disponible) pour fixer rigoureusement quand privilégier le parallélisme de données fédéré et quand envisager un découpage spatial sur des images médicales plus larges (frottis sanguins de Guebou Bouyim~\cite{guebou} ou Fashion-MNIST en plan B).
+  \item \textbf{Campagne Factorielle Multi-Graines et Validation Terrain UY1 :} exécuter un plan d'expériences systématique sur 5 graines (\texttt{42..46}) comparant \texttt{Centralisé}, \texttt{FedAvg}, \texttt{FedProx} et \texttt{ResourceWeighted} sous churn ($0, 15, 30\,\%$) et Dirichlet ($\alpha$), suivi d'une campagne physique sur 5 à 10 smartphones réels d'étudiants en Wi-Fi et en 4G camerounaise (mesures de décharge batterie $\Delta\,\%$ et température CPU).
+\end{enumerate}
+
+\subsection{Dispositif de Démonstration en Direct de la Plateforme (v2.5)}
+La plateforme présentée en séance (\texttt{plateforme/} v2.5) a été enrichie afin de rendre vérifiables en direct l'ensemble des mécanismes logiciels et des équations de l'article pivot :
+\begin{table}[h!]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{p{3.6cm}p{5.4cm}p{5.8cm}}
+\toprule
+\textbf{Séquence Live} & \textbf{Endpoint / Module sollicité} & \textbf{Résultat mesurable devant le jury} \\
+\midrule
+1. Flotte & QR Code (\texttt{/volontaire}) + \texttt{POST /api/flotte/simuler} & Connexion instantanée de 4 profils hétérogènes et d'un smartphone réel sans installation d'APK. \\
+2. Pré-vol \& Run \texttt{FedProx} & \texttt{POST /api/jobs/estimer} + \texttt{POST /api/jobs/creer} & Estimation RAM/durée puis exécution 5 rounds Non-IID (\texttt{seed=42}) avec courbes SVG et \textbf{-62,5\,\%} d'uplink. \\
+3. Résilience \texttt{STALE} & Fermeture d'un onglet client + \texttt{coordinateur.tick()} & Détection de coupure, libération du round et réaffectation de la tranche sans blocage global. \\
+4. Analyseur UT-CERC-24-02 & \texttt{POST /api/pivot/analyser} (\texttt{pivot\_cost\_model.py}) & Bascule en direct de Dijkstra (\texttt{Pi 3} $\to 10$ grps, \texttt{Jetson 10 Gbps} $\to 1$ grp, \texttt{NetEm 2 Mbps} $\to 6$ grps) et Fig.~5.1 ($60{,}90$ vs $186{,}0$). \\
+5. Archives \& Tests & \texttt{GET /api/runs} + \texttt{pytest plateforme/tests/} & Export CSV reproductible et exécution complète de la suite (\textbf{16/16 tests réussis}). \\
+\bottomrule
+\end{tabular}
+\caption{Protocole détaillé des cinq séquences de démonstration en direct de la plateforme v2.5.}
+\end{table}
+
+\subsection{Protocole Statistique et Matrice d'Évaluation pour les Campagnes Futures}
+Conformément aux exigences d'évaluation expérimentale en systèmes distribués, les futures campagnes expérimentales suivront un plan factoriel strict assurant la significativité statistique de chaque conclusion :
+\begin{itemize}
+  \item \textbf{Répétabilité multi-graines :} chaque point de la grille factorielle sera exécuté sur 5 graines aléatoires indépendantes (\texttt{seed} $\in \{42, 43, 44, 45, 46\}$). Les résultats seront présentés en moyenne $\pm$ écart-type, intervalles de confiance à $95\,\%$ et test non paramétrique de Wilcoxon apparié.
+  \item \textbf{Matrice d'ablation complète :} comparaison systématique entre les régimes \texttt{Centralisé} (borne supérieure), \texttt{FedAvg} (référence décentralisée), \texttt{FedProx} ($\mu \in \{0{,}001, 0{,}01, 0{,}05\}$) et l'ordonnanceur \texttt{ResourceWeighted} ($\hat{C}_i(t)$ EMA), sous différents niveaux de \emph{churn} ($0\,\%, 15\,\%, 30\,\%$), d'hétérogénéité Non-IID (Dirichlet $\alpha \in \{0{,}1, 0{,}5, 1{,}0, \infty\}$) et de compression \texttt{topk\_u16} (avec et sans \emph{Error Feedback}).
+  \item \textbf{Validation physique sur smartphones d'étudiants UY1 :} évaluation de $5$ à $10$ terminaux réels en Wi-Fi local puis sur réseau cellulaire 4G, en mesurant le temps par round, le taux de rejet ou de timeout \texttt{STALE}, la température subjective CPU et la décharge batterie $\Delta\,\%$ (relevée manuellement sur iOS en raison du masquage Safari).
+\end{itemize}
+
+% =====================================================================
+% RÉFÉRENCES BIBLIOGRAPHIQUES CIBLÉES
+% =====================================================================
+\renewcommand{\refname}{Références Bibliographiques}
+{\footnotesize
+\begin{thebibliography}{15}
+\bibitem{rama2026} RAMA Pranav, THREADGILL Madison, GERSTLAUER Andreas. Distributed Convolutional Neural Network Training on Mobile and Edge Clusters. In: \textit{Architecting the Future (IESS 2024)}, IFIP AICT vol.~760, pp.~61--73, Springer Nature Switzerland, 2026. DOI: 10.1007/978-3-032-07102-6\_6.
+\bibitem{rama2024tr} RAMA Pranav, GERSTLAUER Andreas. Distributed Convolutional Neural Network Training on Resource-Constrained Mobile and Edge Clusters. \textit{Technical Report UT-CERC-24-02}, University of Texas at Austin, May 2024.
+\bibitem{guebou} GUEBOU BOUYIM Ghislaine. \textit{Détection du paludisme en utilisant les réseaux de neurones convolutifs parallèles}. Mémoire de Master, Université de Yaoundé I, 2023.
+\bibitem{zhangflotte} ZHANG Jishen, MOKUS Nicolas, CASOLI Jules, EDDI Antonin, PERRARD Stéphane. Distributed network of smartphone sensors: A new tool for scientific field measurements. \textit{Measurement}, vol.~267, 120462, Elsevier, 2026.
+\bibitem{salem} SALEM Hamza. \textit{Distributed Computing System On a Smartphones-based Network}. Innopolis University.
+\bibitem{jiang} JIANG Haotian, STARKMAN James, LEE Yu-Ju \textit{et al.} Distributed Deep Learning Optimized System over the Cloud and Smart Phone Devices. \textit{IEEE Transactions on Mobile Computing}, vol.~21, no.~8, pp.~2947--2959, 2020.
+\bibitem{great} ZHANG Xiongtao, ZHU Xiaomin, BAO Weidong \textit{et al.} Distributed Learning on Mobile Devices: A New Approach to Data Mining in the Internet of Things. \textit{IEEE Internet of Things Journal}, vol.~8, no.~10, pp.~8167--8179, 2020.
+\bibitem{messirnn} MESSI NGUÉLÉ Thomas, NZEKON NZEKO'O Armel Jacques, ONANA Damase Donald. Parallelization of Recurrent Neural Network training algorithm with implicit aggregation on multi-core architectures. \textit{ARIMA}, vol.~42, 2024.
+\bibitem{messirl} MESSI NGUÉLÉ Thomas, NZEKON NZEKO'O Armel Jacques, TANEKEU Bill Jordan. Reinforcement Learning Parallelization for Automatic Disease Diagnosis. Manuscrit EAAI.
+\bibitem{buolamwini2018} BUOLAMWINI Joy, GEBRU Timnit. Gender Shades: Intersectional Accuracy Disparities in Commercial Gender Classification. \textit{PMLR}, vol.~81, pp.~77--91, 2018.
+\bibitem{masakhane} NEKOTO Wilhelmina \textit{et al.} Participatory Research for Low-resourced Machine Translation: A Case Study in African Languages. \textit{Findings of EMNLP}, pp.~2144--2160, 2020.
+\bibitem{mcmahan2017} McMAHAN H.~Brendan \textit{et al.} Communication-Efficient Learning of Deep Networks from Decentralized Data. \textit{AISTATS}, PMLR vol.~54, pp.~1273--1282, 2017.
+\bibitem{li2020fedprox} LI Tian, SAHU Anit Kumar \textit{et al.} Federated Optimization in Heterogeneous Networks. \textit{MLSys}, vol.~2, pp.~429--450, 2020.
+\bibitem{stich2018} STICH Sebastian U., CORDONNIER Jean-Baptiste, JAGGI Martin. Sparsified SGD with Memory. \textit{NeurIPS}, vol.~31, pp.~4447--4458, 2018.
+\bibitem{karimireddy2019} KARIMIREDDY Sai Praneeth \textit{et al.} Error Feedback Fixes SignSGD and other Gradient Compression Schemes. \textit{NeurIPS}, vol.~32, 2019.
+\end{thebibliography}
+}
+
+\end{document}

@@ -1,0 +1,221 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+\usepackage{geometry}
+\geometry{top=1.6cm, bottom=1.6cm, left=1.8cm, right=1.8cm}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true, linkcolor=blue!70!black, urlcolor=blue!70!black, citecolor=green!50!black}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[L]{\small MFENJOU ANAS CHERIF}
+\fancyfoot[R]{\small \thepage}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0.3pt}
+
+\begin{document}
+
+% =====================================================================
+% EN-TÊTE INSTITUTIONNEL
+% =====================================================================
+\noindent
+\begin{minipage}[c]{0.36\textwidth}
+\centering
+{\footnotesize\bfseries REPUBLIQUE DU CAMEROUN}\\[0.12em]
+{\footnotesize\itshape Paix -- Travail -- Patrie}\\[-0.08em]
+{\tiny -.-.-.-}\\[0.18em]
+{\small\bfseries UNIVERSITÉ DE YAOUNDÉ I}\\[0.08em]
+{\footnotesize\bfseries Faculté des Sciences}\\[0.04em]
+{\footnotesize\itshape Département d'Informatique}\\[0.04em]
+{\footnotesize B.P. 812 Yaoundé}
+\end{minipage}%
+\begin{minipage}[c]{0.28\textwidth}
+\centering
+\includegraphics[height=2.45cm]{../logo_universite.png}
+\end{minipage}%
+\begin{minipage}[c]{0.36\textwidth}
+\centering
+{\footnotesize\bfseries REPUBLIC OF CAMEROON}\\[0.12em]
+{\footnotesize\itshape Peace -- Work -- Fatherland}\\[-0.08em]
+{\tiny -.-.-.-}\\[0.18em]
+{\small\bfseries UNIVERSITY OF YAOUNDÉ I}\\[0.08em]
+{\footnotesize\bfseries Faculty of Science}\\[0.04em]
+{\footnotesize\itshape Department of Computer Science}\\[0.04em]
+{\footnotesize P.O. Box 812 Yaoundé}
+\end{minipage}
+
+\vspace{0.35em}
+{\centering\hrule height 0.7pt\par}
+\vspace{0.45em}
+
+\begin{center}
+{\small Master 2 Recherche Informatique Fondamentale (HIPERDAS)}\\[0.12em]
+{\small Spécialité : Systèmes et Réseaux}\\[0.35em]
+{\large\bfseries RAPPORT D'ACTIVITÉ \& POINT D'ÉTAPE}\\[0.3em]
+{\normalsize Sujet n$^{\circ}$10 : Apprentissage Distribué des CNNs sur un Réseau de Smartphones}\\[0.4em]
+{\small \textbf{MFENJOU ANAS CHERIF} \quad \textbf{21T2330}}\\[0.25em]
+{\small Directeur de mémoire : \textbf{Dr MESSI NGUÉLÉ Thomas} \quad|\quad Encadrement : \textbf{Équipe Pédagogique HIPERDAS}}\\[0.2em]
+{\footnotesize\textbf{Date :} Octobre 2026}
+\end{center}
+
+\vspace{0.15em}
+{\centering\hrule height 0.35pt\par}
+\vspace{0.45em}
+
+% =====================================================================
+% 1. CONTEXTE ET RAPPEL DES DIRECTIVES DE L'ENCADREUR
+% =====================================================================
+\section{Contexte et Directives Reçues}
+
+Lors de notre précédent entretien de cadrage, l'équipe d'encadrement a fixé une vision claire pour ce projet de recherche :
+\begin{enumerate}
+    \item \textbf{La vision directrice :} Rendre le calcul distribué accessible à bas coût en exploitant le parc de smartphones en circulation, avec pour motif d'application scientifique l'optimisation et la parallélisation de l'apprentissage d'un réseau de neurones à convolution (CNN).
+    \item \textbf{L'exigence d'un système fonctionnel :} Valider en priorité un écosystème robuste et opérationnel capable d'apprendre un modèle malgré l'hétérogénéité, les déconnexions inopinées et les contraintes réseau, avant de viser l'optimisation pure.
+    \item \textbf{Les livrables attendus :}
+    \begin{itemize}
+        \item Un état de l'art condensé sur le calcul distribué des CNNs et le calcul volontaire sur terminaux mobiles.
+        \item La conception d'une plateforme d'accès coordonnant les smartphones et intégrant le consentement des utilisateurs (ressource déclarée vs ressource réelle).
+        \item Un bilan des expérimentations et une démonstration concrète en direct.
+    \end{itemize}
+\end{enumerate}
+
+Le présent document synthétise les travaux réalisés pour répondre à ces trois axes.
+
+% =====================================================================
+% 2. ÉTAT DE L'ART ET POSITIONNEMENT SCIENTIFIQUE
+% =====================================================================
+\section{Axe 1 : État de l'Art et Positionnement}
+
+\subsection{Calcul Distribué des Réseaux Convolutifs (CNN)}
+Dans les architectures distribuées pour l'apprentissage profond, deux paradigmes majeurs s'opposent :
+\begin{itemize}
+    \item \textbf{Le parallélisme de modèle :} découpage des couches d'un même réseau sur plusieurs processeurs. Inadapté aux smartphones en raison de la forte interdépendance séquentielle des activations et de la latence critique des échanges inter-couches sur réseau sans fil.
+    \item \textbf{Le parallélisme de données (Federated Learning) :} chaque nœud dispose d'une copie locale du modèle et entraîne sur son propre lot de données (McMahan et al., 2017). Seule la synchronisation périodique des poids (\emph{FedAvg}) transite sur le réseau.
+\end{itemize}
+Dans le cadre mobile, deux verrous majeurs ont été identifiés dans la littérature :
+\begin{itemize}
+    \item \textbf{L'hétérogénéité des données (Non-IID) :} les distributions de données locales sont fortement asymétriques, ce qui engendre une dérive du modèle local (\emph{client drift}). L'algorithme FedProx (Li et al., 2020) introduit un terme proximal $\frac{\mu}{2} \|w - w_t\|^2$ qui stabilise le consensus global.
+    \item \textbf{Le goulot d'étranglement de communication :} l'échange répété de millions de paramètres sature la bande passante mobile. La compression par sparsification Top-$k$ (Jiang et al., 2020) permet d'éliminer jusqu'à 75\% des gradients négligeables sans perte de convergence.
+\end{itemize}
+
+\subsection{Systèmes de Calcul Volontaire sur Mobile}
+Historiquement bâti sur PC de bureau (BOINC, SETI@home et au niveau local le système \emph{VolunSys-UY1 / VC-UY} développé au département d'informatique pour postes fixes Linux/macOS via script d'installation en terminal), le calcul volontaire sur smartphones impose une rupture méthodologique : sur terminal mobile, l'exécution de démons système permanents ou de scripts \texttt{curl | bash} est prohibée par les bacs à sable iOS et Android. Les travaux récents (Salem et al., 2023, \emph{FedPMR}) démontrent que la flotte mobile obéit à des contraintes spécifiques :
+\begin{itemize}
+    \item Le taux de désabonnement (\emph{churn rate}) et les déconnexions sont fréquents et imprévisibles.
+    \item La consommation énergétique et la chauffe CPU dégradent la durée de vie du terminal.
+    \item \textbf{Conclusion pour notre travail :} le système doit impérativement reposer sur un modèle d'éligibilité conscient de la batterie, sans installation logicielle intrusive, et tolérant les abandons en cours de round.
+\end{itemize}
+
+% =====================================================================
+% 3. ARCHITECTURE DE LA PLATEFORME D'ACCÈS PROPOSÉE
+% =====================================================================
+\section{Axe 2 : Architecture de la Plateforme d'Accès}
+
+Conformément aux échanges, nous avons conçu et implémenté une plateforme modulaire articulée autour d'un coordinateur central léger et d'un client universel.
+
+\begin{figure}[h!]
+\centering
+\fbox{
+\begin{minipage}{0.92\textwidth}
+\centering
+\small
+\textbf{[Utilisateur / Chercheur]}\\[0.1em]
+$\Downarrow$ \scriptsize (Soumission Job, Paramètres FedAvg, Suivi temps réel)\\[0.2em]
+\textbf{[Serveur Coordinateur FastAPI (VM Cloud gratuite)]}\\[0.1em]
+\scriptsize Registre des Nœuds \quad|\quad Évaluateur (Déclaré vs Réel) \quad|\quad Ordonnanceur tolérant aux pannes\\[0.2em]
+$\Downarrow$ \scriptsize Distribution fragments \& Modèle global \qquad $\Uparrow$ \scriptsize Collecte gradients / poids locaux\\[0.2em]
+\textbf{[Flotte de Smartphones Volontaires]}\\[0.1em]
+\scriptsize (Android / iOS via Navigateur Web en JS pur --- Zéro installation, Bac à sable sécurisé)
+\end{minipage}
+}
+\caption{Architecture globale de la plateforme de calcul distribué sur smartphones.}
+\end{figure}
+
+\subsection{Le Coordinateur Léger (Logique Ubuntu)}
+Le serveur coordinateur ne prend pas en charge l'apprentissage lourd. Il remplit trois fonctions exclusives :
+\begin{enumerate}
+    \item \textbf{Interfaçage et gestion des travaux :} réception de la demande (ex. 5 rounds, 3 smartphones par round, dataset MNIST).
+    \item \textbf{Modèle d'équivalence (Ressource déclarée vs Réelle) :}
+    \begin{equation}
+        \text{Capacité Réelle} = \text{Vitesse CPU} \times \left(\frac{\text{Temps de calcul utile}}{\text{Temps total aller-retour}}\right) \times \text{Taux de fiabilité}
+    \end{equation}
+    Cette métrique permet d'estimer fidèlement le temps de round avant de lancer l'exécution.
+    \item \textbf{Ordonnancement et tolérance aux pannes :} surveillance par battements de cœur réguliers (toutes les 1,5 s). En cas de dépassement d'échéance (> 35 s) ou de déconnexion, la part est automatiquement réassignée à un autre téléphone disponible.
+\end{enumerate}
+
+\subsection{Client Web Universel (Zéro Installation, Android \& iOS)}
+Afin de lever le frein de l'installation d'un APK (souvent perçu comme intrusif et incompatible avec iOS), nous avons développé le client sous forme d'application web progressive (PWA) :
+\begin{itemize}
+    \item \textbf{Moteur CNN en JavaScript pur (\texttt{cnn.js}) :} convolution 5$\times$5, ReLU, MaxPool 2$\times$2 et rétropropagation intégrale sans bibliothèque tierce. La concordance mathématique exacte avec le modèle NumPy/PyTorch est vérifiée par test unitaire ($\Delta < 10^{-7}$).
+    \item \textbf{Consentement explicite et respect de l'intégrité :} l'utilisateur déclare la mémoire maximale allouée (128 à 512 Mo), son quota journalier, et peut restreindre l'activité aux périodes de mise en charge.
+    \item \textbf{Screen WakeLock API \& Battery API :} maintien actif de l'écran pendant les calculs et télémétrie continue de la batterie.
+\end{itemize}
+
+% =====================================================================
+% 4. RÉSULTATS EXPÉRIMENTAUX ET DÉMONSTRATION
+% =====================================================================
+\section{Axe 3 : Résultats Expérimentaux et Démonstration Live}
+
+\subsection{Validation Expérimentale sur MNIST Réel}
+Les simulations menées sur le jeu de données manuscrites réel (60\,000 échantillons) ont permis d'établir des résultats tangibles :
+\begin{itemize}
+    \item \textbf{Convergence sous contrainte Non-IID :} Dans un partitionnement Non-IID extrême (chaque terminal ne détient que 2 classes de chiffres), le modèle global atteint \textbf{89,06\,\%} de précision, confirmant la robustesse du consensus FedAvg face aux distributions asymétriques.
+    \item \textbf{Efficacité de la compression Top-$k$ :} L'application d'un masque Top-25\% sur les tenseurs réduit le volume échangé par round de \textbf{13,9 Mo à 5,2 Mo}, soit \textbf{63\,\% d'économie de bande passante}, sans baisse significative de précision (67,5\% contre 67,4\%).
+    \item \textbf{Ordonnancement thermique et énergétique :} L'exclusion automatique des terminaux en surchauffe (> 45$^\circ$C) ou sous le seuil critique de batterie (< 20\%) préserve le matériel.
+\end{itemize}
+
+\subsection{Démonstration Opérationnelle en Direct}
+Un environnement complet est déployé et prêt à être démontré en séance :
+\begin{enumerate}
+    \item Le tableau de bord coordinateur (\texttt{http://localhost:8000/}) permet de monitorer la flotte, de visualiser la RAM déclarée et de lancer un round.
+    \item Les téléphones rejoignent instantanément le réseau en scannant le QR Code affiché (\texttt{/volontaire}).
+    \item Un simulateur multi-threadé (\texttt{simuler\_flotte.py}) permet également d'intégrer des téléphones virtuels aux côtés de terminaux physiques réels pour démontrer la tolérance aux déconnexions.
+\end{enumerate}
+
+% =====================================================================
+% 5. DIFFICULTÉS ET PERSPECTIVES DE COLLABORATION
+% =====================================================================
+\section{Difficultés Rencontrées, Mutualisation et Prochaines Étapes}
+
+\subsection{Difficultés Identifiées}
+\begin{itemize}
+    \item \textbf{Compromis calcul / communication :} Lorsque la latence réseau dépasse le temps d'exécution locale, l'ajout de smartphones ralentit le round. Le filtrage des nœuds à trop faible débit est indispensable.
+    \item \textbf{Incompatibilités d'APIs sur certains navigateurs :} L'API Battery Status n'est pas exposée par Safari iOS pour des raisons de confidentialité ; le coordinateur bascule alors automatiquement sur une modélisation par défaut.
+\end{itemize}
+
+\subsection{Proposition de Mutualisation avec les Camarades (HMM \& GNN)}
+Comme évoqué lors du précédent entretien, le camarade travaillant sur les modèles de Markov cachés (HMM) et celui travaillant sur les GNN rencontrent la même problématique de coordination. Nous proposons que cette plateforme Web/FastAPI serve de \textbf{socle commun} à l'équipe :
+\begin{itemize}
+    \item L'interface web et le protocole de battement/tâches restent identiques.
+    \item Seul le paquet de calcul local (CNN, HMM ou GNN) est instancié selon le sujet.
+\end{itemize}
+
+\subsection{Planning d'Activité Immédiat}
+\begin{table}[h!]
+\centering
+\small
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lll}
+\toprule
+\textbf{Période} & \textbf{Objectif opérationnel} & \textbf{Livrable associé} \\
+\midrule
+Novembre 2026 & Déploiement public coordinateur (Oracle Cloud / Render) & URL publique plateforme \\
+Décembre 2026 & Session de test collective avec les étudiants (L1 / M2) & Données de télémétrie in-situ \\
+Janvier 2027 & Mesure d'énergie réelle (mAh) et validation HMM/GNN & Section résultats du mémoire \\
+Février 2027 & Rédaction finale du mémoire de Master 2 & Manuscrit complet \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\vspace{0.8em}
+\noindent\textbf{MFENJOU Anas Cherif} \quad|\quad Master 2 HIPERDAS, Octobre 2026.
+
+\end{document}

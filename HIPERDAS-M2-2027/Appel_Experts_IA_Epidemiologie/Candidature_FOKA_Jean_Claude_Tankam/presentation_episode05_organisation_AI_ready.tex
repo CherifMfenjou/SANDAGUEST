@@ -1,0 +1,395 @@
+\documentclass[11pt,aspectratio=169,xcolor=table]{beamer}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{colortbl}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+
+\usetheme{Madrid}
+\setbeamertemplate{navigation symbols}{}
+
+\setbeamerfont{frametitle}{size=\large,series=\bfseries}
+\setbeamersize{text margin left=0.55cm,text margin right=0.55cm}
+\setlength{\leftmargini}{1.2em}
+
+% Charte graphique officielle TAG Services
+\definecolor{tagred}{RGB}{165, 15, 21}
+\definecolor{tagdark}{RGB}{30, 41, 59}
+\definecolor{accent}{RGB}{16, 185, 129}
+\definecolor{lightbg}{RGB}{254, 242, 242}
+\definecolor{prio}{RGB}{220, 252, 231}
+
+\setbeamercolor{structure}{fg=tagred}
+\setbeamercolor{frametitle}{fg=white,bg=tagred}
+\setbeamercolor{author in head/foot}{fg=white,bg=tagdark}
+\setbeamercolor{title in head/foot}{fg=white,bg=tagred}
+\setbeamercolor{date in head/foot}{fg=white,bg=tagdark}
+
+\addtobeamertemplate{frametitle}{}{%
+\begin{tikzpicture}[remember picture,overlay]
+\node[anchor=north east, yshift=-0.12cm, xshift=-0.25cm] at (current page.north east) {\colorbox{white}{\includegraphics[height=0.58cm]{logo_tag_services.png}}};
+\end{tikzpicture}%
+}
+
+\title[TAG Services : Épisode 5]{ÉPISODE 5 : Organisation « AI-ready »}
+\subtitle{Saison 1 : Comprendre l'IA et transformer le métier}
+\author[TANKAM FOKA (TAG Services)]{TANKAM FOKA}
+\institute[tag-service.com]{\textbf{TAG Services SARL} $\cdot$ Yaoundé, Cameroun $\cdot$ Tél : \textbf{+237 698 94 38 63}}
+\date{Saison 1 : Épisode 5}
+
+\begin{document}
+
+% =====================================================================
+% SLIDE 1 : COUVERTURE ÉPURÉE (PAGE 1)
+% =====================================================================
+\begin{frame}[plain]
+\vspace{1.2em}
+\begin{center}
+\includegraphics[height=1.8cm]{logo_tag_services.png}\\[1.6em]
+
+{\small\bfseries\color{tagred} SAISON 1 : ÉPISODE 5}\\[0.6em]
+{\Huge\bfseries\color{tagdark} Organisation « AI-ready »}\\[2.0em]
+
+\begin{beamercolorbox}[rounded=true,shadow=false,center,wd=0.82\textwidth]{lightbg}
+\vspace{0.45em}
+{\large\bfseries\color{tagdark} Intervenant : TANKAM FOKA}
+\vspace{0.45em}
+\end{beamercolorbox}
+\end{center}
+\end{frame}
+
+% =====================================================================
+% SLIDE 2 : CADRAGE THÉMATIQUE & CAS PRATIQUE (PAGE 2)
+% =====================================================================
+\begin{frame}{Saison 1 : Épisode 5}
+\begin{center}
+\vspace{0.8em}
+{\Large\bfseries\color{tagdark} Construire une Organisation de Santé « AI-ready »}\\[0.6em]
+{\large\bfseries\color{tagred} « Avant d'acheter une IA, êtes-vous vraiment prêt à l'utiliser ? »}\\[1.8em]
+
+\begin{beamercolorbox}[rounded=true,shadow=false,left,wd=0.92\textwidth]{lightbg}
+\vspace{0.6em}
+\hspace{1.0em}\textbf{\color{tagred} Cas pratique :} Modélisation d'un PHEOC camerounais augmenté par l'IA\\[0.5em]
+\hspace{1.0em}\textbf{\color{tagdark} Livrable :} Grille d'évaluation et Modèle de Maturité AI-Ready
+\vspace{0.6em}
+\end{beamercolorbox}
+\end{center}
+\end{frame}
+
+% =====================================================================
+% SLIDE 2 : LE CONSTAT STRATÉGIQUE — PASSER DE L'OUTIL À L'ORGANISATION
+% =====================================================================
+\begin{frame}{1. Constat Stratégique : L'Écueil de la Fascination pour l'Outil}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.48\textwidth}
+\begin{alertblock}{\footnotesize Pourquoi 80\,\% des projets d'IA en santé échouent}
+\begin{itemize}\setlength{\itemsep}{0.2em}
+    \item {\scriptsize \textbf{Achat prématuré de licences} : acquérir des progiciels coûteux sans avoir résolu l'interopérabilité des données.}
+    \item {\scriptsize \textbf{Silos organisationnels} : les épidémiologistes, les informaticiens et les logisticiens travaillent sans passerelles.}
+    \item {\scriptsize \textbf{Déluge de données sales} : injecter des données non standardisées dans des modèles complexes.}
+    \item {\scriptsize \textbf{Absence de conduite du changement}.}
+\end{itemize}
+\end{alertblock}
+\end{column}
+
+\begin{column}{0.48\textwidth}
+\begin{block}{\footnotesize Le changement de paradigme requis}
+\begin{itemize}\setlength{\itemsep}{0.2em}
+    \item {\scriptsize \textbf{L'IA n'est pas un logiciel}, c'est une \textbf{capacité organisationnelle systémique}.}
+    \item {\scriptsize Avant d'acheter des algorithmes, l'organisation de santé doit auditer ses \textbf{5 piliers de maturité} :}
+    \begin{enumerate}\setlength{\itemsep}{0.1em}
+        \item {\scriptsize Infrastructures matérielles et réseau ;}
+        \item {\scriptsize Qualité et gouvernance des données ;}
+        \item {\scriptsize Compétences humaines pluridisciplinaires ;}
+        \item {\scriptsize Fluidité des processus décisionnels ;}
+        \item {\scriptsize Cadre éthique et souveraineté.}
+    \end{enumerate}
+\end{itemize}
+\end{block}
+\end{column}
+\end{columns}
+\end{frame}
+
+% =====================================================================
+% SLIDE 3 : QUESTION 1 — QUELLES INFRASTRUCTURES FAUT-IL ?
+% =====================================================================
+\begin{frame}{2. Question Clé n$^{\circ}$1 : Quelles Infrastructures Techniques Faut-il ?}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.50\textwidth}
+{\footnotesize\bfseries Le triptyque d'infrastructure pour l'Afrique}
+\begin{itemize}\setlength{\itemsep}{0.2em}
+    \item {\scriptsize \textbf{Calcul Local Souverain (PHEOC On-Premise)} : serveurs locaux dotés de GPU pour l'entraînement et l'inférence sans dépendance Cloud externe.}
+    \item {\scriptsize \textbf{Passerelles Locales Résilientes (Edge Computing)} : ordinateurs de district capables de valider les saisies à 100\,\% hors-ligne.}
+    \item {\scriptsize \textbf{Synchronisation Asynchrone Hybride} : synchronisation par micro-paquets dès le retour d'une connexion internet ou 4G.}
+\end{itemize}
+\end{column}
+
+\begin{column}{0.48\textwidth}
+\begin{beamercolorbox}[rounded=true,shadow=false,center,wd=\textwidth]{lightbg}
+\vspace{0.2em}
+\textbf{\footnotesize La Vision TAG Services}\\[0.15em]
+{\tiny « Refuser le tout-Cloud qui expose les données nationales et rend le système vulnérable aux coupures réseau. Privilégier des architectures conteneurisées (Docker), légères et souveraines déployées directement au sein des centres d'opérations d'urgence. »}
+\vspace{0.2em}
+\end{beamercolorbox}
+\end{column}
+\end{columns}
+\end{frame}
+
+% =====================================================================
+% SLIDE 4 : QUESTION 2 — QUELLES COMPÉTENCES HUMAINES ?
+% =====================================================================
+\begin{frame}{3. Question Clé n$^{\circ}$2 : Quelles Compétences Humaines Réunir ?}
+\begin{center}
+{\footnotesize\bfseries L'Équipe Pluridisciplinaire Indispensable d'un PHEOC « AI-Ready »}
+\end{center}
+
+\vspace{0.2em}
+\begin{table}[h]
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{p{3.5cm}p{5.0cm}p{4.8cm}}
+\toprule
+\textbf{Rôle dans l'Organisation} & \textbf{Missions Principales} & \textbf{Profil Recherché} \\
+\midrule
+\textbf{Chief Data Officer (CDO) Sanitaire} & Définit la politique de gouvernance des données et pilote la stratégie IA du ministère. & Directeur d'agence / Architecte de systèmes de santé numérique \\
+\textbf{Épidémiologiste Augmenté} & Spécifie les besoins d'alerte, valide la cohérence biologique et arbitre la causalité. & Médecin épidémiologiste formé à la littératie des données et aux LLM \\
+\textbf{Ingénieur DevOps / MLOps} & Automatise les pipelines d'ingestion, maintient les conteneurs et surveille la dérive des modèles. & Ingénieur logiciel / DevOps orienté souveraineté et résilience \\
+\textbf{Biostatisticien / Data Scientist} & Conçoit les modèles de nowcasting, calibre les algorithmes et quantifie l'incertitude. & Statisticien mathématicien spécialisé en modélisation épidémique \\
+\textbf{Délégué à la Protection (DPO)} & Garantit la stricte conformité éthique, le secret médical et la charte d'utilisation responsable. & Juriste spécialisé en droit du numérique et santé publique \\
+\bottomrule
+\end{tabular}
+\end{table}
+\end{frame}
+
+% =====================================================================
+% SLIDE 5 : QUESTION 3 — QUELLES DONNÉES SONT INDISPENSABLES ?
+% =====================================================================
+\begin{frame}{4. Question Clé n$^{\circ}$3 : Quelles Données Sont Réellement Indispensables ?}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.48\textwidth}
+\begin{block}{\footnotesize Les 4 gisements de données indispensables}
+\begin{enumerate}\setlength{\itemsep}{0.2em}
+    \item {\scriptsize \textbf{Données de surveillance de routine} : notifications agrégées hebdomadaires (\texttt{DHIS2}).}
+    \item {\scriptsize \textbf{Listes linéaires nominatives (Line-lists)} : registres d'investigation de flambées (âge, date début, lieu, issue).}
+    \item {\scriptsize \textbf{Confirmations biologiques} : résultats des laboratoires nationaux et tests de diagnostic rapide (TDR).}
+    \item {\scriptsize \textbf{Covariables contextuelles} : pluie satellitaire, démographie par aire de santé, points d'eau.}
+\end{enumerate}
+\end{block}
+\end{column}
+
+\begin{column}{0.48\textwidth}
+\begin{alertblock}{\footnotesize Les prérequis d'interopérabilité}
+\begin{itemize}\setlength{\itemsep}{0.2em}
+    \item {\scriptsize \textbf{Référentiel géographique unique} : codes officiels stricts pour chaque région, district et aire de santé.}
+    \item {\scriptsize \textbf{Dictionnaire de données national} : définitions de cas normalisées et versionnées.}
+    \item {\scriptsize \textbf{Standardisation d'échange} : adoption progressive des formats d'interopérabilité (FHIR / HL7).}
+\end{itemize}
+\end{alertblock}
+\end{column}
+\end{columns}
+\end{frame}
+
+% =====================================================================
+% SLIDE 6 : QUESTION 4 — QUELS PROCESSUS DOIVENT ÊTRE RÉORGANISÉS ?
+% =====================================================================
+\begin{frame}{5. Question Clé n$^{\circ}$4 : Réorganiser les Processus Opérationnels}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.48\textwidth}
+\begin{block}{\footnotesize Organisation Traditionnelle (Réactive \& Lente)}
+\begin{itemize}\setlength{\itemsep}{0.2em}
+    \item {\scriptsize Collecte manuelle sur Excel le lundi matin.}
+    \item {\scriptsize Nettoyage artisanal par copier-coller pendant 2 jours.}
+    \item {\scriptsize Détection tardive d'une flambée le jeudi soir.}
+    \item {\scriptsize Décision d'investigation prise après 7 jours de retard.}
+\end{itemize}
+\end{block}
+\end{column}
+
+\begin{column}{0.48\textwidth}
+\begin{exampleblock}{\footnotesize Organisation « AI-Ready » (Continue \& Agile)}
+\begin{itemize}\setlength{\itemsep}{0.2em}
+    \item {\scriptsize Ingestion et validation automatisées en continu.}
+    \item {\scriptsize Détection instantanée des anomalies par algorithmes statistiques (EARS/Farrington).}
+    \item {\scriptsize Pré-génération automatique du bulletin SITREP.}
+    \item {\scriptsize Réunion d'arbitrage quotidien focalisée sur la riposte.}
+\end{itemize}
+\end{exampleblock}
+\end{column}
+\end{columns}
+
+\vspace{0.3em}
+\begin{center}
+{\scriptsize\bfseries Règle fondamentale : L'IA ne remplace pas le processus, elle en supprime les temps morts.}
+\end{center}
+\end{frame}
+
+% =====================================================================
+% SLIDE 7 : QUESTION 5 — COMMENT DÉMARRER AVEC UN PETIT PROJET PILOTE ?
+% =====================================================================
+\begin{frame}{6. Question Clé n$^{\circ}$5 : Méthodologie en 90 Jours pour un Pilote Réussi}
+\begin{center}
+\resizebox{0.96\textwidth}{!}{%
+\begin{tikzpicture}[
+    node distance=0.55cm,
+    stepb/.style={rectangle, draw=tagdark, fill=white, rounded corners=3pt, minimum height=1.2cm, text width=3.1cm, align=center, font=\scriptsize},
+    safeb/.style={rectangle, draw=tagred, fill=lightbg, rounded corners=3pt, minimum height=1.2cm, text width=3.1cm, align=center, font=\scriptsize},
+    arrow/.style={-{Stealth[length=2.2mm]}, thick, draw=tagdark}
+]
+\node[stepb] (d1) {\textbf{Jours 1 à 30}\\Cadrage \& Maladie Cible\\Choisir 1 maladie (choléra) et 2 districts pilotes. Fixer les KPI.};
+\node[safeb, right=of d1] (d2) {\textbf{Jours 31 à 60}\\Pipeline Minimal Viable\\Standardiser les fiches, déployer le script local de validation.};
+\node[safeb, right=of d2] (d3) {\textbf{Jours 61 à 75}\\Test Double Aveugle\\Faire tourner le pipeline en parallèle du processus manuel.};
+\node[stepb, right=of d3] (d4) {\textbf{Jours 76 à 90}\\Bilan \& Passage à l'Échelle\\Mesurer le gain de temps et former les agents régionaux.};
+
+\draw[arrow] (d1) -- (d2);
+\draw[arrow] (d2) -- (d3);
+\draw[arrow] (d3) -- (d4);
+\end{tikzpicture}%
+}
+\end{center}
+
+\vspace{0.3em}
+\begin{alertblock}{\footnotesize La règle d'or TAG Services pour réussir sans budget massif}
+{\scriptsize « Ne tentez jamais de transformer tout le système de santé en une seule fois. Commencez par un problème précis, sur un territoire pilote, avec des outils open source conteneurisés. Le succès opérationnel du pilote créera l'adhésion institutionnelle pour financer l'échelle nationale. »}
+\end{alertblock}
+\end{frame}
+
+% =====================================================================
+% SLIDE 8 : CAS PRATIQUE — LE PHEOC CAMEROUNAIS AUGMENTÉ PAR L'IA
+% =====================================================================
+\begin{frame}{7. Cas Pratique : Architecture d'un PHEOC Camerounais Augmenté}
+\begin{center}
+\resizebox{0.98\textwidth}{!}{%
+\begin{tikzpicture}[
+    node distance=0.45cm,
+    box/.style={rectangle, draw=tagdark, fill=white, rounded corners=3pt, minimum height=1.3cm, text width=2.1cm, align=center, font=\tiny},
+    boxred/.style={rectangle, draw=tagred, fill=lightbg, rounded corners=3pt, minimum height=1.3cm, text width=2.1cm, align=center, font=\tiny},
+    arrow/.style={-{Stealth[length=2.0mm]}, thick, draw=tagred}
+]
+\node[box] (c1) {\textbf{1. Surveillance}\\Flux continus DHIS2, Labos, fiches Kobo, rumeurs EIOS};
+\node[boxred, right=of c1] (c2) {\textbf{2. Signal}\\Filtre statistique d'aberration (EARS) : alerte foyer précoce};
+\node[boxred, right=of c2] (c3) {\textbf{3. Analyse}\\Nowcasting des retards, courbes épidémiques instantanées};
+\node[box, right=of c3] (c4) {\textbf{4. Risk Assess}\\Estimation $R_t$, croisement pluie/eau, probabilité de flambée};
+\node[boxred, right=of c4] (c5) {\textbf{5. SITREP}\\Pré-rédaction automatique du bulletin de situation en \LaTeX{}};
+\node[box, right=of c5] (c6) {\textbf{6. Décision}\\Validation humaine, arbitrage ministre, déploiement riposte};
+
+\draw[arrow] (c1) -- (c2);
+\draw[arrow] (c2) -- (c3);
+\draw[arrow] (c3) -- (c4);
+\draw[arrow] (c4) -- (c5);
+\draw[arrow] (c5) -- (c6);
+\end{tikzpicture}%
+}
+\end{center}
+
+\vspace{0.2em}
+\begin{block}{\footnotesize Le rôle exact de l'IA dans la chaîne}
+{\scriptsize L'IA intervient aux étapes \textbf{2, 3 et 5} pour éliminer les retards de calcul et de rédaction. Les étapes \textbf{1, 4 et 6} restent sous le strict contrôle des experts médicaux et des autorités publiques.}
+\end{block}
+\end{frame}
+
+% =====================================================================
+% SLIDE 9 : LIVRABLE — LE MODÈLE DE MATURITÉ « AI-READY PHEOC »
+% =====================================================================
+\begin{frame}{8. Livrable Officiel : Le Modèle de Maturité « AI-ready PHEOC »}
+\begin{table}[h]
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{cp{3.0cm}p{4.5cm}p{5.0cm}}
+\toprule
+\textbf{Niveau} & \textbf{Échelon de Maturité} & \textbf{Caractéristiques Opérationnelles} & \textbf{Statut des Systèmes Sanitaires} \\
+\midrule
+\textbf{1} & \textbf{Initial / Artisanal} & Saisie papier, fichiers Excel locaux hétérogènes, aucun pipeline automatisé. & Réactivité lente (7 à 10 jours de retard), erreurs fréquentes. \\
+\textbf{2} & \textbf{Numérisé} & Collecte sur DHIS2 / Kobo, bases de données centralisées, reporting hebdomadaire. & Données disponibles mais traitement encore manuel chronophage. \\
+\textbf{3} & \textbf{Standardisé \& Intégré} & Référentiels uniques de données, protocoles de validation Pydantic, déduplication. & Données fiables, début d'automatisation des bulletins SITREP. \\
+\textbf{4} & \textbf{Augmenté par l'IA} & Algorithmes de détection d'anomalies en temps réel, nowcasting, copilotes LLM locaux. & Alerte précoce à 48h, gain de 80\,\% sur le temps de rapportage. \\
+\textbf{5} & \textbf{Prospectif / Systémique} & Modèles hybrides prédictifs (SIWR+ML), croisement One Health, vision 2030. & Centre de crise proactif anticipant les besoins logistiques. \\
+\bottomrule
+\end{tabular}
+\end{table}
+\end{frame}
+
+% =====================================================================
+% SLIDE 10 : GRILLE D'AUTO-ÉVALUATION POUR LES MINISTÈRES
+% =====================================================================
+\begin{frame}{9. Grille d'Auto-Évaluation Rapide : Votre PHEOC est-il Prêt ?}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.48\textwidth}
+\begin{block}{\footnotesize Les 5 Questions Diagnostic}
+\begin{enumerate}\setlength{\itemsep}{0.2em}
+    \item {\scriptsize Avez-vous un référentiel unique et codé de tous vos districts et formations sanitaires ?}
+    \item {\scriptsize Vos fiches de notification disposent-elles d'un dictionnaire de données strict interdisant les valeurs aberrantes ?}
+    \item {\scriptsize Vos données sont-elles hébergées sur des infrastructures sous souveraineté nationale ?}
+    \item {\scriptsize Vos épidémiologistes sont-ils formés au prompt engineering sécurisé ?}
+    \item {\scriptsize Disposez-vous d'un script automatisé vérifiant la complétude chaque semaine ?}
+\end{enumerate}
+\end{block}
+\end{column}
+
+\begin{column}{0.48\textwidth}
+\begin{exampleblock}{\footnotesize Barème d'évaluation immédiat}
+\begin{itemize}\setlength{\itemsep}{0.25em}
+    \item {\scriptsize \textbf{0 à 2 réponses positives} : \textbf{Niveau 1 ou 2}. L'achat d'un progiciel d'IA est prématuré. Priorité absolue : standardiser les données et les infrastructures.}
+    \item {\scriptsize \textbf{3 à 4 réponses positives} : \textbf{Niveau 3}. Vous êtes prêts pour un projet pilote agile en 90 jours.}
+    \item {\scriptsize \textbf{5 réponses positives} : \textbf{Niveau 4}. Organisation mature pour un PHEOC augmenté opérationnel.}
+\end{itemize}
+\end{exampleblock}
+\end{column}
+\end{columns}
+\end{frame}
+
+% =====================================================================
+% SLIDE 11 : SYNTHÈSE POUR DÉCIDEURS
+% =====================================================================
+\begin{frame}{10. Synthèse : Les 3 Messages Clés pour Décideurs}
+\vspace{0.2em}
+
+\begin{block}{\textbf{1. L'organisation prime sur l'algorithme}}
+{\small L'IA ne transforme pas un système de santé par sa seule technologie : \textbf{c'est la maturité organisationnelle, la qualité des données et l'alignement des équipes qui créent la valeur}.}
+\end{block}
+
+\vspace{0.35em}
+
+\begin{alertblock}{\textbf{2. L'opportunité du saut technologique (Leapfrogging)}}
+{\small L'Afrique centrale a l'opportunité unique de bâtir directement des organisations de santé résilientes, hybrides et efficientes, sans reproduire la dette technique et les silos des pays occidentaux.}
+\end{alertblock}
+
+\vspace{0.35em}
+
+\begin{exampleblock}{\textbf{3. La souveraineté sanitaire et numérique}}
+{\small L'autonomie calculatoire locale (PHEOC On-Premise) et la protection rigoureuse des données citoyennes sont les conditions non négociables de la résilience et de la souveraineté nationale.}
+\end{exampleblock}
+\end{frame}
+
+% =====================================================================
+% SLIDE 12 : CONTACT & ACCOMPAGNEMENT TAG SERVICES (PAGE FINALE)
+% =====================================================================
+\begin{frame}[plain]
+\vspace{1.5em}
+\begin{center}
+\includegraphics[height=1.8cm]{logo_tag_services.png}\\[1.2em]
+
+{\LARGE\bfseries\color{tagdark} TAG SERVICES SARL}\\[0.5em]
+{\large\bfseries\color{tagred} Accompagnement en Transformation Numérique \& IA}\\[1.1em]
+
+{\small\color{tagdark} Déploiement de solutions souveraines, formation des cadres, sécurisation des\\ flux de données de santé.}\\[1.8em]
+
+\begin{beamercolorbox}[rounded=true,shadow=false,center,wd=0.88\textwidth]{lightbg}
+\vspace{0.5em}
+{\footnotesize \textbf{Web :} \url{https://tag-service.com/} \quad|\quad \textbf{Contact :} \texttt{info@tag-service.com} $\cdot$ Bastos, Yaoundé}\\[0.4em]
+{\small \textbf{Expert :} \textbf{TANKAM FOKA} \quad|\quad Tél : \textbf{+237 698 94 38 63}}
+\vspace{0.5em}
+\end{beamercolorbox}
+\end{center}
+\end{frame}
+
+\end{document}
+

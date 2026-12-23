@@ -1,0 +1,180 @@
+\documentclass[14pt,aspectratio=169,xcolor=table]{beamer}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{colortbl}
+
+\usetheme{Madrid}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{headline}{}
+
+\setbeamerfont{frametitle}{size=\large,series=\bfseries}
+\setbeamersize{text margin left=0.7cm,text margin right=0.7cm}
+\setlength{\leftmargini}{1.3em}
+
+\title[Sujet 10 — Évolutions Récentes]{Apprentissage distribué des CNNs\\ sur un réseau de smartphones}
+\subtitle{Nouvelles Évolutions : Non-IID, Compression Top-$k$ \& Ordonnancement Énergétique}
+\author[MFENJOU A.\ C.]{MFENJOU Anas Cherif \quad 21T2330}
+\institute[UY1 / HIPERDAS]{Université de Yaoundé I\\
+Faculté des Sciences, Département d'Informatique\\
+HIPERDAS, Master 2 Informatique Fondamentale\\
+Spécialité Systèmes et Réseaux}
+\date{Octobre 2026}
+
+\begin{document}
+
+% =====================================================================
+% SLIDE 1 : TITRE
+% =====================================================================
+\begin{frame}[plain]
+\begin{center}
+\includegraphics[height=1.1cm]{logo_universite.png}\\[0.1em]
+{\small Université de Yaoundé I}\\[0.05em]
+{\footnotesize Faculté des Sciences, Département d'Informatique}\\[0.05em]
+{\footnotesize HIPERDAS, Master 2 Informatique Fondamentale}\\[0.03em]
+{\footnotesize Spécialité Systèmes et Réseaux}\\[0.3em]
+{\large\bfseries Sujet n$^{\circ}$10}\\[0.2em]
+{\normalsize\bfseries Apprentissage distribué des CNNs sur smartphones}\\[0.3em]
+{\small\bfseries Nouvelles Évolutions et Résultats Expérimentaux Avancés}\\[0.45em]
+{\normalsize MFENJOU Anas Cherif \quad 21T2330}\\[0.2em]
+{\footnotesize Octobre 2026}
+\end{center}
+\end{frame}
+
+% =====================================================================
+% SLIDE 2 : BILAN DES NOUVELLES AVANCÉES
+% =====================================================================
+\begin{frame}{Ce qui a été accompli depuis la dernière séance}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.48\textwidth}
+{\footnotesize\bfseries Rappel de l'étape précédente}
+\begin{itemize}\setlength{\itemsep}{0.2em}
+\item {\footnotesize Banc de simulation validé sur dataset homogène.}
+\item {\footnotesize Mesure du speedup et tolérance aux déconnexions.}
+\item {\footnotesize \emph{Limites identifiées} : données trop parfaites (IID) et bande passante 100\% non compressée.}
+\end{itemize}
+\end{column}
+\begin{column}{0.50\textwidth}
+{\footnotesize\bfseries Les 3 avancées majeures concrétisées}
+\begin{itemize}\setlength{\itemsep}{0.2em}
+\item[\checkmark] {\footnotesize \textbf{Expérimentation Non-IID (MNIST réel) :}\\
+Modélisation de l'asymétrie locale des données.}
+\item[\checkmark] {\footnotesize \textbf{Compression Top-$k$ des tenseurs (Jiang et al.) :}\\
+Réduction de 63\,\% de l'overhead réseau.}
+\item[\checkmark] {\footnotesize \textbf{Ordonnanceur batterie/thermique (Score EV) :}\\
+Sélection dynamique des téléphones aptes à calculer.}
+\end{itemize}
+\end{column}
+\end{columns}
+\end{frame}
+
+% =====================================================================
+% SLIDE 3 : NON-IID (CLIENT DRIFT)
+% =====================================================================
+\begin{frame}{Avancée 1 : Résistance à l'hétérogénéité des données (Non-IID)}
+\begin{center}
+\includegraphics[width=0.88\textwidth,height=0.58\textheight,keepaspectratio]{fig6_iid_vs_non_iid.png}
+\end{center}
+
+\vspace{-0.3em}
+{\footnotesize
+\textbf{Constats expérimentaux :}
+\begin{itemize}\setlength{\itemsep}{0.1em}
+\item {\scriptsize En régime IID (idéal), convergence rapide à \textbf{97,61\,\%} en 10 rounds.}
+\item {\scriptsize En régime Non-IID sévère (chaque téléphone n'a que 2-3 classes), le modèle atteint \textbf{89,06\,\%}, prouvant que le consensus FedAvg résiste au biais local.}
+\end{itemize}
+}
+\end{frame}
+
+% =====================================================================
+% SLIDE 4 : COMPRESSION ET OPTIMISATION RÉSEAU
+% =====================================================================
+\begin{frame}{Avancée 2 : Compression Top-$k$ \& Régularisation sous Contrainte Mobile}
+\begin{center}
+\includegraphics[width=0.88\textwidth,height=0.58\textheight,keepaspectratio]{fig7_compression_fedprox.png}
+\end{center}
+
+\vspace{-0.3em}
+{\footnotesize
+\textbf{Résultats majeurs (Jiang et al. \& FedProx) :}
+\begin{itemize}\setlength{\itemsep}{0.1em}
+\item {\scriptsize Avec la sparsification \textbf{Top-25\,\%}, le volume total échangé chute de \textbf{13,9 Mo à 5,2 Mo} (\textbf{-63\,\%} de données mobiles) avec une précision quasi-identique (67,5\,\% vs 67,4\,\%).}
+\item {\scriptsize Le terme proximal FedProx ($\mu=0.01$) stabilise l'entraînement contre la dérive.}
+\end{itemize}
+}
+\end{frame}
+
+% =====================================================================
+% SLIDE 5 : ORDONNANCEMENT ÉNERGÉTIQUE & ARCHITECTURE RÉSEAU
+% =====================================================================
+\begin{frame}{Avancée 3 : Ordonnancement Conscient de la Batterie \& Serveur REST}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.49\textwidth}
+{\small\bfseries Ordonnanceur EV (Score d'éligibilité)}
+\begin{itemize}\setlength{\itemsep}{0.2em}
+\item {\footnotesize Inspiré de l'Evaluator de Salem et al. :}
+{\scriptsize
+\begin{align*}
+\text{Score} &= 0.6 \cdot \text{Batt} + 0.4 \cdot \text{Charge} \\
+             &\quad - 0.3 \cdot \mathbb{I}_{\text{Temp}>45^\circ\text{C}}
+\end{align*}
+}
+\item {\footnotesize Les smartphones sous le seuil sont automatiquement exclus du round d'entraînement pour protéger leur batterie.}
+\end{itemize}
+\end{column}
+\begin{column}{0.49\textwidth}
+{\small\bfseries Serveur Réseau Réel (\texttt{fedavg\_reel})}
+\begin{itemize}\setlength{\itemsep}{0.2em}
+\item {\footnotesize \textbf{FastAPI sur port 8000} :}
+\begin{itemize}\setlength{\itemsep}{0.1em}
+\item {\scriptsize \texttt{GET /modele} : diffusion du modèle global.}
+\item {\scriptsize \texttt{POST /contribution} : collecte et agrégation pondérée.}
+\end{itemize}
+\item {\footnotesize Compatible Wi-Fi / 4G avec clients distants hétérogènes.}
+\end{itemize}
+\end{column}
+\end{columns}
+\end{frame}
+
+% =====================================================================
+% SLIDE 6 : CONCLUSION ET PROCHAINES ÉTAPES
+% =====================================================================
+\begin{frame}{Synthèse des évolutions \& Perspectives}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.50\textwidth}
+{\small\bfseries Ce qui est maintenant démontré}
+\begin{itemize}\setlength{\itemsep}{0.2em}
+\item[\checkmark] {\footnotesize Données réelles manuscrites testées (MNIST).}
+\item[\checkmark] {\footnotesize Robustesse au biais Non-IID validée.}
+\item[\checkmark] {\footnotesize Économie de bande passante (-63\,\%) prouvée.}
+\item[\checkmark] {\footnotesize Protection thermique \& énergétique modélisée.}
+\item[\checkmark] {\footnotesize Serveur HTTP réel prêt pour smartphones physiques.}
+\end{itemize}
+\end{column}
+\begin{column}{0.48\textwidth}
+{\small\bfseries Prochaines étapes de recherche}
+\begin{enumerate}\setlength{\itemsep}{0.2em}
+\item {\footnotesize Déploiement de l'APK client sur un terminal Android physique (PyTorch Mobile / ONNX).}
+\item {\footnotesize Mesure in-situ de la consommation énergétique réelle (mAh) via Android BatteryManager.}
+\item {\footnotesize Rédaction des sections d'expérimentation du mémoire de Master 2.}
+\end{enumerate}
+\end{column}
+\end{columns}
+\end{frame}
+
+% =====================================================================
+% SLIDE 7 : MERCI
+% =====================================================================
+\begin{frame}{Merci pour votre attention}
+\begin{center}
+{\large\bfseries Merci pour votre attention}\\[1em]
+{\normalsize Place aux questions et échanges.}
+\end{center}
+\end{frame}
+
+\end{document}

@@ -1,0 +1,305 @@
+\documentclass[11pt,aspectratio=169,xcolor=table]{beamer}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{colortbl}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+
+\usetheme{Madrid}
+\setbeamertemplate{navigation symbols}{}
+
+\setbeamerfont{frametitle}{size=\large,series=\bfseries}
+\setbeamersize{text margin left=0.55cm,text margin right=0.55cm}
+\setlength{\leftmargini}{1.2em}
+
+% Charte graphique officielle TAG Services
+\definecolor{tagred}{RGB}{165, 15, 21}
+\definecolor{tagdark}{RGB}{30, 41, 59}
+\definecolor{accent}{RGB}{16, 185, 129}
+\definecolor{lightbg}{RGB}{254, 242, 242}
+\definecolor{prio}{RGB}{220, 252, 231}
+
+\setbeamercolor{structure}{fg=tagred}
+\setbeamercolor{frametitle}{fg=white,bg=tagred}
+\setbeamercolor{author in head/foot}{fg=white,bg=tagdark}
+\setbeamercolor{title in head/foot}{fg=white,bg=tagred}
+\setbeamercolor{date in head/foot}{fg=white,bg=tagdark}
+
+\addtobeamertemplate{frametitle}{}{%
+\begin{tikzpicture}[remember picture,overlay]
+\node[anchor=north east, yshift=-0.12cm, xshift=-0.25cm] at (current page.north east) {\colorbox{white}{\includegraphics[height=0.58cm]{../logo_tag_services.png}}};
+\end{tikzpicture}%
+}
+
+\title[TAG Services : Épisode 2]{ÉPISODE 2 : LLM pour l'Épidémiologiste\\ {\normalsize « Ton assistant IA peut-il devenir ton copilote en épidémiologie ? »}}
+\subtitle{Programme de Webinaires : IA $\times$ Données $\times$ Épidémiologie}
+\author[MFENJOU Anas Cherif (TAG Services)]{MFENJOU Anas Cherif}
+\institute[tag-service.com]{Ingénieur DevOps \& Étudiant-Chercheur en Intelligence Artificielle\\
+\textbf{TAG Services} (\url{https://tag-service.com/}) $\cdot$ Bastos, Yaoundé, Cameroun}
+\date{Saison 1 : Comprendre l'IA et transformer le métier}
+
+\begin{document}
+
+% =====================================================================
+% SLIDE 1 : COUVERTURE PROFESSIONNELLE TAG SERVICES
+% =====================================================================
+\begin{frame}[plain]
+\begin{columns}[c,onlytextwidth]
+\begin{column}{0.28\textwidth}
+\includegraphics[width=0.92\textwidth]{../logo_tag_services.png}
+\end{column}
+\begin{column}{0.70\textwidth}
+{\footnotesize\bfseries\color{tagred} TAG SERVICES : DIGITALISATION, CLOUD, DEVOPS \& IA}\\[0.05em]
+{\tiny \url{https://tag-service.com/} \quad|\quad Bastos, Yaoundé, Cameroun \quad|\quad Tél : +237 657 09 73 69}
+\end{column}
+\end{columns}
+
+\vspace{0.25em}
+{\color{tagred}\hrule height 1.0pt}
+\vspace{0.35em}
+
+\begin{center}
+{\scriptsize\bfseries PROGRAMME DE WEBINAIRES : IA $\times$ DONNÉES $\times$ ÉPIDÉMIOLOGIE (SAISON 1 : ÉPISODE 2)}\\[0.25em]
+{\LARGE\bfseries\color{tagdark} ChatGPT, Claude, Gemini… pour la Santé Publique}\\[0.15em]
+{\normalsize\bfseries\color{tagred} « Ton assistant IA peut-il devenir ton copilote en épidémiologie ? »}\\[0.2em]
+{\scriptsize Fonctionnement des LLM, analyse sans fuite de données, génération de code Python/R et contrôle des hallucinations}\\[0.35em]
+
+\begin{beamercolorbox}[rounded=true,shadow=false,center,wd=0.94\textwidth]{lightbg}
+\vspace{0.15em}
+{\footnotesize \textbf{Expert Invité :} \textbf{MFENJOU Anas Cherif} \quad|\quad \textbf{TAG Services} (\url{tag-service.com})}\\[0.08em]
+{\scriptsize Ingénieur DevOps \& Étudiant-Chercheur en Intelligence Artificielle}\\[0.08em]
+{\scriptsize \textbf{Cas pratique :} Analyse d'un dataset de surveillance du choléra au Cameroun \quad|\quad \textbf{Livrable :} Kit de 20 prompts professionnels}
+\vspace{0.15em}
+\end{beamercolorbox}
+\end{center}
+\end{frame}
+
+% =====================================================================
+% SLIDE 2 : QUESTION CLÉ 1 — QUE COMPREND RÉELLEMENT UN LLM ?
+% =====================================================================
+\begin{frame}{1. Question Clé n$^{\circ}$1 : Que Comprend Réellement un LLM ?}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.50\textwidth}
+{\footnotesize\bfseries Ce qu'est mathématiquement un LLM}
+\begin{itemize}\setlength{\itemsep}{0.2em}
+    \item {\scriptsize Modèle probabiliste autorégressif (architecture \emph{Transformer}) qui prédit le jeton suivant $w_t$ en maximisant :
+    \[
+    \mathcal{L}(\theta) = \sum_{t=1}^T \ln P_\theta(w_t \mid w_1, \dots, w_{t-1})
+    \]}
+    \item {\scriptsize Il ne « raisonne » pas comme un clinicien et ne possède pas de calculatrice interne native lorsqu'il génère du texte brut.}
+\end{itemize}
+\end{column}
+
+\begin{column}{0.47\textwidth}
+\begin{exampleblock}{\footnotesize Ce qu'il fait remarquablement bien}
+{\scriptsize Structurer un protocole, résumer un rapport, traduire une consigne métier en \textbf{code Python ou R syntaxiquement exact}.}
+\end{exampleblock}
+
+\begin{alertblock}{\footnotesize Ce qu'il fait mal sans garde-fou}
+{\scriptsize Calcul mental sur de grands tableaux, invention de références bibliographiques OMS (\emph{hallucinations}), confusion entre corrélation et causalité.}
+\end{alertblock}
+\end{column}
+\end{columns}
+\end{frame}
+
+% =====================================================================
+% SLIDE 3 : QUESTION CLÉ 2 & 3 — CONFIDENTIALITÉ ET CODE PYTHON/R
+% =====================================================================
+\begin{frame}{2. Questions Clés n$^{\circ}$2 \& n$^{\circ}$3 : Confidentialité et Génération de Code}
+\begin{center}
+\resizebox{0.96\textwidth}{!}{%
+\begin{tikzpicture}[
+    node distance=0.55cm,
+    box/.style={rectangle, draw=tagred, fill=lightbg, rounded corners=3pt, minimum height=1.2cm, text width=3.1cm, align=center, font=\scriptsize},
+    safe/.style={rectangle, draw=accent, fill=prio, rounded corners=3pt, minimum height=1.2cm, text width=3.1cm, align=center, font=\scriptsize},
+    arrow/.style={-{Stealth[length=2.2mm]}, thick, draw=tagdark}
+]
+\node[safe] (s1) {\textbf{1. Poste Local Sécurisé}\\Base nominative choléra conservée 100\,\% hors ligne};
+\node[box, right=of s1] (s2) {\textbf{2. Prompt Sans Données}\\Envoi du seul \textbf{schéma des colonnes} + 3 lignes fictives};
+\node[box, right=of s2] (s3) {\textbf{3. Copilote LLM}\\Génère le script \texttt{Python} / \texttt{R} d'analyse et de contrôle};
+\node[safe, right=of s3] (s4) {\textbf{4. Exécution Locale}\\Le script tourne en local sur les vraies données};
+
+\draw[arrow] (s1) -- (s2);
+\draw[arrow] (s2) -- (s3);
+\draw[arrow] (s3) -- (s4);
+\end{tikzpicture}%
+}
+\end{center}
+
+\vspace{0.2em}
+\begin{block}{\footnotesize Paradigme « Code-to-Data » recommandé par TAG Services}
+{\scriptsize \textbf{Ne jamais envoyer les données patients vers le LLM ; amener le code généré par le LLM vers les données locales.} En demandant au LLM de produire un script \texttt{Python} ou \texttt{R}, on résout simultanément deux problèmes : \textbf{zéro fuite de confidentialité} et \textbf{zéro erreur de calcul arithmétique}.}
+\end{block}
+\end{frame}
+
+% =====================================================================
+% SLIDE 4 : QUESTIONS CLÉS 4 & 5 — VÉRIFICATION ET ERREURS DANGEREUSES
+% =====================================================================
+\begin{frame}{3. Questions Clés n$^{\circ}$4 \& n$^{\circ}$5 : Vérifier l'IA et Éviter les Erreurs Critiques}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.48\textwidth}
+\begin{block}{\footnotesize Q4. Comment vérifier une réponse de l'IA ?}
+\begin{enumerate}\setlength{\itemsep}{0.18em}
+    \item {\scriptsize \textbf{Exiger du code exécutable} plutôt qu'un résultat chiffré en texte libre.}
+    \item {\scriptsize \textbf{Contrôle des invariants} : vérifier que la somme des cas par district égale le total national.}
+    \item {\scriptsize \textbf{Ancrage documentaire (RAG)} : obliger le LLM à citer la page et le paragraphe exact du guide OMS fourni.}
+    \item {\scriptsize \textbf{Validation humaine finale} systématique avant diffusion.}
+\end{enumerate}
+\end{block}
+\end{column}
+
+\begin{column}{0.48\textwidth}
+\begin{alertblock}{\footnotesize Q5. Les 5 erreurs les plus dangereuses}
+\begin{enumerate}\setlength{\itemsep}{0.18em}
+    \item {\scriptsize Copier-coller une liste linéaire nominative dans un LLM public.}
+    \item {\scriptsize Laisser le LLM calculer un taux de létalité en texte libre sans interpréteur Python/R.}
+    \item {\scriptsize Se fier à un seuil d'alerte ou une référence OMS « hallucinée » par le modèle.}
+    \item {\scriptsize Oublier les dénominateurs de population ou les semaines non transmises (\texttt{NA}).}
+    \item {\scriptsize Publier un SITREP généré par IA sans relecture épidémiologique.}
+\end{enumerate}
+\end{alertblock}
+\end{column}
+\end{columns}
+\end{frame}
+
+% =====================================================================
+% SLIDE 5 : CAS PRATIQUE CHOLÉRA — COMPARAISON COPILOTE VS HUMAIN
+% =====================================================================
+\begin{frame}{4. Cas Pratique Choléra au Cameroun : Copilote vs Humain}
+\begin{table}[h]
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{p{3.0cm}p{5.0cm}p{5.2cm}}
+\toprule
+\textbf{Tâche demandée sur dataset Choléra} & \textbf{Ce que le LLM fait BIEN (Copilote)} & \textbf{Ce que le LLM fait MAL (Humain requis)} \\
+\midrule
+\textbf{1. Identifier les anomalies} & Génère en 5s le script Python détectant valeurs aberrantes, doublons et dépassements ($>\mu + 2\sigma$). & Ne sait pas si un pic soudain vient d'une vraie flambée ou d'un rattrapage de saisie groupé. \\
+\textbf{2. Proposer des indicateurs} & Code proprement le taux d'attaque pour $100\,000$ hab. et le taux de létalité (CFR) avec IC 95\,\% exact. & Peut ignorer qu'un district rural a cessé de notifier (\texttt{NA}) s'il n'est pas explicitement guidé. \\
+\textbf{3. Produire analyse \& messages} & Structure un brouillon clair de SITREP et traduit les messages de prévention (SRO, chloration). & Ne peut pas décider de déclarer officiellement une épidémie ni remplacer l'investigation terrain. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\vspace{0.2em}
+\begin{alertblock}{\footnotesize Règle d'or TAG Services}
+{\scriptsize Le LLM ne remplace jamais le jugement de l'épidémiologiste ; il \textbf{automatise la tuyauterie de code} pour libérer le temps d'analyse médicale et stratégique.}
+\end{alertblock}
+\end{frame}
+
+% =====================================================================
+% SLIDE 6 : KIT DE 20 PROMPTS PROFESSIONNELS (4 MODULES)
+% =====================================================================
+\begin{frame}{5. Livrable : Kit de 20 Prompts Professionnels pour l'Épidémiologiste}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.48\textwidth}
+\begin{block}{\footnotesize Module 1 : Nettoyage \& Contrôle Qualité (P1 à P5)}
+\begin{itemize}\setlength{\itemsep}{0.15em}
+    \item {\scriptsize Détection des doublons sur line-list.}
+    \item {\scriptsize Standardisation des dates et codes districts.}
+    \item {\scriptsize Audit des valeurs manquantes selon Rubin.}
+    \item {\scriptsize Génération du dictionnaire de données.}
+    \item {\scriptsize Vérification de la complétude hebdomadaire.}
+\end{itemize}
+\end{block}
+
+\begin{block}{\footnotesize Module 2 : Statistiques Descriptives \& Épi (P6 à P10)}
+\begin{itemize}\setlength{\itemsep}{0.15em}
+    \item {\scriptsize Courbe épidémique journalière / hebdo.}
+    \item {\scriptsize Pyramide des âges et sex-ratio cas/décès.}
+    \item {\scriptsize Calcul du taux d'attaque et létalité (CFR).}
+    \item {\scriptsize Intervalles de confiance de Wilson (95\,\%).}
+    \item {\scriptsize Tableaux croisés de contingence.}
+\end{itemize}
+\end{block}
+\end{column}
+
+\begin{column}{0.48\textwidth}
+\begin{block}{\footnotesize Module 3 : Séries Temporelles \& Spatial (P11 à P15)}
+\begin{itemize}\setlength{\itemsep}{0.15em}
+    \item {\scriptsize Lissage moyenne mobile 7 jours.}
+    \item {\scriptsize Estimation du $R_t$ via \texttt{EpiEstim}.}
+    \item {\scriptsize Détection d'aberrations (Farrington / EARS).}
+    \item {\scriptsize Cartographie choroplèthe GeoPandas.}
+    \item {\scriptsize Calcul du taux de notification spatial.}
+\end{itemize}
+\end{block}
+
+\begin{block}{\footnotesize Module 4 : Rédaction, SITREP \& Veille (P16 à P20)}
+\begin{itemize}\setlength{\itemsep}{0.15em}
+    \item {\scriptsize Synthèse exécutive pour le Ministre / DCO.}
+    \item {\scriptsize Rédaction automatique de SITREP hebdo.}
+    \item {\scriptsize Messages IEC adaptés aux communautés.}
+    \item {\scriptsize Veille épidémiologique multilingue.}
+    \item {\scriptsize Traduction et vulgarisation scientifique.}
+\end{itemize}
+\end{block}
+\end{column}
+\end{columns}
+\end{frame}
+
+% =====================================================================
+% SLIDE 7 : EXEMPLE DE PROMPT PROFESSIONNEL TYPE
+% =====================================================================
+\begin{frame}[fragile]{6. Exemple de Prompt Professionnel Type (Structure en 4 Blocs)}
+\begin{block}{\footnotesize Structure standardisée d'un prompt épidémiologique robuste}
+{\scriptsize
+\textbf{[RÔLE]} Tu es un biostatisticien senior en santé publique travaillant avec Python et pandas.\\
+\textbf{[CONTEXTE]} Nous surveillons une flambée de choléra. Les données locales sont sur ma machine.\\
+\textbf{[FORMAT DES DONNÉES (SANS DONNÉES PATIENTS)]}\\
+Colonnes : \texttt{date\_notif} (YYYY-MM-DD), \texttt{district} (str), \texttt{age} (int), \texttt{sexe} (M/F), \texttt{statut} (Cas suspect, Cas confirmé, Décédé).\\
+\textbf{[TÂCHE]} Écris une fonction Python autonome \texttt{audit\_cholera(df)} qui :
+\begin{enumerate}\setlength{\itemsep}{0.1em}
+    \item Vérifie qu'aucune date n'est dans le futur ni antérieure au début d'année.
+    \item Calcule le taux de complétude de chaque colonne en pourcentage.
+    \item Calcule le taux de létalité brut ($CFR = \frac{\text{Décès}}{\text{Cas}} \times 100$) et son IC 95\,\% selon Wilson.
+    \item Renvoie un tableau récapitulatif sans afficher aucune donnée nominative.
+\end{enumerate}
+}
+\end{block}
+
+\vspace{0.2em}
+\begin{exampleblock}{\footnotesize Résultat}
+{\scriptsize Le LLM produit un code Python mathématiquement exact, auditable et réutilisable, exécuté localement sans risque.}
+\end{exampleblock}
+\end{frame}
+
+% =====================================================================
+% SLIDE 8 : CONCLUSION & CONTACT TAG SERVICES
+% =====================================================================
+\begin{frame}{7. Synthèse \& Positionnement de TAG Services}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.50\textwidth}
+{\footnotesize\bfseries Les 3 Clés pour Réussir}
+\begin{enumerate}\setlength{\itemsep}{0.2em}
+    \item {\scriptsize \textbf{Code-to-Data} : le LLM écrit le script, vos données de santé ne quittent jamais votre infrastructure.}
+    \item {\scriptsize \textbf{Zéro calcul en texte brut} : confier l'arithmétique et l'algèbre aux interpréteurs Python/R.}
+    \item {\scriptsize \textbf{Contrôle expert} : l'épidémiologiste garde le monopole de la décision stratégique.}
+\end{enumerate}
+\end{column}
+
+\begin{column}{0.48\textwidth}
+\begin{beamercolorbox}[rounded=true,shadow=false,center,wd=\textwidth]{lightbg}
+\vspace{0.2em}
+\includegraphics[height=0.75cm]{../logo_tag_services.png}\\[0.12em]
+{\footnotesize\bfseries TAG SERVICES}\\[0.05em]
+{\scriptsize \textbf{Ingénierie DevOps, Cloud, Data \& Intelligence Artificielle}}\\[0.1em]
+{\tiny Déploiement de LLM souverains locaux, pipelines sécurisés, formation des équipes épidémiologiques.}\\[0.12em]
+{\tiny \textbf{Web :} \url{https://tag-service.com/}}\\[0.05em]
+{\tiny \textbf{Contact :} \texttt{info@tag-service.com} $\cdot$ Bastos, Yaoundé}\\[0.05em]
+{\tiny \textbf{Expert :} MFENJOU Anas Cherif $\cdot$ Tél : \textbf{+237 657 09 73 69}}
+\vspace{0.2em}
+\end{beamercolorbox}
+\end{column}
+\end{columns}
+\end{frame}
+
+\end{document}
+

@@ -1,0 +1,402 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+\usepackage[top=2.0cm,bottom=2.0cm,left=2.0cm,right=2.0cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{setspace}
+\usepackage{tcolorbox}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+
+\definecolor{petrol}{RGB}{15, 118, 110}
+\definecolor{slate}{RGB}{30, 41, 59}
+\definecolor{softbg}{RGB}{246, 247, 249}
+\definecolor{softaccent}{RGB}{240, 253, 250}
+
+\onehalfspacing
+\setlength{\parskip}{0.38em}
+\setlength{\parindent}{0pt}
+
+\titleformat{\section}{\large\bfseries\color{slate}}{\thesection.}{0.6em}{}[\vspace{2pt}{\color{petrol}\hrule height 0.7pt}]
+\titleformat{\subsection}{\normalsize\bfseries\color{petrol}}{\thesubsection}{0.5em}{}
+
+\newtcolorbox{scriptbox}[1]{colback=softbg,colframe=slate!50,fonttitle=\small\bfseries,title={#1},arc=2pt,boxrule=0.6pt,breakable}
+\newtcolorbox{qabox}[1]{colback=softaccent,colframe=petrol,fonttitle=\small\bfseries,title={#1},arc=2pt,boxrule=0.6pt,breakable}
+\tcbuselibrary{breakable}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{slate} Guide Oratoire et Défense $\cdot$ Séminaire 10h00 (Sujet n$^{\circ}$10)}
+\fancyhead[R]{\footnotesize\color{slate} MFENJOU Anas Cherif (21T2330)}
+\fancyfoot[C]{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries\color{slate} Guide Oratoire et Manuel de Défense (31 Diapositives)}\\[0.3em]
+{\large\color{petrol} Grand Séminaire d'État d'Avancement (10h00) $\cdot$ Sujet n$^{\circ}$10}\\[0.45em]
+{\footnotesize MFENJOU Anas Cherif (21T2330) $\cdot$ Master 2 Informatique Fondamentale, Option Systèmes et Réseaux, UY1 $\cdot$ 27 novembre 2026}
+\end{center}
+\vspace{0.25em}
+{\color{slate}\hrule height 0.8pt}
+\vspace{0.45em}
+
+% =====================================================================
+% 1. STRATÉGIE ET MINUTAGE MODULABLE
+% =====================================================================
+\section{Stratégie de Prise de Parole et Minutage (20 minutes + Démo)}
+
+L'exposé comporte 31 diapositives structurées en 4 Actes. Pour rester parfaitement fluide sans jamais lire vos diapositives ni précipiter l'analyse mathématique de l'article pivot, appliquez le minutage suivant :
+
+\begin{table}[h!]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{lp{8.6cm}cc}
+\toprule
+\textbf{Slides} & \textbf{Acte et séquence} & \textbf{Durée cible} & \textbf{Cumul} \\
+\midrule
+1--5 & \textbf{Acte I :} Couverture, problématique africaine et socle fondateur (Guebou, PhoneFleet, Salem, Jiang, GREAT, Messi) & 3 min 00 & 03:00 \\
+6--17 & \textbf{Acte II :} Trajectoire complète de nos travaux (im2col, 4 étapes, fig.~1 à fig.~7, TCP, Plateforme Web v2.0, HMM/GNN) & 6 min 30 & 09:30 \\
+18--26 & \textbf{Acte III :} Dissection complète de Rama \& Gerstlauer (UT-CERC-24-02 : tiling, fusing, Éq.~4.1--4.4, Dijkstra, Pi3/Jetson, Sec.~6.6) & 6 min 00 & 15:30 \\
+27--31 & \textbf{Acte IV :} Bilan lucide, les 4 chantiers ouverts par l'article pivot, démo live complète (3 min 30) et conclusion & 4 min 30 & 20:00 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Règle d'or de rythme :} sur les diapositives de figures (Slides 8, 9, 10, 11, 13, 14), ne commentez pas chaque axe pendant deux minutes ; donnez \textbf{une phrase de constat + la valeur chiffrée clé + ce que ce résultat nous a appris pour l'étape suivante}. Gardez votre temps et votre précision technique pour l'Acte III (Rama \& Gerstlauer) et l'Acte IV (ce que nous en tirons).
+
+% =====================================================================
+% 2. SCRIPT ORAL INTÉGRAL SLIDE PAR SLIDE (1 À 31)
+% =====================================================================
+\section{Discours Oral Complet, Diapositive par Diapositive}
+
+\subsection{Acte I : Cadrage du Sujet 10 et Socle Fondateur (Slides 1 à 5)}
+
+\begin{scriptbox}{Slide 1 (0:25) : Couverture}
+« Bonjour Monsieur le Directeur de mémoire, bonjour Mesdames et Messieurs les membres du jury et chers camarades. Je suis MFENJOU Anas Cherif, étudiant en Master 2 Informatique Fondamentale, Option Systèmes et Réseaux. Je présente aujourd'hui l'état d'avancement de mes travaux sur le Sujet 10 : l'apprentissage distribué de réseaux de neurones convolutifs sur un réseau de smartphones. »
+\end{scriptbox}
+
+\begin{scriptbox}{Slide 2 (0:25) : Sommaire et Fil Conducteur}
+« Mon exposé suit quatre actes. D'abord, le cadrage du Sujet 10 à partir de nos travaux fondateurs. Ensuite, la trajectoire complète de ce que j'ai réellement implémenté et mesuré de septembre à novembre. En troisième acte, une dissection approfondie de notre article pivot, le rapport de 45 pages de Rama et Gerstlauer. Enfin, un bilan lucide des chantiers ouverts suivi de la démonstration en direct de notre plateforme. »
+\end{scriptbox}
+
+\begin{scriptbox}{Slide 3 (0:45) : Problématique en Contexte Africain}
+« Notre motivation est concrète. Les modèles importés présentent des biais graves sur nos contextes locaux, comme l'a chiffré Buolamwini : 34,7\,\% d'erreur sur peaux foncées contre 0,8\,\% sur peaux claires. Nous voulons réentraîner des modèles localement, mais sans ferme de GPU. En revanche, presque tout le monde possède un smartphone multi-cœurs. Porter un CNN sur cette flotte soulève quatre verrous : la RAM et la batterie, l'hétérogénéité matérielle, les déconnexions imprévues et les données Non-IID. »
+\end{scriptbox}
+
+\begin{scriptbox}{Slide 4 (0:45) : Travaux Fondateurs (1/2) : Guebou et PhoneFleet}
+« Parmi les documents fondateurs du sujet, le mémoire de Guebou Bouyim à l'UY1 applique un CNN parallèle au paludisme sur une seule machine à 8 cœurs (speedup 2,075, accuracy 50\,\%), mais reste en mémoire partagée locale sans réseau de téléphones. À l'inverse, Zhang et al. avec PhoneFleet orchestrent une vraie flotte Android par serveur central avec synchro UDP à 60 microsecondes, mais uniquement pour des capteurs mécaniques, sans CNN. »
+\end{scriptbox}
+
+\begin{scriptbox}{Slide 5 (0:40) : Travaux Fondateurs (2/2) : Salem, Jiang, GREAT et Messi}
+« Hamza Salem introduit l'allocation par score EV sur smartphone, mais pour une simple régression linéaire agrégée par moyenne des prédictions, et non des poids d'un CNN. Jiang et al. montrent le partage partiel de paramètres, GREAT traite la fiabilité des liens IoT, et les travaux de notre directeur de mémoire, le Dr Messi Nguélé, posent la méthodologie d'évaluation du speedup et d'agrégation. Pris séparément, aucun de ces textes n'entraîne un CNN sur une flotte ouverte de smartphones. »
+\end{scriptbox}
+
+\subsection{Acte II : Trajectoire Complète des Travaux Réalisés (Slides 6 à 17)}
+
+\begin{scriptbox}{Slide 6 (0:35) : Vue Synoptique de Notre Progression}
+« Voici le chemin parcouru en quatre étapes concrètes entre septembre et novembre : d'abord un premier banc Python sur données synthétiques, puis le passage à MNIST réel et au prototype réseau TCP, suivi de l'attaque du Non-IID avec FedProx et la compression Top-$k$, et enfin la refonte complète vers notre plateforme Web v2.0 sans installation. »
+\end{scriptbox}
+
+\begin{scriptbox}{Slide 7 (0:40) : Socle Mathématique (\texttt{im2col} et Gradient Check)}
+« Sur le plan théorique, j'ai rédigé et codé chaque opérateur à la main sans dépendre d'une boîte noire : transformation \texttt{im2col} pour vectoriser la convolution, routage exact du gradient dans le MaxPool vers le premier maximum linéaire afin de correspondre à PyTorch sur le fond uniforme de MNIST, et vérification de gradient par différences finies inférieure à $10^{-5}$ entre JavaScript, NumPy et PyTorch. »
+\end{scriptbox}
+
+\begin{scriptbox}{Slide 8 (0:35) : Étape 1 (Septembre) : Premier Banc Synthétique}
+« La première étape (\texttt{simulation\_sujet10/}) comprenait six modules Python sur un CNN de 105\,962 paramètres. Comme le montre la Figure 1, le passage à l'échelle fonctionnait, mais les données synthétiques donnaient 100\,\% d'exactitude dès le premier round. Ce résultat était trop trivial : il fallait passer immédiatement sur des données réelles. »
+\end{scriptbox}
+
+\begin{scriptbox}{Slide 9 (0:30) : Étape 2 (Octobre) : Passage à MNIST Réel}
+« Sur la Figure 2, avec MNIST réel distribué sur 4 workers, l'apprentissage devient authentique : la courbe démarre vers 95\,\% au round 1 et converge progressivement autour de 98\,\%. »
+\end{scriptbox}
+
+\begin{scriptbox}{Slide 10 (0:30) : Hétérogénéité et Effet \emph{Straggler}}
+« La Figure 3 montre l'impact de téléphones hétérogènes : les appareils lents allongent la durée des rounds par effet de barrière, sans toutefois dégrader la précision finale en régime IID. C'est ce qui motive notre ordonnanceur adaptatif. »
+\end{scriptbox}
+
+\begin{scriptbox}{Slide 11 (0:35) : Tolérance aux Pannes (40\,\%) et Surcoût Réseau}
+« Sur la Figure 4, même en supprimant aléatoirement 40\,\% des workers à chaque round, l'agrégation partielle préserve la convergence. En revanche, la Figure 5 révèle l'accumulation rapide du volume réseau lorsque les tenseurs denses sont transmis sans compression. »
+\end{scriptbox}
+
+\begin{scriptbox}{Slide 12 (0:30) : Prototype Sockets TCP (\texttt{fedavg\_reel/})}
+« Pour quitter la simulation locale, j'ai développé \texttt{fedavg\_reel/}, un prototype client/serveur par sockets TCP Python réelles, validant la sérialisation des tenseurs sur le réseau. Mais imposer du Python ou un APK natif sur des smartphones étudiants s'avérait irréaliste en pratique. »
+\end{scriptbox}
+
+\begin{scriptbox}{Slide 13 (0:30) : Étape 3 : Attaque du Verrou Non-IID}
+« La Figure 6 illustre le défi statistique majeur : en régime IID nous atteignons 97,61\,\%, mais dès que chaque téléphone ne détient que 2 à 3 classes, le \emph{client drift} fait chuter le score à 89,06\,\%. »
+\end{scriptbox}
+
+\begin{scriptbox}{Slide 14 (0:40) : \texttt{FedProx} et Compression \texttt{Top-$k$}}
+« Sur la Figure 7, l'ajout de la régularisation proximale FedProx ($\mu = 0{,}01$) et d'une sparsification Top-25\,\% avec mémoire d'erreur résiduelle permet de réduire le volume échangé par round de 13,9 Mo à 5,2 Mo, soit 63\,\% d'économie sur le CNN de 105\,962 paramètres, tout en conservant la précision (88,95\,\% à convergence ; 67,5\,\% vs 67,4\,\% à 5 rounds). »
+\end{scriptbox}
+
+\begin{scriptbox}{Slide 15 (0:40) : Étape 4 : Rupture vers le Web Sandbox (\texttt{cnn.js})}
+« En novembre, nous sommes passés au navigateur Web sans installation. Un simple QR Code ouvre le client sur Android comme sur iPhone dans un bac à sable strict. Le moteur \texttt{cnn.js} implémente en pur JavaScript un CNN compact de 11\,738 paramètres (46,95 Ko) à environ 780 images par seconde, couplé aux APIs W3C \emph{Screen WakeLock} et \emph{Battery Status}. »
+\end{scriptbox}
+
+\begin{scriptbox}{Slide 16 (0:45) : Architecture Logicielle v2.0 et Validation \texttt{pytest}}
+« Nous avons récemment refondu toute cette plateforme Web au standard industriel : neuf modules Python typés, concurrence protégée par \texttt{asyncio.Lock}, machines à états strictes, ordonnanceur par capacité réelle EMA distinguée de la capacité déclarée, et encodage binaire \texttt{topk\_u16}. Nos 12 tests \texttt{pytest} passent tous, et notre premier run reproductible v2.0 sur le CNN Web mesure exactement -62,51\,\% de trafic montant (52\,812 octets contre 140\,856 en dense pour 3 nœuds). »
+\end{scriptbox}
+
+\begin{scriptbox}{Slide 17 (0:30) : Mutualisation avec les Sujets Partenaires}
+« Enfin, toute cette couche d'orchestration est agnostique au modèle : elle manipule des vecteurs plats et peut donc accueillir directement les travaux de nos camarades sur les HMM (Sujet 11) et les GNN (Sujet 14). »
+\end{scriptbox}
+
+\subsection{Acte III : Dissection Approfondie de l'Article Pivot (Slides 18 à 26)}
+
+\begin{scriptbox}{Slide 18 (0:35) : Introduction à l'Article Pivot}
+« J'aborde maintenant le cœur de notre réflexion pour la suite du mémoire : l'article pivot de Rama, Threadgill et Gerstlauer, publié chez Springer IESS 2024 et détaillé dans le rapport technique UT-CERC-24-02 de 45 pages. Pourquoi est-il central ? Parce que nos CNN actuels tiennent facilement en RAM, mais pour passer à des réseaux profonds ou des images médicales plus grandes, le mur mémoire redevient bloquant. »
+\end{scriptbox}
+
+\begin{scriptbox}{Slide 19 (0:40) : Anatomie Mémoire (Feature Maps vs Poids)}
+« Le constat clé sur YOLOv2 en résolution $608 \times 608 \times 3$ est le suivant : sur les 16 premières couches convolutives et de pooling, l'empreinte RAM de l'entraînement est écrasée par les cartes d'activation et leurs gradients (environ 400 Mo par image), alors que les filtres restent légers. Les couches finales dominées par les poids sont explicitement laissées en \emph{Future Work} à la page 40 du rapport. »
+\end{scriptbox}
+
+\begin{scriptbox}{Slide 20 (0:45) : Mécanisme 1 : \emph{Single-Layer Tiling}}
+« Pour vaincre ce mur sans quantifier ni élaguer, les auteurs découpent spatialement les cartes en une grille $M \times N$ de tuiles. En passe avant, chaque tuile et sa bordure frontière sont convoluées avec les filtres. En rétropropagation, pour obtenir le gradient $\partial \mathcal{L}/\partial X_{l+1}$, chaque tuile de $\partial \mathcal{L}/\partial X_{l+2}$ est convoluée avec le filtre pivoté à $180^\circ$. Les gradients partiels des filtres sont calculés localement puis sommés en fin de batch par un nœud passerelle. »
+\end{scriptbox}
+
+\begin{scriptbox}{Slide 21 (0:45) : Mécanisme 2 : \emph{Fusing}, \emph{Layer Grouping} et Effet d'Entonnoir}
+« Échanger les bordures avec jusqu'à 8 voisins à chaque couche coûterait trop cher en latence. Les auteurs fusionnent donc verticalement les tuiles sur le même appareil et regroupent plusieurs couches. Mais ce schéma de la Figure 4.2 illustre un compromis délicat : plus un groupe contient de couches, moins on synchronise, mais plus la zone frontière s'élargit par effet d'entonnoir (\emph{funneling}), augmentant la RAM et les calculs redondants aux bords. »
+\end{scriptbox}
+
+\begin{scriptbox}{Slide 22 (0:40) : Équations Récursives de Coordonnées (Éq.~4.1a à 4.4d)}
+« Pour automatiser ce découpage, le Chapitre 4 établit des récurrences exactes. En passe avant, on remonte de la sortie $l$ vers l'entrée $l-1$ en dilatant par le stride $S_{l-1}$ et le demi-noyau $\lfloor K_{l-1}/2 \rfloor$. En rétropropagation sur les cartes \emph{delta}, on parcourt dans le sens avant de $l$ vers $l+1$ en divisant par le stride $S_l$. Les auteurs montrent aussi que les bordures de la passe avant sont réutilisées sans surcoût réseau pour le gradient des poids, et étendent le schéma à la Batch Normalization via seulement 2 scalaires par canal. »
+\end{scriptbox}
+
+\begin{scriptbox}{Slide 23 (0:40) : Modèle Mathématique de Coût (Chapitre 5.1)}
+« Le Chapitre 5 modélise analytiquement ce compromis : pour chaque couche, le coût de calcul $P_g$ est proportionnel au nombre d'opérations MAC sur la tuile élargie, et le coût de communication $C_g$ est proportionnel au volume d'éléments frontières à l'entrée du groupe. L'objectif est de trouver le profil de groupement $\mathbf{G}$ minimisant la somme des coûts de calcul, de bordures et de synchronisation fixe $c_f$. »
+\end{scriptbox}
+
+\begin{scriptbox}{Slide 24 (0:45) : Algorithme Optimal de Dijkstra (Chapitre 5.2)}
+« Comme le problème est combinatoire, les auteurs le ramènent à un graphe orienté acyclique dont chaque sommet est une carte et chaque arête $(i, j)$ porte le coût total du groupe correspondant. Dijkstra donne alors le chemin le plus court exact. On le voit sur l'exemple du rapport : avec $c_p=0{,}1$, 1 groupe coûte 60,90 contre 70,80 pour 2 groupes ; si le calcul coûte plus cher ($c_p=0{,}5$), Dijkstra bascule automatiquement vers 2 groupes. Sur YOLOv2, il découvre une solution optimale à 5 groupes. »
+\end{scriptbox}
+
+\begin{scriptbox}{Slide 25 (0:40) : Résultats sur Raspberry Pi 3, Jetson Nano et NetEm}
+« Implémenté en C sur Darknet, le système obtient sur 6 Raspberry Pi 3 une accélération de $2\times$ à $15\times$ et divise la RAM pic par 8, de 400 Mo à 50 Mo par tuile. Les Pi 3 étant limités par leur CPU ARM, synchroniser chaque couche (16 groupes) est optimal. Sur deux Jetson Nano GPU reliés à 10 Gbps ou bridés à 2 Mbps par l'émulateur NetEm, la communication domine et la solution optimale passe à 1 ou 5 groupes. »
+\end{scriptbox}
+
+\begin{scriptbox}{Slide 26 (0:45) : Comparaison avec le Parallélisme de Données (Section 6.6)}
+« Voici peut-être le résultat le plus instructif pour notre mémoire. Dans leur Section 6.6, Rama et Gerstlauer comparent leur tiling au parallélisme de données classique. Pour une taille de lot égale à 1, le tiling est quatre fois plus rapide. Mais dès que la taille du lot atteint le nombre de cœurs (8 ou 16), le parallélisme de données rejoint exactement la même vitesse sans synchronisation de frontières ! De plus, leur système en C exige un cluster fixe sans aucune tolérance au churn, sans Non-IID et sans gestion de batterie. »
+\end{scriptbox}
+
+\subsection{Acte IV : Bilan Lucide, Suite des Travaux et Démonstration (Slides 27 à 31)}
+
+\begin{scriptbox}{Slide 27 (0:40) : Bilan Lucide : Nos Acquis vs l'Article Pivot}
+« Ce tableau pose un diagnostic honnête. Nous n'avons pas fait de tiling ni de Dijkstra jusqu'ici : nous avons résolu ce que Rama et Gerstlauer ne traitent pas (exécution Web zéro-installation sur Android et iOS, tolérance au churn, données Non-IID avec FedProx, compression des poids à -62,5\,\%, consentement batterie). Inversement, l'article pivot apporte les outils pour franchir le mur mémoire des grands CNN et optimiser analytiquement calcul contre communication. »
+\end{scriptbox}
+
+\begin{scriptbox}{Slide 28 (0:50) : Les 4 Chantiers Ouverts à Partir de l'Article Pivot}
+« À partir de cette base, la suite de mon mémoire s'articule autour de quatre chantiers : A, répondre au \emph{Future Work} page 40 en combinant la réduction d'activations des premières couches avec notre compression \texttt{topk\_u16} sur les couches denses ; B, étendre leur modèle de coût à nos métriques mobiles (débit EMA, asymétrie 4G, probabilité de churn) ; C, exploiter leur Section 6.6 pour choisir dynamiquement le régime selon la RAM disponible et passer à un second jeu de données (frottis paludéens de Guebou Bouyim ou Fashion-MNIST) ; D, conduire la campagne factorielle sur 5 graines et les mesures terrain sur le campus. »
+\end{scriptbox}
+
+\begin{scriptbox}{Slide 29 (1:45 démo live 1/2) : Flotte Mobile, QR Code et Entraînement \texttt{FedProx}}
+« Je passe maintenant à la démonstration en direct de notre plateforme v2.5 sur \texttt{localhost:8000}. En un clic sur le bouton Flotte simulée, je connecte quatre terminaux hétérogènes, plus mon smartphone via ce QR Code sur \texttt{/volontaire}. L'estimateur pré-vol calcule aussitôt la RAM requise et le débit montant avant le lancement. Je lance 5 rounds Non-IID \texttt{FedProx} + \texttt{Top-25\%} : vous observez les courbes SVG se tracer en direct et l'économie binaire se stabiliser exactement à -62,5\,\%. »
+\end{scriptbox}
+
+\begin{scriptbox}{Slide 30 (1:45 démo live 2/2) : Tolérance aux Pannes, Analyseur Dijkstra et CSV}
+« Deuxième volet de la démo : je coupe un client en plein round pour montrer la bascule \texttt{STALE} et la réaffectation transparente. Ensuite, dans l'Analyseur UT-CERC-24-02 intégré au dashboard, je fais varier le profil matériel sous vos yeux : Raspberry Pi 3 donne 10 groupes, Jetson 10 Gbps descend à 1 groupe, NetEm 2 Mbps remonte à 6 groupes, et la Figure 5.1 retrouve exactement 60,90 contre 186,0. Enfin, j'exporte le fichier \texttt{metrics.csv} directement depuis les archives. »
+\end{scriptbox}
+
+\begin{scriptbox}{Slide 31 (0:40) : Conclusion}
+« En synthèse, notre socle fédéré est opérationnel, vérifié par 16 tests \texttt{pytest}, et enrichi de l'analyseur analytique d'UT-CERC-24-02. Avant d'ouvrir la séance de questions, je soumets trois points à l'appréciation de l'équipe d'encadrement : la validation du dataset paludisme comme second banc d'essai, l'orientation du modèle de coût étendu aux métriques mobiles, et l'organisation de la campagne terrain sur les smartphones d'étudiants. Je vous remercie de votre attention. »
+\end{scriptbox}
+
+% =====================================================================
+% 3. PROTOCOLE DE DÉMONSTRATION LIVE (3 MINUTES + PLAN B)
+% =====================================================================
+\section{Protocole de Démonstration Live (et Plan B)}
+
+\begin{scriptbox}{Commandes et scénario exact (à préparer à 9h45)}
+\begin{enumerate}
+  \item Terminal 1 : \texttt{cd \textasciitilde/HIPERDAS-M2-2027 \&\& .venv/bin/python plateforme/serveur/serveur.py}
+  \item Terminal 2 : \texttt{.venv/bin/python plateforme/simuler\_flotte.py {-}{-}mode http {-}{-}nodes 3}
+  \item Navigateur : ouvrir \texttt{http://localhost:8000}, vérifier les 3 nœuds \texttt{READY}.
+  \item \textbf{En séance (3 min) :} afficher le QR Code et connecter un smartphone réel sur \texttt{/volontaire} ; lancer un job (\texttt{FedProx}, \texttt{Top-25\%}, 5 rounds, \texttt{seed=42}) ; montrer l'actualisation des courbes SVG puis télécharger \texttt{metrics.csv}. Couper l'onglet d'un nœud si le temps le permet pour montrer la détection \texttt{STALE} et la réaffectation.
+  \item \textbf{Plan B (coupure réseau salle) :} les 3 nœuds simulés fonctionnent en boucle locale sur \texttt{localhost:8000} ; en dernier recours, ouvrir \texttt{plateforme/runs/20261126\_231719\_fedprox\_s42\_a30ef2/metrics.csv} et lancer \texttt{.venv/bin/python -m pytest -v plateforme/tests/}.
+\end{enumerate}
+\end{scriptbox}
+
+\begin{table}[h!]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{p{1.6cm}p{4.3cm}p{5.2cm}p{4.2cm}}
+\toprule
+\textbf{Minute} & \textbf{Action devant le jury} & \textbf{Preuve observable à l'écran} & \textbf{Si anomalie (Plan B)} \\
+\midrule
+0:00--0:40 & Ouvrir le tableau de bord et montrer le QR Code volontaire. & Les 3 nœuds simulés sont \texttt{READY} ; connexion instantanée sans APK sur un smartphone. & Utiliser uniquement les 3 nœuds locaux en boucle sur \texttt{localhost:8000}. \\
+0:40--1:40 & Démarrer un entraînement (\texttt{FedProx}, \texttt{Top-25\%}, 5 rounds, \texttt{seed=42}). & Transition \texttt{DISPATCHING} $\to$ \texttt{COLLECTING} $\to$ \texttt{AGGREGATING} ; courbes SVG de précision et trafic binaire (-62,51\,\%). & Afficher directement le run archivé \texttt{20261126\_231719}. \\
+1:40--2:25 & Fermer l'onglet du smartphone (ou d'un worker) en plein round. & Bascule \texttt{STALE} après timeout ; réaffectation transparente de la tranche sans planter le round. & Montrer le test automatisé de timeout dans \texttt{pytest}. \\
+2:25--3:00 & Cliquer sur \emph{Exporter CSV} et montrer le répertoire \texttt{runs/}. & Fichier \texttt{metrics.csv}, \texttt{config.json} et \texttt{rounds.jsonl} structurés pour l'analyse reproductible. & Lancer \texttt{pytest -v} en 7 secondes pour prouver l'intégrité. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% =====================================================================
+% 4. MÉMO ÉQUATIONS CLÉS AU TABLEAU
+% =====================================================================
+\section{Mémo Équations Clés au Tableau (Soutenance sans Notes)}
+
+En cas de question demandant une écriture au tableau par un membre du jury, voici les cinq briques mathématiques à restituer proprement :
+
+\begin{qabox}{1. Vectorisation \texttt{im2col} et Gradient Proximal \texttt{FedProx}}
+Passe avant convolutive : $Z_1 = P W_1^\top + b_1$, avec $P \in \mathbb{R}^{N \times H_c^2 \times K^2}$ matrice de patchs. Régularisation locale anti-dérive Non-IID : $h_i(w; w_t) = F_i(w) + \frac{\mu}{2}\|w - w_t\|_2^2$ ($\mu = 0{,}01$).
+\end{qabox}
+
+\begin{qabox}{2. Compression Binaire \texttt{topk\_u16} et Mémoire Résiduelle (\emph{Error Feedback})}
+Vecteur compensé : $u_{i,t} = (w_{i,t} - w_t) + e_{i,t}$, résidu conservé localement : $e_{i,t+1} = u_{i,t} - \text{Top}_k(u_{i,t})$. Coût binaire par coordonnée : $6$ octets ($2$ octets \texttt{uint16} + $4$ octets \texttt{float32}), d'où $140\,856 \to 52\,812$ octets sur 3 nœuds ($-62{,}51\,\%$).
+\end{qabox}
+
+\begin{qabox}{3. Ordonnanceur EMA \texttt{AdaptiveScheduler} ($\alpha = 0{,}35$)}
+$\hat{v}_i(t) = \alpha v_i^{\text{obs}} + (1 - \alpha)\hat{v}_i(t-1)$, fiabilité bayésienne de Laplace $R_i(t) = \frac{s_i + 1}{s_i + f_i + 2}$, capacité effective $\hat{C}_i(t) = \frac{\hat{v}_i(t)\hat{\eta}_i(t)R_i(t)}{1 + \lambda \overline{\text{RTT}}_i(t)}$ après filtrage batterie $\ge 20\,\%$.
+\end{qabox}
+
+\begin{qabox}{4. Récurrences de Coordonnées des Tuiles (UT-CERC-24-02, Éq.~4.1a--4.4d)}
+Passe avant ($l \to l-1$ conv.) : $x1_{l-1} = x1_l S_{l-1} - \lfloor K_{l-1}/2 \rfloor$ et $x2_{l-1} = x2_l S_{l-1} + \lfloor K_{l-1}/2 \rfloor + S_{l-1} - 1$.\\
+Rétropropagation ($l \to l+1$ conv.) : $x1_{l+1} = \lceil (x1_l - \lfloor K_l/2 \rfloor) / S_l \rceil$ et $x2_{l+1} = \lfloor (x2_l + \lfloor K_l/2 \rfloor) / S_l \rfloor$.
+\end{qabox}
+
+\begin{qabox}{5. Modèle de Coût Optimal par Dijkstra (UT-CERC-24-02, Éq.~5.1)}
+Minimiser $\sum_{g \in \mathbf{G}} (P_g + C_g + c_f)$, avec $P_g = \sum_{l=s}^{e-1} c_p \frac{w'_l h'_l D_l K_l^2 D_{l+1}}{S_l^2}$ (calcul redondant) et $C_g = c_c D_s (w'_s h'_s - w_s h_s)$ (halo d'entrée échangé avec jusqu'à 8 voisins).
+\end{qabox}
+
+% =====================================================================
+% 5. BANQUE DE 30 QUESTIONS-RÉPONSES APPROFONDIES
+% =====================================================================
+\section{Banque de 30 Questions Difficiles du Jury et Réponses Modèles}
+
+\subsection{A. Questions sur l'Article Pivot (Rama \& Gerstlauer, UT-CERC-24-02)}
+
+\begin{qabox}{Q1 : Pourquoi les couches initiales d'un CNN sont-elles dominées par les \emph{feature maps} ?}
+Parce que l'image d'entrée (ex. $608 \times 608 \times 3$ dans YOLOv2) possède de grandes dimensions spatiales $H \times W$. À la traversée des premières convolutions et activations, les cartes intermédiaires contiennent des dizaines de millions de valeurs qu'il faut toutes garder en RAM pour calculer les gradients lors de la rétropropagation, alors que les noyaux $3 \times 3$ ne comptent que quelques milliers de poids.
+\end{qabox}
+
+\begin{qabox}{Q2 : Pourquoi faut-il pivoter le filtre $F_{l+1}$ à $180^\circ$ en rétropropagation dans la Figure 4.1 ?}
+C'est la définition mathématique exacte du gradient d'une convolution 2D par rapport à son entrée : la transposée de l'opérateur linéaire de corrélation croisée correspond à une convolution avec le noyau retourné horizontalement et verticalement, soit une rotation de $180^\circ$ de chaque filtre $K \times K$, complétée par les bordures frontières appropriées.
+\end{qabox}
+
+\begin{qabox}{Q3 : Expliquez concrètement ce que calculent les équations récursives 4.1a--4.4d du rapport.}
+On part des coordonnées de sortie désirées pour chaque tuile $(i, j)$. En passe avant, on remonte de couche en couche ($l \to l-1$) en dilatant la boîte englobante par le stride $S_{l-1}$ et la demi-largeur du noyau $\lfloor K_{l-1}/2 \rfloor$ afin de savoir exactement quels pixels frontières doivent être reçus des voisins. En rétropropagation sur les cartes \emph{delta}, on parcourt le groupe en sens inverse ($l \to l+1$) avec une division entière par $S_l$.
+\end{qabox}
+
+\begin{qabox}{Q4 : Quel est le phénomène d'entonnoir (\emph{funneling}) dans le regroupement de couches ?}
+Lorsqu'on fusionne plusieurs couches en un seul groupe sans synchroniser au milieu, chaque couche ajoute une marge de dépendance de $\lfloor K/2 \rfloor$ pixels vers l'amont. Le halo frontal à l'entrée du groupe grossit donc d'une couche à l'autre comme un entonnoir inversé : on économise des messages de synchronisation, mais chaque nœud doit stocker davantage de données et recalculer les pixels de bordure déjà calculés par ses voisins.
+\end{qabox}
+
+\begin{qabox}{Q5 : Pourquoi la méthode de calcul de Dijkstra trouve-t-elle le groupement optimal ?}
+Parce que les groupes $(s, e)$ sont des segments contigus et disjoints couvrant les couches de $1$ à $L+1$, et le coût total de la formule 5.1 est strictement additif sur les groupes : $\sum_{g \in \mathbf{G}} (P_g + C_g + c_f)$. En représentant chaque couche comme un sommet et chaque groupe possible $(i, j)$ comme une arête orientée de poids $P_{(i,j)} + C_{(i,j)} + c_f$, le partitionnement optimal équivaut exactement au plus court chemin dans ce graphe orienté acyclique.
+\end{qabox}
+
+\begin{qabox}{Q6 : Comment Rama et Gerstlauer traitent-ils les couches de Batch Normalization ?}
+Une normalisation par lot exige la moyenne et la variance globales sur toute la carte de caractéristiques. Plutôt que d'échanger toute la carte, chaque tuile calcule sa moyenne et sa variance locales, envoie uniquement ces deux scalaires par canal de sortie à un nœud commun qui les agrège et renvoie les deux statistiques globales. Le surcoût réseau est négligeable.
+\end{qabox}
+
+\begin{qabox}{Q7 : Pourquoi 16 groupes est-il optimal sur Raspberry Pi 3 mais 1 ou 5 groupes sur Jetson Nano ?}
+Les CPU ARM des Raspberry Pi 3 sont relativement lents face au réseau Ethernet 100 Mbps : le coût du calcul redondant domine, donc Dijkstra évite tout recalcul en synchronisant à chaque couche (16 groupes). Sur GPU Jetson Nano à 10 Gbps, le calcul est quasi instantané et la latence fixe de synchronisation domine, favorisant 1 seul groupe. Lorsqu'on bride le réseau à 2 Mbps via NetEm, le volume de données frontières devient dominant et Dijkstra trouve un optimum intermédiaire à 5 groupes.
+\end{qabox}
+
+\begin{qabox}{Q8 : Que démontre exactement la Section 6.6 et en quoi justifie-t-elle vos travaux jusqu'à présent ?}
+La Section 6.6 compare le tiling au parallélisme de données pour différentes tailles de lot sur 8 cœurs. Pour \texttt{batch\_size = 1}, le tiling gagne jusqu'à $4\times$ car le parallélisme de données n'a qu'un seul échantillon à traiter. En revanche, dès que \texttt{batch\_size >= 8}, le parallélisme de données rejoint la même vitesse sans aucun échange de frontières entre tuiles. Or, dans notre plateforme, nos clients traitent des lots de 32 à 200 images en parallèle : cela justifie pleinement notre choix d'avoir commencé par le parallélisme de données fédéré.
+\end{qabox}
+
+\begin{qabox}{Q9 : Pourquoi n'avez-vous pas implémenté le tiling dans \texttt{cnn.js} jusqu'à aujourd'hui ?}
+Parce que notre CNN Web actuel ne comporte que 11\,738 paramètres sur des images $28 \times 28$ : ses activations pèsent moins de 1 Mo, donc il n'atteint pas le mur mémoire qui justifie le tiling. De plus, sur des smartphones reliés en Wi-Fi ou 4G intermittente, des échanges synchrones entre 8 tuiles voisines à chaque groupe s'effondreraient au moindre départ d'un appareil. Nous devons d'abord disposer d'une plateforme mobile robuste avant d'y greffer le modèle de coût et le partitionnement mémoire pour des modèles plus profonds.
+\end{qabox}
+
+\begin{qabox}{Q10 : Comment allez-vous exploiter concrètement UT-CERC-24-02 dans les prochains mois ?}
+De trois façons précises : d'abord, répondre à leur \emph{Future Work} (p.~40) en articulant le mur des activations des premières couches avec notre sparsification \texttt{topk\_u16} sur les couches finales dominées par les poids ; ensuite, étendre leur équation de coût $P_g + C_g + c_f$ avec nos métriques réelles EMA (latence 4G, probabilité de churn et énergie batterie) ; enfin, utiliser leur seuil de la Section 6.6 pour adapter dynamiquement le régime selon la RAM déclarée du téléphone.
+\end{qabox}
+
+\subsection{B. Questions sur la Trajectoire Expérimentale et la Plateforme v2.0}
+
+\begin{qabox}{Q11 : Pourquoi avez-vous conservé le jeu synthétique en Étape 1 avant MNIST réel ?}
+Le jeu synthétique a servi de test de fumée en septembre pour vérifier la plomberie logicielle des 6 modules de \texttt{simulation\_sujet10/} et les premières mesures de speedup. Dès que nous avons observé 100\,\% d'accuracy au round 1, nous l'avons honnêtement écarté pour passer sur les 60\,000 images manuscrites réelles de MNIST.
+\end{qabox}
+
+\begin{qabox}{Q12 : Expliquez la différence de volume entre 13,9 Mo $\to$ 5,2 Mo (octobre) et 140,8 Ko $\to$ 52,8 Ko (v2.0).}
+Il s'agit de deux architectures distinctes : la campagne d'octobre sous PyTorch (\texttt{simulation\_sujet10/}) utilisait un CNN de 105\,962 paramètres, soit un volume cumulé de 13,9 Mo par round réduit à 5,2 Mo en Top-25\,\% (-63\,\%). Dans la plateforme Web v2.0 (\texttt{cnn.js}), nous avons dimensionné un CNN léger de 11\,738 paramètres (46\,952 octets/nœud) pour tenir à 780 images/s sur navigateur mobile ; sur 3 nœuds, l'uplink passe de 140\,856 à 52\,812 octets, soit le même ratio exact de compression (-62,51\,\%).
+\end{qabox}
+
+\begin{qabox}{Q13 : Pourquoi ne pas agréger par moyenne des prédictions comme Hamza Salem ?}
+Dans le modèle linéaire de Salem, la sortie peut être moyennée en apprentissage d'ensemble. Dans un CNN profond, les représentations internes (filtres et poids denses) doivent évoluer collectivement par descente de gradient : moyenner les probabilités finales n'actualise aucun filtre convolutif. Seule l'agrégation des paramètres ou gradients (\texttt{FedAvg} / \texttt{FedProx}) permet d'entraîner les couches cachées.
+\end{qabox}
+
+\begin{qabox}{Q14 : Comment garantissez-vous l'exactitude mathématique de \texttt{cnn.js} sans bibliothèque externe ?}
+Par deux niveaux de tests automatisés dans \texttt{pytest} : \texttt{test\_gradient.py} compare nos dérivées \texttt{im2col} et le routage déterministe MaxPool2D en NumPy contre PyTorch autograd ($< 10^{-5}$), puis \texttt{test\_js\_vs\_numpy.py} exécute \texttt{cnn.js} sous Node.js sur un mini-lot fixe et vérifie que les 11\,738 poids mis à jour concordent avec NumPy à mieux que $10^{-5}$.
+\end{qabox}
+
+\begin{qabox}{Q15 : Pourquoi du JavaScript pur plutôt que WebAssembly ou TensorFlow Lite ?}
+Une application native TFLite exclut iOS et impose le téléchargement d'un APK hors store. En JavaScript pur, le modèle est exécutable sans aucune dépendance sur Chrome Android comme sur Safari iOS avec des \texttt{Float32Array} contigus en mémoire. L'utilisation de WebAssembly ou WebGPU constitue une accélération orthogonale aisément substituable dans \texttt{cnn.js}.
+\end{qabox}
+
+\begin{qabox}{Q16 : Pourquoi votre run de démonstration v2.0 plafonne-t-il à 49,75\,\% ?}
+Ce run archivé volontairement rapide (\texttt{20261126\_231719}) ne porte que sur 5 rounds avec seulement 200 images par nœud en Non-IID sévère (2 classes par téléphone). Son but est de prouver le fonctionnement complet et déterministe de la v2.0 et l'économie binaire exacte de -62,51\,\% en moins de 5 secondes, avant le lancement des campagnes longues à 30--50 rounds sur 5 graines.
+\end{qabox}
+
+\begin{qabox}{Q17 : Comment l'encodage binaire \texttt{topk\_u16} fonctionne-t-il et quelle est sa limite ?}
+Pour $d = 11\,738 < 65\,535$, chaque coordonnée sélectionnée par \texttt{Top-k} est codée sur 6 octets : 2 octets (\texttt{uint16}) pour l'indice et 4 octets (\texttt{float32}) pour la valeur. À 25\,\% de conservation, cela réduit exactement de $6 \times 0{,}25 / 4 = 37{,}5\,\%$ le volume dense, soit $-62{,}5\,\%$. Au-delà de 65\,535 paramètres, le format passe aisément en \texttt{uint32} (8 octets/entrée) ou en codage différentiel d'indices triés.
+\end{qabox}
+
+\begin{qabox}{Q18 : Pourquoi l'\emph{Error Feedback} est-il indispensable avec \texttt{Top-k} en régime Non-IID ?}
+Sans mémoire résiduelle, les petits gradients fréquents (souvent porteurs de signaux spécifiques aux classes minoritaires en Non-IID) sont systématiquement jetés à chaque round, introduisant un biais qui empêche la convergence. Avec \texttt{ErrorFeedbackBuffer}, ces résidus s'accumulent dans $e_{i,t}$ jusqu'à franchir le seuil \texttt{Top-k}, garantissant la conservation exacte de la masse des gradients (vérifiée sur 10 rounds par \texttt{test\_compression.py}).
+\end{qabox}
+
+\begin{qabox}{Q19 : Comment la plateforme v2.0 gère-t-elle la concurrence et l'idempotence ?}
+Toutes les routes FastAPI acquièrent un verrou \texttt{asyncio.Lock} avant de toucher l'état du coordinateur ; seule l'agrégation NumPy s'exécute hors verrou dans un thread séparé sur une copie immuable. De plus, \texttt{RoundContributionLedger} conserve l'ensemble \texttt{accepted\_task\_ids} et vérifie l'indice de round exact pour ignorer proprement tout doublon ou résultat tardif.
+\end{qabox}
+
+\begin{qabox}{Q20 : Comment votre ordonnanceur réagit-il au bridage thermique (\emph{thermal throttling}) ?}
+La capacité réelle $\hat{C}_i(t) = \hat{v}_i(t) \hat{\eta}_i(t) R_i(t)$ repose sur une moyenne mobile exponentielle ($\alpha = 0{,}35$) de la vitesse et de l'efficacité réellement observées. Si un smartphone chauffe et voit sa fréquence CPU baisser après 3 rounds, $\hat{v}_i(t)$ chute automatiquement en quelques rounds, réduisant son score de recrutement au profit des appareils plus frais.
+\end{qabox}
+
+\begin{qabox}{Q21 : Comment protégez-vous la batterie des étudiants, y compris sur Safari iOS ?}
+L'ordonnanceur applique un plancher dur à 20\,\% de batterie hors secteur (configurable plus haut par l'utilisateur), un mode « secteur uniquement » et un quota journalier en minutes. Comme Safari iOS masque l'API \emph{Battery Status}, le code gère explicitement \texttt{batterie = None} et les mesures terrain sur iPhone seront relevées manuellement en début et fin de session.
+\end{qabox}
+
+\begin{qabox}{Q22 : Pourquoi le battement de cœur devait-il être maintenu pendant le calcul ?}
+Dans la première version du client web, un verrou empêchait l'envoi de battements pendant l'exécution de \texttt{CNN.entrainer()}. Sur des téléphones lents dépassant 8 secondes de calcul, le serveur croyait le nœud déconnecté et déclenchait un faux timeout. Dans la v2.0, le battement continue toutes les 2 secondes avec suivi du RTT, tandis que le flag \texttt{dispatched} empêche le renvoi du dataset.
+\end{qabox}
+
+\begin{qabox}{Q23 : Quel second jeu de données allez-vous intégrer après MNIST et pourquoi ?}
+MNIST reste indispensable pour la reproductibilité et les ablations rapides, mais il est trop simple pour valider l'extensibilité externe. Nous visons prioritairement les images de frottis sanguins du paludisme issues du mémoire de Guebou Bouyim (UY1, 2023) redimensionnées pour mobile, avec Fashion-MNIST / CIFAR-10 gris comme solution de repli immédiate.
+\end{qabox}
+
+\begin{qabox}{Q24 : Comment garantirez-vous la validité statistique lors des campagnes d'avril et mai 2027 ?}
+Chaque configuration de notre grille factorielle ($N \in \{5,10,20,50\}$, churn $0/15/30\,\%$, Dirichlet $\alpha$, \texttt{FedAvg} vs \texttt{FedProx} vs \texttt{ResourceWeighted}) sera exécutée sur 5 graines fixes (\texttt{42..46}). Les métriques issues des fichiers \texttt{metrics.csv} seront reportées en moyenne $\pm$ écart-type, intervalles de confiance à 95\,\% et test non paramétrique de Wilcoxon.
+\end{qabox}
+
+\begin{qabox}{Q25 : Comment s'opère techniquement la mutualisation avec les sujets 11 (HMM) et 14 (GNN) ?}
+Le cœur de \texttt{plateforme/serveur/} gère uniquement des identifiants de fragments, des vecteurs plats \texttt{float32}, des états de santé et des fichiers de métriques : il ne sait pas que le modèle est un CNN. En définissant un contrat JSON commun pour décrire une tâche générique, nos camarades pourront réutiliser la totalité du coordinateur, de la file d'attente tolérante au churn et du QR Code d'accès mobile en remplaçant simplement \texttt{cnn.js} par leur noyau JS Baum-Welch ou GNN.
+\end{qabox}
+
+\subsection{C. Questions sur la Sécurité, la Démo Mobile et la Validation 2027}
+
+\begin{qabox}{Q26 : Comment protégez-vous la confidentialité des données présentes sur les téléphones des étudiants ?}
+Les données brutes ne quittent jamais le navigateur du volontaire : seuls les vecteurs de différence de poids $\Delta w$ (ou leurs composantes compressées \texttt{topk\_u16}) transitent vers le coordinateur. De plus, la participation repose sur un consentement explicite avec choix du temps maximum, mode secteur uniquement et bouton de sortie immédiate libérant le verrou navigateur.
+\end{qabox}
+
+\begin{qabox}{Q27 : Que se passe-t-il si un client envoie un gradient corrompu (\texttt{NaN}, infini ou malveillant) ?}
+Sur le plan numérique, \texttt{aggregator.py} inspecte systématiquement la finitude de chaque tenseur reçu via \texttt{np.all(np.isfinite(...))} avant toute inclusion : tout paquet contenant un \texttt{NaN} ou un dépassement est rejeté et journalisé (comportement vérifié par un test unitaire dédié dans \texttt{pytest}). Chaque volontaire doit également présenter un jeton attribué à l'inscription dans l'en-tête \texttt{X-Node-Token}. En perspective de sécurité byzantine, une agrégation robuste (médiane par coordonnée ou Krum) pourra s'insérer directement dans \texttt{aggregator.py}.
+\end{qabox}
+
+\begin{qabox}{Q28 : Quelles précautions prenez-vous si Android ou Safari met l'onglet en veille pendant un entraînement long ?}
+Notre interface \texttt{volontaire.html} active l'API W3C \emph{Screen WakeLock} pour éviter l'extinction automatique de l'écran pendant un round actif. Si l'utilisateur verrouille malgré tout son téléphone et que le navigateur suspend JavaScript, le battement de cœur s'arrête : au bout du délai configuré, le coordinateur détecte l'absence, passe le nœud en état \texttt{STALE} sans bloquer les autres volontaires et réaffecte son fragment de données à un autre nœud disponible.
+\end{qabox}
+
+\begin{qabox}{Q29 : Pourquoi utiliser HTTPS est-il indispensable lors de la campagne réelle hors laboratoire ?}
+Sur un smartphone récent (Chrome Android et Safari iOS), plusieurs APIs W3C critiques (notamment \emph{Screen WakeLock}, l'accès complet aux informations de batterie ou l'usage des Service Workers) exigent un contexte sécurisé (\emph{Secure Context}, c'est-à-dire \texttt{localhost} ou \texttt{HTTPS}). Le déploiement via un proxy inverse TLS constitue donc un prérequis technique planifié avant la campagne terrain UY1 d'avril 2027.
+\end{qabox}
+
+\begin{qabox}{Q30 : Quel résultat considérez-vous comme le critère de réussite final de vos travaux ?}
+Trois preuves quantitatives combinées : (1) sur 5 graines fixes et deux jeux de données (MNIST puis paludisme/Fashion-MNIST), démontrer qu'une flotte hétérogène avec $30\,\%$ de churn et biais Non-IID atteint moins de $2$ points d'écart par rapport au modèle centralisé grâce à \texttt{FedProx} + \texttt{AdaptiveScheduler} ; (2) prouver au moins $60\,\%$ de réduction réseau binaire avec perte de précision négligeable ; et (3) valider l'équation de coût étendue issue d'UT-CERC-24-02 lors d'une campagne réelle mesurée sur $5$ à $10$ smartphones d'étudiants.
+\end{qabox}
+
+\end{document}

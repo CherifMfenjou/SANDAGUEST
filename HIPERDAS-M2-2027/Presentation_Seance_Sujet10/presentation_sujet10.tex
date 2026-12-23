@@ -1,0 +1,316 @@
+\documentclass[14pt,aspectratio=169,xcolor=table]{beamer}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{array}
+
+\usetheme{Madrid}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{headline}{}
+
+\setbeamerfont{frametitle}{size=\large,series=\bfseries}
+\setbeamersize{text margin left=0.7cm,text margin right=0.7cm}
+\setlength{\leftmargini}{1.3em}
+
+\title[Sujet 10]{Apprentissage distribué des CNNs\\ sur un réseau de smartphones}
+\subtitle{Séance de travail, sujet n$^{\circ}$10}
+\author[MFENJOU A.\ C.]{MFENJOU Anas Cherif \quad 21T2330}
+\institute[UY1 / HIPERDAS]{Université de Yaoundé I\\
+Faculté des Sciences, Département d'Informatique\\
+HIPERDAS, Master 2 Informatique Fondamentale\\
+Spécialité Systèmes et Réseaux}
+\date{2 septembre 2026}
+
+\begin{document}
+
+\begin{frame}[plain]
+\begin{center}
+\includegraphics[height=1.45cm]{logo_universite.png}\\[0.45em]
+{\small Université de Yaoundé I}\\[0.08em]
+{\footnotesize Faculté des Sciences, Département d'Informatique}\\[0.08em]
+{\footnotesize HIPERDAS, Master 2 Informatique Fondamentale}\\[0.05em]
+{\footnotesize Spécialité Systèmes et Réseaux}\\[0.85em]
+{\large\bfseries Sujet n$^{\circ}$10}\\[0.28em]
+{\normalsize\bfseries Apprentissage distribué des CNNs\\[0.12em]
+sur un réseau de smartphones}\\[0.55em]
+{\small Séance de travail}\\[0.7em]
+{\normalsize MFENJOU Anas Cherif}\\[0.08em]
+{\small 21T2330}\\[0.45em]
+{\footnotesize 2 septembre 2026}
+\end{center}
+\end{frame}
+
+% 15 s : dire mon nom, le sujet, et que je vais parler des lectures
+% puis de ce que je teste. Ne pas m'éterniser sur la page de titre.
+
+\begin{frame}{Trois questions qui se croisent}
+\begin{itemize}\setlength{\itemsep}{0.55em}
+\item Un CNN, dès que les images s'accumulent, ça devient long à entraîner.
+\item Les nœuds n'ont pas la même puissance, et ils ne sont pas toujours là.
+\item Sur téléphone : batterie, mémoire, Wi-Fi instable, permissions Android,\\
+et il faut synchroniser les mises à jour.
+\end{itemize}
+
+\vspace{0.7em}
+\begin{center}
+{\bfseries Comment partitionner les données, synchroniser les mises à jour\\
+et agréger $N$ smartphones Android pour entraîner un CNN~?}
+\end{center}
+\end{frame}
+
+% ~50 s. Dire la question à la fin, lentement. C'est celle du rapport.
+
+\begin{frame}{Guebou, Zhang, Salem, et les dépôts}
+\renewcommand{\arraystretch}{1.45}
+{\footnotesize
+\begin{tabular}{>{\raggedright\arraybackslash}p{2.15cm}
+               >{\raggedright\arraybackslash}p{5.35cm}
+               >{\raggedright\arraybackslash}p{4.55cm}}
+\rowcolor{blue!12}
+\textbf{} & \textbf{ce que je retiens} & \textbf{là où ça s'arrête} \\
+Guebou & parallélisme de données sur la convolution, 8 cœurs, speedup 2,075, accuracy 50\,\% & mémoire partagée, pas de téléphones \\
+Zhang et al. & Gobannos + PhoneFleet, horloge UDP $\approx$ 60\,\textmu s, on peut orchestrer une flotte & capteurs mécaniques, pas de CNN \\
+Salem & score EV, allocation du travail, ML sur smartphones & régression linéaire ; moyenne des \emph{prédictions} \\
+dépôts & envoyer une tâche à un worker Android, récupérer, reprendre & pas des articles ; pas de tenseurs \\
+\end{tabular}
+}
+\end{frame}
+
+% ~90 s. Tableau = support. À l'oral : Guebou relu par morceaux ;
+% Zhang je transposes le schéma pas le métier ; Salem EV relu ;
+% dépôts c'est du code, pas un papier.
+
+\begin{frame}{Ce que je prends dans les sujets 8, 11 et 14}
+\begin{itemize}\setlength{\itemsep}{0.7em}
+\item Jiang : les données restent sur le téléphone, on envoie des paramètres
+(ou une fraction de gradients). Pas un CNN d'images, mais l'idée colle.
+\item GREAT (sujet 11) : le lien peut être mauvais, on choisit ses partenaires.
+Ça me sert pour les déconnexions. Les HMM du même sujet, je n'y touche pas.
+\item Messi et al. : F1 0,922 et speedup 7 en agrégation implicite,
+0,874 et 5 en explicite. Juste pour savoir comment mesurer.
+Eux aussi sont sur une machine multi-cœur, pas sur des téléphones.
+\end{itemize}
+\end{frame}
+
+% ~50 s. Jiang m'a surpris (plus proche que prévu). GREAT = absents.
+% Messi = méthode, pas plateforme.
+
+\begin{frame}{Ce que Guebou ne couvre pas (ni les autres)}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.52\textwidth}
+Personne, pris tout seul, n'entraîne un CNN sur une flotte de téléphones.
+
+\vspace{0.45em}
+\begin{itemize}\setlength{\itemsep}{0.35em}
+\item Guebou s'arrête au multi-cœur
+\item Zhang orchestre des capteurs
+\item Salem fait une régression
+\end{itemize}
+
+\vspace{0.4em}
+{\small Découper les lots, entraîner en local,\\
+renvoyer les poids, moyenner (FedAvg,\\
+même s'il manque du monde), renvoyer le modèle.}
+\end{column}
+\begin{column}{0.46\textwidth}
+\centering
+\begin{tikzpicture}[font=\small]
+\node[draw,rounded corners=1.5pt,align=center,inner sep=5pt,fill=blue!6] (a) at (0,1.35) {tél. 1};
+\node[draw,rounded corners=1.5pt,align=center,inner sep=5pt,fill=blue!6] (b) at (2.2,1.35) {tél. 2};
+\node[draw,rounded corners=1.5pt,align=center,inner sep=5pt,fill=blue!6] (c) at (4.4,1.35) {tél. $N$};
+\node[draw,rounded corners=1.5pt,align=center,inner sep=5pt,fill=blue!10] (s) at (2.2,0.05) {serveur\\[-0.1em]{\scriptsize moyenne des poids}};
+\node[draw,rounded corners=1.5pt,align=center,inner sep=5pt,fill=blue!6] (m) at (2.2,-1.35) {modèle global};
+\draw[->,thick] (a) -- (s);
+\draw[->,thick] (b) -- (s);
+\draw[->,thick] (c) -- (s);
+\draw[->,thick] (s) -- (m);
+\end{tikzpicture}
+\end{column}
+\end{columns}
+
+\vspace{0.45em}
+{\small Un téléphone peut partir au milieu du round. Un CNN pèse plus
+qu'une régression (Jiang : ne pas tout envoyer). 60\,\textmu s, pour du FedAvg,
+c'est largement assez.}
+\end{frame}
+
+% ~60 s. Insister sur : moyenne de POIDS, pas de sorties.
+% Absents + volume des poids + synchro, les trois ensemble.
+
+\begin{frame}{Le test que je vais faire}
+{\small Je n'ai pas encore de plateforme complète. Rien à montrer comme résultat aujourd'hui.}
+
+\vspace{0.35em}
+\textbf{1. Baseline, dans l'esprit de Guebou} (préalable)\\[0.15em]
+{\small Petit CNN, MNIST ou CIFAR-10 réduit, sur PC.
+Séquentiel, ensuite multi-processus. Temps, accuracy, speedup.}
+
+\vspace{0.5em}
+\textbf{2. Ce que j'implémente maintenant : simulation FedAvg}\\[0.15em]
+{\small Je découpe le jeu, je lance $N$ workers Python, j'agrège les poids
+de temps en temps (moyenne).
+Je change $N$, la fréquence de synchro, la taille des paquets,
+comme le score EV de Salem, mais sans téléphone.\\
+Ce que je vérifie : un CNN, ça s'agrège par les poids, pas par les prédictions.}
+
+\vspace{0.4em}
+{\small Je pourrai dire si ça tient, et comment le temps / l'accuracy bougent.\\
+Je ne pourrai pas encore parler batterie, Wi-Fi, ni Android.}
+\end{frame}
+
+% ~110 s. C'est LE slide. Ne pas bâcler.
+% Dire clairement : le test 2 est l'idée tirée des lectures.
+% Le test 1 c'est juste pour avoir une référence.
+
+\begin{frame}{Ensuite seulement}
+\begin{itemize}\setlength{\itemsep}{0.75em}
+\item Ouvrir les dépôts volunteer computing et suivre une tâche
+(réception, exécution, renvoi, reprise). Voir ce qui se recycle pour un CNN.
+\item Un tout petit client Android (TFLite ou PyTorch Mobile) :
+quelques batches, envoi des poids vers un Flask.
+Comme Gobannos / PhoneFleet, en beaucoup plus pauvre.
+\item Deux ou trois téléphones ou émulateurs : cœurs, RAM, CPU, batterie.
+Pour plus tard, une règle du genre Evaluator de Salem.
+\end{itemize}
+\end{frame}
+
+% ~40 s. Dire « ensuite ». Pas « je suis déjà dessus ».
+
+\begin{frame}{Pour la prochaine fois}
+\vspace{0.45em}
+Les textes, mis bout à bout, donnent un périmètre.\\[0.35em]
+Aucun ne fait le travail à ma place.
+
+\vspace{1.1em}
+Ce que je peux apporter ensuite : le CNN de référence sur PC,\\
+et la simulation FedAvg, avec le temps, l'accuracy et le speedup.
+\end{frame}
+
+% ~30 s. Une phrase, puis l'engagement. S'arrêter.
+
+\begin{frame}{Merci}
+\vspace{0.45em}
+Questions.
+
+\vspace{1.5em}
+{\scriptsize
+Pourquoi le PC d'abord, et pas Android~?\\[0.25em]
+Pourquoi moyenner les poids, et pas les prédictions comme Salem~?}
+\end{frame}
+
+\end{document}
+
+% chrono (slides 2 a 8) : 50 + 90 + 50 + 60 + 110 + 40 + 30 = 430 s
+% ca laisse un peu de marge si je racle ma gorge ou si on me coupe.
+%
+% ce que je dis, a peu pres. pas a lire.
+%
+% (titre) Bonjour, MFENJOU Anas Cherif, sujet 10. Je fais l'essentiel
+% des lectures, puis je dis ce que je vais tester. Je n'ai pas de
+% plateforme complete pour l'instant.
+%
+% (slide 2) Mon sujet c'est l'apprentissage distribue des CNNs, mais
+% sur un reseau de smartphones, pas sur un cluster. En le lisant, j'y
+% vois trois questions qui se croisent. D'abord un CNN coute cher des
+% que le volume d'images grandit. Ensuite il faut repartir donnees et
+% calculs entre des noeuds qui n'ont ni la meme puissance ni la meme
+% disponibilite. Enfin le telephone impose ses limites : batterie,
+% memoire, Wi-Fi instable, permissions Android, et il faut synchroniser
+% les mises a jour. La question que je retiens : comment partitionner
+% les donnees, synchroniser les mises a jour et agreger les contributions
+% de N smartphones Android pour entrainer un CNN.
+%
+% (slide 3) Guebou, c'est le memoire sur le paludisme. Le texte est dense,
+% j'ai du le relire par morceaux. L'apport pour moi n'est pas le diagnostic.
+% C'est que l'entrainement sequentiel devient trop long, et qu'elle repond
+% par un parallelisme de donnees sur la convolution, machine a 8 coeurs.
+% Speedup environ 2,075, accuracy 50%. On reste en memoire partagee. Pas
+% de reseau de telephones. C'est le trou que je dois combler.
+% Zhang, Gobannos cote app, PhoneFleet cote serveur, horloge UDP a 60
+% microsecondes. Mon profil systeme me pousse a garder ce motif. Eux ils
+% font de la mesure physique. Rien sur un CNN. Je transpose le schema,
+% pas le metier.
+% Salem est le plus proche du ML sur telephones. Score EV, regression,
+% moyenne des predictions. La partie EV m'a demande une relecture.
+% L'allocation est claire. Le passage a un CNN n'est pas traite. Un CNN
+% ne se resume pas a une moyenne de sorties.
+% Les depots, ce ne sont pas des articles. Reception, execution, renvoi,
+% reprise. Un point d'entree, pas une solution CNN.
+%
+% (slide 4) Jiang m'a paru plus proche que je ne l'imaginais. Donnees
+% sur le telephone, partage de parametres, modele de consensus. Pas un
+% CNN d'images, mais le schema colle. GREAT, sujet 11 : liens peu fiables,
+% choix des partenaires. Utile si un Android disparait. Les HMM, je les
+% laisse. Messi : F1 0,922 / speedup 7 en aggregation implicite, 0,874 / 5
+% en explicite. Reference pour mesurer. Multi-coeur local, toujours.
+%
+% (slide 5) Aucun de ces textes, pris seul, n'entraine un CNN sur une
+% flotte. Guebou s'arrete au multi-coeur. Zhang orchestre des capteurs.
+% Salem execute une regression. Jiang et GREAT font du deep learning
+% mobile sans viser la convolution sur images. Le probleme operationnel :
+% partitionner les lots, eventuellement selon un score de capacite,
+% laisser chaque telephone entrainer en local, renvoyer des poids, les
+% agreger (FedAvg ou une variante qui tolere les absents) puis
+% redistribuer. Trois points reseau, peu traites ensemble. Un telephone
+% peut disparaitre au milieu d'un round. Les poids d'un CNN pesent plus
+% qu'un vecteur de regression : le partage partiel de Jiang devient une
+% piste concrete. L'horloge a 60 microsecondes de Zhang, pour du FedAvg
+% periodique, c'est largement assez. On parle de secondes ou de minutes
+% entre deux aggregations.
+%
+% (slide 6) Je n'ai pas encore de plateforme complete. Deux tests.
+% Le premier, c'est du Guebou sur PC : MNIST ou CIFAR-10 reduit,
+% sequentiel puis multi-processus, je mesure temps, accuracy, speedup.
+% Ca me donne une reference avant d'envoyer quoi que ce soit vers des
+% telephones. Le second, c'est ce que je vais implementer maintenant.
+% Je decoupe le jeu en shards, je lance N workers Python, j'agrege les
+% poids de temps en temps. Je fais varier N, la frequence de synchro,
+% la taille des shards, en analogie avec le score EV. L'idee a tester,
+% c'est le passage que Salem ne fait pas : moyenne de poids, pas moyenne
+% de predictions, et ca pour un CNN. Sans materiel mobile je peux deja
+% voir l'heterogeneite. Ca me dira si FedAvg tient sur un petit CNN, et
+% comment le temps et l'accuracy bougent. Ca ne dira rien sur la batterie,
+% le Wi-Fi reel, ni Android. Ce n'est pas le sujet entier. C'est le premier
+% bout que je peux verifier.
+%
+% (slide 7) Ensuite seulement. Relire les depots pour le cycle de vie
+% d'une tache, voir ce qui se reutilise (une tache generique n'a pas
+% de tenseurs). Un prototype Android mince, TFLite ou PyTorch Mobile,
+% quelques batches, poids vers un Flask, dans l'esprit Gobannos/PhoneFleet.
+% Et un profil materiel sur deux ou trois telephones ou emulateurs,
+% pour plus tard une regle d'allocation genre Evaluator.
+%
+% (slide 8) Les documents du sujet 10, meme completes par 8, 11 et 14,
+% ne font pas, isoles, l'apprentissage distribue de CNNs sur smartphones.
+% Ce que je m'engage a montrer la prochaine fois : la baseline CNN sur PC,
+% et la simulation FedAvg, avec temps, accuracy, speedup.
+%
+% (merci) Merci. Je prends les questions.
+%
+% si on me demande
+%
+% Pourquoi pas le telephone tout de suite ?
+% Parce que je n'ai pas de plateforme. Guebou lui-meme part d'une machine
+% a 8 coeurs. Si je pose le CNN sur Android maintenant, je mele le modele,
+% l'agregation et le runtime. La simu FedAvg isole l'idee avant TFLite.
+%
+% Pourquoi FedAvg et pas la moyenne des predictions ?
+% Salem moyenne des sorties de regression. Un CNN, chaque noeud entraine
+% localement, on moyenne les poids, on renvoie le modele. Jiang aussi
+% partage des parametres, pas des votes sur les labels. C'est ca que je
+% veux voir.
+%
+% Si un noeud disparait ?
+% On n'attend pas tout le monde. On agrege ceux qui ont renvoye, peut-etre
+% pondere par la taille du shard (EV). GREAT parle de fiabilite des liens,
+% pas pour un CNN. Je ne mets pas ca dans le premier test.
+%
+% Pourquoi MNIST / CIFAR et pas les frottis ?
+% Guebou me sert pour le parallelisme et la baseline, pas pour refaire
+% le diagnostic. Un petit jeu, je peux le lancer maintenant. Le paludisme
+% n'est pas le verrou d'aujourd'hui.
+%

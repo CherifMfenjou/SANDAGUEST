@@ -1,0 +1,2 @@
+https://github.com/ranjithrajv/awesome-volunteer-computing
+https://github.com/Ghost---Shadow/distributed-computing-android

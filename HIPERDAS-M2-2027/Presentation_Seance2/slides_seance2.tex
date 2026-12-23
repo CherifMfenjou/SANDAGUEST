@@ -1,0 +1,327 @@
+\documentclass[14pt,aspectratio=169,xcolor=table]{beamer}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{colortbl}
+\usepackage{xcolor}
+
+\usetheme{Madrid}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{headline}{}
+
+\setbeamerfont{frametitle}{size=\large,series=\bfseries}
+\setbeamersize{text margin left=0.7cm,text margin right=0.7cm}
+\setlength{\leftmargini}{1.3em}
+
+\title[Sujet 10 -- Séance 2]{Apprentissage distribué des CNNs\\ sur un réseau de smartphones}
+\subtitle{Expérimentations sur MNIST réel --- Évolutions depuis le 16 septembre}
+\author[MFENJOU A.\ C.]{MFENJOU Anas Cherif \quad 21T2330}
+\institute[UY1 / HIPERDAS]{Université de Yaoundé I\\
+Faculté des Sciences, Département d'Informatique\\
+HIPERDAS, Master 2 Informatique Fondamentale\\
+Spécialité Systèmes et Réseaux}
+\date{Octobre 2026}
+
+\begin{document}
+
+% =====================================================================
+% SLIDE 1 : PAGE DE TITRE
+% =====================================================================
+\begin{frame}[plain]
+\begin{center}
+\includegraphics[height=1.1cm]{logo_universite.png}\\[0.1em]
+{\small Université de Yaoundé I}\\[0.05em]
+{\footnotesize Faculté des Sciences, Département d'Informatique}\\[0.05em]
+{\footnotesize HIPERDAS, Master 2 Informatique Fondamentale}\\[0.03em]
+{\footnotesize Spécialité Systèmes et Réseaux}\\[0.3em]
+{\large\bfseries Sujet n$^{\circ}$10}\\[0.2em]
+{\normalsize\bfseries Apprentissage distribué des CNNs\\[0.08em]
+sur un réseau de smartphones}\\[0.4em]
+{\small Évolutions expérimentales --- MNIST réel}\\[0.5em]
+{\normalsize MFENJOU Anas Cherif}\\[0.05em]
+{\small 21T2330}\\[0.2em]
+{\footnotesize Octobre 2026}
+\end{center}
+\end{frame}
+
+% =====================================================================
+% SLIDE 2 : RAPPEL ET ÉVOLUTIONS
+% =====================================================================
+\begin{frame}{Bilan du 16 septembre et nouvelles réalisations}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.48\textwidth}
+{\footnotesize\bfseries Acquis au 16 sept. (données synthétiques)}
+\begin{itemize}\setlength{\itemsep}{0.2em}
+\item[\checkmark] {\footnotesize Banc FedAvg opérationnel (6 modules Python)}
+\item[\checkmark] {\footnotesize CNN 105\,962 paramètres, 419,6 Ko}
+\item[\checkmark] {\footnotesize Émulation N workers hétérogènes}
+\item[\checkmark] {\footnotesize 4 campagnes sur données synthétiques}
+\item[\texttimes] {\footnotesize 100\% dès le round 1 : trop trivial}
+\end{itemize}
+\end{column}
+\begin{column}{0.50\textwidth}
+{\footnotesize\bfseries Nouvelles réalisations (octobre 2026)}
+\begin{itemize}\setlength{\itemsep}{0.15em}
+\item[\checkmark] {\footnotesize \textbf{MNIST réel} : 10\,000 images manuscrites}
+\item[\checkmark] {\footnotesize Campagne 2 --- Convergence réelle mesurée}
+\item[\checkmark] {\footnotesize Campagne 3 --- Hétérogénéité sur MNIST}
+\item[\checkmark] {\footnotesize Campagne 4 --- Pannes sur MNIST}
+\item[\checkmark] {\footnotesize Prototype TCP réel (\texttt{fedavg\_reel/})}
+\end{itemize}
+\end{column}
+\end{columns}
+
+\vspace{0.4em}
+{\small\bfseries Transition clé :} {\footnotesize Du dataset jouet vers le benchmark standard. L'accuracy n'est plus triviale : elle reflète un vrai apprentissage.}
+\end{frame}
+
+% =====================================================================
+% SLIDE 3 : LE DATASET MNIST
+% =====================================================================
+\begin{frame}{Du synthétique au réel : MNIST comme terrain de validation}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.52\textwidth}
+{\small\bfseries Pourquoi MNIST réel ?}
+\begin{itemize}\setlength{\itemsep}{0.3em}
+\item {\footnotesize \textbf{Benchmark universel} : référence en vision par ordinateur depuis LeCun 1998}
+\item {\footnotesize \textbf{Non trivial} : le dataset synthétique donnait 100\% dès le round 1, masquant les problèmes de convergence réels}
+\item {\footnotesize \textbf{Reproductible} : 60\,000 images entraînement, 10\,000 test}
+\item {\footnotesize \textbf{Comparaison possible} : FedAvg converge à $\approx$98\% sur MNIST en centralé -- peut-on l'approcher en fédéré ?}
+\end{itemize}
+\end{column}
+\begin{column}{0.46\textwidth}
+\vspace{0.3em}
+\renewcommand{\arraystretch}{1.35}
+{\footnotesize
+\begin{tabular}{l r}
+\toprule
+\textbf{Paramètre} & \textbf{Valeur} \\
+\midrule
+Éch. entraînement utilisés & 10\,000 \\
+Éch. de test & 10\,000 \\
+Taille image & 28$\times$28 px \\
+Classes & 10 (chiffres 0--9) \\
+Workers & 4 \\
+Shard par worker & 2\,500 images \\
+Partition & IID \\
+\bottomrule
+\end{tabular}
+}
+\vspace{0.3em}
+
+{\scriptsize\itshape Chaque worker reçoit 2\,500 images MNIST de façon équilibrée (IID). La prochaine campagne testera non-IID.}
+\end{column}
+\end{columns}
+\end{frame}
+
+% =====================================================================
+% SLIDE 4 : CONVERGENCE MNIST RÉEL
+% =====================================================================
+\begin{frame}{Résultat 1 --- Convergence FedAvg sur MNIST réel}
+\begin{center}
+\includegraphics[width=0.88\textwidth,height=0.60\textheight,keepaspectratio]{fig2_convergence_rounds.png}
+\end{center}
+
+\vspace{-0.3em}
+{\footnotesize
+\textbf{Résultat clé :} Accuracy $\geq$ 95\% dès le \textbf{round 1}, converge vers $\approx$\textbf{98\%} en quelques rounds.\\
+\textbf{Signification :} FedAvg agrège efficacement les poids sur MNIST réel. La convergence est rapide et stable.
+}
+\end{frame}
+
+% ~60 s. C'est LE résultat central. Insister : contrairement au 16 sept (100% synthétique),
+% ici on voit une vraie courbe de convergence sur données réelles.
+
+% =====================================================================
+% SLIDE 5 : HÉTÉROGÉNÉITÉ MNIST RÉEL
+% =====================================================================
+\begin{frame}{Résultat 2 --- Hétérogénéité mobile sur MNIST réel}
+\begin{center}
+\includegraphics[width=0.88\textwidth,height=0.60\textheight,keepaspectratio]{fig3_heterogeneity_stragglers.png}
+\end{center}
+
+\vspace{-0.3em}
+{\footnotesize
+\textbf{Observation :} Les stragglers allongent le round mais \textbf{n'altèrent pas l'accuracy finale sur MNIST}.\\
+\textbf{Leçon :} FedAvg est robuste à l'hétérogénéité matérielle --- propriété essentielle pour un réseau de smartphones Android.
+}
+\end{frame}
+
+% =====================================================================
+% SLIDE 6 : TOLÉRANCE AUX PANNES MNIST RÉEL
+% =====================================================================
+\begin{frame}{Résultat 3 --- Tolérance aux pannes sur MNIST réel}
+\begin{center}
+\includegraphics[width=0.88\textwidth,height=0.60\textheight,keepaspectratio]{fig4_fault_tolerance.png}
+\end{center}
+
+\vspace{-0.3em}
+{\footnotesize
+\textbf{Résultat :} Même à 40\% de déconnexions par round, le modèle converge vers une accuracy comparable au cas sans panne.\\
+\textbf{Interprétation :} Le système tolère jusqu'à \textbf{1,6 absents sur 4 workers} par round --- réaliste pour des smartphones mobiles.
+}
+\end{frame}
+
+% =====================================================================
+% SLIDE 7 : TABLEAU COMPARATIF SYNTHÉTIQUE VS MNIST
+% =====================================================================
+\begin{frame}{Synthèse : Données synthétiques vs MNIST réel}
+\begin{center}
+\renewcommand{\arraystretch}{1.6}
+{\small
+\begin{tabular}{|>{\bfseries}l|c|c|}
+\hline
+\rowcolor{blue!15}
+\textbf{Métrique} & \textbf{Synthétique (16 sept.)} & \textbf{MNIST réel (oct.)} \\
+\hline
+Accuracy round 1 & 100\% & $\approx$\textbf{95\%} \\
+\hline
+Accuracy finale & 100\% & $\approx$\textbf{98\%} \\
+\hline
+Courbe de convergence & Plate (triviale) & \textbf{Progressive (réelle)} \\
+\hline
+Robustesse stragglers & Validée & \textbf{Confirmée sur réel} \\
+\hline
+Robustesse pannes 40\% & Validée & \textbf{Confirmée sur réel} \\
+\hline
+Valeur scientifique & Démonstration & \textbf{Résultat benchmark} \\
+\hline
+\end{tabular}
+}
+\end{center}
+
+\vspace{0.2em}
+{\footnotesize\itshape Le passage à MNIST réel confirme que les résultats du 16 sept. ne sont pas des artefacts du dataset synthétique.}
+\end{frame}
+
+% =====================================================================
+% SLIDE 8 : PROTOTYPE TCP RÉEL
+% =====================================================================
+\begin{frame}{Nouvelle réalisation : Prototype client/serveur TCP}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.50\textwidth}
+{\small\bfseries Architecture \texttt{fedavg\_reel/}}
+
+\vspace{0.2em}
+\begin{tikzpicture}[font=\small, scale=0.85, every node/.style={scale=0.85}]
+  \node[draw, rounded corners=3pt, fill=blue!12, align=center, inner sep=6pt, minimum width=3.4cm] (srv)
+    at (0, 0) {\textbf{Serveur TCP}\\[-0.1em]{\scriptsize agrégation FedAvg}\\[-0.1em]{\scriptsize socket Python}};
+
+  \node[draw, rounded corners=3pt, fill=green!8, align=center, inner sep=5pt, minimum width=2.4cm] (c1)
+    at (-2.2, 2.0) {\textbf{Client 1}\\[-0.1em]{\scriptsize MNIST local}};
+  \node[draw, rounded corners=3pt, fill=green!8, align=center, inner sep=5pt, minimum width=2.4cm] (c2)
+    at (2.2, 2.0) {\textbf{Client 2}\\[-0.1em]{\scriptsize MNIST local}};
+
+  \draw[->, thick, blue!60] (c1) -- node[left, font=\scriptsize]{poids $w_1$} (srv);
+  \draw[->, thick, blue!60] (c2) -- node[right, font=\scriptsize]{poids $w_2$} (srv);
+  \draw[->, thick, dashed] (srv) -- node[left, font=\scriptsize]{$W_{t+1}$} (c1);
+  \draw[->, thick, dashed] (srv) -- node[right, font=\scriptsize]{$W_{t+1}$} (c2);
+\end{tikzpicture}
+\end{column}
+\begin{column}{0.48\textwidth}
+{\small\bfseries Ce que ça apporte}
+\begin{itemize}\setlength{\itemsep}{0.3em}
+\item {\footnotesize \textbf{Réseau réel} : communication par socket TCP, pas de multiprocessing local}
+\item {\footnotesize Valide la \textbf{sérialisation des poids} PyTorch (\texttt{pickle}) sur connexion réseau}
+\item {\footnotesize \textbf{Prépare Android} : remplacer le client Python par un client Android}
+\item {\footnotesize Compatible avec Flask (API REST) pour la prochaine étape}
+\end{itemize}
+\end{column}
+\end{columns}
+\end{frame}
+
+% =====================================================================
+% SLIDE 9 : ÉTAT D'AVANCEMENT
+% =====================================================================
+\begin{frame}{État d'avancement global}
+\begin{center}
+\renewcommand{\arraystretch}{1.4}
+{\small
+\begin{tabular}{|c|>{\raggedright\arraybackslash}p{3.0cm}|c|>{\raggedright\arraybackslash}p{5.0cm}|}
+\hline
+\rowcolor{blue!15}
+\textbf{Phase} & \textbf{Contenu} & \textbf{Statut} & \textbf{Avancement} \\
+\hline
+1 & État de l'art \& modélisation & {\color{orange!80!black}\bfseries En cours} & Lectures faites, CNN défini, modèle de téléphone établi \\
+\hline
+\rowcolor{green!8}
+2a & Simulation FedAvg & {\color{green!60!black}\bfseries \checkmark Fait} & 4 campagnes MNIST réel terminées \\
+\hline
+2b & Prototype TCP réel & {\color{orange!80!black}\bfseries Démarré} & Client/serveur Python opérationnel \\
+\hline
+2c & Prototype Android & {\color{red!70!black}\bfseries À faire} & Janvier--mars 2027 \\
+\hline
+3 & Expérimentations & {\color{orange!80!black}\bfseries En cours} & Non-IID et compression à venir \\
+\hline
+4 & Rédaction mémoire & {\color{gray}\bfseries À venir} & Juin--juillet 2027 \\
+\hline
+\end{tabular}
+}
+\end{center}
+\end{frame}
+
+% =====================================================================
+% SLIDE 10 : PROCHAINES ÉTAPES
+% =====================================================================
+\begin{frame}{Prochaines étapes --- Novembre--Décembre 2026}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.50\textwidth}
+{\small\bfseries Expérimentations prioritaires}
+\begin{enumerate}\setlength{\itemsep}{0.25em}
+\item {\footnotesize \textbf{Non-IID} : chaque worker ne voit que 2--3 chiffres MNIST --- teste le ``client drift'' de FedAvg}
+\item {\footnotesize \textbf{Scalabilité MNIST réel} : campagne N$\in$\{1,2,4,8\} sur données réelles}
+\item {\footnotesize \textbf{Compression} : ne transmettre que les top-K poids (Jiang et al.) --- réduction du volume réseau}
+\end{enumerate}
+\end{column}
+\begin{column}{0.48\textwidth}
+{\small\bfseries Prototype Android}
+\begin{enumerate}\setlength{\itemsep}{0.25em}
+\item {\footnotesize Intégration \textbf{PyTorch Mobile} sur 2--3 téléphones physiques}
+\item {\footnotesize Mesure \textbf{batterie / CPU} pendant l'entraînement local}
+\item {\footnotesize \textbf{Score EV} (Salem) : allocation par capacité matérielle}
+\item {\footnotesize Serveur Flask côté PC, client Android via Wi-Fi}
+\end{enumerate}
+\end{column}
+\end{columns}
+
+\vspace{0.3em}
+{\footnotesize\bfseries Objectif décembre 2026 :} {\footnotesize prototype Android opérationnel sur au moins 2 téléphones + campagne non-IID complète.}
+\end{frame}
+
+% =====================================================================
+% SLIDE 11 : MERCI
+% =====================================================================
+\begin{frame}{Merci}
+\vspace{0.45em}
+Questions.
+
+\vspace{1.5em}
+{\scriptsize
+Quelle est la différence de convergence IID vs non-IID attendue ?\\[0.25em]
+Comment le prototype TCP gère-t-il la déconnexion d'un client ?\\[0.25em]
+Quel framework Android : TFLite ou PyTorch Mobile ?}
+\end{frame}
+
+% RÉPONSES ANTICIPÉES :
+%
+% IID vs non-IID :
+% En IID, chaque worker voit les 10 classes équitablement.
+% En non-IID, chaque worker ne voit que 2-3 classes (ex: worker 1 voit 0,1 / worker 2 voit 2,3...).
+% FedAvg converge mais plus lentement ("client drift"). L'accuracy finale peut baisser de 2-5%.
+%
+% Déconnexion TCP :
+% Le serveur attend tous les clients. Si un client ne répond pas dans le timeout,
+% le round se fait sans lui. Même comportement que la simulation (absent_count).
+%
+% TFLite vs PyTorch Mobile :
+% TFLite = plus léger, mieux optimisé pour Android, mais nécessite conversion.
+% PyTorch Mobile = cohérent avec notre code Python, pas de reconversion.
+% Choix probable : PyTorch Mobile pour la continuité avec le banc de simulation.
+
+\end{document}

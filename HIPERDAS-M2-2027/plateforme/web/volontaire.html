@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <title>DistCNN · UY1 — Participer depuis un téléphone</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css?v=3.1">
+  <script src="/static/cnn.js?v=3.1"></script>
+  <style>
+    body { padding-bottom: 74px; }
+    .mob-header {
+      background: var(--sidebar-bg);
+      color: #ffffff;
+      padding: 16px 18px 20px;
+      border-radius: 0 0 20px 20px;
+      box-shadow: 0 6px 20px rgba(13, 34, 56, 0.16);
+    }
+    .mob-head-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .mob-wrap { max-width: 540px; margin: 0 auto; padding: 14px; display: flex; flex-direction: column; gap: 14px; }
+    .mob-panel { display: none; flex-direction: column; gap: 14px; }
+    .mob-panel.active { display: flex; }
+    .mob-nav { display: grid !important; }
+  </style>
+</head>
+<body>
+
+  <header class="mob-header">
+    <div style="max-width: 540px; margin: 0 auto;">
+      <div class="mob-head-top">
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <div class="sidebar-logo">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+          </div>
+          <div>
+            <div style="font-size: 15px; font-weight: 700;">DistCNN · UY1</div>
+            <div style="font-size: 11px; opacity: 0.8;">Téléphone participant</div>
+          </div>
+        </div>
+        <span class="badge badge-neutral mono" id="badge-id">Hors ligne</span>
+      </div>
+
+      <div style="display: flex; align-items: center; justify-content: space-between; margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.12);">
+        <div>
+          <div style="font-size: 11px; opacity: 0.78;">Statut</div>
+          <div style="font-size: 15px; font-weight: 700;" id="hero-phase">Non connecté</div>
+        </div>
+        <span class="badge badge-teal mono" id="badge-phase">Hors ligne</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="mob-wrap">
+
+    <!-- ONGLET MOBILE 1 : ACCUEIL -->
+    <section class="mob-panel active" id="mp-cockpit">
+      <div class="card">
+        <div class="card-head" style="margin-bottom: 8px;">
+          <div class="card-title">Mon téléphone</div>
+          <span class="card-sub mono" id="val-wl">Écran normal</span>
+        </div>
+        <div class="gauge-split">
+          <div style="text-align: center;">
+            <svg viewBox="0 0 160 96" width="136" height="82">
+              <path d="M 18 76 A 62 62 0 0 1 142 76" fill="none" stroke="#e6ebf1" stroke-width="13" stroke-linecap="round"/>
+              <path d="M 18 76 A 62 62 0 0 1 142 76" fill="none" stroke="#149696" stroke-width="13" stroke-linecap="round" stroke-dasharray="0 195" id="mob-speed-arc"/>
+              <text x="80" y="64" text-anchor="middle" font-size="18" font-weight="700" fill="#112236" id="val-speed">—</text>
+              <text x="80" y="88" text-anchor="middle" font-size="9.5" fill="#7c8da3">images / seconde</text>
+            </svg>
+          </div>
+          <div class="gauge-metrics">
+            <div class="gm-row"><span>Batterie</span><strong class="mono" id="val-bat">N/D</strong></div>
+            <div class="gm-row"><span>Rounds envoyés</span><strong class="mono" style="color: var(--teal-dark);" id="val-ok">0</strong></div>
+            <div class="gm-row"><span>Temps de calcul</span><strong class="mono" id="val-time">0.0 s</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" id="card-task" style="display: none; border-color: var(--teal); background: var(--teal-soft);">
+        <div class="card-head" style="margin-bottom: 4px;">
+          <div class="card-title" id="task-title">Calcul en cours</div>
+          <span class="badge badge-teal mono" id="task-meta">Round —</span>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="task-bar"></div></div>
+        <div style="display: flex; justify-content: space-between; font-size: 12px;" class="mono">
+          <span id="task-pct">0 %</span>
+          <span id="task-loss">Perte : —</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head" style="margin-bottom: 8px;">
+          <div class="card-title">Participation</div>
+        </div>
+        <div class="notice" style="margin-bottom: 12px;" id="val-bat-sub">
+          Les calculs restent dans cet onglet. Vos fichiers, photos et contacts ne sont jamais lus et vous pouvez arrêter à tout moment.
+        </div>
+        <div style="display: flex; gap: 8px;">
+          <button class="btn btn-primary" id="btn-join" style="flex: 1;" onclick="rejoindre()">Participer</button>
+          <button class="btn btn-secondary" id="btn-pause" style="flex: 1; display: none;" onclick="togglePause()">Pause</button>
+          <button class="btn btn-danger" id="btn-leave" style="display: none;" onclick="quitter()">Quitter</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ONGLET MOBILE 2 : MESURES -->
+    <section class="mob-panel" id="mp-metrics">
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title">Modèle local &amp; réseau</div>
+          <span class="badge badge-teal mono">topk_u16</span>
+        </div>
+        <div class="kpi-grid-4" style="grid-template-columns: 1fr 1fr; gap: 10px;">
+          <div style="background: var(--surface-subtle); border: 1px solid var(--border); border-radius: 10px; padding: 10px;">
+            <div style="font-size: 11px; color: var(--ink-muted);">Poids complets</div>
+            <div class="mono" style="font-size: 17px; font-weight: 700;">46,9 Ko</div>
+          </div>
+          <div style="background: var(--surface-subtle); border: 1px solid var(--border); border-radius: 10px; padding: 10px;">
+            <div style="font-size: 11px; color: var(--ink-muted);">Dernier envoi</div>
+            <div class="mono" style="font-size: 17px; font-weight: 700; color: var(--teal-dark);" id="mob-last-up">—</div>
+          </div>
+          <div style="background: var(--surface-subtle); border: 1px solid var(--border); border-radius: 10px; padding: 10px;">
+            <div style="font-size: 11px; color: var(--ink-muted);">Latence réseau</div>
+            <div class="mono" style="font-size: 17px; font-weight: 700;" id="mob-rtt">—</div>
+          </div>
+          <div style="background: var(--surface-subtle); border: 1px solid var(--border); border-radius: 10px; padding: 10px;">
+            <div style="font-size: 11px; color: var(--ink-muted);">Paramètres CNN</div>
+            <div class="mono" style="font-size: 17px; font-weight: 700;">11 738</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><div class="card-title">Perte locale par round</div></div>
+        <div class="chart-box" style="height: 155px;" id="mob-loss-chart">
+          <div class="empty-state">La courbe apparaîtra après votre premier round.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ONGLET MOBILE 3 : MES LIMITES -->
+    <section class="mob-panel" id="mp-consent">
+      <div class="card">
+        <div class="card-head"><div class="card-title">Mes limites d'utilisation</div></div>
+        <div class="field">
+          <label for="in-nom">Nom affiché</label>
+          <input id="in-nom" type="text" maxlength="50">
+        </div>
+        <div class="field-grid">
+          <div class="field">
+            <label for="in-ram">Mémoire autorisée</label>
+            <select id="in-ram">
+              <option value="128">128 Mo</option>
+              <option value="256" selected>256 Mo</option>
+              <option value="512">512 Mo</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="in-bat-min">Arrêter si batterie sous</label>
+            <select id="in-bat-min">
+              <option value="20" selected>20 % (minimum)</option>
+              <option value="30">30 %</option>
+              <option value="50">50 %</option>
+            </select>
+          </div>
+        </div>
+        <div class="toggle-row">
+          <div>
+            <div style="font-size: 13px; font-weight: 600;">Uniquement branché sur secteur</div>
+            <div class="card-sub">Met en pause automatiquement sur batterie</div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="in-charge">
+            <span class="slider"></span>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- ONGLET MOBILE 4 : JOURNAL -->
+    <section class="mob-panel" id="mp-activity">
+      <div class="card">
+        <div class="card-head"><div class="card-title">Historique local</div></div>
+        <div class="log-list" id="log-list">
+          <div class="log-item">Prêt. Appuyez sur Participer pour rejoindre la session.</div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <nav class="mobile-bottom-nav mob-nav">
+    <button class="mob-tab active" data-p="cockpit" onclick="switchMobTab('cockpit')">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+      <span>Accueil</span>
+    </button>
+    <button class="mob-tab" data-p="metrics" onclick="switchMobTab('metrics')">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+      <span>Mesures</span>
+    </button>
+    <button class="mob-tab" data-p="consent" onclick="switchMobTab('consent')">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      <span>Limites</span>
+    </button>
+    <button class="mob-tab" data-p="activity" onclick="switchMobTab('activity')">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+      <span>Journal</span>
+    </button>
+  </nav>
+
+  <script>
+    let nodeId = null, nodeToken = null, paused = false, computing = false;
+    let measuredSpeed = null, batteryLevel = null, isCharging = null;
+    let wakeLock = null, hbTimer = null, okCount = 0, totalCalcS = 0;
+    const lossHistory = [];
+    const efBuffer = new CNN.ErrorFeedbackBuffer(CNN.NUM_PARAMS);
+
+    const ua = navigator.userAgent;
+    const deviceLabel = /iPhone/.test(ua) ? "iPhone" : (/Android/.test(ua) ? "Android" : "Navigateur");
+    document.getElementById("in-nom").value = `${deviceLabel}-${Math.floor(100 + Math.random() * 900)}`;
+
+    function switchMobTab(name) {
+      document.querySelectorAll(".mob-panel").forEach(p => p.classList.remove("active"));
+      document.getElementById("mp-" + name).classList.add("active");
+      document.querySelectorAll(".mob-tab").forEach(b => b.classList.toggle("active", b.dataset.p === name));
+    }
+
+    function addLog(msg, cls = "") {
+      const list = document.getElementById("log-list");
+      const el = document.createElement("div");
+      el.className = `log-item ${cls}`;
+      el.textContent = `[${new Date().toLocaleTimeString()}] ${msg}`;
+      list.prepend(el);
+      while (list.children.length > 40) list.removeChild(list.lastChild);
+    }
+
+    function setPhaseBadge(phase) {
+      const labels = { READY: "Prêt", COMPUTING: "En calcul", PAUSED: "En pause", DROPPED: "Déconnecté", REGISTERED: "Inscrit" };
+      const b = document.getElementById("badge-phase");
+      const cls = phase === "READY" ? "badge-ok" : (phase === "COMPUTING" ? "badge-teal" : (phase === "PAUSED" ? "badge-warn" : "badge-neutral"));
+      b.className = `badge ${cls}`;
+      b.textContent = labels[phase] || phase;
+      document.getElementById("hero-phase").textContent = phase === "COMPUTING" ? "Entraînement en cours" : (phase === "READY" ? "Connecté et prêt" : (labels[phase] || phase));
+    }
+
+    function renderMobLossChart() {
+      const box = document.getElementById("mob-loss-chart");
+      if (lossHistory.length === 0) return;
+      const W = 320, H = 140, pad = 24;
+      const maxL = Math.max(2.5, ...lossHistory);
+      const sx = i => pad + (i / Math.max(1, lossHistory.length - 1)) * (W - 2 * pad);
+      const sy = v => H - pad - (v / maxL) * (H - 2 * pad);
+      const d = lossHistory.map((v, i) => `${i === 0 ? "M" : "L"}${sx(i).toFixed(1)},${sy(v).toFixed(1)}`).join(" ");
+      box.innerHTML = `<svg viewBox="0 0 ${W} ${H}"><path d="${d}" fill="none" stroke="#149696" stroke-width="2.5"/>${lossHistory.map((v, i) => `<circle cx="${sx(i).toFixed(1)}" cy="${sy(v).toFixed(1)}" r="3.5" fill="#f06449"/>`).join("")}</svg>`;
+    }
+
+    if ("getBattery" in navigator) {
+      navigator.getBattery().then(bat => {
+        const refresh = () => {
+          batteryLevel = bat.level;
+          isCharging = bat.charging;
+          document.getElementById("val-bat").textContent = `${Math.round(bat.level * 100)} %`;
+        };
+        refresh();
+        bat.onlevelchange = refresh;
+        bat.onchargingchange = refresh;
+      }).catch(() => {});
+    }
+
+    async function requestWakeLock() {
+      if ("wakeLock" in navigator) {
+        try {
+          wakeLock = await navigator.wakeLock.request("screen");
+          document.getElementById("val-wl").textContent = "Écran maintenu";
+        } catch {
+          document.getElementById("val-wl").textContent = "Veille autorisée";
+        }
+      }
+    }
+
+    async function runBenchmark() {
+      document.getElementById("val-speed").textContent = "...";
+      await new Promise(r => setTimeout(r, 30));
+      measuredSpeed = Math.round(CNN.benchmark(120));
+      document.getElementById("val-speed").textContent = `${measuredSpeed}`;
+      const arcLen = Math.min(195, Math.round((measuredSpeed / 900) * 195));
+      document.getElementById("mob-speed-arc").setAttribute("stroke-dasharray", `${arcLen} 195`);
+      addLog(`Test de vitesse : ${measuredSpeed} images/s.`, "hl");
+    }
+
+    async function rejoindre() {
+      if (!measuredSpeed) await runBenchmark();
+      await requestWakeLock();
+      const res = await fetch("/api/noeuds/inscription", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          nom: document.getElementById("in-nom").value.trim() || "Smartphone",
+          appareil: `${deviceLabel} | ${ua.slice(0, 80)}`,
+          ram_mo: parseInt(document.getElementById("in-ram").value, 10),
+          minutes_jour: 120,
+          en_charge_seulement: document.getElementById("in-charge").checked,
+          batterie_min: parseInt(document.getElementById("in-bat-min").value, 10),
+          simule: false,
+        }),
+      });
+      if (!res.ok) { addLog("Impossible de rejoindre le serveur.", "err"); return; }
+      const data = await res.json();
+      nodeId = data.noeud_id;
+      nodeToken = data.token;
+      efBuffer.reset();
+      document.getElementById("badge-id").textContent = `#${nodeId}`;
+      document.getElementById("btn-join").style.display = "none";
+      document.getElementById("btn-pause").style.display = "inline-flex";
+      document.getElementById("btn-leave").style.display = "inline-flex";
+      setPhaseBadge("READY");
+      addLog(`Connecté sous l'identifiant #${nodeId}.`, "hl");
+      if (hbTimer) clearInterval(hbTimer);
+      hbTimer = setInterval(sendHeartbeat, 2000);
+      sendHeartbeat();
+    }
+
+    function togglePause() {
+      paused = !paused;
+      document.getElementById("btn-pause").textContent = paused ? "Reprendre" : "Pause";
+      setPhaseBadge(paused ? "PAUSED" : "READY");
+      sendHeartbeat();
+    }
+
+    async function quitter() {
+      if (hbTimer) clearInterval(hbTimer);
+      if (wakeLock) { try { await wakeLock.release(); } catch {} wakeLock = null; }
+      if (nodeId) {
+        await fetch(`/api/noeuds/${nodeId}/quitter`, { method: "POST", headers: { "X-Node-Token": nodeToken || "" } }).catch(() => {});
+      }
+      nodeId = null; nodeToken = null; computing = false;
+      document.getElementById("badge-id").textContent = "Hors ligne";
+      document.getElementById("btn-join").style.display = "inline-flex";
+      document.getElementById("btn-pause").style.display = "none";
+      document.getElementById("btn-leave").style.display = "none";
+      document.getElementById("card-task").style.display = "none";
+      setPhaseBadge("DROPPED");
+      addLog("Déconnecté.");
+    }
+
+    async function sendHeartbeat() {
+      if (!nodeId) return;
+      const t0 = performance.now();
+      try {
+        const res = await fetch(`/api/noeuds/${nodeId}/battement`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "X-Node-Token": nodeToken || "" },
+          body: JSON.stringify({
+            batterie: batteryLevel,
+            en_charge: isCharging,
+            pause: paused,
+            vitesse: measuredSpeed,
+            rtt_ms: Math.round(performance.now() - t0),
+          }),
+        });
+        document.getElementById("mob-rtt").textContent = `${Math.round(performance.now() - t0)} ms`;
+        if (!res.ok) return;
+        const data = await res.json();
+        setPhaseBadge(data.phase);
+        if (data.tache && !computing) executeTask(data.tache);
+      } catch {}
+    }
+
+    async function executeTask(t) {
+      computing = true;
+      document.getElementById("card-task").style.display = "block";
+      document.getElementById("task-meta").textContent = `Round ${t.round} · Lot ${t.part}`;
+      document.getElementById("task-title").textContent = `${t.algorithme.toUpperCase()} (${t.nb_samples} images)`;
+      try {
+        const pBytes = CNN.base64ToBytes(t.poids_b64);
+        const wGlobal = new Float32Array(pBytes.buffer, pBytes.byteOffset, pBytes.byteLength / 4);
+        const xImages = CNN.base64ToBytes(t.x_b64);
+        const yLabels = CNN.base64ToBytes(t.y_b64);
+        await new Promise(r => setTimeout(r, 20));
+        const t0 = performance.now();
+        const res = CNN.entrainer(wGlobal, xImages, yLabels, {
+          epochs: t.epochs, batch: t.batch_size, lr: t.lr, muProx: t.mu_prox || 0.0, seed: t.seed,
+          onProgress: (frac, loss) => {
+            document.getElementById("task-bar").style.width = `${Math.round(frac * 100)}%`;
+            document.getElementById("task-pct").textContent = `${Math.round(frac * 100)} %`;
+            document.getElementById("task-loss").textContent = `Perte : ${loss.toFixed(4)}`;
+          },
+        });
+        const msCalc = performance.now() - t0;
+        let fmt = "dense", payloadB64 = "", nbEl = CNN.NUM_PARAMS;
+        if (t.topk_ratio < 1.0) {
+          fmt = "topk_u16";
+          const comp = efBuffer.compress(wGlobal, res.params, t.topk_ratio);
+          payloadB64 = CNN.bytesToBase64(comp.bytes);
+          nbEl = comp.nbElements;
+        } else {
+          payloadB64 = CNN.bytesToBase64(new Uint8Array(res.params.buffer, res.params.byteOffset, res.params.byteLength));
+        }
+        const subRes = await fetch(`/api/noeuds/${nodeId}/resultat`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "X-Node-Token": nodeToken || "" },
+          body: JSON.stringify({ tache_id: t.tache_id, round: t.round, nb_samples: t.nb_samples, ms_calcul: msCalc, perte: res.loss, format: fmt, poids_b64: payloadB64, topk_ratio: t.topk_ratio, nb_elements: nbEl }),
+        });
+        const ack = await subRes.json();
+        if (ack.status === "accepted") {
+          okCount += 1;
+          totalCalcS += msCalc / 1000;
+          lossHistory.push(res.loss);
+          renderMobLossChart();
+          document.getElementById("val-ok").textContent = okCount;
+          document.getElementById("val-time").textContent = `${totalCalcS.toFixed(1)} s`;
+          document.getElementById("mob-last-up").textContent = `${(ack.octets_recus / 1024).toFixed(1)} Ko`;
+          addLog(`Round ${t.round} envoyé (${(ack.octets_recus / 1024).toFixed(1)} Ko).`, "hl");
+        }
+      } catch (err) {
+        addLog(`Erreur : ${err.message}`, "err");
+      } finally {
+        computing = false;
+        setTimeout(() => { if (!computing) document.getElementById("card-task").style.display = "none"; }, 1200);
+      }
+    }
+  </script>
+</body>
+</html>

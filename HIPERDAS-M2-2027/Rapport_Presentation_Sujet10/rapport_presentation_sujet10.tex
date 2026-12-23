@@ -1,0 +1,147 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+\usepackage[top=1.8cm,bottom=2.2cm,left=2.3cm,right=2.3cm]{geometry}
+\usepackage{graphicx}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{setspace}
+\usepackage{hyperref}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{array}
+
+\hypersetup{colorlinks=true,linkcolor=black,citecolor=black,urlcolor=black}
+
+\onehalfspacing
+\setlength{\parskip}{0.5em}
+\setlength{\parindent}{0pt}
+
+\titleformat{\section}{\normalsize\bfseries}{\thesection.}{0.6em}{}
+\titlespacing*{\section}{0pt}{1.15em}{0.45em}
+
+\setlist[enumerate]{leftmargin=1.5em,itemsep=0.45em,topsep=0.4em,parsep=0.2em}
+\setlist[itemize]{leftmargin=1.4em,itemsep=0.28em,topsep=0.3em}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small UYI- HIPERDAS}
+\fancyhead[R]{\small Sujet n$^{\circ}$10 : CNN distribués}
+\fancyfoot[L]{\small MFENJOU ANAS CHERIF}
+\fancyfoot[R]{\small \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.3pt}
+
+\begin{document}
+
+\noindent
+\begin{minipage}[c]{0.36\textwidth}
+\centering
+{\footnotesize\bfseries REPUBLIQUE DU CAMEROUN}\\[0.12em]
+{\footnotesize\itshape Paix - Travail - Patrie}\\[-0.08em]
+{\tiny -.-.-.-}\\[0.18em]
+{\small\bfseries UNIVERSITÉ DE YAOUNDÉ I}\\[0.08em]
+{\footnotesize\bfseries Faculté des Sciences}\\[0.04em]
+{\footnotesize\itshape Département d'Informatique}\\[0.04em]
+{\footnotesize B.P. 812 Yaoundé}
+\end{minipage}%
+\begin{minipage}[c]{0.28\textwidth}
+\centering
+\includegraphics[height=2.45cm]{logo_universite.png}
+\end{minipage}%
+\begin{minipage}[c]{0.36\textwidth}
+\centering
+{\footnotesize\bfseries REPUBLIC OF CAMEROON}\\[0.12em]
+{\footnotesize\itshape Peace - Work - Fatherland}\\[-0.08em]
+{\tiny -.-.-.-}\\[0.18em]
+{\small\bfseries UNIVERSITY OF YAOUNDÉ I}\\[0.08em]
+{\footnotesize\bfseries Faculty of Science}\\[0.04em]
+{\footnotesize\itshape Department of Computer Science}\\[0.04em]
+{\footnotesize P.O. Box 812 Yaoundé}
+\end{minipage}
+
+\vspace{0.35em}
+{\centering\hrule height 0.7pt\par}
+\vspace{0.45em}
+
+\begin{center}
+{\small HIPERDAS, Master 2 Informatique Fondamentale}\\[0.12em]
+{\small Spécialité : Systèmes et Réseaux}\\[0.45em]
+{\large\bfseries Mini-rapport de présentation}\\[0.32em]
+{\normalsize Sujet n$^{\circ}$10 : Apprentissage distribué des CNNs\\[0.08em]
+sur un réseau de smartphones}\\[0.4em]
+{\small \textbf{MFENJOU ANAS CHERIF}  \textbf{21T2330}   \qquad Date : 2 septembre 2026}\\[0.2em]
+{\footnotesize Séance de travail du 1$^{\mathrm{er}}$ septembre 2026 (visio)}
+\end{center}
+
+\vspace{0.1em}
+{\centering\hrule height 0.35pt\par}
+\vspace{0.2em}
+
+\section{Objet de ce compte rendu}
+
+Ce texte reprend ce que j'ai présenté en séance, puis ce que l'enseignant a demandé ensuite : concevoir l'environnement de simulation, m'accorder avec Eric et Audrey sur le même environnement, et fixer les technologies sur lesquelles je vais travailler.
+
+\section{Ce que j'ai présenté}
+
+Mon sujet porte sur l'apprentissage distribué de CNNs sur un réseau de smartphones, pas sur un cluster. La question que je retiens : comment partitionner les données, synchroniser les mises à jour et agréger les contributions de $N$ smartphones Android pour entraîner un CNN.
+
+Sur le corpus du sujet 10, j'ai surtout dit où chaque texte s'arrête. Guebou donne un CNN parallèle (speedup 2,075, accuracy 50\,\%) mais reste en mémoire partagée. Zhang orchestre une flotte (Gobannos, PhoneFleet, horloge UDP à 60\,\textmu s) pour de la mesure physique, pas pour un CNN. Salem est le plus proche du ML sur téléphones (score EV, allocation) mais agrège des prédictions de régression. Les dépôts Android donnent le cycle de vie d'une tâche, pas des tenseurs.
+
+Des sujets 8, 11 et 14, je n'ai gardé que ce qui me sert : Jiang (données locales, partage de paramètres), GREAT (liens peu fiables), Messi (façon de mesurer speedup et agrégation). Aucun texte, pris seul, n'entraîne un CNN sur une flotte.
+
+Le test annoncé : d'abord une baseline CNN sur PC (MNIST ou CIFAR-10 réduit, séquentiel puis multi-processus). Ensuite, maintenant, une simulation FedAvg : shards, $N$ workers Python, moyenne des poids. L'idée à vérifier est celle que Salem ne traite pas : un CNN s'agrège par les poids, pas par les prédictions. Android, les dépôts et le profil batterie viennent après.
+
+\section{Consignes après la présentation}
+
+L'enseignant a demandé trois choses.
+
+\begin{enumerate}
+\item Concevoir l'environnement de simulation (plus seulement en parler).
+\item M'accorder avec Eric et Audrey sur le \emph{même} environnement, pour ne pas chacun bricoler un banc incompatible.
+\item Fixer les technologies sur lesquelles je vais travailler.
+\end{enumerate}
+
+\section{Environnement de simulation que je propose}
+
+Je propose un banc unique, sur PC, qui simule une flotte sans téléphones réels. Eric, Audrey et moi branchons ensuite notre modèle dessus. Ce qui est commun, et ce que je veux caler avec eux :
+
+\begin{itemize}
+\item un processus coordinateur (serveur) ;
+\item $N$ workers, chacun avec un sous-jeu local (shard) ;
+\item des rounds : entraînement local, envoi des paramètres, agrégation, redistribution ;
+\item des nœuds qui peuvent rater un round (absents) ;
+\item les mêmes leviers : $N$, taille des shards, fréquence de synchro, taux d'absents ;
+\item le même journal : temps, volume échangé, et la métrique de qualité de chacun.
+\end{itemize}
+
+Ce qui reste le mien, une fois le banc partagé : un petit CNN, agrégation FedAvg (moyenne des poids), jeu MNIST ou CIFAR-10 réduit. Je ne décide pas à leur place de leur modèle. Je leur propose seulement que le worker sache « entraîner localement puis renvoyer un paquet de paramètres ». Chez moi ce paquet, ce sont les poids du CNN.
+
+Je ne prétends pas qu'on se soit déjà mis d'accord. C'est la base que je mets sur la table.
+
+\section{Technologies}
+
+Pour la simulation, tout de suite :
+
+\begin{itemize}
+\item Python~3 ;
+\item PyTorch et torchvision (CNN, chargement MNIST / CIFAR, \texttt{state\_dict} à moyenner) ;
+\item \texttt{multiprocessing} : un process = un worker ;
+\item fichiers ou sockets pour échanger les poids avec le coordinateur ;
+\item un journal CSV (temps, accuracy, $N$, synchro, volume).
+\end{itemize}
+
+PyTorch, pour moi, parce que moyenner des \texttt{state\_dict} est direct pour FedAvg. Je n'ouvre pas TensorFlow maintenant : un seul cadre suffit.
+
+Plus tard, pas dans le premier banc : Flask pour un vrai serveur (motif PhoneFleet), puis un client Android mince (TensorFlow Lite ou PyTorch Mobile). Ce n'est pas le premier livrable.
+
+\section{Accord avec Eric et Audrey, et suite}
+
+D'ici qu'on se parle, je commence le squelette coordinateur + workers + journal, sans figer leur modèle. Ce qu'il faudra verrouiller à trois : le langage (Python), le contrat d'un worker, le déroulement d'un round, le format du journal. Ce que je garde : CNN, FedAvg, images.
+
+Ensuite je pose la baseline Guebou sur le même code, puis je fais tourner FedAvg en faisant varier $N$ et la synchro.
+
+\end{document}

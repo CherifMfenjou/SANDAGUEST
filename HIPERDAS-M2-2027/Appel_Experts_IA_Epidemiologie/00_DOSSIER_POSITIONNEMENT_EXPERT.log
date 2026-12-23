@@ -1,0 +1,1469 @@
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian) (preloaded format=pdflatex 2026.9.1)  18 NOV 2026 08:02
+entering extended mode
+ restricted \write18 enabled.
+ %&-line parsing enabled.
+**00_DOSSIER_POSITIONNEMENT_EXPERT.tex
+(./00_DOSSIER_POSITIONNEMENT_EXPERT.tex
+LaTeX2e <2025-11-01>
+L3 programming layer <2026-01-19>
+(/usr/share/texlive/texmf-dist/tex/latex/base/article.cls
+Document Class: article 2025/01/22 v1.4n Standard LaTeX document class
+(/usr/share/texlive/texmf-dist/tex/latex/base/size11.clo
+File: size11.clo 2025/01/22 v1.4n Standard LaTeX file (size option)
+)
+\c@part=\count275
+\c@section=\count276
+\c@subsection=\count277
+\c@subsubsection=\count278
+\c@paragraph=\count279
+\c@subparagraph=\count280
+\c@figure=\count281
+\c@table=\count282
+\abovecaptionskip=\skip49
+\belowcaptionskip=\skip50
+\bibindent=\dimen148
+)
+(/usr/share/texlive/texmf-dist/tex/latex/base/inputenc.sty
+Package: inputenc 2024/02/08 v1.3d Input encoding file
+\inpenc@prehook=\toks17
+\inpenc@posthook=\toks18
+)
+(/usr/share/texlive/texmf-dist/tex/latex/base/fontenc.sty
+Package: fontenc 2025/07/18 v2.1d Standard LaTeX package
+)
+(/usr/share/texlive/texmf-dist/tex/generic/babel/babel.sty
+Package: babel 2026/01/18 v26.1 The multilingual framework for LuaLaTeX, pdfLaT
+eX and XeLaTeX
+\babel@savecnt=\count283
+LaTeX Encoding Info:    Redeclaring text command \ij (encoding OT1) on input li
+ne 2078.
+LaTeX Encoding Info:    Redeclaring text command \IJ (encoding OT1) on input li
+ne 2080.
+LaTeX Encoding Info:    Redeclaring text command \ij (encoding T1) on input lin
+e 2082.
+LaTeX Encoding Info:    Redeclaring text command \IJ (encoding T1) on input lin
+e 2083.
+LaTeX Encoding Info:    Ignoring declaration for text command \ij (encoding ?) 
+on input line 2084.
+LaTeX Encoding Info:    Ignoring declaration for text command \IJ (encoding ?) 
+on input line 2086.
+LaTeX Encoding Info:    Ignoring declaration for text command \SS (encoding ?) 
+on input line 2111.
+\U@D=\dimen149
+\l@unhyphenated=\language90
+
+(/usr/share/texlive/texmf-dist/tex/generic/babel/txtbabel.def)
+\bbl@readstream=\read2
+\bbl@dirlevel=\count284
+
+(/usr/share/texlive/texmf-dist/tex/generic/babel/locale/fr/babel-french.tex)
+Package babel Info: Importing font and identification data for french
+(babel)             from babel-fr.ini. Reported on input line 4330.
+
+(/usr/share/texlive/texmf-dist/tex/generic/babel-french/french.ldf
+Language: french 2025-08-15 v4.0e French support from the babel system
+
+(/usr/share/texlive/texmf-dist/tex/generic/babel-french/french3.ldf
+Language: french 2025-08-15 v3.7e French support from the babel system
+\FB@stdchar=\count285
+Package babel Info: Making : an active character on input line 273.
+Package babel Info: Making ; an active character on input line 274.
+Package babel Info: Making ! an active character on input line 275.
+Package babel Info: Making ? an active character on input line 276.
+\FBguill@level=\count286
+\FBold@everypar=\toks19
+\FB@Mht=\dimen150
+\mc@charclass=\count287
+\mc@charfam=\count288
+\mc@charslot=\count289
+\std@mcc=\count290
+\dec@mcc=\count291
+\FB@pardim=\dimen151
+\listindentFB=\dimen152
+\descindentFB=\dimen153
+\labelindentFB=\dimen154
+\labelwidthFB=\dimen155
+\leftmarginFB=\dimen156
+\parindentFFN=\dimen157
+\FBfnindent=\dimen158
+)))
+(/usr/share/texlive/texmf-dist/tex/latex/carlisle/scalefnt.sty)
+(/usr/share/texmf/tex/latex/lm/lmodern.sty
+Package: lmodern 2015/05/01 v1.6.1 Latin Modern Fonts
+LaTeX Font Info:    Overwriting symbol font `operators' in version `normal'
+(Font)                  OT1/cmr/m/n --> OT1/lmr/m/n on input line 22.
+LaTeX Font Info:    Overwriting symbol font `letters' in version `normal'
+(Font)                  OML/cmm/m/it --> OML/lmm/m/it on input line 23.
+LaTeX Font Info:    Overwriting symbol font `symbols' in version `normal'
+(Font)                  OMS/cmsy/m/n --> OMS/lmsy/m/n on input line 24.
+LaTeX Font Info:    Overwriting symbol font `largesymbols' in version `normal'
+(Font)                  OMX/cmex/m/n --> OMX/lmex/m/n on input line 25.
+LaTeX Font Info:    Overwriting symbol font `operators' in version `bold'
+(Font)                  OT1/cmr/bx/n --> OT1/lmr/bx/n on input line 26.
+LaTeX Font Info:    Overwriting symbol font `letters' in version `bold'
+(Font)                  OML/cmm/b/it --> OML/lmm/b/it on input line 27.
+LaTeX Font Info:    Overwriting symbol font `symbols' in version `bold'
+(Font)                  OMS/cmsy/b/n --> OMS/lmsy/b/n on input line 28.
+LaTeX Font Info:    Overwriting symbol font `largesymbols' in version `bold'
+(Font)                  OMX/cmex/m/n --> OMX/lmex/m/n on input line 29.
+LaTeX Font Info:    Overwriting math alphabet `\mathbf' in version `normal'
+(Font)                  OT1/cmr/bx/n --> OT1/lmr/bx/n on input line 31.
+LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `normal'
+(Font)                  OT1/cmss/m/n --> OT1/lmss/m/n on input line 32.
+LaTeX Font Info:    Overwriting math alphabet `\mathit' in version `normal'
+(Font)                  OT1/cmr/m/it --> OT1/lmr/m/it on input line 33.
+LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `normal'
+(Font)                  OT1/cmtt/m/n --> OT1/lmtt/m/n on input line 34.
+LaTeX Font Info:    Overwriting math alphabet `\mathbf' in version `bold'
+(Font)                  OT1/cmr/bx/n --> OT1/lmr/bx/n on input line 35.
+LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `bold'
+(Font)                  OT1/cmss/bx/n --> OT1/lmss/bx/n on input line 36.
+LaTeX Font Info:    Overwriting math alphabet `\mathit' in version `bold'
+(Font)                  OT1/cmr/bx/it --> OT1/lmr/bx/it on input line 37.
+LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `bold'
+(Font)                  OT1/cmtt/m/n --> OT1/lmtt/m/n on input line 38.
+)
+(/usr/share/texlive/texmf-dist/tex/latex/geometry/geometry.sty
+Package: geometry 2020/01/02 v5.9 Page Geometry
+
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/keyval.sty
+Package: keyval 2022/05/29 v1.15 key=value parser (DPC)
+\KV@toks@=\toks20
+)
+(/usr/share/texlive/texmf-dist/tex/generic/iftex/ifvtex.sty
+Package: ifvtex 2019/10/25 v1.7 ifvtex legacy package. Use iftex instead.
+
+(/usr/share/texlive/texmf-dist/tex/generic/iftex/iftex.sty
+Package: iftex 2024/12/12 v1.0g TeX engine tests
+))
+\Gm@cnth=\count292
+\Gm@cntv=\count293
+\c@Gm@tempcnt=\count294
+\Gm@bindingoffset=\dimen159
+\Gm@wd@mp=\dimen160
+\Gm@odd@mp=\dimen161
+\Gm@even@mp=\dimen162
+\Gm@layoutwidth=\dimen163
+\Gm@layoutheight=\dimen164
+\Gm@layouthoffset=\dimen165
+\Gm@layoutvoffset=\dimen166
+\Gm@dimlist=\toks21
+)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/graphicx.sty
+Package: graphicx 2024/12/31 v1.2e Enhanced LaTeX Graphics (DPC,SPQR)
+
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/graphics.sty
+Package: graphics 2024/08/06 v1.4g Standard LaTeX Graphics (DPC,SPQR)
+
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/trig.sty
+Package: trig 2023/12/02 v1.11 sin cos tan (DPC)
+)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics-cfg/graphics.cfg
+File: graphics.cfg 2016/06/04 v1.11 sample graphics configuration
+)
+Package graphics Info: Driver file: pdftex.def on input line 106.
+
+(/usr/share/texlive/texmf-dist/tex/latex/graphics-def/pdftex.def
+File: pdftex.def 2025/09/29 v1.2d Graphics/color driver for pdftex
+))
+\Gin@req@height=\dimen167
+\Gin@req@width=\dimen168
+)
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsmath.sty
+Package: amsmath 2025/07/09 v2.17z AMS math features
+\@mathmargin=\skip51
+
+For additional information on amsmath, use the `?' option.
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amstext.sty
+Package: amstext 2024/11/17 v2.01 AMS text
+
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsgen.sty
+File: amsgen.sty 1999/11/30 v2.0 generic functions
+\@emptytoks=\toks22
+\ex@=\dimen169
+))
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsbsy.sty
+Package: amsbsy 1999/11/29 v1.2d Bold Symbols
+\pmbraise@=\dimen170
+)
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsopn.sty
+Package: amsopn 2022/04/08 v2.04 operator names
+)
+\inf@bad=\count295
+LaTeX Info: Redefining \frac on input line 233.
+\uproot@=\count296
+\leftroot@=\count297
+LaTeX Info: Redefining \overline on input line 398.
+LaTeX Info: Redefining \colon on input line 409.
+\classnum@=\count298
+\DOTSCASE@=\count299
+LaTeX Info: Redefining \ldots on input line 495.
+LaTeX Info: Redefining \dots on input line 498.
+LaTeX Info: Redefining \cdots on input line 619.
+\Mathstrutbox@=\box53
+\strutbox@=\box54
+LaTeX Info: Redefining \big on input line 721.
+LaTeX Info: Redefining \Big on input line 722.
+LaTeX Info: Redefining \bigg on input line 723.
+LaTeX Info: Redefining \Bigg on input line 724.
+\big@size=\dimen171
+LaTeX Font Info:    Redeclaring font encoding OML on input line 742.
+LaTeX Font Info:    Redeclaring font encoding OMS on input line 743.
+\macc@depth=\count300
+LaTeX Info: Redefining \bmod on input line 904.
+LaTeX Info: Redefining \pmod on input line 909.
+LaTeX Info: Redefining \smash on input line 939.
+LaTeX Info: Redefining \relbar on input line 969.
+LaTeX Info: Redefining \Relbar on input line 970.
+\c@MaxMatrixCols=\count301
+\dotsspace@=\muskip17
+\c@parentequation=\count302
+\dspbrk@lvl=\count303
+\tag@help=\toks23
+\row@=\count304
+\column@=\count305
+\maxfields@=\count306
+\andhelp@=\toks24
+\eqnshift@=\dimen172
+\alignsep@=\dimen173
+\tagshift@=\dimen174
+\tagwidth@=\dimen175
+\totwidth@=\dimen176
+\lineht@=\dimen177
+\@envbody=\toks25
+\multlinegap=\skip52
+\multlinetaggap=\skip53
+\mathdisplay@stack=\toks26
+LaTeX Info: Redefining \[ on input line 2950.
+LaTeX Info: Redefining \] on input line 2951.
+)
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/amssymb.sty
+Package: amssymb 2013/01/14 v3.01 AMS font symbols
+
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/amsfonts.sty
+Package: amsfonts 2013/01/14 v3.01 Basic AMSFonts support
+\symAMSa=\mathgroup4
+\symAMSb=\mathgroup5
+LaTeX Font Info:    Redeclaring math symbol \hbar on input line 98.
+LaTeX Font Info:    Overwriting math alphabet `\mathfrak' in version `bold'
+(Font)                  U/euf/m/n --> U/euf/b/n on input line 106.
+))
+(/usr/share/texlive/texmf-dist/tex/latex/booktabs/booktabs.sty
+Package: booktabs 2020/01/12 v1.61803398 Publication quality tables
+\heavyrulewidth=\dimen178
+\lightrulewidth=\dimen179
+\cmidrulewidth=\dimen180
+\belowrulesep=\dimen181
+\belowbottomsep=\dimen182
+\aboverulesep=\dimen183
+\abovetopsep=\dimen184
+\cmidrulesep=\dimen185
+\cmidrulekern=\dimen186
+\defaultaddspace=\dimen187
+\@cmidla=\count307
+\@cmidlb=\count308
+\@aboverulesep=\dimen188
+\@belowrulesep=\dimen189
+\@thisruleclass=\count309
+\@lastruleclass=\count310
+\@thisrulewidth=\dimen190
+)
+(/usr/share/texlive/texmf-dist/tex/latex/tools/array.sty
+Package: array 2025/09/25 v2.6n Tabular extension package (FMi)
+\col@sep=\dimen191
+\ar@mcellbox=\box55
+\extrarowheight=\dimen192
+\NC@list=\toks27
+\extratabsurround=\skip54
+\backup@length=\skip55
+\ar@cellbox=\box56
+)
+(/usr/share/texlive/texmf-dist/tex/latex/tools/longtable.sty
+Package: longtable 2025-10-13 v4.24 Multi-page Table package (DPC)
+\LTleft=\skip56
+\LTright=\skip57
+\LTpre=\skip58
+\LTpost=\skip59
+\LTchunksize=\count311
+\LTcapwidth=\dimen193
+\LT@head=\box57
+\LT@firsthead=\box58
+\LT@foot=\box59
+\LT@lastfoot=\box60
+\LT@gbox=\box61
+\LT@cols=\count312
+\LT@rows=\count313
+\c@LT@tables=\count314
+\c@LT@chunks=\count315
+\LT@p@ftn=\toks28
+)
+(/usr/share/texlive/texmf-dist/tex/latex/xcolor/xcolor.sty
+Package: xcolor 2024/09/29 v3.02 LaTeX color extensions (UK)
+
+(/usr/share/texlive/texmf-dist/tex/latex/graphics-cfg/color.cfg
+File: color.cfg 2016/01/02 v1.6 sample color configuration
+)
+Package xcolor Info: Driver file: pdftex.def on input line 274.
+
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/mathcolor.ltx)
+Package xcolor Info: Model `cmy' substituted by `cmy0' on input line 1349.
+Package xcolor Info: Model `hsb' substituted by `rgb' on input line 1353.
+Package xcolor Info: Model `RGB' extended on input line 1365.
+Package xcolor Info: Model `HTML' substituted by `rgb' on input line 1367.
+Package xcolor Info: Model `Hsb' substituted by `hsb' on input line 1368.
+Package xcolor Info: Model `tHsb' substituted by `hsb' on input line 1369.
+Package xcolor Info: Model `HSB' substituted by `hsb' on input line 1370.
+Package xcolor Info: Model `Gray' substituted by `gray' on input line 1371.
+Package xcolor Info: Model `wave' substituted by `hsb' on input line 1372.
+)
+(/usr/share/texlive/texmf-dist/tex/latex/colortbl/colortbl.sty
+Package: colortbl 2024/10/29 v1.0k Color table columns (DPC)
+\everycr=\toks29
+\minrowclearance=\skip60
+\rownum=\count316
+)
+(/usr/share/texlive/texmf-dist/tex/latex/fancyhdr/fancyhdr.sty
+Package: fancyhdr 2025/02/07 v5.2 Extensive control of page headers and footers
+
+\f@nch@headwidth=\skip61
+\f@nch@offset@elh=\skip62
+\f@nch@offset@erh=\skip63
+\f@nch@offset@olh=\skip64
+\f@nch@offset@orh=\skip65
+\f@nch@offset@elf=\skip66
+\f@nch@offset@erf=\skip67
+\f@nch@offset@olf=\skip68
+\f@nch@offset@orf=\skip69
+\f@nch@height=\skip70
+\f@nch@footalignment=\skip71
+\f@nch@widthL=\skip72
+\f@nch@widthC=\skip73
+\f@nch@widthR=\skip74
+\@temptokenb=\toks30
+)
+(/usr/share/texlive/texmf-dist/tex/latex/enumitem/enumitem.sty
+Package: enumitem 2025/02/06 v3.11 Customized lists
+\labelindent=\skip75
+\enit@outerparindent=\dimen194
+\enit@toks=\toks31
+\enit@inbox=\box62
+\enit@count@id=\count317
+\enitdp@description=\count318
+)
+(/usr/share/texlive/texmf-dist/tex/latex/titlesec/titlesec.sty
+Package: titlesec 2025/01/04 v2.17 Sectioning titles
+\ttl@box=\box63
+\beforetitleunit=\skip76
+\aftertitleunit=\skip77
+\ttl@plus=\dimen195
+\ttl@minus=\dimen196
+\ttl@toksa=\toks32
+\titlewidth=\dimen197
+\titlewidthlast=\dimen198
+\titlewidthfirst=\dimen199
+)
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/hyperref.sty
+Package: hyperref 2025-07-12 v7.01o Hypertext links for LaTeX
+
+(/usr/share/texlive/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty
+Package: kvsetkeys 2022-10-05 v1.19 Key value parser (HO)
+)
+(/usr/share/texlive/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.sty
+Package: kvdefinekeys 2019-12-19 v1.6 Define keys (HO)
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pdfescape/pdfescape.sty
+Package: pdfescape 2019/12/09 v1.15 Implements pdfTeX's escape features (HO)
+
+(/usr/share/texlive/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty
+Package: ltxcmds 2023-12-04 v1.26 LaTeX kernel commands for general use (HO)
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty
+Package: pdftexcmds 2020-06-27 v0.33 Utility functions of pdfTeX for LuaTeX (HO
+)
+
+(/usr/share/texlive/texmf-dist/tex/generic/infwarerr/infwarerr.sty
+Package: infwarerr 2019/12/03 v1.5 Providing info/warning/error messages (HO)
+)
+Package pdftexcmds Info: \pdf@primitive is available.
+Package pdftexcmds Info: \pdf@ifprimitive is available.
+Package pdftexcmds Info: \pdfdraftmode found.
+))
+(/usr/share/texlive/texmf-dist/tex/latex/hycolor/hycolor.sty
+Package: hycolor 2020-01-27 v1.10 Color options for hyperref/bookmark (HO)
+)
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/nameref.sty
+Package: nameref 2025-06-21 v2.57 Cross-referencing by name of section
+
+(/usr/share/texlive/texmf-dist/tex/latex/refcount/refcount.sty
+Package: refcount 2019/12/15 v3.6 Data extraction from label references (HO)
+)
+(/usr/share/texlive/texmf-dist/tex/generic/gettitlestring/gettitlestring.sty
+Package: gettitlestring 2019/12/15 v1.6 Cleanup title references (HO)
+
+(/usr/share/texlive/texmf-dist/tex/latex/kvoptions/kvoptions.sty
+Package: kvoptions 2022-06-15 v3.15 Key value format for package options (HO)
+))
+\c@section@level=\count319
+)
+(/usr/share/texlive/texmf-dist/tex/latex/etoolbox/etoolbox.sty
+Package: etoolbox 2025/10/02 v2.5m e-TeX tools for LaTeX (JAW)
+\etb@tempcnta=\count320
+)
+(/usr/share/texlive/texmf-dist/tex/generic/stringenc/stringenc.sty
+Package: stringenc 2019/11/29 v1.12 Convert strings between diff. encodings (HO
+)
+)
+\@linkdim=\dimen256
+\Hy@linkcounter=\count321
+\Hy@pagecounter=\count322
+
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/pd1enc.def
+File: pd1enc.def 2025-07-12 v7.01o Hyperref: PDFDocEncoding definition (HO)
+Now handling font encoding PD1 ...
+... no UTF-8 mapping file for font encoding PD1
+)
+(/usr/share/texlive/texmf-dist/tex/generic/intcalc/intcalc.sty
+Package: intcalc 2019/12/15 v1.3 Expandable calculations with integers (HO)
+)
+\Hy@SavedSpaceFactor=\count323
+
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/puenc.def
+File: puenc.def 2025-07-12 v7.01o Hyperref: PDF Unicode definition (HO)
+Now handling font encoding PU ...
+... no UTF-8 mapping file for font encoding PU
+)
+Package hyperref Info: Option `colorlinks' set `true' on input line 4066.
+Package hyperref Info: Hyper figures OFF on input line 4195.
+Package hyperref Info: Link nesting OFF on input line 4200.
+Package hyperref Info: Hyper index ON on input line 4203.
+Package hyperref Info: Plain pages OFF on input line 4210.
+Package hyperref Info: Backreferencing OFF on input line 4215.
+Package hyperref Info: Implicit mode ON; LaTeX internals redefined.
+Package hyperref Info: Bookmarks ON on input line 4462.
+\c@Hy@tempcnt=\count324
+
+(/usr/share/texlive/texmf-dist/tex/latex/url/url.sty
+\Urlmuskip=\muskip18
+Package: url 2013/09/16  ver 3.4  Verb mode for urls, etc.
+)
+LaTeX Info: Redefining \url on input line 4801.
+\XeTeXLinkMargin=\dimen257
+
+(/usr/share/texlive/texmf-dist/tex/generic/bitset/bitset.sty
+Package: bitset 2019/12/09 v1.3 Handle bit-vector datatype (HO)
+
+(/usr/share/texlive/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty
+Package: bigintcalc 2019/12/15 v1.5 Expandable calculations on big integers (HO
+)
+))
+\Fld@menulength=\count325
+\Field@Width=\dimen258
+\Fld@charsize=\dimen259
+Package hyperref Info: Hyper figures OFF on input line 6078.
+Package hyperref Info: Link nesting OFF on input line 6083.
+Package hyperref Info: Hyper index ON on input line 6086.
+Package hyperref Info: backreferencing OFF on input line 6093.
+Package hyperref Info: Link coloring ON on input line 6096.
+Package hyperref Info: Link coloring with OCG OFF on input line 6103.
+Package hyperref Info: PDF/A mode OFF on input line 6108.
+\Hy@abspage=\count326
+\c@Item=\count327
+\c@Hfootnote=\count328
+)
+Package hyperref Info: Driver (autodetected): hpdftex.
+
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/hpdftex.def
+File: hpdftex.def 2025-07-12 v7.01o Hyperref driver for pdfTeX
+\Fld@listcount=\count329
+\c@bookmark@seq@number=\count330
+
+(/usr/share/texlive/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck.sty
+Package: rerunfilecheck 2025-06-21 v1.11 Rerun checks for auxiliary files (HO)
+
+(/usr/share/texlive/texmf-dist/tex/generic/uniquecounter/uniquecounter.sty
+Package: uniquecounter 2019/12/15 v1.4 Provide unlimited unique counter (HO)
+)
+Package uniquecounter Info: New unique counter `rerunfilecheck' on input line 2
+84.
+)
+\Hy@SectionHShift=\skip78
+)
+Package french3.ldf Info: Setting StandardItemizeEnv=true for
+(french3.ldf)             compatibility with enumitem package,
+(french3.ldf)             reported on input line 42.
+Package french3.ldf Info: Setting StandardEnumerateEnv=true for
+(french3.ldf)             compatibility with enumitem package,
+(french3.ldf)             reported on input line 42.
+LaTeX Font Info:    Trying to load font information for T1+lmr on input line 42
+.
+
+(/usr/share/texmf/tex/latex/lm/t1lmr.fd
+File: t1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
+)
+(/usr/share/texlive/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def
+File: l3backend-pdftex.def 2025-10-09 L3 backend support: PDF output (pdfTeX)
+\l__color_backend_stack_int=\count331
+)
+(./00_DOSSIER_POSITIONNEMENT_EXPERT.aux
+Package babel Info: 'french' activates 'french' shorthands.
+(babel)             Reported on input line 11.
+)
+\openout1 = `00_DOSSIER_POSITIONNEMENT_EXPERT.aux'.
+
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 42.
+LaTeX Font Info:    ... okay on input line 42.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 42.
+LaTeX Font Info:    ... okay on input line 42.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 42.
+LaTeX Font Info:    ... okay on input line 42.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 42.
+LaTeX Font Info:    ... okay on input line 42.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 42.
+LaTeX Font Info:    ... okay on input line 42.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 42.
+LaTeX Font Info:    ... okay on input line 42.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 42.
+LaTeX Font Info:    ... okay on input line 42.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 42.
+LaTeX Font Info:    ... okay on input line 42.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 42.
+LaTeX Font Info:    ... okay on input line 42.
+LaTeX Info: Redefining \degres on input line 42.
+
+*geometry* driver: auto-detecting
+*geometry* detected driver: pdftex
+*geometry* verbose mode - [ preamble ] result:
+* driver: pdftex
+* paper: a4paper
+* layout: <same size as paper>
+* layoutoffset:(h,v)=(0.0pt,0.0pt)
+* modes: 
+* h-part:(L,W,R)=(51.21504pt, 495.07779pt, 51.21504pt)
+* v-part:(T,H,B)=(51.21504pt, 736.9263pt, 56.9055pt)
+* \paperwidth=597.50787pt
+* \paperheight=845.04684pt
+* \textwidth=495.07779pt
+* \textheight=736.9263pt
+* \oddsidemargin=-21.05495pt
+* \evensidemargin=-21.05495pt
+* \topmargin=-58.05495pt
+* \headheight=12.0pt
+* \headsep=25.0pt
+* \topskip=11.0pt
+* \footskip=30.0pt
+* \marginparwidth=50.0pt
+* \marginparsep=10.0pt
+* \columnsep=10.0pt
+* \skip\footins=10.0pt plus 4.0pt minus 2.0pt
+* \hoffset=0.0pt
+* \voffset=0.0pt
+* \mag=1000
+* \@twocolumnfalse
+* \@twosidefalse
+* \@mparswitchfalse
+* \@reversemarginfalse
+* (1in=72.27pt=25.4mm, 1cm=28.453pt)
+
+(/usr/share/texlive/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+\scratchcounter=\count332
+\scratchdimen=\dimen260
+\scratchbox=\box64
+\nofMPsegments=\count333
+\nofMParguments=\count334
+\everyMPshowfont=\toks33
+\MPscratchCnt=\count335
+\MPscratchDim=\dimen261
+\MPnumerator=\count336
+\makeMPintoPDFobject=\count337
+\everyMPtoPDFconversion=\toks34
+) (/usr/share/texlive/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
+Package: epstopdf-base 2020-01-24 v2.11 Base part for package epstopdf
+Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 4
+85.
+
+(/usr/share/texlive/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg
+File: epstopdf-sys.cfg 2010/07/13 v1.3 Configuration of (r)epstopdf for TeX Liv
+e
+))
+Package hyperref Info: Link coloring ON on input line 42.
+
+(./00_DOSSIER_POSITIONNEMENT_EXPERT.out)
+(./00_DOSSIER_POSITIONNEMENT_EXPERT.out)
+\@outlinefile=\write3
+\openout3 = `00_DOSSIER_POSITIONNEMENT_EXPERT.out'.
+
+LaTeX Font Info:    Trying to load font information for OT1+lmr on input line 5
+6.
+
+(/usr/share/texmf/tex/latex/lm/ot1lmr.fd
+File: ot1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
+)
+LaTeX Font Info:    Trying to load font information for OML+lmm on input line 5
+6.
+
+(/usr/share/texmf/tex/latex/lm/omllmm.fd
+File: omllmm.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
+)
+LaTeX Font Info:    Trying to load font information for OMS+lmsy on input line 
+56.
+
+(/usr/share/texmf/tex/latex/lm/omslmsy.fd
+File: omslmsy.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
+)
+LaTeX Font Info:    Trying to load font information for OMX+lmex on input line 
+56.
+
+(/usr/share/texmf/tex/latex/lm/omxlmex.fd
+File: omxlmex.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
+)
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <10.95> on input line 56.
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <8> on input line 56.
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <6> on input line 56.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 56.
+
+
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsa.fd
+File: umsa.fd 2013/01/14 v3.01 AMS symbols A
+)
+LaTeX Font Info:    Trying to load font information for U+msb on input line 56.
+
+
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsb.fd
+File: umsb.fd 2013/01/14 v3.01 AMS symbols B
+)
+<../logo_universite.png, id=40, 371.3875pt x 481.8pt>
+File: ../logo_universite.png Graphic file (type png)
+<use ../logo_universite.png>
+Package pdftex.def Info: ../logo_universite.png  used on input line 59.
+(pdftex.def)             Requested size: 46.05496pt x 59.75095pt.
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <14.4> on input line 77.
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <10> on input line 77.
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <7> on input line 77.
+LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 9
+0.
+
+(/usr/share/texmf/tex/latex/lm/t1lmtt.fd
+File: t1lmtt.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
+)
+Overfull \hbox (6.52876pt too wide) in paragraph at lines 97--98
+\T1/lmr/m/n/10.95 Science des Don-nées), Fa-culté des Sciences, Dé-par-te-ment 
+d'In-for-ma-tique, \T1/lmr/bx/n/10.95 Uni-ver-sité de Yaoundé
+ []
+
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <9> on input line 111.
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <5> on input line 111.
+[1{/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}{/usr/share/texmf/fonts/en
+c/dvips/lm/lm-ec.enc}{/usr/share/texmf/fonts/enc/dvips/lm/lm-mathsy.enc}
+
+{/usr/share/texmf/fonts/enc/dvips/lm/lm-mathit.enc}{/usr/share/texmf/fonts/enc/
+dvips/lm/lm-rm.enc} <../logo_universite.png>]
+LaTeX Font Info:    Font shape `T1/lmtt/bx/n' in size <10.95> not available
+(Font)              Font shape `T1/lmtt/b/n' tried instead on input line 115.
+
+Overfull \hbox (5.98906pt too wide) in paragraph at lines 115--116
+\T1/lmr/m/n/10.95 confi-den-tia-lité) et d'un ser-veur co-or-di-na-teur \T1/lmr
+/bx/n/10.95 Fas-tAPI / Py-thon \T1/lmr/m/n/10.95 (\T1/lmtt/m/n/10.95 serveur.py
+\T1/lmr/m/n/10.95 , \T1/lmtt/m/n/10.95 coordinateur.py\T1/lmr/m/n/10.95 )
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 142--142
+[]|\T1/lmr/bx/n/8 Compétences
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 142--142
+[]|\T1/lmr/bx/n/8 Compétences cor-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 142--142
+\T1/lmr/bx/n/8 res-pon-dantes de
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 142--142
+[]|\T1/lmr/bx/n/8 Niveau
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 142--142
+\T1/lmr/bx/n/8 d'adé-qua-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 142--143
+[]|\T1/lmr/bx/n/8 Compétences
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 142--143
+\T1/lmr/bx/n/8 com-plé-men-
+ []
+
+
+Overfull \hbox (47.0117pt too wide) in alignment at lines 140--144
+ [] [] [] [] [] [] [] 
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 146--146
+[]|\T1/lmr/bx/n/8 Compétences
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 146--146
+[]|\T1/lmr/bx/n/8 Compétences cor-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 146--146
+\T1/lmr/bx/n/8 res-pon-dantes de
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 146--146
+[]|\T1/lmr/bx/n/8 Niveau
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 146--146
+\T1/lmr/bx/n/8 d'adé-qua-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 146--147
+[]|\T1/lmr/bx/n/8 Compétences
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 146--147
+\T1/lmr/bx/n/8 com-plé-men-
+ []
+
+
+Overfull \hbox (47.0117pt too wide) in alignment at lines 144--148
+ [] [] [] [] [] [] [] 
+ []
+
+
+Underfull \hbox (badness 1275) in paragraph at lines 150--150
+[]|\T1/lmr/m/n/8 Biostatisticien, Data
+ []
+
+
+Underfull \hbox (badness 2922) in paragraph at lines 150--150
+\T1/lmr/m/n/8 qua-lity, biais his-to-
+ []
+
+
+Underfull \hbox (badness 7133) in paragraph at lines 150--150
+\T1/lmr/m/n/8 riques, re-pré-sen-ta-ti-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 150--150
+[]|\T1/lmr/m/n/8 Travaux ex-pé-ri-men-
+ []
+
+
+Underfull \hbox (badness 6348) in paragraph at lines 150--150
+\T1/lmr/m/n/8 taux sur les dis-tri-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 150--150
+\T1/lmr/m/n/8 bu-tions \T1/lmr/bx/n/8 Non-IID\T1/lmr/m/n/8 ,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 150--150
+\T1/lmr/m/n/8 biais de sé-lec-tion,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 150--150
+\T1/lmr/m/n/8 perte de pré-ci-sion
+ []
+
+
+Underfull \hbox (badness 3838) in paragraph at lines 150--150
+\T1/lmr/m/n/8 ($\OT1/lmr/m/n/8 97[]6 % \OMS/lmsy/m/n/8 ! \OT1/lmr/m/n/8 89[]1 %
+$\T1/lmr/m/n/8 ),
+ []
+
+
+Overfull \hbox (15.61258pt too wide) in paragraph at lines 150--150
+[]|\T1/lmr/bx/n/8 PRIORITAIRE
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 150--150
+[]|\T1/lmr/m/n/8 Démonstration ma-thé-
+ []
+
+
+Underfull \hbox (badness 2452) in paragraph at lines 150--151
+\T1/lmr/m/n/8 ci-fique des for-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 153--153
+[]|\T1/lmr/m/n/8 Modélisateur, Data
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 153--153
+\T1/lmr/m/n/8 scien-tist, dif-fé-rence
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 153--153
+\T1/lmr/m/n/8 pré-voir/prédire,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 153--153
+\T1/lmr/m/n/8 ML vs mé-ca-niste,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 153--153
+[]|\T1/lmr/m/n/8 Modélisation ma-thé-
+ []
+
+
+Underfull \hbox (badness 1997) in paragraph at lines 153--153
+\T1/lmr/m/n/8 ma-tique, op-ti-mi-sa-tion
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 153--153
+\T1/lmr/m/n/8 SGD, pro-ba-bi-li-tés,
+ []
+
+
+Underfull \hbox (badness 1715) in paragraph at lines 153--153
+\T1/lmr/m/n/8 quan-ti-fi-ca-tion d'in-cer-
+ []
+
+
+Overfull \hbox (15.61258pt too wide) in paragraph at lines 153--153
+[]|\T1/lmr/bx/n/8 PRIORITAIRE
+ []
+
+
+Underfull \hbox (badness 3260) in paragraph at lines 153--153
+[]|\T1/lmr/m/n/8 Comparaison ri-gou-reuse
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 153--153
+\T1/lmr/m/n/8 mo-dèles mé-ca-nistes
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 153--153
+\T1/lmr/m/n/8 et com-mu-ni-ca-tion des
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 153--154
+[]|\T1/lmr/m/n/8 Calibration sur
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 153--154
+\T1/lmr/m/n/8 ca-me-rou-naises
+ []
+
+
+Underfull \hbox (badness 5161) in paragraph at lines 156--156
+\T1/lmr/bx/n/8 dé-mio-lo-giste \T1/lmr/m/n/8 (IA
+ []
+
+
+Underfull \hbox (badness 1460) in paragraph at lines 156--156
+\T1/lmr/m/n/8 gé-né-ra-tion et vé-ri-fi-
+ []
+
+
+Underfull \hbox (badness 1354) in paragraph at lines 156--156
+\T1/lmr/m/n/8 ca-tion de code Py-
+ []
+
+
+Underfull \hbox (badness 1859) in paragraph at lines 156--156
+[]|\T1/lmr/m/n/8 Pratique avan-cée des
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 156--156
+\T1/lmr/m/n/8 gé-né-ra-tion/audit de
+ []
+
+
+Underfull \hbox (badness 2181) in paragraph at lines 156--156
+\T1/lmr/m/n/8 ment de don-nées en
+ []
+
+
+Overfull \hbox (15.61258pt too wide) in paragraph at lines 156--156
+[]|\T1/lmr/bx/n/8 PRIORITAIRE
+ []
+
+
+Underfull \hbox (badness 3098) in paragraph at lines 156--156
+[]|\T1/lmr/m/n/8 Démonstration live sur
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 156--157
+[]|\T1/lmr/m/n/8 Adaptation
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 156--157
+\T1/lmr/m/n/8 de quelques
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 156--157
+\T1/lmr/m/n/8 exemples en
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 159--159
+\T1/lmr/bx/n/8 aug-menté par
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 159--159
+[]|\T1/lmr/m/n/8 Automatisation de
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 159--159
+\T1/lmr/m/n/8 pi-pe-lines Py-thon,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 159--159
+\T1/lmr/m/n/8 vi-sua-li-sa-tion, exé-cu-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 159--159
+\T1/lmr/m/n/8 ma-té-riel stan-dard
+ []
+
+
+Overfull \hbox (14.75151pt too wide) in paragraph at lines 159--159
+[]|\T1/lmr/bx/n/8 SECONDAIRE
+ []
+
+
+Underfull \hbox (badness 1466) in paragraph at lines 159--159
+\T1/lmr/bx/n/8 (Forte côté
+ []
+
+
+Underfull \hbox (badness 3168) in paragraph at lines 159--159
+[]|\T1/lmr/m/n/8 Automatisation en Py-
+ []
+
+
+Underfull \hbox (badness 1968) in paragraph at lines 159--159
+\T1/lmr/m/n/8 thon du trai-te-ment de
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 159--160
+[]|\T1/lmr/m/n/8 Retour d'ex-pé-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 159--160
+\T1/lmr/m/n/8 rience d'épi-dé-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 159--160
+\T1/lmr/m/n/8 mio-lo-giste de
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 162--162
+[]|\T1/lmr/bx/n/8 IA res-pon-sable
+ []
+
+
+Underfull \hbox (badness 1242) in paragraph at lines 162--162
+\T1/lmr/m/n/8 (Éthique & Confi-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 162--162
+[]|\T1/lmr/m/n/8 Gouvernance IA,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 162--162
+\T1/lmr/m/n/8 confi-den-tia-lité des
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 162--162
+[]|\T1/lmr/m/n/8 Apprentissage fé-déré
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 162--162
+\T1/lmr/m/n/8 (gar-der les don-nées
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 162--162
+\T1/lmr/m/n/8 sur l'ap-pa-reil sans
+ []
+
+
+Overfull \hbox (14.75151pt too wide) in paragraph at lines 162--162
+[]|\T1/lmr/bx/n/8 SECONDAIRE
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 162--162
+\T1/lmr/bx/n/8 (Per-ti-nent
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 162--162
+\T1/lmr/bx/n/8 en co-
+ []
+
+
+Overfull \hbox (4.27965pt too wide) in paragraph at lines 162--162
+\T1/lmr/bx/n/8 intervention)| 
+ []
+
+
+Underfull \hbox (badness 3189) in paragraph at lines 162--163
+[]|\T1/lmr/m/n/8 Cadre ju-ri-dique
+ []
+
+
+Underfull \hbox (badness 1237) in paragraph at lines 165--165
+[]|\T1/lmr/bx/n/8 IA + cli-mat +
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 165--165
+\T1/lmr/bx/n/8 ma-la-dies in-fec-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 165--165
+[]|\T1/lmr/m/n/8 Modélisateur, Data
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 165--165
+\T1/lmr/m/n/8 scien-tist, cou-plage
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 165--165
+\T1/lmr/m/n/8 plu-vio-mé-trie $\OMS/lmsy/m/n/8 !$
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 165--165
+\T1/lmr/m/n/8 ex-po-si-tion $\OMS/lmsy/m/n/8 !$ \T1/lmr/m/n/8 cho-
+ []
+
+
+Underfull \hbox (badness 2409) in paragraph at lines 165--165
+[]|\T1/lmr/m/n/8 Modélisation mul-ti-va-
+ []
+
+
+Overfull \hbox (14.75151pt too wide) in paragraph at lines 165--165
+[]|\T1/lmr/bx/n/8 SECONDAIRE
+ []
+
+
+Underfull \hbox (badness 3746) in paragraph at lines 165--165
+[]|\T1/lmr/m/n/8 Modélisation sta-tis-tique
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 165--165
+\T1/lmr/m/n/8 du dé-ca-lage tem-po-rel
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 165--165
+\T1/lmr/m/n/8 (\T1/lmr/m/it/8 lag\T1/lmr/m/n/8 ) entre ano-ma-lies
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 168--168
+[]|\T1/lmr/bx/n/8 Organisation ^^S
+ []
+
+
+Underfull \hbox (badness 3396) in paragraph at lines 168--168
+[]|\T1/lmr/m/n/8 Chief Data Of-fi-cer,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 168--168
+[]|\T1/lmr/m/n/8 Connaissance des
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 168--168
+\T1/lmr/m/n/8 contraintes d'in-fra-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 168--169
+[]|\T1/lmr/m/n/8 Management
+ []
+
+
+Underfull \hbox (badness 3439) in paragraph at lines 171--171
+\T1/lmr/bx/n/8 dé-mie avant sa
+ []
+
+
+Underfull \hbox (badness 1221) in paragraph at lines 171--171
+[]|\T1/lmr/m/n/8 Détection d'ano-ma-lies
+ []
+
+
+Underfull \hbox (badness 2961) in paragraph at lines 171--172
+[]|\T1/lmr/m/n/8 Pratique opé-ra-
+ []
+
+
+Underfull \hbox (badness 1917) in paragraph at lines 171--172
+\T1/lmr/m/n/8 de l'ou-til OMS
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 174--174
+[]|\T1/lmr/m/n/8 Spécialiste EIOS
+ []
+
+
+Underfull \hbox (badness 7238) in paragraph at lines 174--174
+\T1/lmr/m/n/8 / WHO Pan-de-mic
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 174--174
+[]|\T1/lmr/m/n/8 Collecte au-to-ma-ti-
+ []
+
+
+Underfull \hbox (badness 3354) in paragraph at lines 174--174
+\T1/lmr/m/n/8 sée de don-nées web
+ []
+
+
+Underfull \hbox (badness 3407) in paragraph at lines 174--175
+[]|\T1/lmr/m/n/8 Accès et ex-pé-
+ []
+
+
+Underfull \hbox (badness 1681) in paragraph at lines 177--177
+\T1/lmr/m/n/8 ma-ti-cien, phy-lo-gé-nie
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 177--177
+[]|\T1/lmr/m/n/8 Classification su-per-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 177--177
+\T1/lmr/m/n/8 vi-sée et sé-quences
+ []
+
+
+Underfull \hbox (badness 2635) in paragraph at lines 177--177
+[]|\T1/lmr/m/n/8 Aucune à court terme
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 177--178
+[]|\T1/lmr/m/n/8 Séquençage
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 177--178
+\T1/lmr/m/n/8 NGS, ali-gne-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 180--180
+\T1/lmr/m/n/8 (QGIS/ArcGIS) et
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 180--180
+[]|\T1/lmr/m/n/8 Cartographie ma-tri-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 180--180
+[]|\T1/lmr/m/n/8 Interpolation spa-tiale
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 180--181
+[]|\T1/lmr/m/n/8 Systèmes d'in-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 180--181
+\T1/lmr/m/n/8 for-ma-tion géo-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 180--181
+\T1/lmr/m/n/8 et ima-ge-rie
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 183--183
+[]|\T1/lmr/m/n/8 Fusion de don-nées
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 183--184
+[]|\T1/lmr/m/n/8 Épidémiologie
+ []
+
+
+Underfull \hbox (badness 5954) in paragraph at lines 186--186
+[]|\T1/lmr/m/n/8 Infodemic Ma-na-ger,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 186--186
+\T1/lmr/m/n/8 com-mu-ni-ca-tion des
+ []
+
+
+Underfull \hbox (badness 6575) in paragraph at lines 186--186
+[]|\T1/lmr/m/n/8 Traitement de texte
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 186--186
+[]|\T1/lmr/m/n/8 Classification au-to-ma-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 186--187
+[]|\T1/lmr/m/n/8 Sociologie de
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 186--187
+\T1/lmr/m/n/8 la santé, in-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 186--187
+\T1/lmr/m/n/8 fo-dé-mio-lo-gie
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 189--189
+[]|\T1/lmr/bx/n/8 Interopérabilité
+ []
+
+
+Underfull \hbox (badness 6284) in paragraph at lines 189--189
+[]|\T1/lmr/m/n/8 Data Ar-chi-tect se-
+ []
+
+
+Underfull \hbox (badness 1005) in paragraph at lines 189--189
+\T1/lmr/m/n/8 nior, ex-pert DHIS2,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 189--189
+\T1/lmr/m/n/8 HL7/FHIR, Open-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 189--189
+[]|\T1/lmr/m/n/8 Conception d'API
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 189--190
+[]|\T1/lmr/m/n/8 Maîtrise tech-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 189--190
+\T1/lmr/m/n/8 nique cer-ti-fiée
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 189--190
+\T1/lmr/m/n/8 de DHIS2 et
+ []
+
+
+Underfull \hbox (badness 3375) in paragraph at lines 192--192
+\T1/lmr/bx/n/8 menté par l'IA
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 192--192
+[]|\T1/lmr/m/n/8 Profil très se-nior
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 192--192
+[]|\T1/lmr/m/n/8 Brique d'ap-pren-tis-sage
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 192--193
+[]|\T1/lmr/m/n/8 Direction des
+ []
+
+
+Underfull \hbox (badness 1226) in paragraph at lines 192--193
+\T1/lmr/m/n/8 opé-ra-tions d'ur-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 192--193
+\T1/lmr/m/n/8 gence sa-ni-taire
+ []
+
+
+Overfull \hbox (47.0117pt too wide) in alignment at lines 148--194
+ [] [] [] [] [] [] [] 
+ []
+
+ignored error: Infinite glue shrinkage found in box being split [2]
+ignored error: Infinite glue shrinkage found in box being split [3]
+Underfull \hbox (badness 10000) in paragraph at lines 237--237
+[]|[]\T1/lmr/bx/n/9 Webinaire(s) sou-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 239--239
+[]|\T1/lmr/bx/n/9 MFENJOU Anas
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 240--242
+[]|\T1/lmr/bx/n/9 Chercheur en In-tel-li-gence
+ []
+
+
+Underfull \hbox (badness 3049) in paragraph at lines 240--242
+\T1/lmr/m/n/9 Master 2 Re-cherche (La-bo-ra-toire
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 240--242
+\T1/lmr/m/n/9 Département d'In-for-ma-tique, Fa-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 243--248
+\T1/lmr/bx/n/9 n$[]$3 \T1/lmr/m/n/9 (\T1/lmr/m/it/9 Gar-bage in,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 243--248
+
+ []
+
+
+Underfull \hbox (badness 6173) in paragraph at lines 243--248
+\T1/lmr/bx/n/9 n$[]$1 \T1/lmr/m/n/9 (\T1/lmr/m/it/9 Épi-dé-mio-lo-giste
+ []
+
+
+Overfull \hbox (15.8567pt too wide) in paragraph at lines 234--255
+ [][] 
+ []
+
+
+LaTeX Warning: `!h' float specifier changed to `!ht'.
+
+[4]
+Overfull \hbox (94.58855pt too wide) in paragraph at lines 265--266
+[]\T1/lmr/bx/n/10.95 Support Bea-mer Com-plet n$[]$1 (Épi-sode 3) : \T1/lmtt/m/
+n/10.95 01_Webinaire03_Qualite_Donnees/presentation_webinaire03.pdf
+ []
+
+
+Overfull \hbox (106.08601pt too wide) in paragraph at lines 266--267
+[]\T1/lmr/bx/n/10.95 Support Bea-mer Com-plet n$[]$2 (Épi-sode 8) : \T1/lmtt/m/
+n/10.95 02_Webinaire08_Predire_Epidemies/presentation_webinaire08.pdf
+ []
+
+[5] (./00_DOSSIER_POSITIONNEMENT_EXPERT.aux)
+ ***********
+LaTeX2e <2025-11-01>
+L3 programming layer <2026-01-19>
+ ***********
+Package rerunfilecheck Info: File `00_DOSSIER_POSITIONNEMENT_EXPERT.out' has no
+t changed.
+(rerunfilecheck)             Checksum: 7BC2DBFEF8FA0942B98244330FCAB07B;3965.
+ ) 
+Here is how much of TeX's memory you used:
+ 14269 strings out of 467533
+ 223146 string characters out of 5422139
+ 708842 words of memory out of 5000000
+ 42927 multiletter control sequences out of 15000+600000
+ 719574 words of font info for 104 fonts, out of 8000000 for 9000
+ 1141 hyphenation exceptions out of 8191
+ 75i,14n,79p,645b,730s stack positions out of 10000i,1000n,20000p,200000b,200000s
+</usr/share/texmf/fonts/type1/public/lm/lmbx10.pfb></usr/share/texmf/fonts/ty
+pe1/public/lm/lmbx12.pfb></usr/share/texmf/fonts/type1/public/lm/lmbx8.pfb></us
+r/share/texmf/fonts/type1/public/lm/lmbx9.pfb></usr/share/texmf/fonts/type1/pub
+lic/lm/lmcsc10.pfb></usr/share/texmf/fonts/type1/public/lm/lmmi10.pfb></usr/sha
+re/texmf/fonts/type1/public/lm/lmmi8.pfb></usr/share/texmf/fonts/type1/public/l
+m/lmr10.pfb></usr/share/texmf/fonts/type1/public/lm/lmr6.pfb></usr/share/texmf/
+fonts/type1/public/lm/lmr8.pfb></usr/share/texmf/fonts/type1/public/lm/lmr9.pfb
+></usr/share/texmf/fonts/type1/public/lm/lmri10.pfb></usr/share/texmf/fonts/typ
+e1/public/lm/lmri8.pfb></usr/share/texmf/fonts/type1/public/lm/lmri9.pfb></usr/
+share/texmf/fonts/type1/public/lm/lmsy10.pfb></usr/share/texmf/fonts/type1/publ
+ic/lm/lmsy6.pfb></usr/share/texmf/fonts/type1/public/lm/lmsy8.pfb></usr/share/t
+exmf/fonts/type1/public/lm/lmsy9.pfb></usr/share/texmf/fonts/type1/public/lm/lm
+tk10.pfb></usr/share/texmf/fonts/type1/public/lm/lmtt10.pfb></usr/share/texmf/f
+onts/type1/public/lm/lmtt8.pfb></usr/share/texlive/texmf-dist/fonts/type1/publi
+c/amsfonts/symbols/msbm10.pfb>
+Output written on 00_DOSSIER_POSITIONNEMENT_EXPERT.pdf (5 pages, 505323 bytes).
+
+PDF statistics:
+ 210 PDF objects out of 1000 (max. 8388607)
+ 153 compressed objects within 2 object streams
+ 30 named destinations out of 1000 (max. 500000)
+ 78 words of extra memory for PDF output out of 10000 (max. 10000000)
+

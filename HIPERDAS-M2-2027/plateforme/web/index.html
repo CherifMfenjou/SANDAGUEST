@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DistCNN · UY1 — Apprentissage distribué sur smartphones</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css?v=3.1">
+</head>
+<body>
+  <div class="app-shell">
+
+    <!-- ==================== BARRE LATÉRALE ==================== -->
+    <aside class="sidebar">
+      <div>
+        <div class="sidebar-brand">
+          <div class="sidebar-logo">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+          </div>
+          <div>
+            <div class="sidebar-brand-name">DistCNN · UY1</div>
+            <div class="sidebar-brand-sub">Systèmes &amp; Réseaux · Sujet 10</div>
+          </div>
+        </div>
+
+        <nav class="nav-list" aria-label="Menu principal">
+          <button class="nav-item active" data-tab="overview" onclick="switchTab('overview')">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+            <span>Vue d'ensemble</span>
+          </button>
+          <button class="nav-item" data-tab="fleet" onclick="switchTab('fleet')">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+            <span>Téléphones</span>
+            <span class="nav-badge mono" id="nav-nodes-badge">0</span>
+          </button>
+          <button class="nav-item" data-tab="experiment" onclick="switchTab('experiment')">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            <span>Entraînement</span>
+          </button>
+          <button class="nav-item" data-tab="pivot" onclick="switchTab('pivot')">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="12" cy="18" r="3"/><line x1="8.5" y1="7.5" x2="10.5" y2="15.5"/><line x1="15.5" y1="7.5" x2="13.5" y2="15.5"/></svg>
+            <span>Modèle de coût</span>
+          </button>
+          <button class="nav-item" data-tab="network" onclick="switchTab('network')">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            <span>Bande passante</span>
+          </button>
+          <button class="nav-item" data-tab="archives" onclick="switchTab('archives')">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            <span>Historique CSV</span>
+          </button>
+          <button class="nav-item" data-tab="logs" onclick="switchTab('logs')">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+            <span>Journal</span>
+          </button>
+        </nav>
+
+        <div class="quick-box">
+          <div class="quick-title">
+            <span>Raccourcis</span>
+          </div>
+          <button class="quick-btn" id="btn-fleet-side" onclick="toggleFlotteSimulee()">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/></svg>
+            <span id="txt-fleet-side">Connecter 4 téléphones simulés</span>
+          </button>
+          <button class="quick-btn" onclick="switchTab('experiment')">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+            <span>Démarrer un test</span>
+          </button>
+          <button class="quick-btn" onclick="switchTab('pivot')">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+            <span>Calculer Dijkstra (YOLOv2)</span>
+          </button>
+          <button class="quick-btn" onclick="switchTab('archives')">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span>Récupérer les CSV</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="sidebar-promo">
+        <h4>Ajouter un smartphone</h4>
+        <p>Scannez le code depuis un téléphone Android ou iPhone pour participer directement via le navigateur.</p>
+        <button class="promo-cta" onclick="ouvrirQR()">
+          <span>Afficher le QR Code</span>
+          <span>&rarr;</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- ==================== ZONE DE TRAVAIL ==================== -->
+    <div class="main-area">
+      <header class="topbar">
+        <div class="search-box">
+          <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input id="global-search" type="text" placeholder="Rechercher un téléphone ou un identifiant..." oninput="onSearchInput()">
+          <span class="search-kbd mono">/</span>
+        </div>
+
+        <div class="topbar-right">
+          <span class="badge badge-neutral mono" id="top-phase-badge">En attente · 0/0</span>
+          <button class="icon-circle primary" title="Nouvelle session" onclick="switchTab('experiment')">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </button>
+          <button class="icon-circle" title="QR Code smartphone" onclick="ouvrirQR()">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+          </button>
+          <button class="icon-circle" title="Ouvrir le journal" onclick="switchTab('logs')">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            <span class="notif-dot mono" id="top-evt-count">0</span>
+          </button>
+          <div class="user-pill">
+            <div class="user-avatar">AC</div>
+            <div>
+              <div class="user-name">MFENJOU Anas Cherif</div>
+              <div class="user-role">M2 Systèmes &amp; Réseaux · UY1</div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="content-wrap">
+
+        <!-- ============================================================
+             ONGLET 1 : VUE D'ENSEMBLE
+             ============================================================ -->
+        <section class="tab-panel active" id="tab-overview">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">Vue d'ensemble</h1>
+              <p class="page-sub" id="ov-subtitle">Suivi de la flotte mobile, entraînement du CNN sur MNIST et volume réseau</p>
+            </div>
+            <div class="header-controls">
+              <button class="pill-select" id="btn-fleet-top" onclick="toggleFlotteSimulee()">Flotte simulée (4 tél.)</button>
+              <button class="btn btn-primary" onclick="switchTab('experiment')">+ Nouvelle session</button>
+            </div>
+          </div>
+
+          <!-- Ligne 1 : 4 KPI Cards -->
+          <div class="kpi-grid-4">
+            <div class="kpi-card">
+              <div class="kpi-icon-circle teal">
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/></svg>
+              </div>
+              <div class="kpi-body">
+                <div class="kpi-title">Téléphones en ligne</div>
+                <div class="kpi-num mono" id="ov-kpi-nodes">0 / 0</div>
+                <div class="kpi-trend" id="ov-kpi-nodes-sub">0 prêt · 0 en calcul</div>
+              </div>
+            </div>
+
+            <div class="kpi-card">
+              <div class="kpi-icon-circle navy">
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+              </div>
+              <div class="kpi-body">
+                <div class="kpi-title">Vitesse réelle (EMA)</div>
+                <div class="kpi-num mono" id="ov-kpi-cap">0 img/s</div>
+                <div class="kpi-trend neutral" id="ov-kpi-ram">RAM autorisée : 0 Mo</div>
+              </div>
+            </div>
+
+            <div class="kpi-card">
+              <div class="kpi-icon-circle coral">
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+              </div>
+              <div class="kpi-body">
+                <div class="kpi-title">Précision test MNIST</div>
+                <div class="kpi-num mono" id="ov-kpi-acc">—</div>
+                <div class="kpi-trend" id="ov-kpi-loss">Aucune session lancée</div>
+              </div>
+            </div>
+
+            <div class="kpi-card">
+              <div class="kpi-icon-circle teal">
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 3"/></svg>
+              </div>
+              <div class="kpi-body">
+                <div class="kpi-title">Trafic économisé</div>
+                <div class="kpi-num mono" id="ov-kpi-save">—</div>
+                <div class="kpi-trend neutral mono" id="ov-kpi-bytes">0 Ko / 0 Ko</div>
+              </div>
+              <svg width="48" height="48" viewBox="0 0 44 44" id="ov-mini-ring">
+                <circle cx="22" cy="22" r="17" fill="none" stroke="#e6ebf1" stroke-width="5"/>
+                <circle cx="22" cy="22" r="17" fill="none" stroke="#149696" stroke-width="5" stroke-dasharray="0 107" transform="rotate(-90 22 22)" id="ov-mini-ring-arc"/>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Ligne 2 : Pipeline 5 étapes + Jauge Compression -->
+          <div class="grid-2-asym">
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <div class="card-title">Déroulement du round</div>
+                  <div class="card-sub">Répartition des téléphones et des lots sur le cycle en cours</div>
+                </div>
+                <button class="card-link" onclick="switchTab('fleet')">Voir les téléphones</button>
+              </div>
+              <div class="pipeline-stages">
+                <div class="stage-chevron s1"><div class="stage-name">Sélection</div><div class="stage-count" id="st-c1">0 prêt</div></div>
+                <div class="stage-chevron s2"><div class="stage-name">Envoi lots</div><div class="stage-count" id="st-c2">0 lot</div></div>
+                <div class="stage-chevron s3"><div class="stage-name">Calcul local</div><div class="stage-count" id="st-c3">0 actif</div></div>
+                <div class="stage-chevron s4"><div class="stage-name">Alertes</div><div class="stage-count" id="st-c4">0 incident</div></div>
+                <div class="stage-chevron s5"><div class="stage-name">Agrégation</div><div class="stage-count" id="st-c5">0 round</div></div>
+              </div>
+              <div class="pipeline-cols">
+                <div class="pipeline-col" id="col-1"></div>
+                <div class="pipeline-col" id="col-2"></div>
+                <div class="pipeline-col" id="col-3"></div>
+                <div class="pipeline-col" id="col-4"></div>
+                <div class="pipeline-col" id="col-5"></div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <div class="card-title">Compression Top-k</div>
+                  <div class="card-sub">Volume évité en montant avec l'encodage <span class="mono">topk_u16</span></div>
+                </div>
+                <button class="card-link" onclick="switchTab('network')">Détails réseau</button>
+              </div>
+              <div class="gauge-split">
+                <div style="text-align: center;">
+                  <svg viewBox="0 0 160 96" width="140" height="84">
+                    <path d="M 18 76 A 62 62 0 0 1 142 76" fill="none" stroke="#e6ebf1" stroke-width="13" stroke-linecap="round"/>
+                    <path d="M 18 76 A 62 62 0 0 1 142 76" fill="none" stroke="#149696" stroke-width="13" stroke-linecap="round" stroke-dasharray="0 195" id="ov-semi-arc"/>
+                    <text x="80" y="64" text-anchor="middle" font-size="20" font-weight="700" fill="#112236" id="ov-semi-pct">0%</text>
+                    <text x="80" y="88" text-anchor="middle" font-size="10" fill="#7c8da3">volume évité</text>
+                  </svg>
+                </div>
+                <div class="gauge-metrics">
+                  <div class="gm-row"><span>Envoi dense (réf.)</span><strong class="mono" id="ov-dense-ref">0 Ko</strong></div>
+                  <div class="gm-row"><span>Envoyé en Top-k</span><strong class="mono" style="color: var(--teal-dark);" id="ov-real-up">0 Ko</strong></div>
+                  <div class="gm-row"><span>Économisé</span><strong class="mono" style="color: var(--coral);" id="ov-saved-kb">0 Ko</strong></div>
+                </div>
+              </div>
+              <div class="bar-chart-mini" id="ov-mini-bars"></div>
+            </div>
+          </div>
+
+          <!-- Ligne 3 : Donut Flotte, Classement EMA, Repères Modèle de Coût -->
+          <div class="grid-3-mid">
+            <div class="card">
+              <div class="card-head">
+                <div class="card-title">État de la flotte</div>
+                <button class="card-link" onclick="switchTab('fleet')">Détails</button>
+              </div>
+              <div class="donut-wrap">
+                <svg viewBox="0 0 120 120" width="112" height="112" id="ov-fleet-donut">
+                  <circle cx="60" cy="60" r="44" fill="none" stroke="#e6ebf1" stroke-width="15"/>
+                  <text x="60" y="57" text-anchor="middle" font-size="19" font-weight="700" fill="#112236">0</text>
+                  <text x="60" y="72" text-anchor="middle" font-size="9.5" fill="#7c8da3">inscrits</text>
+                </svg>
+                <div class="legend-list" id="ov-fleet-legend"></div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <div class="card-title">Débit mesuré par téléphone</div>
+                <button class="card-link" onclick="switchTab('fleet')">Voir tout</button>
+              </div>
+              <div class="leader-list" id="ov-leader-list">
+                <div class="empty-state" style="padding: 14px;">Connectez des téléphones pour afficher leur débit réel.</div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <div class="card-title">Groupement Dijkstra (UT-CERC)</div>
+                <button class="card-link" onclick="switchTab('pivot')">Ouvrir l'outil</button>
+              </div>
+              <div class="pivot-list" id="ov-pivot-highlights">
+                <div class="pivot-row"><span class="pivot-tag mono">Pi 3</span><div class="pivot-info"><strong>Calcul en cours...</strong><span>YOLOv2 (16 couches)</span></div></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Ligne 4 : Derniers événements + Courbe de convergence -->
+          <div class="grid-2-bot">
+            <div class="card">
+              <div class="card-head">
+                <div class="card-title">Derniers événements</div>
+                <button class="card-link" onclick="switchTab('logs')">Tout le journal</button>
+              </div>
+              <div class="h-timeline" id="ov-h-timeline">
+                <div class="empty-state" style="grid-column: 1 / -1;">Aucun événement pour l'instant.</div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <div class="card-title">Progression du modèle</div>
+                <button class="card-link" onclick="switchTab('experiment')">Paramètres</button>
+              </div>
+              <div style="display: flex; gap: 20px; margin-bottom: 8px;">
+                <div>
+                  <div class="card-sub">Précision</div>
+                  <div class="mono" style="font-size: 20px; font-weight: 700; color: var(--ink);" id="ov-conv-now">—</div>
+                </div>
+                <div>
+                  <div class="card-sub">Départ</div>
+                  <div class="mono" style="font-size: 16px; font-weight: 600; color: var(--ink-secondary);" id="ov-conv-init">—</div>
+                </div>
+                <div>
+                  <div class="card-sub">Perte</div>
+                  <div class="mono" style="font-size: 16px; font-weight: 600; color: var(--teal-dark);" id="ov-conv-loss">—</div>
+                </div>
+              </div>
+              <div class="chart-box" style="height: 145px;" id="ov-area-chart">
+                <div class="empty-state">Lancez une session pour afficher la courbe.</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================================
+             ONGLET 2 : TÉLÉPHONES
+             ============================================================ -->
+        <section class="tab-panel" id="tab-fleet">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">Téléphones inscrits</h1>
+              <p class="page-sub">Comparaison entre les limites déclarées par l'utilisateur et la vitesse mesurée au fil des rounds</p>
+            </div>
+            <div class="header-controls">
+              <button class="btn btn-secondary" onclick="toggleFlotteSimulee()" id="btn-fleet-tab">Flotte simulée (4 tél.)</button>
+              <button class="btn btn-primary" onclick="ouvrirQR()">Ajouter un téléphone (QR)</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div class="card-title">Liste des appareils</div>
+              <span class="badge badge-neutral mono" id="fleet-count-tag">0 appareil</span>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Appareil</th>
+                    <th>État</th>
+                    <th>RAM déclarée</th>
+                    <th>Vitesse réelle</th>
+                    <th>Fiabilité</th>
+                    <th>Batterie</th>
+                    <th>Latence RTT</th>
+                    <th>Tâches</th>
+                  </tr>
+                </thead>
+                <tbody id="tbody-nodes-full">
+                  <tr><td colspan="8" class="empty-state">Aucun téléphone connecté pour le moment.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================================
+             ONGLET 3 : ENTRAÎNEMENT
+             ============================================================ -->
+        <section class="tab-panel" id="tab-experiment">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">Nouvelle session d'entraînement</h1>
+              <p class="page-sub">Choisissez la méthode d'agrégation, le niveau de biais Non-IID et la compression avant de lancer</p>
+            </div>
+            <div class="header-controls">
+              <a id="exp-csv-btn" class="btn btn-secondary" style="display: none;" target="_blank">Télécharger le CSV</a>
+              <button class="btn btn-danger" id="btn-stop-exp" onclick="arreterExperience()" disabled>Arrêter</button>
+            </div>
+          </div>
+
+          <div class="grid-2-bot" style="align-items: start;">
+            <div class="card">
+              <div class="card-head">
+                <div class="card-title">Paramètres</div>
+                <span class="badge badge-teal mono" id="exp-run-id-tag">Prêt</span>
+              </div>
+              <div class="field">
+                <label for="cfg-nom">Intitulé de la session</label>
+                <input id="cfg-nom" type="text" value="MNIST · FedProx Top-25%">
+              </div>
+              <div class="field-grid">
+                <div class="field">
+                  <label for="cfg-algo">Méthode d'agrégation</label>
+                  <select id="cfg-algo">
+                    <option value="fedavg">FedAvg</option>
+                    <option value="fedprox" selected>FedProx</option>
+                    <option value="resource_weighted">Pondéré par fiabilité</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="cfg-mu">Paramètre μ (FedProx)</label>
+                  <input id="cfg-mu" type="number" step="0.005" min="0" max="1" value="0.01">
+                </div>
+              </div>
+              <div class="field-grid">
+                <div class="field">
+                  <label for="cfg-partition">Répartition des images</label>
+                  <select id="cfg-partition">
+                    <option value="non_iid_shards" selected>Non-IID (2 classes / tél.)</option>
+                    <option value="non_iid_dirichlet">Non-IID (Dirichlet)</option>
+                    <option value="iid">IID (équilibré)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="cfg-topk">Compression montante</label>
+                  <select id="cfg-topk">
+                    <option value="1.0">Aucune (100 % dense)</option>
+                    <option value="0.25" selected>Top-25 % (topk_u16)</option>
+                    <option value="0.10">Top-10 % (topk_u16)</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field-grid">
+                <div class="field">
+                  <label for="cfg-rounds">Rounds</label>
+                  <input id="cfg-rounds" type="number" min="1" max="100" value="5">
+                </div>
+                <div class="field">
+                  <label for="cfg-k">Téléphones / round</label>
+                  <input id="cfg-k" type="number" min="1" max="50" value="3">
+                </div>
+              </div>
+              <div class="field-grid">
+                <div class="field">
+                  <label for="cfg-taille">Images / téléphone</label>
+                  <input id="cfg-taille" type="number" min="32" max="2000" step="32" value="200">
+                </div>
+                <div class="field">
+                  <label for="cfg-seed">Graine aléatoire</label>
+                  <input id="cfg-seed" type="number" min="0" value="42">
+                </div>
+              </div>
+              <div class="preflight-box" style="margin: 12px 0;">
+                <strong style="font-size: 12px;">Estimation avant lancement</strong>
+                <div class="preflight-row"><span>Téléphones disponibles</span><strong class="mono" id="pf-status">—</strong></div>
+                <div class="preflight-row"><span>Mémoire par téléphone</span><strong class="mono" id="pf-ram">—</strong></div>
+                <div class="preflight-row"><span>Temps prévu par round</span><strong class="mono" id="pf-time">—</strong></div>
+                <div class="preflight-row"><span>Envoi par téléphone</span><strong class="mono" id="pf-up">—</strong></div>
+              </div>
+              <button class="btn btn-primary" style="width: 100%;" onclick="lancerExperience()">Démarrer la session</button>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <div class="card-title">Résultats round par round</div>
+                <span class="card-sub" id="exp-status-msg">Aucune session active</span>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Round</th>
+                      <th>Reçus</th>
+                      <th>Précision</th>
+                      <th>Perte</th>
+                      <th>Uplink</th>
+                      <th>Gain</th>
+                      <th>Durée</th>
+                    </tr>
+                  </thead>
+                  <tbody id="tbody-rounds-full">
+                    <tr><td colspan="7" class="empty-state">Aucun round enregistré pour cette session.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================================
+             ONGLET 4 : MODÈLE DE COÛT (RAMA & GERSTLAUER, UT-CERC-24-02)
+             ============================================================ -->
+        <section class="tab-panel" id="tab-pivot">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">Modèle de coût et groupement Dijkstra (UT-CERC-24-02)</h1>
+              <p class="page-sub">Calcul des groupes optimaux de couches sur YOLOv2 (16 couches initiales), vérification Figure 5.1 et critère Section 6.6</p>
+            </div>
+            <span class="badge badge-teal mono" id="pv-regime-badge">—</span>
+          </div>
+
+          <div class="card">
+            <div class="field-grid" style="grid-template-columns: 2fr 1fr 1fr 1fr auto; align-items: end; margin-bottom: 14px;">
+              <div class="field" style="margin-bottom: 0;">
+                <label for="pv-profile">Matériel et réseau</label>
+                <select id="pv-profile" onchange="analyserPivot()">
+                  <option value="smartphones_4g" selected>Smartphones UY1 (Wi-Fi / 4G)</option>
+                  <option value="pi3_100mbps">6× Raspberry Pi 3 (Ethernet 100 Mbps)</option>
+                  <option value="jetson_10gbps">2× Jetson Nano (Ethernet 10 Gbps)</option>
+                  <option value="jetson_netem_2mbps">2× Jetson Nano + NetEm (2 Mbps)</option>
+                  <option value="figure_5_1_cp01">Exemple Figure 5.1 (cp = 0.1, cc = 2)</option>
+                  <option value="figure_5_1_cp05">Exemple Figure 5.1 (cp = 0.5, cc = 2)</option>
+                </select>
+              </div>
+              <div class="field" style="margin-bottom: 0;">
+                <label for="pv-grid">Grille M×N</label>
+                <select id="pv-grid" onchange="analyserPivot()">
+                  <option value="2">2 × 2 (4 tuiles)</option>
+                  <option value="3" selected>3 × 3 (9 tuiles)</option>
+                  <option value="4">4 × 4 (16 tuiles)</option>
+                </select>
+              </div>
+              <div class="field" style="margin-bottom: 0;">
+                <label for="pv-batch">Taille de lot</label>
+                <input id="pv-batch" type="number" min="1" max="256" value="32" onchange="analyserPivot()">
+              </div>
+              <div class="field" style="margin-bottom: 0;">
+                <label for="pv-ram">RAM disponible (Mo)</label>
+                <input id="pv-ram" type="number" min="64" max="2048" value="256" onchange="analyserPivot()">
+              </div>
+              <button class="btn btn-primary" onclick="analyserPivot()">Calculer</button>
+            </div>
+
+            <div class="kpi-grid-4" style="margin-bottom: 14px;">
+              <div class="kpi-card"><div class="kpi-body"><div class="kpi-title">Groupes retenus</div><div class="kpi-num mono" id="pv-ngroups">—</div></div></div>
+              <div class="kpi-card"><div class="kpi-body"><div class="kpi-title">Coût (vs 1 groupe)</div><div class="kpi-num mono" id="pv-cost">—</div></div></div>
+              <div class="kpi-card"><div class="kpi-body"><div class="kpi-title">RAM par tuile</div><div class="kpi-num mono" id="pv-ram-res">—</div></div></div>
+              <div class="kpi-card"><div class="kpi-body"><div class="kpi-title">Calcul / Réseau</div><div class="kpi-num mono" id="pv-split">—</div></div></div>
+            </div>
+
+            <div class="group-pills" id="pv-pills"></div>
+            <div class="notice" id="pv-reco">Calcul en cours...</div>
+          </div>
+        </section>
+
+        <!-- ============================================================
+             ONGLET 5 : BANDE PASSANTE
+             ============================================================ -->
+        <section class="tab-panel" id="tab-network">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">Mesures réseau et compression Top-k</h1>
+              <p class="page-sub">Comparaison entre un envoi dense complet en float32 et l'encodage binaire <span class="mono">topk_u16</span> avec résidu local</p>
+            </div>
+          </div>
+
+          <div class="grid-2-equal">
+            <div class="card">
+              <div class="card-head">
+                <div class="card-title">Volume cumulé : dense vs Top-k (Ko)</div>
+                <span class="badge badge-teal mono" id="net-save-tag">—</span>
+              </div>
+              <div class="chart-box" id="net-bw-chart">
+                <div class="empty-state">Aucune donnée réseau disponible.</div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <div class="card-title">Évolution de la précision test (%)</div>
+                <span class="badge badge-neutral mono" id="net-acc-tag">0 round</span>
+              </div>
+              <div class="chart-box" id="net-acc-chart">
+                <div class="empty-state">Aucun round complété.</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================================
+             ONGLET 6 : HISTORIQUE CSV
+             ============================================================ -->
+        <section class="tab-panel" id="tab-archives">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">Sessions enregistrées</h1>
+              <p class="page-sub">Fichiers sauvegardés dans <span class="mono">plateforme/runs/</span> et exportables au format CSV</p>
+            </div>
+            <button class="btn btn-secondary" onclick="chargerArchives()">Actualiser</button>
+          </div>
+          <div class="card">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Identifiant</th>
+                    <th>Méthode</th>
+                    <th>Répartition</th>
+                    <th>Rounds</th>
+                    <th>Précision</th>
+                    <th>Gain réseau</th>
+                    <th>Fichier</th>
+                  </tr>
+                </thead>
+                <tbody id="tbody-runs">
+                  <tr><td colspan="7" class="empty-state">Chargement...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================================
+             ONGLET 7 : JOURNAL
+             ============================================================ -->
+        <section class="tab-panel" id="tab-logs">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">Journal des événements</h1>
+              <p class="page-sub">Connexions, distribution des lots, coupures détectées et agrégations</p>
+            </div>
+          </div>
+          <div class="card">
+            <div class="log-list" id="log-list-full">
+              <div class="log-item">En attente d'activité...</div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Navigation mobile -->
+  <nav class="mobile-bottom-nav">
+    <button class="mob-tab active" data-mtab="overview" onclick="switchTab('overview')">Aperçu</button>
+    <button class="mob-tab" data-mtab="fleet" onclick="switchTab('fleet')">Téléphones</button>
+    <button class="mob-tab" data-mtab="experiment" onclick="switchTab('experiment')">Lancer</button>
+    <button class="mob-tab" data-mtab="pivot" onclick="switchTab('pivot')">Coût</button>
+  </nav>
+
+  <!-- Fenêtre QR Code -->
+  <div class="modal-backdrop" id="modal-qr" onclick="if(event.target===this) fermerQR()">
+    <div class="modal-card">
+      <h3 style="font-size: 16px; margin-bottom: 4px;">Rejoindre depuis un téléphone</h3>
+      <p class="card-sub" style="margin-bottom: 14px;">Ouvrez ce lien dans Chrome (Android) ou Safari (iPhone). Rien à installer.</p>
+      <img id="qr-img" width="184" height="184" alt="QR Code" style="border: 1px solid var(--border); border-radius: 10px; padding: 6px; background: #fff;">
+      <div style="margin: 12px 0;">
+        <a id="qr-link" class="mono" style="font-size: 12px; color: var(--teal-dark); word-break: break-all;" target="_blank"></a>
+      </div>
+      <button class="btn btn-secondary" style="width: 100%;" onclick="fermerQR()">Fermer</button>
+    </div>
+  </div>
+
+  <script>
+    let activeTab = "overview";
+    let searchQuery = "";
+    let lastState = null;
+
+    function esc(s) {
+      return String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[c]));
+    }
+
+    function switchTab(tabName) {
+      activeTab = tabName;
+      document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+      const target = document.getElementById("tab-" + tabName);
+      if (target) target.classList.add("active");
+      document.querySelectorAll(".nav-item").forEach(b => b.classList.toggle("active", b.dataset.tab === tabName));
+      document.querySelectorAll(".mob-tab").forEach(b => b.classList.toggle("active", b.dataset.mtab === tabName));
+      if (tabName === "archives") chargerArchives();
+      if (tabName === "pivot") analyserPivot();
+    }
+
+    function onSearchInput() {
+      searchQuery = (document.getElementById("global-search").value || "").trim().toLowerCase();
+      if (lastState) renderState(lastState);
+    }
+
+    function ouvrirQR() { document.getElementById("modal-qr").classList.add("open"); }
+    function fermerQR() { document.getElementById("modal-qr").classList.remove("open"); }
+
+    function phaseLabel(phase) {
+      const map = {
+        IDLE: "En attente", RECRUITING: "Sélection", DISTRIBUTING: "En cours",
+        AGGREGATING: "Agrégation", EVALUATING: "Évaluation", COMPLETED: "Terminé",
+        ABORTED: "Arrêté", READY: "Prêt", REGISTERED: "Inscrit",
+        COMPUTING: "En calcul", PAUSED: "En pause", STALE: "Hors ligne", DROPPED: "Déconnecté"
+      };
+      return map[phase] || phase;
+    }
+
+    function phaseBadgeClass(phase) {
+      if (phase === "READY" || phase === "COMPLETED") return "badge-ok";
+      if (["COMPUTING", "DISTRIBUTING", "AGGREGATING", "EVALUATING"].includes(phase)) return "badge-teal";
+      if (["PAUSED", "RECRUITING"].includes(phase)) return "badge-warn";
+      if (["STALE", "DROPPED", "ABORTED"].includes(phase)) return "badge-err";
+      return "badge-neutral";
+    }
+
+    function avatarColor(idx) {
+      return ["#149696", "#10345c", "#f06449", "#2573c2", "#0d7377"][idx % 5];
+    }
+
+    function initials(name) {
+      const parts = String(name).replace(/[^A-Za-z0-9 ]/g, "").trim().split(/\s+/);
+      if (parts.length >= 2) return (parts[0][0] + parts[1][0]).toUpperCase();
+      return String(name).slice(0, 2).toUpperCase();
+    }
+
+    function renderAreaChart(hist, acc0, targetId) {
+      const box = document.getElementById(targetId);
+      if (!hist || hist.length === 0) {
+        box.innerHTML = '<div class="empty-state">Lancez une session pour afficher la courbe.</div>';
+        return;
+      }
+      const pts = [{ r: 0, y: acc0 }, ...hist.map(h => ({ r: h.round, y: h.accuracy_pct }))];
+      const W = 440, H = 165, padL = 38, padR = 18, padT = 18, padB = 24;
+      const maxR = Math.max(1, pts[pts.length - 1].r);
+      const sx = r => padL + (r / maxR) * (W - padL - padR);
+      const sy = y => H - padB - (Math.max(0, Math.min(100, y)) / 100) * (H - padT - padB);
+      const lineD = pts.map((p, i) => `${i === 0 ? "M" : "L"}${sx(p.r).toFixed(1)},${sy(p.y).toFixed(1)}`).join(" ");
+      const areaD = `${lineD} L${sx(pts[pts.length - 1].r).toFixed(1)},${sy(0).toFixed(1)} L${sx(0).toFixed(1)},${sy(0).toFixed(1)} Z`;
+      const grid = [0, 50, 100].map(v => {
+        const y = sy(v).toFixed(1);
+        return `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#e6ebf1" stroke-dasharray="3,3"/>` +
+               `<text x="${padL - 6}" y="${Number(y) + 3}" text-anchor="end" font-size="10" fill="#7c8da3">${v}%</text>`;
+      }).join("");
+      const last = pts[pts.length - 1];
+      const lx = sx(last.r), ly = sy(last.y);
+      const dots = pts.map(p => `<circle cx="${sx(p.r).toFixed(1)}" cy="${sy(p.y).toFixed(1)}" r="3.5" fill="#149696" stroke="#fff" stroke-width="1.5"/>`).join("");
+      box.innerHTML = `
+        <svg viewBox="0 0 ${W} ${H}">
+          <defs><linearGradient id="tealGrad_${targetId}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#149696" stop-opacity="0.28"/><stop offset="100%" stop-color="#149696" stop-opacity="0.02"/></linearGradient></defs>
+          ${grid}
+          <path d="${areaD}" fill="url(#tealGrad_${targetId})"/>
+          <path d="${lineD}" fill="none" stroke="#149696" stroke-width="2.4"/>
+          ${dots}
+          <rect x="${Math.min(W - 68, lx - 26).toFixed(1)}" y="${Math.max(2, ly - 24).toFixed(1)}" width="54" height="18" rx="5" fill="#149696"/>
+          <text x="${Math.min(W - 41, lx + 1).toFixed(1)}" y="${Math.max(14, ly - 12).toFixed(1)}" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">${last.y.toFixed(1)}%</text>
+        </svg>`;
+    }
+
+    function renderBwChart(hist) {
+      const box = document.getElementById("net-bw-chart");
+      if (!hist || hist.length === 0) {
+        box.innerHTML = '<div class="empty-state">Aucune donnée réseau disponible.</div>';
+        return;
+      }
+      let cumUp = 0, cumRef = 0;
+      const pts = hist.map(h => {
+        cumUp += h.bytes_up / 1024;
+        cumRef += h.dense_bytes_up_ref / 1024;
+        return { r: h.round, up: cumUp, ref: cumRef };
+      });
+      const W = 440, H = 200, padL = 48, padR = 16, padT = 18, padB = 26;
+      const maxR = Math.max(1, pts[pts.length - 1].r);
+      const maxY = Math.max(10, pts[pts.length - 1].ref * 1.1);
+      const sx = r => padL + (r / maxR) * (W - padL - padR);
+      const sy = y => H - padB - (y / maxY) * (H - padT - padB);
+      const dRef = `M${padL},${sy(0).toFixed(1)} ` + pts.map(p => `L${sx(p.r).toFixed(1)},${sy(p.ref).toFixed(1)}`).join(" ");
+      const dUp = `M${padL},${sy(0).toFixed(1)} ` + pts.map(p => `L${sx(p.r).toFixed(1)},${sy(p.up).toFixed(1)}`).join(" ");
+      box.innerHTML = `
+        <svg viewBox="0 0 ${W} ${H}">
+          <line x1="${padL}" y1="${sy(maxY).toFixed(1)}" x2="${W - padR}" y2="${sy(maxY).toFixed(1)}" stroke="#e6ebf1" stroke-dasharray="3,3"/>
+          <line x1="${padL}" y1="${sy(0).toFixed(1)}" x2="${W - padR}" y2="${sy(0).toFixed(1)}" stroke="#d3dbe6"/>
+          <text x="${padL - 6}" y="${sy(maxY) + 4}" text-anchor="end" font-size="10" fill="#7c8da3">${Math.round(maxY)} Ko</text>
+          <text x="${padL - 6}" y="${sy(0) + 3}" text-anchor="end" font-size="10" fill="#7c8da3">0</text>
+          <path d="${dRef}" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5,4"/>
+          <path d="${dUp}" fill="none" stroke="#149696" stroke-width="2.5"/>
+          <text x="${W - padR}" y="13" text-anchor="end" font-size="10" fill="#4c5d73">Pointillés : dense · Plein : Top-k réel</text>
+        </svg>`;
+    }
+
+    function renderFleetDonut(nodes) {
+      const counts = { READY: 0, COMPUTING: 0, OFFLINE: 0, PAUSED: 0 };
+      nodes.forEach(n => {
+        if (n.phase === "READY" || n.phase === "REGISTERED") counts.READY++;
+        else if (n.phase === "COMPUTING") counts.COMPUTING++;
+        else if (n.phase === "PAUSED") counts.PAUSED++;
+        else counts.OFFLINE++;
+      });
+      const total = nodes.length;
+      const legendItems = [
+        { label: "Prêts", color: "#149696", val: counts.READY },
+        { label: "En calcul", color: "#2573c2", val: counts.COMPUTING },
+        { label: "Hors ligne", color: "#f06449", val: counts.OFFLINE },
+        { label: "En pause", color: "#94a3b8", val: counts.PAUSED },
+      ];
+      document.getElementById("ov-fleet-legend").innerHTML = legendItems.map(it => {
+        const pct = total > 0 ? Math.round((it.val / total) * 100) : 0;
+        return `<div class="legend-item"><span class="legend-left"><span class="dot-swatch" style="background:${it.color};"></span>${it.label}</span><strong class="mono">${it.val} (${pct}%)</strong></div>`;
+      }).join("");
+
+      const svg = document.getElementById("ov-fleet-donut");
+      const C = 2 * Math.PI * 44;
+      let offset = 0;
+      const segs = legendItems.map(it => {
+        if (total === 0 || it.val === 0) return "";
+        const len = (it.val / total) * C;
+        const arc = `<circle cx="60" cy="60" r="44" fill="none" stroke="${it.color}" stroke-width="15" stroke-dasharray="${len.toFixed(1)} ${C.toFixed(1)}" stroke-dashoffset="${(-offset).toFixed(1)}" transform="rotate(-90 60 60)"/>`;
+        offset += len;
+        return arc;
+      }).join("");
+      svg.innerHTML = `<circle cx="60" cy="60" r="44" fill="none" stroke="#e6ebf1" stroke-width="15"/>${segs}<text x="60" y="57" text-anchor="middle" font-size="19" font-weight="700" fill="#112236">${total}</text><text x="60" y="72" text-anchor="middle" font-size="9.5" fill="#7c8da3">${total > 1 ? "inscrits" : "inscrit"}</text>`;
+    }
+
+    function renderPipeline(nodes, job) {
+      const readyNodes = nodes.filter(n => ["READY", "REGISTERED"].includes(n.phase));
+      const compNodes = nodes.filter(n => n.phase === "COMPUTING");
+      const issueNodes = nodes.filter(n => ["STALE", "DROPPED", "PAUSED"].includes(n.phase));
+      const tasks = job && job.taches ? job.taches : [];
+      const hist = job && job.historique ? job.historique : [];
+
+      document.getElementById("st-c1").textContent = `${readyNodes.length} prêt${readyNodes.length > 1 ? "s" : ""}`;
+      document.getElementById("st-c2").textContent = `${tasks.length} lot${tasks.length > 1 ? "s" : ""}`;
+      document.getElementById("st-c3").textContent = `${compNodes.length} actif${compNodes.length > 1 ? "s" : ""}`;
+      document.getElementById("st-c4").textContent = `${issueNodes.length} alerte${issueNodes.length > 1 ? "s" : ""}`;
+      document.getElementById("st-c5").textContent = `${hist.length} round${hist.length > 1 ? "s" : ""}`;
+
+      const cardHTML = (name, sub, bg) => `
+        <div class="pipe-item">
+          <div class="pipe-avatar" style="background:${bg};">${esc(initials(name))}</div>
+          <div class="pipe-meta"><strong>${esc(name)}</strong><span>${esc(sub)}</span></div>
+        </div>`;
+
+      document.getElementById("col-1").innerHTML = readyNodes.slice(0, 3).map((n, i) => cardHTML(n.nom, `${Math.round(n.capacite_reelle)} img/s`, avatarColor(i))).join("") || '<div class="card-sub" style="padding:6px;">Aucun en attente</div>';
+      document.getElementById("col-2").innerHTML = tasks.slice(0, 3).map((t, i) => cardHTML(`Lot #${t.part}`, `Round ${job ? job.round : 1}`, avatarColor(i + 1))).join("") || '<div class="card-sub" style="padding:6px;">Aucun lot en cours</div>';
+      document.getElementById("col-3").innerHTML = compNodes.slice(0, 3).map(n => cardHTML(n.nom, "Calcul local", "#10345c")).join("") || '<div class="card-sub" style="padding:6px;">Aucun calcul actif</div>';
+      document.getElementById("col-4").innerHTML = issueNodes.slice(0, 3).map(n => cardHTML(n.nom, phaseLabel(n.phase), "#f06449")).join("") || '<div class="card-sub" style="padding:6px;">Aucune coupure</div>';
+      document.getElementById("col-5").innerHTML = hist.slice(-3).reverse().map((h, i) => cardHTML(`Round #${h.round}`, `${h.accuracy_pct.toFixed(1)}% · ${h.participants} tél.`, avatarColor(i + 2))).join("") || '<div class="card-sub" style="padding:6px;">En attente</div>';
+    }
+
+    function renderState(data) {
+      lastState = data;
+      const nodes = (data.noeuds || []).filter(n => !searchQuery || n.nom.toLowerCase().includes(searchQuery) || n.id.toLowerCase().includes(searchQuery));
+      const job = data.jobs && data.jobs.length > 0 ? data.jobs[0] : null;
+      const roundsCompleted = job ? job.rounds_completes : 0;
+      const roundsTarget = job ? job.params.rounds : 0;
+
+      const host = (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1") && data.lan_ip
+        ? `${data.lan_ip}:${window.location.port || 8000}` : window.location.host;
+      const volUrl = `http://${host}/volontaire`;
+      const qrLink = document.getElementById("qr-link");
+      if (qrLink.textContent !== volUrl) {
+        qrLink.textContent = volUrl;
+        qrLink.href = volUrl;
+        document.getElementById("qr-img").src = `https://api.qrserver.com/v1/create-qr-code/?size=184x184&data=${encodeURIComponent(volUrl)}`;
+      }
+
+      document.getElementById("nav-nodes-badge").textContent = data.stats.en_ligne;
+      document.getElementById("top-evt-count").textContent = Math.min(99, (data.evenements || []).length);
+      document.getElementById("top-phase-badge").textContent = `${phaseLabel(data.cluster_phase)} · ${roundsCompleted}/${roundsTarget}`;
+      const fleetOn = Boolean(data.flotte_simulee_active);
+      document.getElementById("txt-fleet-side").textContent = fleetOn ? "Couper la flotte simulée" : "Connecter 4 téléphones simulés";
+      ["btn-fleet-top", "btn-fleet-tab"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.dataset.active = fleetOn ? "1" : "0";
+          el.textContent = fleetOn ? "Couper flotte simulée" : "Flotte simulée (4 tél.)";
+        }
+      });
+
+      document.getElementById("ov-kpi-nodes").textContent = `${data.stats.en_ligne} / ${data.stats.inscrits}`;
+      document.getElementById("ov-kpi-nodes-sub").textContent = `${data.stats.eligibles} prêt(s) · ${data.stats.occupes} en calcul`;
+      document.getElementById("ov-kpi-cap").textContent = `${Math.round(data.stats.capacite_reelle)} img/s`;
+      document.getElementById("ov-kpi-ram").textContent = `RAM autorisée : ${data.stats.capacite_declaree_mo} Mo`;
+
+      if (job) {
+        document.getElementById("ov-kpi-acc").textContent = `${job.accuracy.toFixed(2)} %`;
+        document.getElementById("ov-kpi-loss").textContent = `Perte ${job.perte.toFixed(4)} (${job.params.algorithme})`;
+        const sav = job.rounds_completes > 0 ? job.compression_savings_pct : 0;
+        document.getElementById("ov-kpi-save").textContent = job.rounds_completes > 0 ? `-${sav.toFixed(1)} %` : "—";
+        document.getElementById("ov-kpi-bytes").textContent = `${(job.bytes_up_total / 1024).toFixed(1)} Ko / ${(job.dense_bytes_up_ref_total / 1024).toFixed(1)} Ko`;
+        const circ = 106.8;
+        document.getElementById("ov-mini-ring-arc").setAttribute("stroke-dasharray", `${((sav / 100) * circ).toFixed(1)} ${circ}`);
+
+        document.getElementById("ov-semi-pct").textContent = `${sav.toFixed(0)}%`;
+        document.getElementById("ov-semi-arc").setAttribute("stroke-dasharray", `${((sav / 100) * 195).toFixed(1)} 195`);
+        document.getElementById("ov-dense-ref").textContent = `${(job.dense_bytes_up_ref_total / 1024).toFixed(1)} Ko`;
+        document.getElementById("ov-real-up").textContent = `${(job.bytes_up_total / 1024).toFixed(1)} Ko`;
+        document.getElementById("ov-saved-kb").textContent = `${((job.dense_bytes_up_ref_total - job.bytes_up_total) / 1024).toFixed(1)} Ko`;
+
+        const h = job.historique || [];
+        const bars = Array.from({ length: Math.max(6, h.length) }, (_, idx) => {
+          const rec = h[idx];
+          const pct = rec ? Math.max(12, Math.min(100, rec.accuracy_pct)) : 16;
+          return `<div class="bar-col"><div class="bar-fill ${rec ? "" : "muted"}" style="height:${pct}%;"></div><span class="bar-lbl">${rec ? "R" + rec.round : "-"}</span></div>`;
+        }).join("");
+        document.getElementById("ov-mini-bars").innerHTML = bars;
+
+        document.getElementById("ov-conv-now").textContent = `${job.accuracy.toFixed(2)} %`;
+        document.getElementById("ov-conv-init").textContent = `${job.acc_initiale.toFixed(2)} %`;
+        document.getElementById("ov-conv-loss").textContent = job.perte.toFixed(4);
+        renderAreaChart(h, job.acc_initiale, "ov-area-chart");
+        renderAreaChart(h, job.acc_initiale, "net-acc-chart");
+        renderBwChart(h);
+        document.getElementById("net-save-tag").textContent = job.rounds_completes > 0 ? `-${sav.toFixed(1)} % en montant` : "—";
+        document.getElementById("net-acc-tag").textContent = `${job.rounds_completes} round${job.rounds_completes > 1 ? "s" : ""}`;
+
+        const isRunning = !["COMPLETED", "ABORTED"].includes(job.phase);
+        document.getElementById("btn-stop-exp").disabled = !isRunning;
+        document.getElementById("exp-run-id-tag").textContent = job.run_id;
+        document.getElementById("exp-status-msg").textContent = `${job.nom} · ${job.message}`;
+        const csvBtn = document.getElementById("exp-csv-btn");
+        csvBtn.style.display = "inline-flex";
+        csvBtn.href = `/api/jobs/${job.id}/metrics.csv`;
+        document.getElementById("tbody-rounds-full").innerHTML = h.length > 0
+          ? h.slice().reverse().map(r => `<tr><td class="mono"><strong>#${r.round}</strong></td><td class="mono">${r.participants} tél.</td><td class="mono"><strong>${r.accuracy_pct.toFixed(2)} %</strong></td><td class="mono">${r.loss.toFixed(4)}</td><td class="mono">${(r.bytes_up / 1024).toFixed(1)} Ko</td><td class="mono">-${r.compression_savings_pct.toFixed(1)} %</td><td class="mono">${r.duration_s.toFixed(2)} s</td></tr>`).join("")
+          : '<tr><td colspan="7" class="empty-state">Premier round en cours...</td></tr>';
+      }
+
+      renderPipeline(nodes, job);
+      renderFleetDonut(data.noeuds || []);
+      const maxCap = Math.max(1, ...nodes.map(n => n.capacite_reelle || 0));
+      document.getElementById("ov-leader-list").innerHTML = nodes.slice(0, 5).map((n, i) => {
+        const w = Math.max(6, Math.round(((n.capacite_reelle || 0) / maxCap) * 100));
+        return `
+          <div class="leader-row">
+            <div class="leader-avatar" style="background:${avatarColor(i)};">${esc(initials(n.nom))}</div>
+            <div class="leader-mid">
+              <div class="leader-top"><strong>${esc(n.nom)}</strong><span class="mono">${Math.round(n.capacite_reelle)} img/s (${(n.fiabilite * 100).toFixed(0)}%)</span></div>
+              <div class="leader-track"><div class="leader-fill" style="width:${w}%;"></div></div>
+            </div>
+          </div>`;
+      }).join("") || '<div class="empty-state" style="padding:14px;">Aucun téléphone connecté.</div>';
+
+      const evts = (data.evenements || []).slice(0, 5);
+      document.getElementById("ov-h-timeline").innerHTML = evts.length > 0 ? evts.map((e, i) => {
+        const ts = new Date(e.t * 1000).toLocaleTimeString();
+        const col = e.type === "panne" ? "#f06449" : (e.type === "agregation" ? "#149696" : avatarColor(i));
+        return `
+          <div class="ht-node">
+            <div class="ht-circle" style="background:${col};"><span class="mono" style="font-size:11px;font-weight:700;">${esc(e.type.slice(0, 3).toUpperCase())}</span></div>
+            <div class="ht-title">${esc(e.type)}</div>
+            <div class="ht-desc">${esc(e.msg.slice(0, 52))}</div>
+            <div class="ht-time mono">${ts}</div>
+          </div>`;
+      }).join("") : '<div class="empty-state" style="grid-column: 1 / -1;">Aucun événement enregistré.</div>';
+
+      document.getElementById("fleet-count-tag").textContent = `${nodes.length} appareil${nodes.length > 1 ? "s" : ""}`;
+      document.getElementById("tbody-nodes-full").innerHTML = nodes.length > 0 ? nodes.map(n => {
+        const bat = n.batterie !== null ? `${Math.round(n.batterie * 100)} %${n.en_charge ? " (secteur)" : ""}` : "N/D";
+        return `<tr><td><strong>${esc(n.nom)}</strong><div class="card-sub mono">#${esc(n.id)} · ${n.simule ? "simulé" : "navigateur"}</div></td><td><span class="badge ${phaseBadgeClass(n.phase)}">${esc(phaseLabel(n.phase))}</span></td><td class="mono">${n.declare.ram_mo} Mo</td><td class="mono"><strong>${Math.round(n.capacite_reelle)}</strong> img/s</td><td class="mono">${(n.fiabilite * 100).toFixed(0)} %</td><td class="mono">${bat}</td><td class="mono">${n.rtt_ms !== null ? `${Math.round(n.rtt_ms)} ms` : "—"}</td><td class="mono">${n.taches_ok} / ${n.taches_ok + n.taches_perdues}</td></tr>`;
+      }).join("") : '<tr><td colspan="8" class="empty-state">Aucun téléphone connecté.</td></tr>';
+
+      document.getElementById("log-list-full").innerHTML = (data.evenements || []).map(e => {
+        const cls = e.type === "agregation" || e.type === "job" ? "hl" : (e.type === "panne" || e.type === "erreur" ? "err" : "");
+        const ts = new Date(e.t * 1000).toLocaleTimeString();
+        return `<div class="log-item ${cls}">[${ts}] [${esc(e.type.toUpperCase())}] ${esc(e.msg)}</div>`;
+      }).join("");
+    }
+
+    async function rafraichir() {
+      try {
+        const res = await fetch("/api/etat");
+        renderState(await res.json());
+      } catch (err) {
+        console.warn("Polling /api/etat :", err);
+      }
+    }
+
+    function lireConfigFormulaire() {
+      return {
+        nom: document.getElementById("cfg-nom").value.trim() || "MNIST · FedProx",
+        algorithme: document.getElementById("cfg-algo").value,
+        mu_prox: parseFloat(document.getElementById("cfg-mu").value) || 0.0,
+        partition: document.getElementById("cfg-partition").value,
+        topk_ratio: parseFloat(document.getElementById("cfg-topk").value),
+        rounds: parseInt(document.getElementById("cfg-rounds").value, 10) || 5,
+        noeuds_par_round: parseInt(document.getElementById("cfg-k").value, 10) || 3,
+        taille_part: parseInt(document.getElementById("cfg-taille").value, 10) || 200,
+        nb_parts: Math.max(6, (parseInt(document.getElementById("cfg-k").value, 10) || 3) * 2),
+        seed: parseInt(document.getElementById("cfg-seed").value, 10) || 42,
+      };
+    }
+
+    async function estimerPrevol() {
+      try {
+        const res = await fetch("/api/jobs/estimer", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(lireConfigFormulaire()) });
+        const est = await res.json();
+        if (!est.possible) {
+          document.getElementById("pf-status").textContent = "Aucun téléphone prêt";
+          ["pf-ram", "pf-time", "pf-up"].forEach(id => document.getElementById(id).textContent = "—");
+          return;
+        }
+        document.getElementById("pf-status").textContent = `${est.nb_noeuds} prêt(s)`;
+        document.getElementById("pf-ram").textContent = `${est.besoin_mo} Mo`;
+        document.getElementById("pf-time").textContent = `${est.t_round_s} s (${est.t_total_s} s total)`;
+        document.getElementById("pf-up").textContent = `${(est.octets_montants_par_noeud / 1024).toFixed(1)} Ko (-${est.economie_uplink_pct}%)`;
+      } catch {}
+    }
+
+    async function lancerExperience() {
+      const res = await fetch("/api/jobs/creer", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(lireConfigFormulaire()) });
+      if (!res.ok) {
+        const err = await res.json();
+        alert("Erreur : " + JSON.stringify(err.detail));
+        return;
+      }
+      await rafraichir();
+      switchTab("overview");
+    }
+
+    async function arreterExperience() {
+      const j = lastState && lastState.jobs ? lastState.jobs[0] : null;
+      if (!j) return;
+      await fetch(`/api/jobs/${j.id}/arreter`, { method: "POST" });
+      rafraichir();
+    }
+
+    async function toggleFlotteSimulee() {
+      const btn = document.getElementById("btn-fleet-top");
+      const active = btn && btn.dataset.active === "1";
+      await fetch(active ? "/api/flotte/arreter" : "/api/flotte/simuler", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: active ? "{}" : JSON.stringify({ nb_noeuds: 4 }),
+      });
+      await rafraichir();
+      await estimerPrevol();
+    }
+
+    async function analyserPivot() {
+      const m = parseInt(document.getElementById("pv-grid").value, 10) || 3;
+      const res = await fetch("/api/pivot/analyser", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          profile: document.getElementById("pv-profile").value,
+          grid_m: m,
+          grid_n: m,
+          batch_size: parseInt(document.getElementById("pv-batch").value, 10) || 32,
+          ram_budget_mo: parseFloat(document.getElementById("pv-ram").value) || 256,
+          topk_ratio: parseFloat(document.getElementById("cfg-topk").value) || 0.25,
+        }),
+      });
+      const pv = await res.json();
+      document.getElementById("pv-regime-badge").textContent = pv.section_6_6_regime;
+      document.getElementById("pv-ngroups").textContent = `${pv.optimal_num_groups} / ${pv.num_layers}`;
+      document.getElementById("pv-cost").textContent = `${pv.optimal_cost} (vs ${pv.one_group_cost})`;
+      document.getElementById("pv-ram-res").textContent = `${pv.tile_ram_mb_with_tiling} Mo (${pv.memory_reduction_x}×)`;
+      document.getElementById("pv-split").textContent = `${pv.compute_share_pct}% / ${pv.comm_share_pct}%`;
+      document.getElementById("pv-pills").innerHTML = (pv.optimal_groups || []).map(g => `<span class="group-pill mono">[${g.start}→${g.end}] ${esc(g.label)}</span>`).join("");
+      document.getElementById("pv-reco").textContent = pv.recommendation;
+    }
+
+    async function chargerPivotHighlights() {
+      const profiles = [
+        { p: "pi3_100mbps", tag: "Pi 3", desc: "CPU ARM 100 Mbps" },
+        { p: "jetson_10gbps", tag: "Jetson", desc: "GPU 10 Gbps" },
+        { p: "jetson_netem_2mbps", tag: "NetEm", desc: "Lien bridé 2 Mbps" },
+        { p: "smartphones_4g", tag: "4G UY1", desc: "Flotte smartphones" },
+      ];
+      const rows = await Promise.all(profiles.map(async item => {
+        const res = await fetch("/api/pivot/analyser", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ profile: item.p, grid_m: 3, grid_n: 3, batch_size: 32, ram_budget_mo: 256 }),
+        });
+        const pv = await res.json();
+        const gLabel = pv.optimal_num_groups > 1 ? `${pv.optimal_num_groups} groupes` : "1 groupe";
+        return `<div class="pivot-row"><span class="pivot-tag mono">${item.tag}</span><div class="pivot-info"><strong>${gLabel} (Dijkstra)</strong><span>${item.desc} · ${pv.tile_ram_mb_with_tiling} Mo</span></div><span class="badge badge-teal mono">${pv.optimal_cost}</span></div>`;
+      }));
+      document.getElementById("ov-pivot-highlights").innerHTML = rows.join("");
+    }
+
+    async function chargerArchives() {
+      const res = await fetch("/api/runs");
+      const data = await res.json();
+      const tbody = document.getElementById("tbody-runs");
+      if (!data.runs || data.runs.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="7" class="empty-state">Aucune session enregistrée.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = data.runs.map(r => `<tr><td class="mono">${esc(r.run_id)}</td><td class="mono">${esc(r.algorithme)}</td><td class="mono">${esc(r.partition)}</td><td class="mono">${r.rounds_logged} / ${r.rounds_target}</td><td class="mono">${r.final_accuracy !== null ? `${r.final_accuracy.toFixed(2)} %` : "—"}</td><td class="mono">-${r.savings_pct.toFixed(1)} %</td><td><a class="btn btn-secondary" style="padding:4px 9px;font-size:11px;" href="/api/runs/${encodeURIComponent(r.run_id)}/metrics.csv" target="_blank">CSV</a></td></tr>`).join("");
+    }
+
+    ["cfg-algo", "cfg-mu", "cfg-partition", "cfg-topk", "cfg-rounds", "cfg-k", "cfg-taille"].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener("change", () => { estimerPrevol(); if (id === "cfg-topk") analyserPivot(); });
+    });
+
+    setInterval(rafraichir, 1500);
+    setInterval(estimerPrevol, 4000);
+    rafraichir();
+    estimerPrevol();
+    analyserPivot();
+    chargerPivotHighlights();
+    chargerArchives();
+  </script>
+</body>
+</html>

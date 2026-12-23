@@ -1,0 +1,346 @@
+\documentclass[11pt,aspectratio=169,xcolor=table]{beamer}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{colortbl}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+
+\usetheme{Madrid}
+\setbeamertemplate{navigation symbols}{}
+
+\setbeamerfont{frametitle}{size=\large,series=\bfseries}
+\setbeamersize{text margin left=0.55cm,text margin right=0.55cm}
+\setlength{\leftmargini}{1.2em}
+
+% Charte graphique officielle TAG Services
+\definecolor{tagred}{RGB}{165, 15, 21}
+\definecolor{tagdark}{RGB}{30, 41, 59}
+\definecolor{accent}{RGB}{16, 185, 129}
+\definecolor{lightbg}{RGB}{254, 242, 242}
+\definecolor{prio}{RGB}{220, 252, 231}
+
+\setbeamercolor{structure}{fg=tagred}
+\setbeamercolor{frametitle}{fg=white,bg=tagred}
+\setbeamercolor{author in head/foot}{fg=white,bg=tagdark}
+\setbeamercolor{title in head/foot}{fg=white,bg=tagred}
+\setbeamercolor{date in head/foot}{fg=white,bg=tagdark}
+
+\addtobeamertemplate{frametitle}{}{%
+\begin{tikzpicture}[remember picture,overlay]
+\node[anchor=north east, yshift=-0.12cm, xshift=-0.25cm] at (current page.north east) {\colorbox{white}{\includegraphics[height=0.58cm]{logo_tag_services.png}}};
+\end{tikzpicture}%
+}
+
+\title[TAG Services : Épisode 2]{ÉPISODE 2 : LLM pour l'épidémiologiste}
+\subtitle{Saison 1 : Comprendre l'IA et transformer le métier}
+\author[TANKAM FOKA (TAG Services)]{TANKAM FOKA}
+\institute[tag-service.com]{\textbf{TAG Services SARL} $\cdot$ Yaoundé, Cameroun $\cdot$ Tél : \textbf{+237 698 94 38 63}}
+\date{Saison 1 : Épisode 2}
+
+\begin{document}
+
+% =====================================================================
+% SLIDE 1 : COUVERTURE ÉPURÉE (PAGE 1)
+% =====================================================================
+\begin{frame}[plain]
+\vspace{1.2em}
+\begin{center}
+\includegraphics[height=1.8cm]{logo_tag_services.png}\\[1.6em]
+
+{\small\bfseries\color{tagred} SAISON 1 : ÉPISODE 2}\\[0.6em]
+{\Huge\bfseries\color{tagdark} LLM pour l'épidémiologiste}\\[2.0em]
+
+\begin{beamercolorbox}[rounded=true,shadow=false,center,wd=0.82\textwidth]{lightbg}
+\vspace{0.45em}
+{\large\bfseries\color{tagdark} Intervenant : TANKAM FOKA}
+\vspace{0.45em}
+\end{beamercolorbox}
+\end{center}
+\end{frame}
+
+% =====================================================================
+% SLIDE 2 : CADRAGE THÉMATIQUE & CAS PRATIQUE (PAGE 2)
+% =====================================================================
+\begin{frame}{Saison 1 : Épisode 2}
+\begin{center}
+\vspace{0.8em}
+{\Large\bfseries\color{tagdark} ChatGPT, Claude, Gemini… pour la Santé Publique}\\[0.6em]
+{\large\bfseries\color{tagred} « Ton assistant IA peut-il devenir ton copilote en épidémiologie ? »}\\[1.8em]
+
+\begin{beamercolorbox}[rounded=true,shadow=false,left,wd=0.92\textwidth]{lightbg}
+\vspace{0.6em}
+\hspace{1.0em}\textbf{\color{tagred} Cas pratique :} Dataset de surveillance choléra au Cameroun\\[0.5em]
+\hspace{1.0em}\textbf{\color{tagdark} Livrable :} Kit de 20 prompts professionnels
+\vspace{0.6em}
+\end{beamercolorbox}
+\end{center}
+\end{frame}
+
+% =====================================================================
+% SLIDE 2 : QUESTION 1 — QUE COMPREND RÉELLEMENT UN LLM ?
+% =====================================================================
+\begin{frame}{1. Question Clé n$^{\circ}$1 : Que Comprend Réellement un LLM ?}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.50\textwidth}
+{\footnotesize\bfseries Démystification : ce qu'est un LLM}
+\begin{itemize}\setlength{\itemsep}{0.2em}
+    \item {\scriptsize \textbf{Modèle probabiliste autorégressif} : il prédit la suite de mots la plus plausible selon l'historique d'entraînement :
+    \[
+    \mathcal{L}(\theta) = \sum_{t=1}^T \ln P_\theta(w_t \mid w_1, \dots, w_{t-1})
+    \]}
+    \item {\scriptsize Il ne possède \textbf{ni raisonnement clinique}, ni compréhension biologique de la maladie, ni calculatrice arithmétique câblée.}
+\end{itemize}
+\end{column}
+
+\begin{column}{0.48\textwidth}
+\begin{exampleblock}{\footnotesize Ce qu'il fait remarquablement bien}
+\begin{itemize}\setlength{\itemsep}{0.15em}
+    \item {\scriptsize Structurer un rapport de situation (SITREP).}
+    \item {\scriptsize Traduire un besoin métier en \textbf{script Python ou R}.}
+    \item {\scriptsize Résumer des protocoles et guides de l'OMS.}
+\end{itemize}
+\end{exampleblock}
+
+\begin{alertblock}{\footnotesize Ce qu'il échoue à faire sans garde-fou}
+\begin{itemize}\setlength{\itemsep}{0.15em}
+    \item {\scriptsize Calculs statistiques de tête sur de grands tableaux.}
+    \item {\scriptsize Risque d'\textbf{hallucinations} (fausses références, faux dosages).}
+\end{itemize}
+\end{alertblock}
+\end{column}
+\end{columns}
+\end{frame}
+
+% =====================================================================
+% SLIDE 3 : QUESTION 2 — CONFIDENTIALITÉ & PARADIGME « CODE-TO-DATA »
+% =====================================================================
+\begin{frame}{2. Question Clé n$^{\circ}$2 : Confidentialité et Paradigme « Code-to-Data »}
+\begin{center}
+\resizebox{0.96\textwidth}{!}{%
+\begin{tikzpicture}[
+    node distance=0.55cm,
+    stepb/.style={rectangle, draw=tagdark, fill=white, rounded corners=3pt, minimum height=1.15cm, text width=3.1cm, align=center, font=\scriptsize},
+    safeb/.style={rectangle, draw=accent, fill=prio, rounded corners=3pt, minimum height=1.15cm, text width=3.1cm, align=center, font=\scriptsize},
+    arrow/.style={-{Stealth[length=2.2mm]}, thick, draw=tagred}
+]
+\node[safeb] (p1) {\textbf{1. Poste Local Sécurisé}\\Base nominative choléra stockée 100\,\% hors ligne};
+\node[stepb, right=of p1] (p2) {\textbf{2. Envoi du Schéma Seul}\\Nom des colonnes + 2 lignes fictives anonymes};
+\node[stepb, right=of p2] (p3) {\textbf{3. Copilote LLM}\\Génère le script \texttt{Python} d'audit et de calcul};
+\node[safeb, right=of p3] (p4) {\textbf{4. Exécution Locale}\\Le script tourne en local sur les vraies données};
+
+\draw[arrow] (p1) -- (p2);
+\draw[arrow] (p2) -- (p3);
+\draw[arrow] (p3) -- (p4);
+\end{tikzpicture}%
+}
+\end{center}
+
+\vspace{0.2em}
+\begin{block}{\footnotesize Règle d'or TAG Services pour la souveraineté sanitaire}
+{\scriptsize \textbf{Ne déplacez jamais vos données vers l'IA ; amenez le code généré par l'IA vers vos données locales.} En exigeant un script de calcul exécuté en local, on résout simultanément deux périls majeurs : \textbf{zéro fuite de données nominatives de patients} et \textbf{zéro approximation de calcul mental}.}
+\end{block}
+\end{frame}
+
+% =====================================================================
+% SLIDE 4 : QUESTION 3 — PRODUCTION DE CODE R ET PYTHON
+% =====================================================================
+\begin{frame}{3. Question Clé n$^{\circ}$3 : Peut-on Confier la Production de Code à l'IA ?}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.48\textwidth}
+\begin{block}{\footnotesize Oui : C'est le meilleur cas d'usage}
+\begin{itemize}\setlength{\itemsep}{0.2em}
+    \item {\scriptsize \textbf{Rapidité d'exécution} : génère en 10 secondes une fonction complète de calcul du taux d'attaque et de la létalité avec IC 95\,\% selon Wilson.}
+    \item {\scriptsize \textbf{Auditabilité} : chaque ligne de code est inspectable et reproductible par les biostatisticiens.}
+    \item {\scriptsize \textbf{Standardisation} : uniformise les scripts d'analyse entre les différents districts de santé.}
+\end{itemize}
+\end{block}
+\end{column}
+
+\begin{column}{0.48\textwidth}
+\begin{alertblock}{\footnotesize Les conditions de sécurité requises}
+\begin{itemize}\setlength{\itemsep}{0.2em}
+    \item {\scriptsize \textbf{Validation syntaxique} : exécuter le code dans un conteneur sécurisé (Docker) ou un environnement isolé.}
+    \item {\scriptsize \textbf{Tests de non-régression} : vérifier les résultats sur un jeu synthétique dont la solution exacte est connue à l'avance.}
+    \item {\scriptsize \textbf{Revue de code humaine} : l'expert valide toujours la conformité épidémiologique des formules.}
+\end{itemize}
+\end{alertblock}
+\end{column}
+\end{columns}
+\end{frame}
+
+% =====================================================================
+% SLIDE 5 : QUESTIONS 4 & 5 — VÉRIFICATION & LES 5 ERREURS DANGEREUSES
+% =====================================================================
+\begin{frame}{4. Questions Clés n$^{\circ}$4 \& n$^{\circ}$5 : Vérification et Erreurs Critiques}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.48\textwidth}
+\begin{block}{\footnotesize Q4. Comment vérifier les réponses de l'IA ?}
+\begin{enumerate}\setlength{\itemsep}{0.18em}
+    \item {\scriptsize \textbf{Exigence du code source} : refuser toute affirmation statistique sans le script de calcul.}
+    \item {\scriptsize \textbf{Contrôle des invariants} : vérifier que la somme des cas par aire de santé égale le total district.}
+    \item {\scriptsize \textbf{Ancrage documentaire strict} : obliger le LLM à citer la page du guide OMS fourni.}
+    \item {\scriptsize \textbf{Arbitrage humain systématique}.}
+\end{enumerate}
+\end{block}
+\end{column}
+
+\begin{column}{0.48\textwidth}
+\begin{alertblock}{\footnotesize Q5. Les 5 erreurs mortelles en santé publique}
+\begin{enumerate}\setlength{\itemsep}{0.18em}
+    \item {\scriptsize Téléverser des fiches nominatives sur un LLM public.}
+    \item {\scriptsize Accepter un taux de létalité calculé en texte libre sans interpréteur Python/R.}
+    \item {\scriptsize Adopter un protocole de riposte halluciné.}
+    \item {\scriptsize Oublier de contrôler les dénominateurs de population.}
+    \item {\scriptsize Diffuser un SITREP sans validation médicale.}
+\end{enumerate}
+\end{alertblock}
+\end{column}
+\end{columns}
+\end{frame}
+
+% =====================================================================
+% SLIDE 6 : CAS PRATIQUE CHOLÉRA AU CAMEROUN (IA VS HUMAIN)
+% =====================================================================
+\begin{frame}{5. Cas Pratique : Analyse d'un Dataset Choléra au Cameroun}
+\begin{table}[h]
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{p{3.2cm}p{5.0cm}p{5.0cm}}
+\toprule
+\textbf{Tâche demandée sur la Line-List} & \textbf{Ce que le LLM fait BIEN (Copilote)} & \textbf{Ce que le LLM fait MAL (Humain requis)} \\
+\midrule
+\textbf{1. Identifier les anomalies} & Détecte en 5 secondes les âges aberrants ($>115$), doublons flous et formats de date invalides. & Ne peut pas savoir si un pic soudain vient d'une vraie flambée ou d'un rattrapage administratif. \\
+\textbf{2. Proposer des indicateurs} & Programme le calcul du CFR, du taux d'attaque et des intervalles de confiance de Wilson à 95\,\%. & Peut omettre qu'un district enclavé a cessé de notifier si on ne lui donne pas la liste des aires attendues. \\
+\textbf{3. Produire l'analyse \& messages} & Rédige un premier jet clair de SITREP et décline les messages de sensibilisation (chloration, SRO). & Ne peut pas décider d'ordonner un cordon sanitaire ni remplacer l'investigation de terrain. \\
+\bottomrule
+\end{tabular}
+\end{table}
+\end{frame}
+
+% =====================================================================
+% SLIDE 7 : ARCHITECTURE STANDARD D'UN PROMPT PROFESSIONNEL
+% =====================================================================
+\begin{frame}[fragile]{6. Méthodologie : La Structure en 4 Blocs d'un Prompt Sécurisé}
+\begin{block}{\footnotesize Le standard de prompt engineering en santé publique conçu par TAG Services}
+{\scriptsize
+\textbf{1. [RÔLE]} Agis comme un biostatisticien senior en santé publique travaillant avec Python et SciPy.\\
+\textbf{2. [CONTEXTE]} Surveillance hebdomadaire d'une flambée de choléra au Cameroun. Les données réelles restent sur mon poste local.\\
+\textbf{3. [SCHÉMA SANS DONNÉES PATIENTS]}\\
+Colonnes : \texttt{date\_notif} (YYYY-MM-DD), \texttt{age} (int), \texttt{district} (str), \texttt{statut} ('Gueri', 'Decede').\\
+\textbf{4. [TÂCHE STRICTE \& CONTRAINTES]}\\
+Écris une fonction Python autonome \texttt{audit\_cholera(df)} qui :
+\begin{enumerate}\setlength{\itemsep}{0.1em}
+    \item Calcule le taux de létalité brut ($CFR = \frac{\text{Décès}}{\text{Total Cas}} \times 100$) et son intervalle exact de Wilson à 95\,\%.
+    \item Génère un rapport de complétude par district.
+    \item Ne donne aucune explication bavarde, produis uniquement le code Python testé et commenté.
+\end{enumerate}
+}
+\end{block}
+\end{frame}
+
+% =====================================================================
+% SLIDE 8 : LIVRABLE — LE KIT DE 20 PROMPTS PROFESSIONNELS
+% =====================================================================
+\begin{frame}{7. Livrable Officiel : Le Kit des 20 Prompts Professionnels}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.48\textwidth}
+\begin{block}{\footnotesize Module 1 : Nettoyage \& Audit (P1--P5)}
+\begin{itemize}\setlength{\itemsep}{0.15em}
+    \item {\scriptsize Audit de schéma et complétude des colonnes.}
+    \item {\scriptsize Déduplication probabiliste de fiches.}
+    \item {\scriptsize Distinction des zéros réels vs non-déclarations.}
+    \item {\scriptsize Standardisation des noms de formations sanitaires.}
+    \item {\scriptsize Contrôle de cohérence croisée des dates.}
+\end{itemize}
+\end{block}
+
+\begin{block}{\footnotesize Module 2 : Statistiques Descriptives (P6--P10)}
+\begin{itemize}\setlength{\itemsep}{0.15em}
+    \item {\scriptsize Courbe épidémique hebdomadaire empilée.}
+    \item {\scriptsize Taux d'attaque et létalité avec IC Wilson.}
+    \item {\scriptsize Pyramide des cas et sex-ratio.}
+    \item {\scriptsize Tableaux de contingence et tests de Fisher.}
+    \item {\scriptsize Analyse de risque stratifiée (Mantel-Haenszel).}
+\end{itemize}
+\end{block}
+\end{column}
+
+\begin{column}{0.48\textwidth}
+\begin{block}{\footnotesize Module 3 : Séries \& Modélisation (P11--P15)}
+\begin{itemize}\setlength{\itemsep}{0.15em}
+    \item {\scriptsize Détection d'aberrations statistiques EARS.}
+    \item {\scriptsize Estimation du $R_t$ effectif via EpiEstim.}
+    \item {\scriptsize Corrélation croisée pluie satellitaire et cas.}
+    \item {\scriptsize Intégration différentielle du modèle SIWR.}
+    \item {\scriptsize Nowcasting bayésien des retards.}
+\end{itemize}
+\end{block}
+
+\begin{block}{\footnotesize Module 4 : Rédaction \& Veille (P16--P20)}
+\begin{itemize}\setlength{\itemsep}{0.15em}
+    \item {\scriptsize Rédaction structurée du bulletin SITREP.}
+    \item {\scriptsize Synthèse exécutive pour le Ministre.}
+    \item {\scriptsize Messages IEC communautaires multilingues.}
+    \item {\scriptsize Génération de données synthétiques d'exercice.}
+    \item {\scriptsize Audit anti-hallucination par recoupement.}
+\end{itemize}
+\end{block}
+\end{column}
+\end{columns}
+\end{frame}
+
+% =====================================================================
+% SLIDE 10 : SYNTHÈSE & RECOMMANDATIONS POUR LES ÉQUIPES DE SANTÉ
+% =====================================================================
+\begin{frame}{8. Synthèse \& Recommandations pour les Équipes de Santé}
+\vspace{0.2em}
+
+\begin{block}{\textbf{1. L'IA comme copilote de syntaxe, jamais décideur clinique}}
+{\small Confiez au modèle l'écriture du code (Python, R, SQL) et l'automatisation des flux. L'interprétation épidémiologique, la validation biologique et la décision d'alerte restent sous le \textbf{monopole absolu de l'autorité médicale}.}
+\end{block}
+
+\vspace{0.35em}
+
+\begin{alertblock}{\textbf{2. Le paradigme inviolable du « Code-to-Data »}}
+{\small Ne téléversez jamais de données individuelles ou sensibles sur des serveurs externes. C'est le \textbf{code validé qui vient à la donnée locale}, garantissant le secret médical et la souveraineté sanitaire.}
+\end{alertblock}
+
+\vspace{0.35em}
+
+\begin{exampleblock}{\textbf{3. La montée en compétences : Prompt Engineering \& Esprit Critique}}
+{\small Le meilleur investissement d'une organisation réside dans la formation continue de ses cadres : maîtriser la structuration des requêtes et auditer systématiquement les sorties pour éliminer les hallucinations.}
+\end{exampleblock}
+\end{frame}
+
+% =====================================================================
+% SLIDE 11 : CONTACT & ACCOMPAGNEMENT TAG SERVICES (PAGE FINALE)
+% =====================================================================
+\begin{frame}[plain]
+\vspace{1.5em}
+\begin{center}
+\includegraphics[height=1.8cm]{logo_tag_services.png}\\[1.2em]
+
+{\LARGE\bfseries\color{tagdark} TAG SERVICES SARL}\\[0.5em]
+{\large\bfseries\color{tagred} Accompagnement en Transformation Numérique \& IA}\\[1.1em]
+
+{\small\color{tagdark} Déploiement de solutions souveraines, formation des cadres, sécurisation des\\ flux de données de santé.}\\[1.8em]
+
+\begin{beamercolorbox}[rounded=true,shadow=false,center,wd=0.88\textwidth]{lightbg}
+\vspace{0.5em}
+{\footnotesize \textbf{Web :} \url{https://tag-service.com/} \quad|\quad \textbf{Contact :} \texttt{info@tag-service.com} $\cdot$ Bastos, Yaoundé}\\[0.4em]
+{\small \textbf{Expert :} \textbf{TANKAM FOKA} \quad|\quad Tél : \textbf{+237 698 94 38 63}}
+\vspace{0.5em}
+\end{beamercolorbox}
+\end{center}
+\end{frame}
+
+\end{document}
+

@@ -1,0 +1,314 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+\usepackage[top=2cm,bottom=2.2cm,left=2.2cm,right=2.2cm]{geometry}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{microtype}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage[colorlinks=true,linkcolor=blue!70!black,citecolor=blue!70!black,urlcolor=blue!70!black]{hyperref}
+
+\setlength{\parskip}{0.45em}
+\setlength{\parindent}{0pt}
+\setlist[itemize]{topsep=2pt,itemsep=2pt,leftmargin=1.5em}
+\setlist[enumerate]{topsep=2pt,itemsep=3pt,leftmargin=1.6em}
+
+\titleformat{\section}{\large\bfseries\color{blue!80!black}}{\thesection.}{0.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{black}}{\thesubsection.}{0.5em}{}
+\titleformat{\subsubsection}{\small\bfseries\itshape\color{black!80}}{\thesubsubsection.}{0.4em}{}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\itshape Module M0 : Mathématiques pour le Machine Learning, les CNNs et l'Apprentissage Fédéré}
+\fancyhead[R]{\footnotesize\thepage}
+\fancyfoot[L]{\footnotesize Master 2 Informatique Fondamentale (HIPERDAS) --- UY1}
+\fancyfoot[R]{\footnotesize MFENJOU ANAS CHERIF (21T2330)}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.3pt}
+
+\newtheorem{definition}{Définition}[section]
+\newtheorem{propriete}{Propriété}[section]
+\newtheorem{exercice}{Exercice}
+
+\begin{document}
+
+% =====================================================================
+% EN-TÊTE INSTITUTIONNEL
+% =====================================================================
+\noindent
+\begin{minipage}[c]{0.36\textwidth}
+\centering
+{\footnotesize\bfseries RÉPUBLIQUE DU CAMEROUN}\\[0.1em]
+{\footnotesize\itshape Paix -- Travail -- Patrie}\\[-0.08em]
+{\tiny -.-.-.-}\\[0.15em]
+{\small\bfseries UNIVERSITÉ DE YAOUNDÉ I}\\[0.05em]
+{\footnotesize\bfseries Faculté des Sciences}\\[0.04em]
+{\footnotesize\itshape Département d'Informatique}\\[0.04em]
+{\footnotesize B.P. 812 Yaoundé}
+\end{minipage}%
+\begin{minipage}[c]{0.28\textwidth}
+\centering
+\includegraphics[height=2.2cm]{../../logo_universite.png}
+\end{minipage}%
+\begin{minipage}[c]{0.36\textwidth}
+\centering
+{\footnotesize\bfseries REPUBLIC OF CAMEROON}\\[0.1em]
+{\footnotesize\itshape Peace -- Work -- Fatherland}\\[-0.08em]
+{\tiny -.-.-.-}\\[0.15em]
+{\small\bfseries UNIVERSITY OF YAOUNDÉ I}\\[0.05em]
+{\footnotesize\bfseries Faculty of Science}\\[0.04em]
+{\footnotesize\itshape Department of Computer Science}\\[0.04em]
+{\footnotesize P.O. Box 812 Yaoundé}
+\end{minipage}
+
+\vspace{0.4em}
+{\centering\hrule height 0.8pt\par}
+\vspace{0.6em}
+
+\begin{center}
+{\large\bfseries SUPPORT DE COURS \& TRAVAUX DIRIGÉS CORRIGÉS --- MODULE M0}\\[0.3em]
+{\Large\bfseries Remise à Niveau Mathématique Ciblée pour le Machine Learning, les CNNs et l'Apprentissage Distribué}\\[0.4em]
+{\small\textbf{Étudiant Chercheur :} \textbf{MFENJOU ANAS CHERIF} \quad | \quad \textbf{Parcours :} Master 2 HIPERDAS}
+\end{center}
+
+\vspace{0.3em}
+{\centering\hrule height 0.4pt\par}
+\vspace{0.6em}
+
+% =====================================================================
+% GUIDE D'UTILISATION DES RESSOURCES TÉLÉCHARGÉES
+% =====================================================================
+\section{Guide de Lecture des Ouvrages Téléchargés dans \texttt{Cours\_Reference\_PDF/}}
+
+Avant ou pendant la lecture de ce cours synthétique en français, vous disposez dans le sous-dossier \texttt{Cours\_Reference\_PDF/} des références internationales suivantes téléchargées pour votre Module M0 :
+\begin{enumerate}
+    \item \textbf{\texttt{01\_Parr\_Howard\_Matrix\_Calculus\_You\_Need\_For\_Deep\_Learning.pdf}} (34 pages) : \textbf{Lecture prioritaire n\textsuperscript{o}1.} C'est le meilleur cours jamais écrit pour un informaticien afin de passer des dérivées simples au calcul matriciel de la rétropropagation d'un réseau de neurones.
+    \item \textbf{\texttt{05\_Stanford\_CS229\_Linear\_Algebra\_Review\_Notes.pdf}} \& \textbf{\texttt{06\_Stanford\_CS229\_Probability\_Theory\_Review\_Notes.pdf}} : Les notes de révision officielles du cours de Machine Learning de Stanford (CS229) sur l'algèbre linéaire et les probabilités.
+    \item \textbf{\texttt{03\_Bottou\_Optimization\_Methods\_for\_Large\_Scale\_Machine\_Learning.pdf}} : La référence mondiale (Léon Bottou) expliquant les mathématiques de la descente de gradient stochastique (SGD), la convexité et les fonctions $L$-lisses.
+    \item \textbf{\texttt{04\_Garrigos\_Gower\_Handbook\_of\_Convergence\_Theorems\_SGD.pdf}} : Manuel détaillant pas à pas toutes les preuves de convergence utilisées dans les articles de \texttt{FedAvg}, \texttt{FedProx} et \texttt{Top-$k$}.
+\end{enumerate}
+
+% =====================================================================
+% CHAPITRE 1 : ALGÈBRE LINÉAIRE ET TENSEURS 4D
+% =====================================================================
+\section{Chapitre 1 : Algèbre Linéaire, Normes et Tenseurs 4D (pour les CNNs)}
+
+\subsection{Vecteurs, Produit Scalaire et Normes Vectorielles}
+Dans un réseau de neurones, l'ensemble de tous les poids et biais du modèle est concaténé en un unique grand vecteur de paramètres $w \in \mathbb{R}^d$, où $d$ est le nombre total de paramètres (par exemple $d \approx 10^5$ à $10^7$).
+
+\begin{itemize}
+    \item \textbf{Produit scalaire :} Pour deux vecteurs $u, v \in \mathbb{R}^d$,
+    \[
+    \langle u, v \rangle = u^\top v = \sum_{i=1}^d u_i v_i
+    \]
+    \item \textbf{Norme Euclidienne ($\ell_2$) :} Utilisée pour mesurer la taille d'un gradient ou l'écart entre le modèle d'un smartphone $w^k$ et le modèle global du serveur $w_t$ (terme proximal de \texttt{FedProx}) :
+    \[
+    \|w\|_2 = \sqrt{w^\top w} = \sqrt{\sum_{i=1}^d w_i^2} \quad \Longrightarrow \quad \|w - w_t\|_2^2 = \sum_{i=1}^d (w_i - w_{t,i})^2
+    \]
+    \item \textbf{Norme $\ell_1$ et Norme $\ell_0$ (Parcimonie / Compression Top-$k$) :}
+    \[
+    \|w\|_1 = \sum_{i=1}^d |w_i|, \qquad \|w\|_0 = \text{nombre de coordonnées non nulles de } w
+    \]
+    Lorsque l'opérateur $\text{Top}_k(v)$ compresse un gradient sur un smartphone, il produit un vecteur creux vérifiant $\|\text{Top}_k(v)\|_0 \le k$.
+    \item \textbf{Inégalité de Cauchy-Schwarz :} Utilisée à chaque ligne des preuves de convergence :
+    \[
+    |\langle u, v \rangle| \le \|u\|_2 \cdot \|v\|_2
+    \]
+\end{itemize}
+
+\subsection{Des Matrices aux Tenseurs d'Ordre 4 (Spécificité des CNNs)}
+En informatique, un tenseur est un tableau multidimensionnel dont chaque axe possède une signification physique précise dans un CNN :
+\begin{enumerate}
+    \item \textbf{Ordre 1 (Vecteur) :} $b \in \mathbb{R}^{C_{out}}$ (vecteur des biais d'une couche convolutive).
+    \item \textbf{Ordre 2 (Matrice) :} $W \in \mathbb{R}^{m \times n}$ (poids d'une couche entièrement connectée \texttt{Dense}).
+    \item \textbf{Ordre 3 (Image / Carte d'activation) :} $X \in \mathbb{R}^{C \times H \times W}$, où $C$ est le nombre de canaux (ex. $C=3$ pour RVB), $H$ la hauteur et $W$ la largeur en pixels.
+    \item \textbf{Ordre 4 (Mini-lot d'images ou Banc de filtres convolutifs) :}
+    \begin{itemize}
+        \item Un mini-lot de $B$ images s'écrit $X \in \mathbb{R}^{B \times C_{in} \times H \times W}$.
+        \item Un banc de $C_{out}$ filtres convolutifs de taille $K \times K$ s'écrit $W \in \mathbb{R}^{C_{out} \times C_{in} \times K \times K}$.
+    \end{itemize}
+\end{enumerate}
+
+\textbf{Aplatissement mémoire (\emph{Row-Major Flattening} dans \texttt{cnn.js}) :} Sur un smartphone, un tableau JavaScript \texttt{Float32Array} est unidimensionnel en mémoire RAM. Un élément $X[n, c, h, w]$ d'un tenseur 4D de dimensions $(B, C, H, W)$ est stocké à l'indice linéaire exact :
+\begin{equation}
+\text{index}(n, c, h, w) = ((n \cdot C + c) \cdot H + h) \cdot W + w
+\label{eq:flat_index}
+\end{equation}
+
+% =====================================================================
+% CHAPITRE 2 : CALCUL DIFFÉRENTIEL, RÈGLE DE CHAÎNE ET L-LISSITÉ
+% =====================================================================
+\section{Chapitre 2 : Calcul Différentiel, Règle de Chaîne et Fonctions $L$-Lisses}
+
+\subsection{Gradient et Direction de Plus Forte Pente}
+Soit $F : \mathbb{R}^d \to \mathbb{R}$ une fonction de perte différentiable. Son gradient $\nabla F(w)$ est le vecteur colonne rassemblant toutes ses dérivées partielles :
+\[
+\nabla F(w) = \begin{bmatrix} \frac{\partial F}{\partial w_1}(w) & \frac{\partial F}{\partial w_2}(w) & \cdots & \frac{\partial F}{\partial w_d}(w) \end{bmatrix}^\top \in \mathbb{R}^d
+\]
+\textbf{Interprétation géométrique fondamentale :} Le vecteur $\nabla F(w)$ pointe dans la direction où la fonction $F$ \textbf{augmente} le plus vite. Par conséquent, pour minimiser la perte $F(w)$, il faut se déplacer dans la direction opposée $-\nabla F(w)$ :
+\[
+w_{t+1} = w_t - \eta \nabla F(w_t)
+\]
+
+\subsection{Gradients Matriciels Standards (à connaître par cœur)}
+\begin{table}[ht!]
+\centering
+\small
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{lll}
+\toprule
+\textbf{Fonction scalaire $f(w)$} & \textbf{Gradient $\nabla_w f(w)$} & \textbf{Usage en Machine Learning} \\
+\midrule
+$f(w) = a^\top w$ & $\nabla_w f(w) = a$ & Terme linéaire \\
+$f(w) = \frac{1}{2} \|w\|_2^2 = \frac{1}{2} w^\top w$ & $\nabla_w f(w) = w$ & Régularisation $\ell_2$ (\emph{Weight Decay}) \\
+$f(w) = \frac{\mu}{2} \|w - w_t\|_2^2$ & $\nabla_w f(w) = \mu (w - w_t)$ & Terme proximal de \textbf{FedProx} \\
+$f(w) = \frac{1}{2} \|X w - y\|_2^2$ & $\nabla_w f(w) = X^\top (X w - y)$ & Moindres carrés / Régression linéaire \\
+\bottomrule
+\end{tabular}
+\caption{Formules de dérivation vectorielle les plus fréquentes dans les articles.}
+\end{table}
+
+\subsection{La Règle de Dérivation en Chaîne (\emph{Chain Rule})}
+Un réseau de neurones convolutif de $L$ couches est une composition de fonctions :
+\[
+\mathcal{L}(w) = \ell\big( f^{(L)}(f^{(L-1)}(\dots f^{(1)}(x))) \big)
+\]
+Si $z = g(w) \in \mathbb{R}^m$ et $\mathcal{L} = h(z) \in \mathbb{R}$, alors la dérivée partielle par rapport à un paramètre $w_j$ s'obtient en sommant sur tous les chemins intermédiaires $z_i$ :
+\begin{equation}
+\frac{\partial \mathcal{L}}{\partial w_j} = \sum_{i=1}^m \frac{\partial \mathcal{L}}{\partial z_i} \cdot \frac{\partial z_i}{\partial w_j} \quad \Longleftrightarrow \quad \nabla_w \mathcal{L} = \left(\frac{\partial z}{\partial w}\right)^\top \nabla_z \mathcal{L}
+\label{eq:chain_rule}
+\end{equation}
+C'est cette équation~(\ref{eq:chain_rule}) qui permet à l'algorithme de rétropropagation (\emph{backpropagation}) de calculer les gradients de la dernière couche vers la première couche.
+
+\subsection{Convexité et Fonctions $L$-Lisses (Vocabulaire des Articles de Recherche)}
+Lorsque vous lirez McMahan et al. (\texttt{FedAvg}), Li et al. (\texttt{FedProx}) ou Stich et al. (\texttt{Top-$k$}), la section théorique commence toujours par : \emph{« Assume $F_k$ is $L$-smooth and $\mu$-strongly convex »}. Voici leur signification exacte :
+
+\begin{definition}[Fonction $L$-lisse / $L$-smooth]
+Une fonction $F : \mathbb{R}^d \to \mathbb{R}$ est dite \textbf{$L$-lisse} (à gradient $L$-lipschitzien) s'il existe une constante $L > 0$ telle que pour tous $u, v \in \mathbb{R}^d$ :
+\begin{equation}
+\|\nabla F(u) - \nabla F(v)\|_2 \le L \|u - v\|_2
+\end{equation}
+Cela implique l'\textbf{inégalité de descente quadratique} :
+\begin{equation}
+F(v) \le F(u) + \langle \nabla F(u), v - u \rangle + \frac{L}{2} \|v - u\|_2^2
+\label{eq:lsmooth_descent}
+\end{equation}
+\end{definition}
+\textbf{Pourquoi est-ce crucial ?} Si on remplace $u = w_t$ et $v = w_{t+1} = w_t - \eta \nabla F(w_t)$ dans l'équation~(\ref{eq:lsmooth_descent}), on obtient :
+\[
+F(w_{t+1}) \le F(w_t) - \eta \left(1 - \frac{\eta L}{2}\right) \|\nabla F(w_t)\|_2^2
+\]
+Pour que la perte diminue à coup sûr ($F(w_{t+1}) < F(w_t)$), il faut que $1 - \frac{\eta L}{2} > 0$, soit $\eta < \frac{2}{L}$ (et optimalement $\eta = \frac{1}{L}$). C'est la justification mathématique de la condition sur le pas d'apprentissage $\eta$ dans tous les articles !
+
+% =====================================================================
+% CHAPITRE 3 : PROBABILITÉS, ENTROPIE CROISÉE ET LOI DE DIRICHLET
+% =====================================================================
+\section{Chapitre 3 : Probabilités, Entropie Croisée et Loi de Dirichlet (Non-IID)}
+
+\subsection{Fonction Softmax et Perte d'Entropie Croisée (\emph{Cross-Entropy})}
+Pour classer une image parmi $C$ classes, la dernière couche d'un CNN produit un vecteur de scores bruts (\emph{logits}) $z \in \mathbb{R}^C$. La fonction \textbf{Softmax} transforme ces scores en une distribution de probabilités $\hat{y} \in [0, 1]^C$ telle que $\sum_{c=1}^C \hat{y}_c = 1$ :
+\begin{equation}
+\hat{y}_c = \text{Softmax}(z)_c = \frac{e^{z_c}}{\sum_{j=1}^C e^{z_j}} \quad \text{(avec astuce de stabilité numérique : } e^{z_c - \max_k z_k}\text{)}
+\end{equation}
+Si la vraie classe de l'image est $y \in \{1, \dots, C\}$ (représentée par un vecteur \emph{one-hot} où $y_c = 1$ pour la vraie classe et $0$ ailleurs), la \textbf{perte d'entropie croisée} mesure l'erreur du modèle :
+\begin{equation}
+\ell(z, y) = -\sum_{c=1}^C y_c \ln(\hat{y}_c) = -\ln(\hat{y}_{\text{vraie classe}})
+\end{equation}
+\begin{propriete}[Gradient remarquable de Softmax + Cross-Entropy]
+La dérivée de la perte d'entropie croisée par rapport aux logits $z$ se simplifie de manière extraordinaire :
+\begin{equation}
+\frac{\partial \ell}{\partial z_c} = \hat{y}_c - y_c \quad \Longleftrightarrow \quad \nabla_z \ell = \hat{y} - y
+\end{equation}
+\end{propriete}
+
+\subsection{Hypothèse IID vs Non-IID et Distribution de Dirichlet $\text{Dir}(\alpha)$}
+Dans un réseau de $K$ smartphones, le téléphone $k$ possède un jeu de données local $\mathcal{D}_k$ tiré selon une distribution locale $P_k(X, Y) = P_k(Y) P_k(X \mid Y)$.
+\begin{itemize}
+    \item \textbf{Cas IID :} Tous les téléphones ont la même distribution $P_1 = P_2 = \dots = P_K$.
+    \item \textbf{Cas Non-IID (\emph{Label Skew}) :} La proportion des classes $p_k = (p_{k,1}, \dots, p_{k,C})$ varie fortement d'un smartphone à l'autre.
+\end{itemize}
+Dans presque tous les articles récents d'apprentissage fédéré, on simule ce déséquilibre en tirant le vecteur de proportions $p_k$ selon une \textbf{Loi de Dirichlet symétrique de paramètre $\alpha > 0$} :
+\[
+p_k \sim \text{Dir}_C(\alpha), \qquad f(p_{k,1}, \dots, p_{k,C}) = \frac{\Gamma(C\alpha)}{\Gamma(\alpha)^C} \prod_{c=1}^C p_{k,c}^{\alpha - 1}
+\]
+\begin{itemize}
+    \item Si $\alpha \to 0$ (ex. $\alpha = 0{,}1$) : hétérogénéité Non-IID extrême (chaque smartphone ne contient quasiment qu'une ou deux classes d'images).
+    \item Si $\alpha \to \infty$ (ex. $\alpha = 100$) : distribution parfaitement uniforme (IID) entre les smartphones.
+\end{itemize}
+
+% =====================================================================
+% CHAPITRE 4 : VITESSES DE CONVERGENCE ASYMPTOTIQUES
+% =====================================================================
+\section{Chapitre 4 : Lire un Théorème de Convergence ($O(1/T)$ vs $O(1/\sqrt{T})$)}
+
+Dans les articles (\texttt{FedAvg}, \texttt{FedProx}, \texttt{SCAFFOLD}, \texttt{Sparsified SGD}), les théorèmes expriment l'erreur après $T$ rounds de communication :
+\begin{itemize}
+    \item $\mathcal{O}\left(\frac{1}{T}\right)$ : Convergence rapide (typique des fonctions fortement convexes avec pas décroissant). Doubler la précision demande 2 fois plus de rounds.
+    \item $\mathcal{O}\left(\frac{1}{\sqrt{T}}\right)$ : Convergence standard du SGD sur les réseaux de neurones non-convexes (comme les CNNs). Pour diviser l'erreur par 10, il faut $10^2 = 100$ fois plus de rounds.
+\end{itemize}
+
+% =====================================================================
+% TRAVAUX DIRIGÉS ET EXERCICES CORRIGÉS DU MODULE M0
+% =====================================================================
+\section{Travaux Dirigés \& Exercices d'Application (Avec Corrigés)}
+
+\begin{exercice}[Indexation mémoire 4D et coût RAM d'un CNN sur smartphone]
+Soit une couche convolutive recevant un mini-lot de $B = 16$ images de taille $C = 32$ canaux, $H = 64$ pixels de haut et $W = 64$ pixels de large, stockées en \texttt{Float32} (4 octets par flottant).
+\begin{enumerate}
+    \item Quelle est la taille mémoire exacte (en Mo) occupée par ce seul tenseur d'activation en RAM ?
+    \item Quel est l'indice linéaire exact de l'élément $(n=2, c=5, h=10, w=3)$ dans un \texttt{Float32Array} ?
+\end{enumerate}
+\end{exercice}
+\textbf{Corrigé de l'Exercice 1 :}
+\begin{enumerate}
+    \item Nombre total de flottants : $N_{\text{elem}} = 16 \times 32 \times 64 \times 64 = 2\,097\,152$ flottants. En \texttt{Float32} (4 octets), cela représente $2\,097\,152 \times 4 = 8\,388\,608\text{ octets} = \mathbf{8{,}0\text{ Mo}}$ pour une seule couche ! Sur un CNN de 15 couches, mémoriser ces activations pour la rétropropagation dépasse rapidement 100 Mo de RAM.
+    \item D'après l'équation~(\ref{eq:flat_index}) : $\text{index} = ((2 \times 32 + 5) \times 64 + 10) \times 64 + 3 = (69 \times 64 + 10) \times 64 + 3 = 4426 \times 64 + 3 = \mathbf{283\,267}$.
+\end{enumerate}
+
+\begin{exercice}[Dérivation analytique de l'objectif local de FedProx]
+Dans l'article \texttt{FedProx} (Li et al., 2020), chaque smartphone $k$ minimise au round $t$ la fonction locale régularisée :
+\[
+h_k(w; w_t) = F_k(w) + \frac{\mu}{2} \|w - w_t\|_2^2
+\]
+Calculer l'expression exacte du gradient $\nabla_w h_k(w; w_t)$ et écrire la règle de mise à jour d'un pas de descente de gradient local de pas $\eta$.
+\end{exercice}
+\textbf{Corrigé de l'Exercice 2 :}
+Par linéarité du gradient et en utilisant $\nabla_w \left(\frac{1}{2}\|w - w_t\|_2^2\right) = w - w_t$, on obtient :
+\[
+\nabla_w h_k(w; w_t) = \nabla F_k(w) + \mu (w - w_t)
+\]
+La règle de mise à jour sur le smartphone est donc :
+\[
+w \leftarrow w - \eta \big(\nabla F_k(w) + \mu (w - w_t)\big) = (1 - \eta\mu) w + \eta\mu w_t - \eta \nabla F_k(w)
+\]
+On voit immédiatement que le terme $\eta\mu w_t$ « rappelle » les poids du smartphone vers le modèle global $w_t$, empêchant la dérive locale (\emph{Client Drift}) sous données Non-IID.
+
+\begin{exercice}[Preuve du gradient Softmax + Entropie Croisée]
+Soit $z \in \mathbb{R}^C$, $\hat{y}_c = \frac{e^{z_c}}{\sum_{j=1}^C e^{z_j}}$ et $\ell(z, y) = -\sum_{c=1}^C y_c \ln(\hat{y}_c)$ avec $\sum_{c=1}^C y_c = 1$. Démontrer que $\frac{\partial \ell}{\partial z_k} = \hat{y}_k - y_k$.
+\end{exercice}
+\textbf{Corrigé de l'Exercice 3 :}
+En posant $S = \sum_{j=1}^C e^{z_j}$, on a $\ln(\hat{y}_c) = z_c - \ln(S)$. Donc :
+\[
+\ell(z, y) = -\sum_{c=1}^C y_c (z_c - \ln S) = -\sum_{c=1}^C y_c z_c + \left(\sum_{c=1}^C y_c\right) \ln S = -\sum_{c=1}^C y_c z_c + \ln\left(\sum_{j=1}^C e^{z_j}\right)
+\]
+En dérivant par rapport à $z_k$ :
+\[
+\frac{\partial \ell}{\partial z_k} = -y_k + \frac{e^{z_k}}{\sum_{j=1}^C e^{z_j}} = -y_k + \hat{y}_k = \hat{y}_k - y_k
+\]
+
+\begin{exercice}[Travaux Pratiques Python --- Script \texttt{tp\_m0\_exercices.py}]
+Exécutez et complétez le script \texttt{tp\_m0\_exercices.py} fourni dans ce dossier pour vérifier numériquement vos formules de gradient par différences finies (\emph{Gradient Checking}), simuler une partition Non-IID de Dirichlet et compresser un vecteur par l'opérateur $\text{Top}_k$.
+\end{exercice}
+
+\end{document}
+

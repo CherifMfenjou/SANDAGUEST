@@ -1,0 +1,297 @@
+\documentclass[14pt,aspectratio=169,xcolor=table]{beamer}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{colortbl}
+\usepackage{amsmath,amssymb}
+
+\usetheme{Madrid}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{headline}{}
+
+\setbeamerfont{frametitle}{size=\large,series=\bfseries}
+\setbeamersize{text margin left=0.7cm,text margin right=0.7cm}
+\setlength{\leftmargini}{1.3em}
+
+% Couleurs harmonieuses
+\definecolor{primary}{RGB}{14, 116, 144}
+\definecolor{accent}{RGB}{16, 185, 129}
+\setbeamercolor{structure}{fg=primary}
+
+\title[Point d'Étape — Sujet 10]{Apprentissage Distribué des CNNs\\ sur un Réseau de Smartphones}
+\subtitle{Point d'Activité : État de l'Art, Architecture de la Plateforme d'Accès \& Démonstration}
+\author[MFENJOU Anas Cherif]{MFENJOU Anas Cherif \quad 21T2330}
+\institute[UY1 / HIPERDAS]{Université de Yaoundé I\\
+Faculté des Sciences, Département d'Informatique\\
+Master 2 Informatique Fondamentale — HIPERDAS\\
+Spécialité Systèmes et Réseaux}
+\date{Vendredi 24 Octobre 2026}
+
+\begin{document}
+
+% =====================================================================
+% SLIDE 1 : TITRE
+% =====================================================================
+\begin{frame}[plain]
+\begin{center}
+\includegraphics[height=1.05cm]{../logo_universite.png}\\[0.1em]
+{\small Université de Yaoundé I \quad---\quad Département d'Informatique}\\[0.05em]
+{\footnotesize Master 2 HIPERDAS (Systèmes et Réseaux)}\\[0.3em]
+{\large\bfseries Sujet n$^{\circ}$10}\\[0.15em]
+{\normalsize\bfseries Apprentissage Distribué des CNNs sur Smartphones}\\[0.25em]
+{\small\bfseries Rapport d'Activité \& Point d'Étape}\\[0.4em]
+{\normalsize MFENJOU Anas Cherif \quad (Matricule : 21T2330)}\\[0.2em]
+{\footnotesize Encadrement : Équipe Pédagogique HIPERDAS}\\[0.1em]
+{\footnotesize 24 Octobre 2026}
+\end{center}
+\end{frame}
+
+% =====================================================================
+% SLIDE 2 : RÉPONSE AUX DIRECTIVES DE L'ENCADREUR
+% =====================================================================
+\begin{frame}{Rappel des Directives \& Vision du Projet}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.48\textwidth}
+{\footnotesize\bfseries Vision globale réaffirmée}
+\begin{itemize}\setlength{\itemsep}{0.2em}
+\item {\footnotesize Rendre accessible le calcul haute performance via les terminaux mobiles du quotidien.}
+\item {\footnotesize Motif d'application : l'apprentissage distribué des CNNs.}
+\item {\footnotesize Viser d'abord un \textbf{système fonctionnel et stable} avant l'optimisation extrême.}
+\end{itemize}
+\end{column}
+\begin{column}{0.50\textwidth}
+{\footnotesize\bfseries Les 3 axes de travail demandés}
+\begin{enumerate}\setlength{\itemsep}{0.25em}
+\item {\footnotesize \textbf{Axe 1 : État de l'art}\\
+Calcul distribué de CNNs et systèmes volontaires sur smartphones.}
+\item {\footnotesize \textbf{Axe 2 : Plateforme d'accès}\\
+Interface coordinatrice, consentement, gestion déclarée vs réelle.}
+\item {\footnotesize \textbf{Axe 3 : Validation \& Démo}\\
+Banc expérimental, tolérance aux pannes, live demo.}
+\end{enumerate}
+\end{column}
+\end{columns}
+\end{frame}
+
+% =====================================================================
+% SLIDE 3 : ÉTAT DE L'ART (CNN DISTRIBUÉ & CALCUL VOLONTAIRE)
+% =====================================================================
+\begin{frame}{Axe 1 : État de l'Art et Positionnement}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.50\textwidth}
+{\small\bfseries 1. Calcul Distribué des CNNs}
+\begin{itemize}\setlength{\itemsep}{0.15em}
+\item {\scriptsize \textbf{Parallélisme de données vs modèle} : le parallélisme de données (FedAvg, McMahan et al., 2017) est le seul adapté aux architectures mobiles contraintes en mémoire.}
+\item {\scriptsize \textbf{Dérive des clients (Non-IID)} : résolue par régularisation proximale (FedProx, Li et al., 2020).}
+\item {\scriptsize \textbf{Goulot d'étranglement réseau} : compression Top-$k$ / sparsification (Jiang et al., 2020) pour économiser la data mobile.}
+\item {\scriptsize \textbf{Clusters mobiles/Edge (Pivot)} : Rama et al. (IESS 2024 / Springer IFIPAICT 2026) valident les CNNs distribués sur mobiles, mais sur cluster dédié sans accès web.}
+\end{itemize}
+\end{column}
+\begin{column}{0.48\textwidth}
+{\small\bfseries 2. Calcul Volontaire sur Mobile}
+\begin{itemize}\setlength{\itemsep}{0.15em}
+\item {\scriptsize \textbf{Origine PC} : BOINC, et au niveau local \textbf{VolunSys-UY1} (postes fixes Linux/macOS via script d'installation en terminal).}
+\item {\scriptsize \textbf{Rupture Mobile} : sur smartphone, interdiction des démons système ; passage obligatoire au \textbf{navigateur web sandboxé} (zéro installation).}
+\item {\scriptsize \textbf{Défis spécifiques} : déconnexions aléatoires, surchauffe CPU, épuisement batterie, hétérogénéité des débits.}
+\end{itemize}
+\end{column}
+\end{columns}
+\end{frame}
+
+% =====================================================================
+% SLIDE 4 : ARCHITECTURE DE LA PLATEFORME D'ACCÈS
+% =====================================================================
+\begin{frame}{Axe 2 : Architecture de la Plateforme d'Accès}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.50\textwidth}
+{\small\bfseries Coordinateur Léger (Logique Ubuntu)}
+\begin{itemize}\setlength{\itemsep}{0.15em}
+\item {\scriptsize \textbf{Rôle du serveur} : hébergé sur VM cloud gratuite (Render/Oracle), il agit comme \emph{tampon \& chef d'orchestre} sans puissance de calcul lourde.}
+\item {\scriptsize \textbf{Gestion des tâches} : découpage du dataset, émission des mini-lots, collecte et agrégation FedAvg.}
+\item {\scriptsize \textbf{Tolérance aux pannes} : détection d'absence de battement (>8s) et réaffectation automatique.}
+\end{itemize}
+\end{column}
+\begin{column}{0.48\textwidth}
+{\small\bfseries Modèle de Consentement Explicite}
+\begin{itemize}\setlength{\itemsep}{0.15em}
+\item {\scriptsize \textbf{Ressource Déclarée} : le volontaire choisit la RAM maximale (ex. 256 Mo) et le quota journalier (ex. 2h).}
+\item {\scriptsize \textbf{Garanties matérielles} : exclusion si batterie < 20\% ou option « calcul en charge uniquement ».}
+\item {\scriptsize \textbf{Ressource Réelle} : capacité corrigée par le ratio temps calcul / temps total et la fiabilité.}
+\end{itemize}
+\end{column}
+\end{columns}
+\end{frame}
+
+% =====================================================================
+% SLIDE 5 : IMPLÉMENTATION WEB UNIVERSELLE (ZERO INSTALLATION)
+% =====================================================================
+\begin{frame}{Axe 2 (suite) : Client Web Universel (Android \& iOS)}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.48\textwidth}
+{\small\bfseries Pourquoi une solution Web/PWA ?}
+\begin{itemize}\setlength{\itemsep}{0.2em}
+\item {\footnotesize \textbf{Zéro barrière d'entrée} : pas d'APK à installer, accessible via simple QR Code ou URL.}
+\item {\footnotesize \textbf{Compatibilité universelle} : exécute le même CNN sur Android (Chrome) et iPhone (Safari).}
+\item {\footnotesize \textbf{Isolement total} : exécution en bac à sable navigateur, aucune intrusion dans les données personnelles.}
+\end{itemize}
+\end{column}
+\begin{column}{0.50\textwidth}
+{\small\bfseries Briques techniques implémentées}
+\begin{itemize}\setlength{\itemsep}{0.15em}
+\item {\scriptsize \textbf{Moteur CNN en JS pur (\texttt{cnn.js})} : backward \& forward complets, vitesse $\approx 780$ échantillons/s.}
+\item {\scriptsize \textbf{Screen WakeLock API} : empêche l'écran de s'éteindre pendant l'entraînement.}
+\item {\scriptsize \textbf{Battery Status API} : télémétrie en temps réel (niveau, charge).}
+\item {\scriptsize \textbf{Benchmark intégré} : auto-évaluation de la puissance CPU.}
+\end{itemize}
+\end{column}
+\end{columns}
+\end{frame}
+
+% =====================================================================
+% SLIDE 6 : RÉSULTATS EXPÉRIMENTAUX MAJEURS
+% =====================================================================
+\begin{frame}{Axe 3 : Résultats Expérimentaux Démontrés}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.48\textwidth}
+{\small\bfseries 1. Résistance au Biais Non-IID}
+\begin{itemize}\setlength{\itemsep}{0.15em}
+\item {\scriptsize Validé sur MNIST réel (60\,000 images réelles).}
+\item {\scriptsize Régime IID : convergence à \textbf{97,61\,\%}.}
+\item {\scriptsize Régime Non-IID sévère (2 classes par téléphone) : consensus FedAvg atteint \textbf{89,06\,\%}.}
+\end{itemize}
+\end{column}
+\begin{column}{0.50\textwidth}
+{\small\bfseries 2. Compression Top-$k$ \& Bande Passante}
+\begin{itemize}\setlength{\itemsep}{0.15em}
+\item {\scriptsize Sparsification Top-25\,\% (Jiang et al.) :}
+\item {\scriptsize Réduction de volume : \textbf{13,9 Mo $\rightarrow$ 5,2 Mo}.}
+\item {\scriptsize \textbf{Gain mesuré : -63\,\% de données mobiles}.}
+\item {\scriptsize Précision préservée : 67,5\,\% vs 67,4\,\% après 5 rounds.}
+\end{itemize}
+\end{column}
+\end{columns}
+
+\vspace{0.3em}
+\begin{block}{\scriptsize Conclusion expérimentale}
+{\scriptsize Le calcul distribué sur smartphone est mathématiquement viable sous réserve d'alléger le payload réseau.}
+\end{block}
+\end{frame}
+
+% =====================================================================
+% SLIDE 7 : DÉMONSTRATION EN DIRECT
+% =====================================================================
+\begin{frame}{Démonstration en Direct (Prête pour la Séance)}
+\begin{center}
+{\large\bfseries Architecture Opérationnelle du Prototype}\\[0.6em]
+\end{center}
+
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.32\textwidth}
+\begin{block}{\centering \footnotesize 1. Coordinateur Web}
+{\scriptsize
+\begin{itemize}\setlength{\itemsep}{0.1em}
+\item Tableau de bord temps réel
+\item Suivi de la flotte \& RAM
+\item Lancement de job FedAvg
+\item Suivi des rounds \& accuracy
+\end{itemize}
+}
+\end{block}
+\end{column}
+
+\begin{column}{0.34\textwidth}
+\begin{block}{\centering \footnotesize 2. Volontaires Mobiles}
+{\scriptsize
+\begin{itemize}\setlength{\itemsep}{0.1em}
+\item Connexion par QR Code
+\item Déclaration consentement
+\item Calcul JS sur navigateur
+\item Rendu automatique au round
+\end{itemize}
+}
+\end{block}
+\end{column}
+
+\begin{column}{0.32\textwidth}
+\begin{block}{\centering \footnotesize 3. Flotte Simulée}
+{\scriptsize
+\begin{itemize}\setlength{\itemsep}{0.1em}
+\item 3 téléphones virtuels
+\item Profils hétérogènes
+\item Démonstration autonome
+\item Tolérance aux pannes active
+\end{itemize}
+}
+\end{block}
+\end{column}
+\end{columns}
+
+\vspace{0.5em}
+\begin{center}
+{\footnotesize \textbf{Adresse de démonstration locale} : \texttt{http://<IP\_SERVEUR>:8000}}
+\end{center}
+\end{frame}
+
+% =====================================================================
+% SLIDE 8 : DIFFICULTÉS & STRATÉGIES
+% =====================================================================
+\begin{frame}{Difficultés Rencontrées \& Réponses Apportées}
+\begin{table}[h]
+\centering
+\scriptsize
+\begin{tabular}{p{4.2cm} p{4.2cm} p{4.5cm}}
+\toprule
+\textbf{Défi / Contrainte} & \textbf{Conséquence observée} & \textbf{Solution implémentée} \\
+\midrule
+\textbf{Surchauffe \& Batterie} & Baisse brutale d'autonomie & Ordonnanceur EV + garde-fous de batterie (<20\%) \\
+\midrule
+\textbf{Déconnexions inopinées} & Blocage de l'agrégation & Timeout dynamique (35s) + réaffectation de tâche \\
+\midrule
+\textbf{Coût transfert réseau} & Temps réseau > temps calcul & Compression Top-$k$ (-63\%) + payloads minimaux \\
+\midrule
+\textbf{Hétérogénéité OS} & Incompatibilité binaire C++ & Moteur JS pur standardisé (Android \& iOS) \\
+\bottomrule
+\end{tabular}
+\end{table}
+\end{frame}
+
+% =====================================================================
+% SLIDE 9 : PERSPECTIVES ET PLANNING
+% =====================================================================
+\begin{frame}{Perspectives \& Prochaines Étapes}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.48\textwidth}
+{\small\bfseries Court Terme (Prochaines semaines)}
+\begin{itemize}\setlength{\itemsep}{0.2em}
+\item {\footnotesize \textbf{Harmonisation avec les camarades} : partage de la plateforme coordinatrice pour intégrer leurs modules (HMM et GNN).}
+\item {\footnotesize \textbf{Déploiement Cloud Public} : hébergement gratuit (Oracle Cloud / Render) pour tests hors réseau local.}
+\item {\footnotesize \textbf{Expérimentation collective} : session de test avec un groupe d'étudiants volontaires.}
+\end{itemize}
+\end{column}
+\begin{column}{0.48\textwidth}
+{\small\bfseries Moyen Terme (Mémoire)}
+\begin{itemize}\setlength{\itemsep}{0.2em}
+\item {\footnotesize Mesure in-situ de la consommation énergétique réelle (mAh).}
+\item {\footnotesize Modélisation théorique du compromis communication / calcul.}
+\item {\footnotesize Rédaction des chapitres d'expérimentation et d'évaluation des performances.}
+\end{itemize}
+\end{column}
+\end{columns}
+\end{frame}
+
+% =====================================================================
+% SLIDE 10 : MERCI
+% =====================================================================
+\begin{frame}{Conclusion}
+\begin{center}
+{\large\bfseries Merci pour votre attention}\\[1em]
+{\normalsize Place aux échanges et à la démonstration.}
+\end{center}
+\end{frame}
+
+\end{document}

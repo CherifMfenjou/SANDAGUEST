@@ -1,0 +1,1040 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+\usepackage[top=2cm,bottom=2.2cm,left=2cm,right=2cm]{geometry}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{microtype}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{listings}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage[colorlinks=true,linkcolor=blue!70!black,citecolor=blue!70!black,urlcolor=blue!70!black]{hyperref}
+
+\setlength{\parskip}{0.45em}
+\setlength{\parindent}{0pt}
+\setlist[itemize]{topsep=2pt,itemsep=2pt,leftmargin=1.5em}
+\setlist[enumerate]{topsep=2pt,itemsep=3pt,leftmargin=1.6em}
+
+\lstset{
+    language=Python,
+    basicstyle=\ttfamily\footnotesize,
+    keywordstyle=\color{blue!75!black}\bfseries,
+    commentstyle=\color{green!50!black}\itshape,
+    stringstyle=\color{red!60!black},
+    frame=single,
+    backgroundcolor=\color{gray!6},
+    breaklines=true,
+    showstringspaces=false
+}
+
+\titleformat{\section}{\Large\bfseries\color{blue!80!black}}{\thesection.}{0.6em}{}
+\titleformat{\subsection}{\large\bfseries\color{black}}{\thesubsection.}{0.5em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries\itshape\color{black!85}}{\thesubsubsection.}{0.4em}{}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\itshape Cours Complet --- Chapitre 2 : Algèbre Linéaire pour le Machine Learning}
+\fancyhead[R]{\footnotesize\thepage}
+\fancyfoot[L]{\footnotesize Master 2 Informatique Fondamentale (HIPERDAS) --- UY1}
+\fancyfoot[R]{\footnotesize MFENJOU ANAS CHERIF (21T2330)}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.3pt}
+
+\theoremstyle{definition}
+\newtheorem{definition}{Définition}[section]
+\newtheorem{exemple}{Exemple}[section]
+\newtheorem{exercice}{Exercice}
+
+\theoremstyle{plain}
+\newtheorem{theoreme}{Théorème}[section]
+\newtheorem{proposition}{Proposition}[section]
+
+\theoremstyle{remark}
+\newtheorem{remarque}{Remarque}[section]
+
+\begin{document}
+
+% =====================================================================
+% EN-TÊTE INSTITUTIONNEL
+% =====================================================================
+\noindent
+\begin{minipage}[c]{0.36\textwidth}
+\centering
+{\footnotesize\bfseries RÉPUBLIQUE DU CAMEROUN}\\[0.1em]
+{\footnotesize\itshape Paix -- Travail -- Patrie}\\[-0.08em]
+{\tiny -.-.-.-}\\[0.15em]
+{\small\bfseries UNIVERSITÉ DE YAOUNDÉ I}\\[0.05em]
+{\footnotesize\bfseries Faculté des Sciences}\\[0.04em]
+{\footnotesize\itshape Département d'Informatique}\\[0.04em]
+{\footnotesize B.P. 812 Yaoundé}
+\end{minipage}%
+\begin{minipage}[c]{0.28\textwidth}
+\centering
+\includegraphics[height=2.2cm]{../../logo_universite.png}
+\end{minipage}%
+\begin{minipage}[c]{0.36\textwidth}
+\centering
+{\footnotesize\bfseries REPUBLIC OF CAMEROON}\\[0.1em]
+{\footnotesize\itshape Peace -- Work -- Fatherland}\\[-0.08em]
+{\tiny -.-.-.-}\\[0.15em]
+{\small\bfseries UNIVERSITY OF YAOUNDÉ I}\\[0.05em]
+{\footnotesize\bfseries Faculty of Science}\\[0.04em]
+{\footnotesize\itshape Department of Computer Science}\\[0.04em]
+{\footnotesize P.O. Box 812 Yaoundé}
+\end{minipage}
+
+\vspace{0.4em}
+{\centering\hrule height 0.8pt\par}
+\vspace{0.6em}
+
+\begin{center}
+{\large\bfseries COURS EXHAUSTIF \& TRAVAUX DIRIGÉS CORRIGÉS --- MODULE M0}\\[0.3em]
+{\LARGE\bfseries Chapitre 2 : Algèbre Linéaire (\emph{Linear Algebra})}\\[0.3em]
+{\normalsize\itshape Théorie Complète, Démonstrations, Exemples Détaillés, Applications ML/CNN et 10 Exercices Corrigés}\\[0.4em]
+{\small\textbf{Étudiant Chercheur :} \textbf{MFENJOU ANAS CHERIF} \quad | \quad \textbf{Parcours :} Master 2 HIPERDAS}
+\end{center}
+
+\vspace{0.3em}
+{\centering\hrule height 0.4pt\par}
+\vspace{0.5em}
+
+\tableofcontents
+\newpage
+
+% =====================================================================
+% INTRODUCTION GÉNÉRALE DU CHAPITRE 2
+% =====================================================================
+\section{Introduction et Vue d'Ensemble du Chapitre}
+
+L'algèbre linéaire est l'étude formelle des vecteurs et des règles permettant de les manipuler. En apprentissage automatique (\emph{Machine Learning}) et en apprentissage profond (\emph{Deep Learning}), pratiquement chaque donnée et chaque étape de calcul s'expriment dans le langage de l'algèbre linéaire :
+\begin{itemize}
+    \item Une observation (un client, un relevé de capteurs, une tranche de signal) est un \textbf{vecteur} $x \in \mathbb{R}^n$.
+    \item Un jeu de données de $N$ exemples décrits par $D$ caractéristiques est une \textbf{matrice} $X \in \mathbb{R}^{N \times D}$.
+    \item Le passage d'une couche à la suivante dans un réseau de neurones multicouches (MLP) ou un réseau convolutif (CNN) est une \textbf{application affine} $z = Wx + b$ suivie d'une activation non linéaire.
+    \item La compression d'informations et l'élimination des variables redondantes reposent sur les concepts d'\textbf{indépendance linéaire}, de \textbf{base}, de \textbf{rang} et de \textbf{changement de base}.
+\end{itemize}
+
+Pour chaque section de ce chapitre, nous suivons la structure méthodologique en quatre volets :
+\begin{enumerate}
+    \item \textbf{Partie A --- Exposé Mathématique Rigoureux :} Définitions formelles, théorèmes, notations et propriétés.
+    \item \textbf{Partie B --- Explication Pédagogique et Intuition :} Interprétation géométrique, sens physique des équations et pièges à éviter.
+    \item \textbf{Partie C --- Exemples Numériques Détaillés et Illustration Python :} Calculs résolus pas à pas à la main puis vérifiés avec \texttt{NumPy}.
+    \item \textbf{Partie D --- Synthèse et Lien avec le Machine Learning / CNNs :} Points clés à retenir.
+\end{enumerate}
+
+En fin de document (Sections~\ref{sec:exercices} et~\ref{sec:corriges}), vous trouverez **10 exercices complets** couvrant l'ensemble du chapitre avec leurs **corrigés intégralement détaillés**.
+
+% =====================================================================
+% SECTION 2.1 : SYSTÈMES D'ÉQUATIONS LINÉAIRES
+% =====================================================================
+\section{Systèmes d'Équations Linéaires (\emph{Systems of Linear Equations})}
+
+\subsection{Partie A --- Exposé Mathématique Rigoureux}
+
+Un système d'équations linéaires est un problème central en mathématiques appliquées et en informatique scientifique. De manière générale, un système de $m$ équations linéaires à $n$ inconnues réelles $x_1, x_2, \dots, x_n \in \mathbb{R}$ s'écrit sous la forme :
+\begin{equation}
+\begin{array}{ccccccccc}
+a_{11} x_1 & + & a_{12} x_2 & + & \cdots & + & a_{1n} x_n & = & b_1 \\
+a_{21} x_1 & + & a_{22} x_2 & + & \cdots & + & a_{2n} x_n & = & b_2 \\
+\vdots & & \vdots & & \ddots & & \vdots & & \vdots \\
+a_{m1} x_1 & + & a_{m2} x_2 & + & \cdots & + & a_{mn} x_n & = & b_m
+\end{array}
+\label{eq:sys_general}
+\end{equation}
+où les coefficients $a_{ij} \in \mathbb{R}$ ($1 \le i \le m$, $1 \le j \le n$) et les seconds membres $b_i \in \mathbb{R}$ sont connus, tandis que le $n$-uplet $(x_1, \dots, x_n) \in \mathbb{R}^n$ constitue le vecteur des inconnues.
+
+\begin{definition}[Ensemble des solutions et nature d'un système]
+Une \textbf{solution} du système~(\ref{eq:sys_general}) est un $n$-uplet $(x_1, \dots, x_n) \in \mathbb{R}^n$ qui vérifie simultanément les $m$ équations. L'ensemble de toutes les solutions, noté $\mathcal{S} \subseteq \mathbb{R}^n$, ne peut présenter que \textbf{trois cas mutuellement exclusifs} :
+\begin{enumerate}
+    \item \textbf{Aucune solution ($\mathcal{S} = \emptyset$) :} le système est dit \emph{incompatible} ou \emph{inconsistant} (\emph{inconsistent}).
+    \item \textbf{Une solution unique ($\mathcal{S} = \{x^*\}$) :} le système est compatible et déterminé.
+    \item \textbf{Une infinité de solutions ($|\mathcal{S}| = \infty$) :} le système est compatible et indéterminé.
+\end{enumerate}
+Si $b_1 = b_2 = \dots = b_m = 0$, le système est dit \textbf{homogène} (\emph{homogeneous}) ; il admet toujours au moins la solution triviale $x_1 = \dots = x_n = 0$.
+\end{definition}
+
+\subsection{Partie B --- Explication Pédagogique et Interprétation Géométrique}
+
+Pourquoi un système linéaire sur $\mathbb{R}$ ne peut-il jamais avoir exactement 2 ou 3 solutions ? Parce que l'intersection de sous-espaces plats (droites en 2D, plans en 3D, hyperplans en dimension $n$) est elle-même un sous-espace plat :
+\begin{itemize}
+    \item \textbf{Vue par lignes (\emph{Row Picture}) :} Chaque équation $\sum_{j=1}^n a_{ij} x_j = b_i$ définit un hyperplan affine de dimension $n-1$ dans $\mathbb{R}^n$. Résoudre le système revient à chercher les points appartenant à l'intersection de ces $m$ hyperplans :
+    \begin{itemize}
+        \item En 2D ($n=2$), deux droites non parallèles se coupent en un point unique (solution unique) ; deux droites strictement parallèles ne se coupent jamais (aucune solution) ; deux droites confondues ont tous leurs points en commun (infinité de solutions).
+    \end{itemize}
+    \item \textbf{Vue par colonnes (\emph{Column Picture}) :} En regroupant chaque colonne en un vecteur $c_j \in \mathbb{R}^m$, le système~(\ref{eq:sys_general}) s'écrit comme une combinaison linéaire des colonnes :
+    \begin{equation}
+    x_1 \begin{bmatrix} a_{11} \\ \vdots \\ a_{m1} \end{bmatrix} + x_2 \begin{bmatrix} a_{12} \\ \vdots \\ a_{m2} \end{bmatrix} + \dots + x_n \begin{bmatrix} a_{1n} \\ \vdots \\ a_{mn} \end{bmatrix} = \begin{bmatrix} b_1 \\ \vdots \\ b_m \end{bmatrix}
+    \label{eq:col_view}
+    \end{equation}
+    Résoudre le système revient alors à se demander : \emph{peut-on atteindre le vecteur cible $b$ en combinant les vecteurs colonnes $c_1, \dots, c_n$ avec des poids $x_1, \dots, x_n$ ?}
+\end{itemize}
+
+\subsection{Partie C --- Exemples des Trois Cas et Illustration Python}
+
+\begin{exemple}[Illustration des trois régimes de solutions]
+Considérons trois systèmes de $m=2$ équations à $n=2$ inconnues $(x_1, x_2)$ :
+\begin{enumerate}
+    \item \textbf{Système (S1) --- Solution unique :}
+    \[
+    \begin{cases} x_1 + x_2 = 3 \\ x_1 - x_2 = 1 \end{cases} \implies 2x_1 = 4 \implies (x_1, x_2) = (2, 1)
+    \]
+    \item \textbf{Système (S2) --- Aucune solution :}
+    \[
+    \begin{cases} x_1 + x_2 = 3 \\ 2x_1 + 2x_2 = 5 \end{cases}
+    \]
+    En soustrayant deux fois la première équation à la seconde, on obtient l'absurdité $0 = -1$. Donc $\mathcal{S}_2 = \emptyset$.
+    \item \textbf{Système (S3) --- Infinité de solutions :}
+    \[
+    \begin{cases} x_1 + x_2 = 3 \\ 2x_1 + 2x_2 = 6 \end{cases}
+    \]
+    La seconde équation est redondante. En posant $x_2 = t \in \mathbb{R}$, on a $x_1 = 3 - t$, soit :
+    \[
+    \begin{bmatrix} x_1 \\ x_2 \end{bmatrix} = \begin{bmatrix} 3 \\ 0 \end{bmatrix} + t \begin{bmatrix} -1 \\ 1 \end{bmatrix}, \qquad t \in \mathbb{R}
+    \]
+\end{enumerate}
+\end{exemple}
+
+\subsection{Partie D --- Lien avec le Machine Learning}
+En régression linéaire supervisée, chaque ligne du système correspond à un exemple d'entraînement $(x^{(i)}, y^{(i)})$ et les inconnues sont les poids du modèle $w_1, \dots, w_n$. Lorsque le nombre d'exemples $m$ est très supérieur au nombre de paramètres $n$ ($m \gg n$), le système est \textbf{sur-déterminé} et n'a pas de solution exacte à cause du bruit de mesure ; on cherche alors une solution approchée qui minimise la norme de l'erreur $\|Ax - b\|_2^2$ (méthode des moindres carrés). À l'inverse, dans un réseau de neurones profond où le nombre de poids dépasse le nombre d'images ($n \gg m$), le système est \textbf{sous-déterminé} et possède une infinité de solutions.
+
+% =====================================================================
+% SECTION 2.2 : MATRICES ET CALCUL MATRICIEL
+% =====================================================================
+\section{Matrices et Algèbre Matricielle (\emph{Matrices})}
+
+\subsection{Partie A --- Exposé Mathématique Rigoureux}
+
+\begin{definition}[Matrice réelle]
+Soient $m, n \in \mathbb{N}^*$. Une \textbf{matrice} $A$ de taille $(m, n)$ (ou $m \times n$) à coefficients réels est un tableau rectangulaire de $m$ lignes et $n$ colonnes :
+\begin{equation}
+A = \begin{bmatrix}
+a_{11} & a_{12} & \cdots & a_{1n} \\
+a_{21} & a_{22} & \cdots & a_{2n} \\
+\vdots & \vdots & \ddots & \vdots \\
+a_{m1} & a_{m2} & \cdots & a_{mn}
+\end{bmatrix} \in \mathbb{R}^{m \times n}
+\end{equation}
+L'ensemble des matrices de taille $m \times n$ à coefficients dans $\mathbb{R}$ est noté $\mathbb{R}^{m \times n}$. Un vecteur colonne $x \in \mathbb{R}^n$ s'identifie à une matrice de $\mathbb{R}^{n \times 1}$, et un vecteur ligne $x^\top$ à une matrice de $\mathbb{R}^{1 \times n}$.
+\end{definition}
+
+\subsubsection{Addition et Multiplication par un Scalaire}
+Soient $A, B \in \mathbb{R}^{m \times n}$ deux matrices de \textbf{mêmes dimensions} et $\lambda \in \mathbb{R}$. La somme $A + B \in \mathbb{R}^{m \times n}$ et le produit externe $\lambda A \in \mathbb{R}^{m \times n}$ sont définis terme à terme :
+\begin{equation}
+(A + B)_{ij} = a_{ij} + b_{ij}, \qquad (\lambda A)_{ij} = \lambda a_{ij}, \qquad \forall (i, j) \in \{1, \dots, m\} \times \{1, \dots, n\}
+\end{equation}
+
+\subsubsection{Multiplication Matricielle}
+\begin{definition}[Produit de deux matrices]
+Soient $A \in \mathbb{R}^{m \times k}$ et $B \in \mathbb{R}^{k \times n}$. Leur produit $C = AB \in \mathbb{R}^{m \times n}$ est la matrice de taille $m \times n$ dont le coefficient d'indice $(i, j)$ est le produit scalaire entre la $i$-ème ligne de $A$ et la $j$-ème colonne de $B$ :
+\begin{equation}
+c_{ij} = \sum_{l=1}^k a_{il} b_{lj}, \qquad i = 1, \dots, m, \quad j = 1, \dots, n
+\label{eq:prod_matriciel}
+\end{equation}
+\textbf{Condition de compatibilité dimensionnelle :} Le produit $AB$ n'existe que si le nombre de colonnes de la matrice de gauche ($A$) est égal au nombre de lignes de la matrice de droite ($B$) :
+\[
+\underset{(m \times \mathbf{k})}{A} \cdot \underset{(\mathbf{k} \times n)}{B} = \underset{(m \times n)}{C}
+\]
+\end{definition}
+
+\begin{remarque}[Distinction cruciale avec le produit de Hadamard]
+En Machine Learning et dans les articles sur les CNNs/LSTMs, on rencontre également le \textbf{produit de Hadamard} (produit terme à terme, noté $A \odot B$ en mathématiques et \texttt{A * B} en \texttt{NumPy}), défini pour $A, B \in \mathbb{R}^{m \times n}$ par $(A \odot B)_{ij} = a_{ij} b_{ij}$. Ne le confondez jamais avec le produit matriciel $AB$ (noté \texttt{A @ B} en \texttt{NumPy}) !
+\end{remarque}
+
+\subsubsection{Matrice Identité et Propriétés Algébriques}
+\begin{definition}[Matrice identité]
+La matrice identité d'ordre $n$, notée $I_n \in \mathbb{R}^{n \times n}$, est la matrice carrée diagonale définie par :
+\begin{equation}
+I_n = \begin{bmatrix}
+1 & 0 & \cdots & 0 \\
+0 & 1 & \cdots & 0 \\
+\vdots & \vdots & \ddots & \vdots \\
+0 & 0 & \cdots & 1
+\end{bmatrix}, \qquad (I_n)_{ij} = \delta_{ij} = \begin{cases} 1 & \text{si } i = j \\ 0 & \text{si } i \ne j \end{cases}
+\end{equation}
+où $\delta_{ij}$ est le symbole de Kronecker. Pour toute matrice $A \in \mathbb{R}^{m \times n}$, on a $I_m A = A I_n = A$.
+\end{definition}
+
+\begin{proposition}[Propriétés de l'addition et de la multiplication matricielle]
+Pour toutes matrices de tailles compatibles $A, B, C$ et tout scalaire $\lambda \in \mathbb{R}$ :
+\begin{enumerate}
+    \item \textbf{Associativité du produit :} $(AB)C = A(BC)$.
+    \item \textbf{Distributivité à gauche et à droite :} $A(B + C) = AB + AC$ et $(A + B)C = AC + BC$.
+    \item \textbf{Non-commutativité :} En général, $AB \ne BA$ (même lorsque $A$ et $B$ sont carrées de même taille).
+    \item \textbf{Présence de diviseurs de zéro :} On peut avoir $AB = 0$ avec $A \ne 0$ et $B \ne 0$. On ne peut donc jamais « simplifier par $A$ » une égalité $AB = AC$ si $A$ n'est pas inversible.
+\end{enumerate}
+\end{proposition}
+
+\subsubsection{Inversion et Transposition}
+\begin{definition}[Matrice inverse]
+Une matrice carrée $A \in \mathbb{R}^{n \times n}$ est dite \textbf{inversible} (ou \emph{régulière} / \emph{non-singular}) s'il existe une matrice $B \in \mathbb{R}^{n \times n}$ telle que :
+\begin{equation}
+AB = BA = I_n
+\end{equation}
+Lorsque cette matrice $B$ existe, elle est unique et on la note $A^{-1}$. Si $A$ n'admet pas d'inverse, elle est dite \textbf{singulière} (\emph{singular}).
+\end{definition}
+
+\begin{definition}[Matrice transposée et matrice symétrique]
+Pour $A \in \mathbb{R}^{m \times n}$, la \textbf{transposée} de $A$, notée $A^\top \in \mathbb{R}^{n \times m}$, est la matrice obtenue en échangeant ses lignes et ses colonnes : $(A^\top)_{ij} = a_{ji}$ pour tous $i, j$. Une matrice carrée $S \in \mathbb{R}^{n \times n}$ est dite \textbf{symétrique} si $S^\top = S$.
+\end{definition}
+
+\begin{theoreme}[Règles d'inversion et de transposition d'un produit]
+Soient $A, B$ deux matrices compatibles (et inversibles pour les propriétés d'inversion) :
+\begin{align}
+(A^{-1})^{-1} &= A, & (AB)^{-1} &= B^{-1} A^{-1}, & (A^\top)^{-1} &= (A^{-1})^\top \label{eq:inv_prod} \\
+(A^\top)^\top &= A, & (A + B)^\top &= A^\top + B^\top, & (AB)^\top &= B^\top A^\top \label{eq:trans_prod}
+\end{align}
+\end{theoreme}
+\begin{proof}[Démonstration de $(AB)^\top = B^\top A^\top$ et $(AB)^{-1} = B^{-1}A^{-1}$]
+Pour tout couple d'indices $(i, j)$ :
+\[
+((AB)^\top)_{ij} = (AB)_{ji} = \sum_{l=1}^k a_{jl} b_{li} = \sum_{l=1}^k (B^\top)_{il} (A^\top)_{lj} = (B^\top A^\top)_{ij}
+\]
+De même, en utilisant l'associativité du produit matriciel :
+\[
+(AB)(B^{-1}A^{-1}) = A(B B^{-1})A^{-1} = A I_n A^{-1} = A A^{-1} = I_n
+\]
+Par unicité de l'inverse, $(AB)^{-1} = B^{-1}A^{-1}$.
+\end{proof}
+
+\textbf{Formule explicite de l'inverse d'une matrice $2 \times 2$ :}
+Soit $A = \begin{bmatrix} a_{11} & a_{12} \\ a_{21} & a_{22} \end{bmatrix} \in \mathbb{R}^{2 \times 2}$. Elle est inversible si et seulement si son déterminant $\det(A) = a_{11}a_{22} - a_{12}a_{21} \ne 0$, et son inverse vaut :
+\begin{equation}
+A^{-1} = \frac{1}{a_{11}a_{22} - a_{12}a_{21}} \begin{bmatrix} a_{22} & -a_{12} \\ -a_{21} & a_{11} \end{bmatrix}
+\label{eq:inv_2x2}
+\end{equation}
+
+\subsection{Partie B --- Explication Pédagogique : Pourquoi l'Associativité $(AB)x = A(Bx)$ est Vitale en Deep Learning}
+Supposons que $A, B \in \mathbb{R}^{n \times n}$ soient deux matrices carrées de taille $1000 \times 1000$ et $x \in \mathbb{R}^{n \times 1}$ un vecteur colonne de taille $1000 \times 1$. Mathématiquement, $(AB)x = A(Bx)$. Mais informatiquement :
+\begin{itemize}
+    \item Calculer d'abord $M = AB$ coûte $n^3 = 10^9$ multiplications (1 milliard d'opérations), puis $Mx$ coûte $n^2 = 10^6$ opérations.
+    \item Calculer d'abord $v = Bx$ (vecteur de taille $n$) coûte $n^2 = 10^6$ opérations, puis $Av$ coûte $n^2 = 10^6$ opérations, soit seulement $2 \times 10^6$ opérations au total (\textbf{500 fois plus rapide} !).
+\end{itemize}
+C'est exactement pour cette raison que la rétropropagation multiplie successivement un vecteur de gradient par les matrices jacobiennes de droite à gauche (ou de gauche à droite) sans jamais multiplier deux grandes matrices jacobiennes entre elles.
+
+\subsection{Partie C --- Exemple Numérique Complet}
+\begin{exemple}[Non-commutativité et transposition d'un produit]
+Soient $A = \begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix}$ et $B = \begin{bmatrix} 0 & 1 \\ 2 & -1 \end{bmatrix}$.
+\[
+AB = \begin{bmatrix} 1\cdot 0 + 2\cdot 2 & 1\cdot 1 + 2\cdot(-1) \\ 3\cdot 0 + 4\cdot 2 & 3\cdot 1 + 4\cdot(-1) \end{bmatrix} = \begin{bmatrix} 4 & -1 \\ 8 & -1 \end{bmatrix}, \qquad
+BA = \begin{bmatrix} 0\cdot 1 + 1\cdot 3 & 0\cdot 2 + 1\cdot 4 \\ 2\cdot 1 - 1\cdot 3 & 2\cdot 2 - 1\cdot 4 \end{bmatrix} = \begin{bmatrix} 3 & 4 \\ -1 & 0 \end{bmatrix}
+\]
+On constate que $AB \ne BA$. Par ailleurs, $\det(A) = 1\cdot 4 - 2\cdot 3 = -2 \ne 0$, donc :
+\[
+A^{-1} = -\frac{1}{2} \begin{bmatrix} 4 & -2 \\ -3 & 1 \end{bmatrix} = \begin{bmatrix} -2 & 1 \\ 1{,}5 & -0{,}5 \end{bmatrix}
+\]
+\end{exemple}
+
+% =====================================================================
+% SECTION 2.3 : RÉSOLUTION DES SYSTÈMES LINÉAIRES (GAUSS-JORDAN)
+% =====================================================================
+\section{Résolution des Systèmes d'Équations Linéaires (\emph{Solving Systems of Linear Equations})}
+
+\subsection{Partie A --- Exposé Mathématique Rigoureux}
+
+\subsubsection{Solutions Particulière et Générale}
+Soit le système linéaire $Ax = b$ avec $A \in \mathbb{R}^{m \times n}$ et $b \in \mathbb{R}^m$.
+\begin{theoreme}[Structure de l'ensemble des solutions]
+Si $x_p \in \mathbb{R}^n$ est une \textbf{solution particulière} de $Ax = b$ (c'est-à-dire $A x_p = b$), alors un vecteur $x \in \mathbb{R}^n$ est solution de $Ax = b$ si et seulement s'il s'écrit $x = x_p + x_h$, où $x_h \in \mathbb{R}^n$ est une solution du \textbf{système homogène associé} $A x_h = 0$.
+\end{theoreme}
+\begin{proof}
+Pour tout $x \in \mathbb{R}^n$, par linéarité du produit matriciel :
+\[
+Ax = b \iff Ax = A x_p \iff A(x - x_p) = 0 \iff x - x_p = x_h \text{ avec } A x_h = 0 \iff x = x_p + x_h
+\]
+\end{proof}
+
+\subsubsection{Opérations Élémentaires et Élimination de Gauss}
+Pour résoudre simultanément $A x_h = 0$ et $Ax = b$, on forme la \textbf{matrice augmentée} $[A \mid b] \in \mathbb{R}^{m \times (n+1)}$ et on lui applique des \textbf{opérations élémentaires sur les lignes} (\emph{Elementary Row Operations}) qui ne modifient jamais l'ensemble des solutions :
+\begin{enumerate}
+    \item \textbf{Permutation} de deux lignes : $L_i \leftrightarrow L_j$ ;
+    \item \textbf{Dilatation} d'une ligne par un scalaire non nul : $L_i \leftarrow \lambda L_i$ ($\lambda \ne 0$) ;
+    \item \textbf{Transvection} (ajout d'un multiple d'une ligne à une autre) : $L_i \leftarrow L_i + \lambda L_j$ ($i \ne j$).
+\end{enumerate}
+
+\begin{definition}[Forme Échelonnée par Lignes (REF) et Forme Échelonnée Réduite (RREF)]
+Une matrice est sous \textbf{forme échelonnée par lignes} (\emph{Row-Echelon Form}, REF) si :
+\begin{enumerate}
+    \item Toutes les lignes entièrement nulles sont regroupées en bas de la matrice.
+    \item Dans chaque ligne non nulle, le premier coefficient non nul en partant de la gauche (appelé le \textbf{pivot} ou \emph{leading coefficient}) se situe strictement à droite du pivot de la ligne précédente.
+\end{enumerate}
+La matrice est dite sous \textbf{forme échelonnée réduite} (\emph{Reduced Row-Echelon Form}, RREF, ou forme canonique de Gauss-Jordan) si, de plus :
+\begin{enumerate}\setcounter{enumi}{2}
+    \item Chaque pivot est égal à $1$.
+    \item Chaque pivot est le \textbf{seul} coefficient non nul de sa colonne (tous les éléments au-dessus et en dessous du pivot valent $0$).
+\end{enumerate}
+Les variables associées aux colonnes à pivot sont appelées \textbf{variables de base} (\emph{basic variables}), et celles associées aux colonnes sans pivot sont appelées \textbf{variables libres} (\emph{free variables}).
+\end{definition}
+
+\subsubsection{L'Astuce du $-1$ (\emph{The Minus-1 Trick}) pour Lire Immédiatement le Noyau}
+Une fois $A \in \mathbb{R}^{m \times n}$ mise sous forme échelonnée réduite $\tilde{A}$ comportant $r$ pivots, une méthode algorithmique très rapide permet de lire une base de solutions de $\tilde{A} x = 0$ :
+\begin{itemize}
+    \item Pour chaque colonne sans pivot (variable libre), on insère une nouvelle ligne contenant un $-1$ sur la diagonale de cette colonne (et des $0$ ailleurs), de façon à obtenir une matrice carrée $n \times n$ dont toute la diagonale vaut $1$ ou $-1$.
+    \item Les colonnes contenant un $-1$ sur la diagonale forment alors directement une base des solutions du système homogène $Ax = 0$.
+\end{itemize}
+
+\subsubsection{Calcul de l'Inverse $A^{-1}$ et de la Pseudo-Inverse de Moore-Penrose}
+\begin{itemize}
+    \item \textbf{Inversion par Gauss-Jordan :} Pour inverser $A \in \mathbb{R}^{n \times n}$, on forme la matrice bloc $[A \mid I_n] \in \mathbb{R}^{n \times 2n}$ et on la réduit en RREF. Si $A$ est inversible, on obtient $[I_n \mid A^{-1}]$.
+    \item \textbf{Solution des moindres carrés et Pseudo-inverse ($A^+$) :} Si $Ax = b$ est sur-déterminé ($m > n$) et que les colonnes de $A$ sont indépendantes, $A^\top A \in \mathbb{R}^{n \times n}$ est inversible et la solution qui minimise $\|Ax - b\|_2^2$ vérifie les \textbf{équations normales} :
+    \begin{equation}
+    A^\top A x = A^\top b \iff x = \underbrace{(A^\top A)^{-1} A^\top}_{A^+} b
+    \label{eq:moore_penrose}
+    \end{equation}
+\end{itemize}
+
+\subsection{Partie C --- Exemple Numérique Complet Pas à Pas}
+\begin{exemple}[Résolution intégrale d'un système $3 \times 4$ par Gauss-Jordan]
+Résolvons le système $Ax = b$ suivant à $m=3$ équations et $n=4$ inconnues :
+\[
+\left[\begin{array}{cccc|c}
+1 & 2 & 0 & -1 & 3 \\
+2 & 4 & 1 & 0 & 8 \\
+-1 & -2 & 1 & 3 & -1
+\end{array}\right]
+\]
+\textbf{Étape 1 (Élimination sous le premier pivot en $(1,1)$) :} $L_2 \leftarrow L_2 - 2L_1$ et $L_3 \leftarrow L_3 + L_1$ :
+\[
+\left[\begin{array}{cccc|c}
+\mathbf{1} & 2 & 0 & -1 & 3 \\
+0 & 0 & \mathbf{1} & 2 & 2 \\
+0 & 0 & 1 & 2 & 2
+\end{array}\right]
+\]
+\textbf{Étape 2 (Élimination sous le deuxième pivot en $(2,3)$) :} $L_3 \leftarrow L_3 - L_2$ :
+\[
+\left[\begin{array}{cccc|c}
+\mathbf{1} & 2 & 0 & -1 & 3 \\
+0 & 0 & \mathbf{1} & 2 & 2 \\
+0 & 0 & 0 & 0 & 0
+\end{array}\right]
+\]
+La matrice est maintenant en \textbf{forme échelonnée réduite (RREF)} :
+\begin{itemize}
+    \item Colonnes à pivot : colonnes $1$ et $3$ $\implies x_1$ et $x_3$ sont les \textbf{variables de base}.
+    \item Colonnes sans pivot : colonnes $2$ et $4$ $\implies x_2 = \lambda_1 \in \mathbb{R}$ et $x_4 = \lambda_2 \in \mathbb{R}$ sont les \textbf{variables libres}.
+    \item En exprimant les variables de base en fonction des variables libres :
+    \[
+    \begin{cases}
+    x_1 = 3 - 2x_2 + x_4 = 3 - 2\lambda_1 + \lambda_2 \\
+    x_3 = 2 - 2x_4 = 2 - 2\lambda_2
+    \end{cases}
+    \]
+    \item L'ensemble complet des solutions s'écrit donc :
+    \[
+    \mathcal{S} = \left\{ \underbrace{\begin{bmatrix} 3 \\ 0 \\ 2 \\ 0 \end{bmatrix}}_{x_p} + \lambda_1 \underbrace{\begin{bmatrix} -2 \\ 1 \\ 0 \\ 0 \end{bmatrix}}_{u_1} + \lambda_2 \underbrace{\begin{bmatrix} 1 \\ 0 \\ -2 \\ 1 \end{bmatrix}}_{u_2} \;\middle|\; \lambda_1, \lambda_2 \in \mathbb{R} \right\}
+    \]
+\end{itemize}
+\end{exemple}
+
+% =====================================================================
+% SECTION 2.4 : ESPACES VECTORIELS ET SOUS-ESPACES
+% =====================================================================
+\section{Espaces Vectoriels et Sous-Espaces (\emph{Vector Spaces})}
+
+\subsection{Partie A --- Exposé Mathématique Rigoureux}
+
+\begin{definition}[Groupe et Groupe Abélien]
+Soit $G$ un ensemble muni d'une loi de composition interne $\otimes : G \times G \to G$. Le couple $(G, \otimes)$ est un \textbf{groupe} s'il vérifie :
+\begin{enumerate}
+    \item \textbf{Associativité :} $\forall x, y, z \in G, \; (x \otimes y) \otimes z = x \otimes (y \otimes z)$.
+    \item \textbf{Élément neutre :} $\exists e \in G, \; \forall x \in G, \; x \otimes e = e \otimes x = x$.
+    \item \textbf{Élément symétrique (inverse) :} $\forall x \in G, \; \exists x^{-1} \in G, \; x \otimes x^{-1} = x^{-1} \otimes x = e$.
+\end{enumerate}
+Si de plus $x \otimes y = y \otimes x$ pour tous $x, y \in G$, $(G, \otimes)$ est appelé un \textbf{groupe abélien} (ou commutatif).
+\end{definition}
+
+\begin{definition}[Espace Vectoriel Réel]
+Un \textbf{$\mathbb{R}$-espace vectoriel} est un triplet $(V, +, \cdot)$ où $V$ est un ensemble d'éléments appelés \emph{vecteurs}, $+ : V \times V \to V$ est l'addition vectorielle, et $\cdot : \mathbb{R} \times V \to V$ est la multiplication par un scalaire réel, vérifiant :
+\begin{enumerate}
+    \item $(V, +)$ est un groupe abélien d'élément neutre $0_V$ (vecteur nul).
+    \item \textbf{Distributivité par rapport aux vecteurs :} $\forall \lambda \in \mathbb{R}, \; \forall x, y \in V, \; \lambda \cdot (x + y) = \lambda \cdot x + \lambda \cdot y$.
+    \item \textbf{Distributivité par rapport aux scalaires :} $\forall \lambda, \psi \in \mathbb{R}, \; \forall x \in V, \; (\lambda + \psi) \cdot x = \lambda \cdot x + \psi \cdot x$.
+    \item \textbf{Associativité mixte :} $\forall \lambda, \psi \in \mathbb{R}, \; \forall x \in V, \; \lambda \cdot (\psi \cdot x) = (\lambda \psi) \cdot x$.
+    \item \textbf{Neutralité du scalaire $1$ :} $\forall x \in V, \; 1 \cdot x = x$.
+\end{enumerate}
+\textbf{Exemples canoniques :} $\mathbb{R}^n$ (vecteurs à $n$ composantes), $\mathbb{R}^{m \times n}$ (matrices de taille $m \times n$), et l'espace des tenseurs $\mathbb{R}^{B \times C \times H \times W}$ d'un CNN sont tous des $\mathbb{R}$-espaces vectoriels.
+\end{definition}
+
+\begin{definition}[Sous-espace vectoriel (\emph{Vector Subspace})]
+Soit $(V, +, \cdot)$ un espace vectoriel et $U \subseteq V$ un sous-ensemble de $V$. On dit que $U$ est un \textbf{sous-espace vectoriel} de $V$ si $U$ est lui-même un espace vectoriel pour les opérations restreintes de $V$. Cela équivaut aux \textbf{trois conditions nécessaires et suffisantes} suivantes :
+\begin{enumerate}
+    \item \textbf{Non-vacuité (présence du vecteur nul) :} $0_V \in U$ ;
+    \item \textbf{Stabilité par addition :} $\forall x, y \in U, \; x + y \in U$ ;
+    \item \textbf{Stabilité par multiplication scalaire :} $\forall \lambda \in \mathbb{R}, \; \forall x \in U, \; \lambda x \in U$.
+\end{enumerate}
+Ces conditions 2 et 3 se résument en une seule : $\forall \lambda, \psi \in \mathbb{R}, \; \forall x, y \in U, \; \lambda x + \psi y \in U$ (stabilité par combinaison linéaire).
+\end{definition}
+
+\subsection{Partie B \& C --- Exemples et Contre-Exemples de Sous-Espaces}
+\begin{exemple}[Comment tester si un ensemble est un sous-espace vectoriel]
+Dans $V = \mathbb{R}^2$ :
+\begin{itemize}
+    \item $U_1 = \{(x_1, x_2) \in \mathbb{R}^2 \mid 2x_1 - 3x_2 = 0\}$ \textbf{est un sous-espace vectoriel} (droite passant par l'origine $(0,0)$). Plus généralement, pour toute matrice $A \in \mathbb{R}^{m \times n}$, l'ensemble des solutions du système homogène $\ker(A) = \{x \in \mathbb{R}^n \mid Ax = 0\}$ est \textbf{toujours} un sous-espace vectoriel de $\mathbb{R}^n$.
+    \item $U_2 = \{(x_1, x_2) \in \mathbb{R}^2 \mid 2x_1 - 3x_2 = 5\}$ \textbf{n'est pas un sous-espace vectoriel} car $(0,0) \notin U_2$ ($0 \ne 5$). C'est un sous-espace \emph{affine}.
+    \item $U_3 = \{(x_1, x_2) \in \mathbb{R}^2 \mid x_1 \ge 0 \text{ et } x_2 \ge 0\}$ (le premier quadrant, image de la fonction $\text{ReLU}$) contient $(0,0)$ et est stable par addition, mais \textbf{n'est pas un sous-espace vectoriel} car pour $x = (1, 1) \in U_3$ et $\lambda = -1$, $\lambda x = (-1, -1) \notin U_3$.
+\end{itemize}
+\end{exemple}
+
+% =====================================================================
+% SECTION 2.5 : INDÉPENDANCE LINÉAIRE
+% =====================================================================
+\section{Indépendance Linéaire (\emph{Linear Independence})}
+
+\subsection{Partie A --- Exposé Mathématique Rigoureux}
+
+\begin{definition}[Combinaison linéaire]
+Soit $V$ un espace vectoriel et $x_1, \dots, x_k \in V$. Tout vecteur $v \in V$ de la forme :
+\begin{equation}
+v = \sum_{i=1}^k \lambda_i x_i = \lambda_1 x_1 + \lambda_2 x_2 + \dots + \lambda_k x_k, \qquad \text{avec } \lambda_1, \dots, \lambda_k \in \mathbb{R}
+\end{equation}
+est appelé une \textbf{combinaison linéaire} des vecteurs $x_1, \dots, x_k$.
+\end{definition}
+
+\begin{definition}[Indépendance et dépendance linéaire]
+Considérons la relation vectorielle menant au vecteur nul :
+\begin{equation}
+\lambda_1 x_1 + \lambda_2 x_2 + \dots + \lambda_k x_k = 0_V
+\label{eq:indep_lin}
+\end{equation}
+\begin{itemize}
+    \item Les vecteurs $\{x_1, \dots, x_k\}$ sont dits \textbf{linéairement indépendants} (ou forment une \textbf{famille libre}) si l'unique solution de~(\ref{eq:indep_lin}) est la solution triviale $\lambda_1 = \lambda_2 = \dots = \lambda_k = 0$.
+    \item S'il existe des scalaires $(\lambda_1, \dots, \lambda_k)$ \textbf{non tous nuls} (au moins un $\lambda_i \ne 0$) tels que $\sum_{i=1}^k \lambda_i x_i = 0_V$, alors les vecteurs sont dits \textbf{linéairement dépendants} (famille liée). Dans ce cas, au moins l'un des vecteurs est une combinaison linéaire des autres : $x_i = -\frac{1}{\lambda_i} \sum_{j \ne i} \lambda_j x_j$.
+\end{itemize}
+\end{definition}
+
+\begin{proposition}[Critère algorithmique d'indépendance linéaire dans $\mathbb{R}^m$]
+Soient $x_1, \dots, x_k \in \mathbb{R}^m$. Formons la matrice $X = [x_1 \mid x_2 \mid \dots \mid x_k] \in \mathbb{R}^{m \times k}$ dont les colonnes sont ces vecteurs. L'équation $\sum_{i=1}^k \lambda_i x_i = 0$ s'écrit matriciellement $X \lambda = 0$. Par conséquent :
+\begin{quote}
+Les vecteurs $x_1, \dots, x_k$ sont linéairement indépendants si et seulement si la forme échelonnée de la matrice $X$ possède \textbf{un pivot dans chacune de ses $k$ colonnes} (aucune variable libre).
+\end{quote}
+En particulier, si $k > m$ (plus de vecteurs que la dimension de l'espace $\mathbb{R}^m$), la famille est nécessairement liée.
+\end{proposition}
+
+\subsection{Partie B \& C --- Exemple Numérique et Lien avec le Machine Learning}
+\begin{exemple}[Test d'indépendance linéaire par élimination de Gauss]
+Les trois vecteurs $x_1 = \begin{bmatrix} 1 \\ 2 \\ -1 \end{bmatrix}$, $x_2 = \begin{bmatrix} 1 \\ 0 \\ 1 \end{bmatrix}$ et $x_3 = \begin{bmatrix} 3 \\ 2 \\ 1 \end{bmatrix}$ de $\mathbb{R}^3$ sont-ils linéairement indépendants ?
+Formons la matrice $X = [x_1 \mid x_2 \mid x_3]$ et échelonnons-la :
+\[
+X = \begin{bmatrix} 1 & 1 & 3 \\ 2 & 0 & 2 \\ -1 & 1 & 1 \end{bmatrix}
+\xrightarrow[\substack{L_2 \leftarrow L_2 - 2L_1 \\ L_3 \leftarrow L_3 + L_1}]{}
+\begin{bmatrix} 1 & 1 & 3 \\ 0 & -2 & -4 \\ 0 & 2 & 4 \end{bmatrix}
+\xrightarrow{L_3 \leftarrow L_3 + L_2}
+\begin{bmatrix} \mathbf{1} & 1 & 3 \\ 0 & \mathbf{-2} & -4 \\ 0 & 0 & 0 \end{bmatrix}
+\]
+La troisième colonne n'a pas de pivot : la famille est donc \textbf{linéairement dépendante}. En effet, on lit immédiatement que $x_3 = x_1 + 2 x_2$, soit $x_1 + 2x_2 - x_3 = 0$.
+\end{exemple}
+
+\textbf{Lien avec le Machine Learning (Multicolinéarité) :} Si dans une matrice de données $X \in \mathbb{R}^{N \times D}$, la colonne 3 est la somme des colonnes 1 et 2 (par exemple $x_1 =$ surface habitable, $x_2 =$ surface du balcon, $x_3 =$ surface totale $x_1 + x_2$), alors les colonnes de $X$ sont linéairement dépendantes. La matrice $X^\top X$ devient alors singulière (non inversible), ce qui justifie l'ajout d'une régularisation $\ell_2$ ($X^\top X + \lambda I_D$, toujours inversible pour $\lambda > 0$).
+
+% =====================================================================
+% SECTION 2.6 : FAMILLE GÉNÉRATRICE, BASE ET RANG
+% =====================================================================
+\section{Familles Génératrices, Bases et Rang (\emph{Basis and Rank})}
+
+\subsection{Partie A --- Exposé Mathématique Rigoureux}
+
+\begin{definition}[Sous-espace engendré (\emph{Span}) et Famille génératrice]
+Soit $V$ un espace vectoriel et $\mathcal{A} = \{x_1, \dots, x_k\} \subseteq V$. L'ensemble de toutes les combinaisons linéaires de $\mathcal{A}$ est un sous-espace vectoriel de $V$ appelé le \textbf{sous-espace engendré} par $\mathcal{A}$ et noté $\text{span}[\mathcal{A}]$ ou $\text{Vect}(\mathcal{A})$ :
+\begin{equation}
+\text{span}[\{x_1, \dots, x_k\}] = \left\{ \sum_{i=1}^k \lambda_i x_i \;\middle|\; \lambda_1, \dots, \lambda_k \in \mathbb{R} \right\}
+\end{equation}
+Si $\text{span}[\mathcal{A}] = V$, on dit que $\mathcal{A}$ est une \textbf{famille génératrice} (\emph{generating set}) de $V$.
+\end{definition}
+
+\begin{definition}[Base et Dimension d'un Espace Vectoriel]
+Une famille ordonnée $\mathcal{B} = (b_1, \dots, b_n)$ de vecteurs de $V$ est appelée une \textbf{base} de $V$ si elle est à la fois :
+\begin{enumerate}
+    \item \textbf{Génératrice} de $V$ : $\text{span}[\mathcal{B}] = V$ ;
+    \item \textbf{Linéairement indépendante} (libre).
+\end{enumerate}
+\textbf{Propriété caractéristique (Unicité des coordonnées) :} $\mathcal{B} = (b_1, \dots, b_n)$ est une base de $V$ si et seulement si tout vecteur $x \in V$ s'écrit de manière \textbf{unique} comme combinaison linéaire :
+\begin{equation}
+x = \sum_{i=1}^n \alpha_i b_i, \qquad (\alpha_1, \dots, \alpha_n) \in \mathbb{R}^n
+\end{equation}
+Toutes les bases d'un même espace vectoriel $V$ possèdent exactement le même nombre d'éléments $n$, appelé la \textbf{dimension} de $V$ et noté $\dim(V) = n$.
+\end{definition}
+
+\begin{definition}[Rang d'une Matrice (\emph{Rank})]
+Soit $A \in \mathbb{R}^{m \times n}$. Le nombre de colonnes linéairement indépendantes de $A$ est toujours égal au nombre de lignes linéairement indépendantes de $A$. Ce nombre entier est appelé le \textbf{rang} de $A$, noté $\text{rk}(A)$ :
+\begin{equation}
+\text{rk}(A) = \dim(\text{Im}(A)) = \text{rk}(A^\top) \le \min(m, n)
+\end{equation}
+Algorithmiquement, $\text{rk}(A)$ est égal au \textbf{nombre de pivots} (ou de lignes non nulles) d'une forme échelonnée de $A$.
+\end{definition}
+
+\begin{proposition}[Propriétés fondamentales du rang]
+Pour toute matrice $A \in \mathbb{R}^{m \times n}$ :
+\begin{enumerate}
+    \item $A \in \mathbb{R}^{n \times n}$ est inversible $\iff \text{rk}(A) = n$.
+    \item Le système $Ax = b$ possède au moins une solution $\iff \text{rk}(A) = \text{rk}([A \mid b])$ (théorème de Rouché-Fontené : $b$ appartient au sous-espace engendré par les colonnes de $A$).
+    \item $\text{rk}(A^\top A) = \text{rk}(A A^\top) = \text{rk}(A)$.
+    \item \textbf{Factorisation de rang faible (\emph{Low-Rank Factorization}) :} Si $\text{rk}(A) = r \ll \min(m, n)$, alors $A$ peut se factoriser sous la forme $A = U V^\top$ avec $U \in \mathbb{R}^{m \times r}$ et $V \in \mathbb{R}^{n \times r}$. Au lieu de stocker $m \times n$ nombres, il suffit d'en stocker $r(m + n)$ !
+\end{enumerate}
+\end{proposition}
+
+\subsection{Partie D --- Application Directe à la Compression des CNNs sur Smartphones}
+Dans un CNN ou un réseau profond, une matrice de poids $W \in \mathbb{R}^{1024 \times 1024}$ contient $1\,048\,576$ flottants ($4{,}2\text{ Mo}$). Si on l'approxime par une matrice de rang faible $r = 32$ ($W \approx U V^\top$ avec $U, V \in \mathbb{R}^{1024 \times 32}$), le nombre de paramètres tombe à $2 \times 1024 \times 32 = 65\,536$ flottants ($0{,}26\text{ Mo}$), soit une réduction de **93,75 \%** de la mémoire et du trafic réseau mobile ! C'est le principe exact des méthodes *Low-Rank Adaptation (LoRA)* et de factorisation tensorielle des CNNs.
+
+% =====================================================================
+% SECTION 2.7 : APPLICATIONS LINÉAIRES ET CHANGEMENT DE BASE
+% =====================================================================
+\section{Applications Linéaires et Changement de Base (\emph{Linear Mappings})}
+
+\subsection{Partie A --- Exposé Mathématique Rigoureux}
+
+\begin{definition}[Application linéaire / Morphisme d'espaces vectoriels]
+Soient $V$ et $W$ deux $\mathbb{R}$-espaces vectoriels. Une application $\Phi : V \to W$ est dite \textbf{linéaire} (ou un \emph{homomorphisme d'espaces vectoriels}) si pour tous $x, y \in V$ et tous $\lambda, \psi \in \mathbb{R}$ :
+\begin{equation}
+\Phi(\lambda x + \psi y) = \lambda \Phi(x) + \psi \Phi(y)
+\label{eq:app_lineaire}
+\end{equation}
+En particulier, toute application linéaire vérifie $\Phi(0_V) = 0_W$.
+\begin{itemize}
+    \item $\Phi$ est \textbf{injective} si $\forall x, y \in V, \; \Phi(x) = \Phi(y) \implies x = y$ (ce qui équivaut à $\ker(\Phi) = \{0_V\}$).
+    \item $\Phi$ est \textbf{surjective} si $\Phi(V) = W$.
+    \item $\Phi$ est \textbf{bijective} (on l'appelle alors un \textbf{isomorphisme}) si elle est à la fois injective et surjective.
+\end{itemize}
+\end{definition}
+
+\begin{theoreme}[Isomorphisme fondamental avec $\mathbb{R}^n$]
+Tout $\mathbb{R}$-espace vectoriel $V$ de dimension finie $n$ est isomorphe à $\mathbb{R}^n$. Autrement dit, une fois choisie une base ordonnée $B = (b_1, \dots, b_n)$ de $V$, tout vecteur abstrait $x \in V$ est représenté de manière bijective par son vecteur colonne de coordonnées $\hat{x} \in \mathbb{R}^n$.
+\end{theoreme}
+
+\subsubsection{Matrice Représentative d'une Application Linéaire}
+\begin{definition}[Matrice de transformation $A_\Phi$]
+Soient $V$ de base ordonnée $B = (b_1, \dots, b_n)$, $W$ de base ordonnée $C = (c_1, \dots, c_m)$, et $\Phi : V \to W$ une application linéaire. Pour chaque vecteur de base $b_j$ ($j \in \{1, \dots, n\}$), son image $\Phi(b_j) \in W$ se décompose de manière unique dans la base d'arrivée $C$ :
+\begin{equation}
+\Phi(b_j) = \sum_{i=1}^m a_{ij} c_i, \qquad j = 1, \dots, n
+\label{eq:mat_rep}
+\end{equation}
+La matrice $A_\Phi = (a_{ij}) \in \mathbb{R}^{m \times n}$, dont la $j$-ème colonne contient les coordonnées de $\Phi(b_j)$ dans la base $C$, est appelée la \textbf{matrice de transformation} de $\Phi$ relativement aux bases $(B, C)$. Si $\hat{x} \in \mathbb{R}^n$ est le vecteur de coordonnées de $x \in V$ dans $B$, alors le vecteur de coordonnées $\hat{y} \in \mathbb{R}^m$ de $y = \Phi(x)$ dans $C$ est donné par :
+\begin{equation}
+\hat{y} = A_\Phi \hat{x}
+\end{equation}
+\end{definition}
+
+\subsubsection{Changement de Base et Matrices Semblables}
+\begin{theoreme}[Formule de changement de base pour une application linéaire]
+Considérons une application linéaire $\Phi : V \to W$, deux bases $B, \tilde{B}$ de l'espace de départ $V$, et deux bases $C, \tilde{C}$ de l'espace d'arrivée $W$. Notons :
+\begin{itemize}
+    \item $A_\Phi \in \mathbb{R}^{m \times n}$ la matrice de $\Phi$ relativement à $(B, C)$ ;
+    \item $\tilde{A}_\Phi \in \mathbb{R}^{m \times n}$ la matrice de $\Phi$ relativement aux nouvelles bases $(\tilde{B}, \tilde{C})$ ;
+    \item $S \in \mathbb{R}^{n \times n}$ la matrice de passage de $B$ vers $\tilde{B}$ (dont les colonnes expriment les vecteurs de $\tilde{B}$ dans $B$) ;
+    \item $T \in \mathbb{R}^{m \times m}$ la matrice de passage de $C$ vers $\tilde{C}$ (dont les colonnes expriment les vecteurs de $\tilde{C}$ dans $C$).
+\end{itemize}
+Alors la nouvelle matrice représentative $\tilde{A}_\Phi$ est reliée à $A_\Phi$ par la formule :
+\begin{equation}
+\tilde{A}_\Phi = T^{-1} A_\Phi S
+\label{eq:chgt_base}
+\end{equation}
+En particulier, pour un endomorphisme $\Phi : V \to V$ lorsque l'on utilise la même base au départ et à l'arrivée ($C = B$, $\tilde{C} = \tilde{B}$, donc $T = S$), on obtient la relation d'\textbf{équivalence par similitude} :
+\begin{equation}
+\tilde{A}_\Phi = S^{-1} A_\Phi S
+\label{eq:matrices_semblables}
+\end{equation}
+Deux matrices carrées $A$ et $\tilde{A}$ vérifiant $\tilde{A} = S^{-1} A S$ sont dites \textbf{semblables} (\emph{similar}) : elles représentent exactement la même transformation géométrique vue dans deux systèmes de coordonnées différents.
+\end{theoreme}
+
+\begin{center}
+\begin{tikzpicture}[
+    node distance=2.2cm and 4.2cm,
+    every node/.style={font=\small},
+    arrow/.style={-{Stealth[length=2.5mm]}, thick}
+]
+\node (vb) {$V$ dans la base $B$ ($\hat{x}$)};
+\node[right=of vb] (wc) {$W$ dans la base $C$ ($\hat{y}$)};
+\node[below=of vb] (vbt) {$V$ dans la base $\tilde{B}$ ($\tilde{x}$)};
+\node[right=of vbt] (wct) {$W$ dans la base $\tilde{C}$ ($\tilde{y}$)};
+
+\draw[arrow, blue!75!black] (vb) -- node[above] {$A_\Phi$} (wc);
+\draw[arrow, red!75!black] (vbt) -- node[below] {$\tilde{A}_\Phi = T^{-1} A_\Phi S$} (wct);
+\draw[arrow] (vbt) -- node[left] {$S$} (vb);
+\draw[arrow] (wc) -- node[right] {$T^{-1}$} (wct);
+\end{tikzpicture}
+\end{center}
+
+\subsubsection{Noyau, Image et Démonstration du Théorème du Rang}
+\begin{definition}[Noyau (\emph{Kernel}) et Image (\emph{Image}) d'une application linéaire]
+Soit $\Phi : V \to W$ linéaire.
+\begin{itemize}
+    \item Le \textbf{noyau} de $\Phi$ est le sous-espace vectoriel de $V$ formé des vecteurs envoyés sur $0_W$ :
+    \begin{equation}
+    \ker(\Phi) = \{v \in V \mid \Phi(v) = 0_W\} \subseteq V
+    \end{equation}
+    \item L'\textbf{image} de $\Phi$ est le sous-espace vectoriel de $W$ formé de tous les vecteurs atteints par $\Phi$ :
+    \begin{equation}
+    \text{Im}(\Phi) = \{\Phi(v) \mid v \in V\} \subseteq W
+    \end{equation}
+\end{itemize}
+\end{definition}
+
+\begin{theoreme}[Théorème du Rang / \emph{Rank-Nullity Theorem}]
+Soient $V, W$ deux espaces vectoriels avec $\dim(V) = n < \infty$ et $\Phi : V \to W$ une application linéaire. Alors :
+\begin{equation}
+\dim(\ker(\Phi)) + \dim(\text{Im}(\Phi)) = \dim(V) = n
+\label{eq:thm_rang}
+\end{equation}
+\end{theoreme}
+\begin{proof}
+Soit $k = \dim(\ker(\Phi))$ et choisissons une base $(u_1, \dots, u_k)$ de $\ker(\Phi)$. D'après le théorème de la base incomplète, on peut la compléter en une base $(u_1, \dots, u_k, v_1, \dots, v_{n-k})$ de l'espace $V$ tout entier. Montrons que la famille $(\Phi(v_1), \dots, \Phi(v_{n-k}))$ est une base de $\text{Im}(\Phi)$ :
+\begin{enumerate}
+    \item \emph{Elle engendre $\text{Im}(\Phi)$ :} Tout $v \in V$ s'écrit $v = \sum_{i=1}^k \alpha_i u_i + \sum_{j=1}^{n-k} \beta_j v_j$. Comme $\Phi(u_i) = 0_W$, on a $\Phi(v) = \sum_{j=1}^{n-k} \beta_j \Phi(v_j)$.
+    \item \emph{Elle est libre :} Si $\sum_{j=1}^{n-k} \beta_j \Phi(v_j) = 0_W$, alors par linéarité $\Phi\left(\sum_{j=1}^{n-k} \beta_j v_j\right) = 0_W$, donc le vecteur $z = \sum_{j=1}^{n-k} \beta_j v_j$ appartient à $\ker(\Phi)$. Il se décompose donc sur la base de $\ker(\Phi)$ : $\sum_{j=1}^{n-k} \beta_j v_j = \sum_{i=1}^k \alpha_i u_i$, soit $\sum_{i=1}^k \alpha_i u_i - \sum_{j=1}^{n-k} \beta_j v_j = 0_V$. Par liberté de la base complète de $V$, tous les $\beta_j$ sont nuls.
+\end{enumerate}
+Ainsi $\dim(\text{Im}(\Phi)) = n - k = \dim(V) - \dim(\ker(\Phi))$.
+\end{proof}
+
+% =====================================================================
+% SECTION 2.8 : ESPACES AFFINES ET APPLICATIONS AFFINES
+% =====================================================================
+\section{Espaces Affines et Applications Affines (\emph{Affine Spaces})}
+
+\subsection{Partie A --- Exposé Mathématique Rigoureux}
+
+\begin{definition}[Sous-espace affine et Hyperplan]
+Soit $V$ un espace vectoriel, $x_0 \in V$ un vecteur appelé \emph{point d'appui} (ou vecteur de translation) et $U \subseteq V$ un sous-espace vectoriel appelé la \emph{direction}. L'ensemble :
+\begin{equation}
+L = x_0 + U = \{x_0 + u \mid u \in U\}
+\end{equation}
+est appelé un \textbf{sous-espace affine} de $V$ de dimension $\dim(L) = \dim(U)$.
+\begin{itemize}
+    \item Si $\dim(U) = 1$, $L = \{x_0 + \lambda u_1 \mid \lambda \in \mathbb{R}\}$ est une \textbf{droite affine}.
+    \item Si $\dim(U) = 2$, $L = \{x_0 + \lambda_1 u_1 + \lambda_2 u_2 \mid \lambda_1, \lambda_2 \in \mathbb{R}\}$ est un \textbf{plan affine}.
+    \item Si $\dim(U) = n - 1$ dans un espace de dimension $n$, $L$ est appelé un \textbf{hyperplan affine} (\emph{Hyperplane}). Tout hyperplan affine de $\mathbb{R}^n$ peut être décrit par une unique équation linéaire $w^\top x + b = 0$ avec $w \in \mathbb{R}^n \setminus \{0\}$ et $b \in \mathbb{R}$.
+\end{itemize}
+\end{definition}
+
+\begin{definition}[Application affine]
+Soient $V, W$ deux espaces vectoriels, $\Phi : V \to W$ une application linéaire et $b \in W$ un vecteur de translation. L'application :
+\begin{equation}
+f : V \to W, \qquad x \mapsto f(x) = \Phi(x) + b \quad (\text{en coordonnées : } f(x) = Ax + b)
+\end{equation}
+est appelée une \textbf{application affine}.
+\end{definition}
+
+\subsection{Partie D --- Lien Direct avec les Réseaux de Neurones et les CNNs}
+Dans un classifieur linéaire, une machine à vecteurs de support (SVM) ou un neurone d'un CNN :
+\begin{itemize}
+    \item L'équation $w^\top x + b = 0$ définit l'\textbf{hyperplan séparateur} (\emph{decision boundary}) qui partage l'espace des entrées $\mathbb{R}^n$ en deux demi-espaces : $\{x \mid w^\top x + b > 0\}$ (classe positive) et $\{x \mid w^\top x + b < 0\}$ (classe négative).
+    \item Si l'on omettait le biais $b$ ($b = 0$), l'hyperplan serait contraint de passer obligatoirement par l'origine $0_{\mathbb{R}^n}$ (sous-espace vectoriel), ce qui empêcherait de classer correctement des données décentrées ! C'est pourquoi chaque couche d'un CNN dans \texttt{cnn.js} possède à la fois ses filtres $W$ et son vecteur de biais $b$.
+\end{itemize}
+
+% =====================================================================
+% SECTION 2.9 : TRAVAUX PRATIQUES EN PYTHON
+% =====================================================================
+\section{Travaux Pratiques en Python (\texttt{NumPy} \& \texttt{SciPy})}
+
+Le script complet ci-dessous met en pratique toutes les notions du Chapitre 2 :
+
+\begin{lstlisting}
+import numpy as np
+from scipy.linalg import null_space, lu
+
+# 1. Resolution d'un systeme lineaire determine Ax = b
+A = np.array([[2.0, 1.0, -1.0],
+              [-3.0, -1.0, 2.0],
+              [-2.0, 1.0, 2.0]])
+b = np.array([8.0, -11.0, -3.0])
+x_sol = np.linalg.solve(A, b)
+print("Solution unique de Ax = b :", x_sol)  # [2., 3., -1.]
+
+# 2. Calcul du rang, du noyau et verification du Theoreme du Rang
+M = np.array([[1.0, 2.0, 0.0, -1.0],
+              [2.0, 4.0, 1.0,  0.0],
+              [-1.0, -2.0, 1.0, 3.0]])
+rang_M = np.linalg.matrix_rank(M)
+noyau_M = null_space(M)
+dim_noyau = noyau_M.shape[1]
+print(f"Theoreme du rang : rk(M)={rang_M} + dim(ker(M))={dim_noyau} == n={M.shape[1]}")
+
+# 3. Changement de base : A_tilde = T^{-1} A S
+S = np.array([[1.0, 1.0], [0.0, 1.0]])
+T = np.array([[2.0, 0.0], [1.0, 1.0]])
+A_phi = np.array([[3.0, -1.0], [2.0, 4.0]])
+A_tilde = np.linalg.solve(T, A_phi @ S)
+print("Nouvelle matrice A_tilde dans les bases (B_tilde, C_tilde) :\n", A_tilde)
+\end{lstlisting}
+
+\newpage
+% =====================================================================
+% SECTION 2.10 : 10 EXERCICES D'APPROFONDISSEMENT
+% =====================================================================
+\section{Série de 10 Exercices d'Approfondissement}\label{sec:exercices}
+
+\begin{exercice}[Opérations matricielles et non-commutativité]
+Soient $A = \begin{bmatrix} 1 & 2 \\ 0 & -1 \end{bmatrix}$, $B = \begin{bmatrix} 2 & -1 \\ 3 & 1 \end{bmatrix}$ et $C = \begin{bmatrix} 1 & 0 & 2 \\ -1 & 3 & 1 \end{bmatrix}$.
+\begin{enumerate}
+    \item Parmi les produits $AB$, $BA$, $AC$, $CA$, $C^\top A$, lesquels sont définis ? Calculer tous ceux qui existent.
+    \item Vérifier sur cet exemple l'identité $(AC)^\top = C^\top A^\top$.
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}[Résolution par Gauss-Jordan et structure affine des solutions]
+Résoudre le système linéaire $Ax = b$ suivant par la méthode de Gauss-Jordan en mettant la matrice augmentée sous forme échelonnée réduite (RREF) :
+\[
+\begin{cases}
+x_1 + 3x_2 + x_3 + x_4 = 3 \\
+2x_1 + 6x_2 + 3x_3 + 4x_4 = 8 \\
+-x_1 - 3x_2 + x_3 + 3x_4 = 1
+\end{cases}
+\]
+Exprimer l'ensemble des solutions $\mathcal{S}$ sous la forme $x_p + \ker(A)$ et préciser la dimension du sous-espace affine $\mathcal{S}$.
+\end{exercice}
+
+\begin{exercice}[Discussion d'un système linéaire à paramètre]
+Soit $k \in \mathbb{R}$ un paramètre réel et le système suivant d'inconnues $(x_1, x_2, x_3)$ :
+\[
+\begin{cases}
+x_1 + x_2 + x_3 = 2 \\
+x_1 + 2x_2 + 3x_3 = 5 \\
+x_1 + 2x_2 + (k^2 - 1)x_3 = k + 3
+\end{cases}
+\]
+Déterminer, selon la valeur de $k \in \mathbb{R}$, si le système possède une solution unique, aucune solution ou une infinité de solutions.
+\end{exercice}
+
+\begin{exercice}[Inversion d'une matrice $3 \times 3$ par Gauss-Jordan]
+Soit la matrice $A = \begin{bmatrix} 1 & 1 & 2 \\ 1 & 2 & 3 \\ 0 & 1 & 2 \end{bmatrix} \in \mathbb{R}^{3 \times 3}$.
+\begin{enumerate}
+    \item Montrer que $A$ est inversible et calculer $A^{-1}$ en réduisant la matrice augmentée $[A \mid I_3]$ en $[I_3 \mid A^{-1}]$.
+    \item En déduire sans nouveau calcul d'élimination la solution de $Ax = \begin{bmatrix} 1 \\ 2 \\ 1 \end{bmatrix}^\top$.
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}[Caractérisation de sous-espaces vectoriels]
+Parmi les sous-ensembles suivants de $\mathbb{R}^3$, déterminer lesquels sont des sous-espaces vectoriels (justifier rigoureusement chaque réponse) :
+\begin{enumerate}
+    \item $U_1 = \{(x_1, x_2, x_3) \in \mathbb{R}^3 \mid x_1 - 2x_2 + 4x_3 = 0\}$ ;
+    \item $U_2 = \{(x_1, x_2, x_3) \in \mathbb{R}^3 \mid x_1 + x_2 = 1\}$ ;
+    \item $U_3 = \{(x_1, x_2, x_3) \in \mathbb{R}^3 \mid x_1 x_2 = 0\}$ ;
+    \item $U_4 = \{(\alpha + 2\beta, -\alpha, 3\beta) \mid \alpha, \beta \in \mathbb{R}\}$.
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}[Indépendance linéaire, Base et Coordonnées]
+Soient $v_1 = \begin{bmatrix} 1 \\ 1 \\ 0 \end{bmatrix}$, $v_2 = \begin{bmatrix} 0 \\ 1 \\ 1 \end{bmatrix}$ et $v_3 = \begin{bmatrix} 1 \\ 0 \\ 1 \end{bmatrix}$ dans $\mathbb{R}^3$.
+\begin{enumerate}
+    \item Démontrer que $\mathcal{B} = (v_1, v_2, v_3)$ est une base de $\mathbb{R}^3$.
+    \item Déterminer les coordonnées $(\alpha_1, \alpha_2, \alpha_3)$ du vecteur $x = \begin{bmatrix} 4 \\ 2 \\ 6 \end{bmatrix}$ dans la base $\mathcal{B}$.
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}[Rang, Noyau, Image et Théorème du Rang]
+Soit la matrice $A = \begin{bmatrix} 1 & -1 & 2 & 0 \\ 2 & -2 & 5 & 1 \\ -1 & 1 & -1 & 1 \end{bmatrix} \in \mathbb{R}^{3 \times 4}$ associée à l'application linéaire $\Phi : \mathbb{R}^4 \to \mathbb{R}^3, \; x \mapsto Ax$.
+\begin{enumerate}
+    \item Déterminer le rang $\text{rk}(A)$ et une base de l'image $\text{Im}(\Phi)$.
+    \item Déterminer une base du noyau $\ker(\Phi)$ et vérifier l'égalité du théorème du rang.
+    \item L'application $\Phi$ est-elle injective ? Est-elle surjective ?
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}[Matrice représentative et Changement de base]
+Soit $\Phi : \mathbb{R}^2 \to \mathbb{R}^2$ l'application linéaire définie dans la base canonique $B = (e_1, e_2)$ par la matrice $A_\Phi = \begin{bmatrix} 4 & -2 \\ 1 & 1 \end{bmatrix}$. On considère la nouvelle base $\tilde{B} = (b_1, b_2)$ avec $b_1 = \begin{bmatrix} 1 \\ 1 \end{bmatrix}$ et $b_2 = \begin{bmatrix} 2 \\ 1 \end{bmatrix}$.
+\begin{enumerate}
+    \item Écrire la matrice de passage $S$ de $B$ vers $\tilde{B}$ et calculer $S^{-1}$.
+    \item Calculer la matrice $\tilde{A}_\Phi = S^{-1} A_\Phi S$ de $\Phi$ dans la base $\tilde{B}$. Que remarquez-vous sur la forme de $\tilde{A}_\Phi$ ?
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}[Application ML/CNN : Produit matriciel \texttt{im2col} d'une Convolution 2D]
+Soit une image monocanal $X \in \mathbb{R}^{3 \times 3}$ et un filtre de convolution $W \in \mathbb{R}^{2 \times 2}$ (avec pas $S=1$ et sans padding $P=0$) :
+\[
+X = \begin{bmatrix} 1 & 2 & 0 \\ 3 & 1 & 2 \\ 0 & 4 & 1 \end{bmatrix}, \qquad W = \begin{bmatrix} 1 & -1 \\ 0 & 2 \end{bmatrix}
+\]
+\begin{enumerate}
+    \item Construire la matrice des patchs déroulés $X_{\text{col}} \in \mathbb{R}^{4 \times 4}$ (chaque colonne correspond à une fenêtre $2 \times 2$ aplatie de $X$) et le vecteur ligne du filtre $w_{\text{row}} \in \mathbb{R}^{1 \times 4}$.
+    \item Calculer le produit matriciel $y = w_{\text{row}} X_{\text{col}}$ et le remettre sous forme de carte d'activation $Y \in \mathbb{R}^{2 \times 2}$.
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}[Factorisation de rang faible pour la compression réseau d'un CNN]
+Sur un smartphone volontaire, une couche entièrement connectée d'un CNN possède une matrice de mise à jour de poids $\Delta W \in \mathbb{R}^{512 \times 256}$ stockée en \texttt{Float32} (4 octets par nombre).
+\begin{enumerate}
+    \item Quel est le volume en octets (et en Ko) de $\Delta W$ non compressée ?
+    \item Si l'on approxime $\Delta W$ par une matrice de rang $r = 16$ sous la forme $\Delta W \approx U V^\top$ avec $U \in \mathbb{R}^{512 \times 16}$ et $V \in \mathbb{R}^{256 \times 16}$, combien de flottants et combien de Ko faut-il transmettre au serveur coordinateur ? Quel est le pourcentage de bande passante économisé ?
+\end{enumerate}
+\end{exercice}
+
+\newpage
+% =====================================================================
+% SECTION 2.11 : CORRIGÉS DÉTAILLÉS DES 10 EXERCICES
+% =====================================================================
+\section{Corrigés Intégralement Détaillés des 10 Exercices}\label{sec:corriges}
+
+\subsection*{Corrigé de l'Exercice 1}
+\begin{enumerate}
+    \item Tailles : $A \in \mathbb{R}^{2 \times 2}$, $B \in \mathbb{R}^{2 \times 2}$, $C \in \mathbb{R}^{2 \times 3}$, $C^\top \in \mathbb{R}^{3 \times 2}$.
+    \begin{itemize}
+        \item $AB \in \mathbb{R}^{2 \times 2}$ est défini : $AB = \begin{bmatrix} 1\cdot 2 + 2\cdot 3 & 1\cdot(-1) + 2\cdot 1 \\ 0\cdot 2 - 1\cdot 3 & 0\cdot(-1) - 1\cdot 1 \end{bmatrix} = \begin{bmatrix} 8 & 1 \\ -3 & -1 \end{bmatrix}$.
+        \item $BA \in \mathbb{R}^{2 \times 2}$ est défini : $BA = \begin{bmatrix} 2\cdot 1 - 1\cdot 0 & 2\cdot 2 + (-1)\cdot(-1) \\ 3\cdot 1 + 1\cdot 0 & 3\cdot 2 + 1\cdot(-1) \end{bmatrix} = \begin{bmatrix} 2 & 5 \\ 3 & 5 \end{bmatrix} \ne AB$.
+        \item $AC \in \mathbb{R}^{2 \times 3}$ est défini : $AC = \begin{bmatrix} 1 - 2 & 0 + 6 & 2 + 2 \\ 0 + 1 & 0 - 3 & 0 - 1 \end{bmatrix} = \begin{bmatrix} -1 & 6 & 4 \\ 1 & -3 & -1 \end{bmatrix}$.
+        \item $CA$ \textbf{n'est pas défini} car le nombre de colonnes de $C$ ($3$) $\ne$ nombre de lignes de $A$ ($2$).
+        \item $C^\top A \in \mathbb{R}^{3 \times 2}$ est défini : $C^\top A = \begin{bmatrix} 1 & -1 \\ 0 & 3 \\ 2 & 1 \end{bmatrix} \begin{bmatrix} 1 & 2 \\ 0 & -1 \end{bmatrix} = \begin{bmatrix} 1 & 3 \\ 0 & -3 \\ 2 & 3 \end{bmatrix}$.
+    \end{itemize}
+    \item On a $(AC)^\top = \begin{bmatrix} -1 & 1 \\ 6 & -3 \\ 4 & -1 \end{bmatrix}$. Par ailleurs, $C^\top A^\top = \begin{bmatrix} 1 & -1 \\ 0 & 3 \\ 2 & 1 \end{bmatrix} \begin{bmatrix} 1 & 0 \\ 2 & -1 \end{bmatrix} = \begin{bmatrix} -1 & 1 \\ 6 & -3 \\ 4 & -1 \end{bmatrix} = (AC)^\top$.
+\end{enumerate}
+
+\subsection*{Corrigé de l'Exercice 2}
+Formons la matrice augmentée $[A \mid b]$ et appliquons l'élimination de Gauss-Jordan :
+\[
+\left[\begin{array}{cccc|c}
+1 & 3 & 1 & 1 & 3 \\
+2 & 6 & 3 & 4 & 8 \\
+-1 & -3 & 1 & 3 & 1
+\end{array}\right]
+\xrightarrow[\substack{L_2 \leftarrow L_2 - 2L_1 \\ L_3 \leftarrow L_3 + L_1}]{}
+\left[\begin{array}{cccc|c}
+1 & 3 & 1 & 1 & 3 \\
+0 & 0 & 1 & 2 & 2 \\
+0 & 0 & 2 & 4 & 4
+\end{array}\right]
+\xrightarrow[\substack{L_3 \leftarrow L_3 - 2L_2 \\ L_1 \leftarrow L_1 - L_2}]{}
+\left[\begin{array}{cccc|c}
+\mathbf{1} & 3 & 0 & -1 & 1 \\
+0 & 0 & \mathbf{1} & 2 & 2 \\
+0 & 0 & 0 & 0 & 0
+\end{array}\right]
+\]
+Pivots en colonnes 1 et 3 ($\text{rk}(A) = 2$). Variables libres : $x_2 = \lambda_1 \in \mathbb{R}$ et $x_4 = \lambda_2 \in \mathbb{R}$. On en tire $x_1 = 1 - 3\lambda_1 + \lambda_2$ et $x_3 = 2 - 2\lambda_2$. L'ensemble des solutions est un plan affine ($\dim = 2$) :
+\[
+\mathcal{S} = \left\{ \begin{bmatrix} 1 \\ 0 \\ 2 \\ 0 \end{bmatrix} + \lambda_1 \begin{bmatrix} -3 \\ 1 \\ 0 \\ 0 \end{bmatrix} + \lambda_2 \begin{bmatrix} 1 \\ 0 \\ -2 \\ 1 \end{bmatrix} \;\middle|\; \lambda_1, \lambda_2 \in \mathbb{R} \right\}
+\]
+
+\subsection*{Corrigé de l'Exercice 3}
+Échelonnons la matrice augmentée :
+\[
+\left[\begin{array}{ccc|c}
+1 & 1 & 1 & 2 \\
+1 & 2 & 3 & 5 \\
+1 & 2 & k^2 - 1 & k + 3
+\end{array}\right]
+\xrightarrow[\substack{L_2 \leftarrow L_2 - L_1 \\ L_3 \leftarrow L_3 - L_1}]{}
+\left[\begin{array}{ccc|c}
+1 & 1 & 1 & 2 \\
+0 & 1 & 2 & 3 \\
+0 & 1 & k^2 - 2 & k + 1
+\end{array}\right]
+\xrightarrow{L_3 \leftarrow L_3 - L_2}
+\left[\begin{array}{ccc|c}
+1 & 1 & 1 & 2 \\
+0 & 1 & 2 & 3 \\
+0 & 0 & k^2 - 4 & k - 2
+\end{array}\right]
+\]
+La troisième ligne s'écrit $(k - 2)(k + 2) x_3 = k - 2$. D'où les trois cas :
+\begin{itemize}
+    \item \textbf{Si $k \notin \{-2, 2\}$ ($k^2 - 4 \ne 0$) :} 3 pivots, donc \textbf{une solution unique} ($x_3 = \frac{1}{k+2}$).
+    \item \textbf{Si $k = 2$ :} la troisième ligne devient $0 = 0$. Il reste 2 pivots pour 3 inconnues : \textbf{infinité de solutions} (droite affine).
+    \item \textbf{Si $k = -2$ :} la troisième ligne devient $0 x_3 = -4$, ce qui est impossible : \textbf{aucune solution}.
+\end{itemize}
+
+\subsection*{Corrigé de l'Exercice 4}
+\begin{enumerate}
+    \item Réduisons $[A \mid I_3]$ :
+    \[
+    \left[\begin{array}{ccc|ccc}
+    1 & 1 & 2 & 1 & 0 & 0 \\
+    1 & 2 & 3 & 0 & 1 & 0 \\
+    0 & 1 & 2 & 0 & 0 & 1
+    \end{array}\right]
+    \xrightarrow{L_2 \leftarrow L_2 - L_1}
+    \left[\begin{array}{ccc|ccc}
+    1 & 1 & 2 & 1 & 0 & 0 \\
+    0 & 1 & 1 & -1 & 1 & 0 \\
+    0 & 1 & 2 & 0 & 0 & 1
+    \end{array}\right]
+    \xrightarrow{L_3 \leftarrow L_3 - L_2}
+    \left[\begin{array}{ccc|ccc}
+    1 & 1 & 2 & 1 & 0 & 0 \\
+    0 & 1 & 1 & -1 & 1 & 0 \\
+    0 & 0 & 1 & 1 & -1 & 1
+    \end{array}\right]
+    \]
+    Puis remontée : $L_2 \leftarrow L_2 - L_3$ et $L_1 \leftarrow L_1 - 2L_3$, suivi de $L_1 \leftarrow L_1 - L_2$ :
+    \[
+    \left[\begin{array}{ccc|ccc}
+    1 & 0 & 0 & 1 & 1 & -1 \\
+    0 & 1 & 0 & -2 & 2 & -1 \\
+    0 & 0 & 1 & 1 & -1 & 1
+    \end{array}\right]
+    \implies A^{-1} = \begin{bmatrix} 1 & 1 & -1 \\ -2 & 2 & -1 \\ 1 & -1 & 1 \end{bmatrix}
+    \]
+    \item $x = A^{-1} b = \begin{bmatrix} 1 & 1 & -1 \\ -2 & 2 & -1 \\ 1 & -1 & 1 \end{bmatrix} \begin{bmatrix} 1 \\ 2 \\ 1 \end{bmatrix} = \begin{bmatrix} 2 \\ 1 \\ 0 \end{bmatrix}$.
+\end{enumerate}
+
+\subsection*{Corrigé de l'Exercice 5}
+\begin{enumerate}
+    \item $U_1 = \ker(\begin{bmatrix} 1 & -2 & 4 \end{bmatrix})$ : \textbf{Oui}, c'est le noyau d'une forme linéaire (plan vectoriel passant par $0$).
+    \item $U_2$ : \textbf{Non}, car le vecteur nul $(0,0,0) \notin U_2$ ($0 + 0 = 0 \ne 1$).
+    \item $U_3$ : \textbf{Non}, car $u = (1, 0, 0) \in U_3$ et $v = (0, 1, 0) \in U_3$, mais leur somme $u + v = (1, 1, 0) \notin U_3$ puisque $1 \times 1 = 1 \ne 0$ (non stable par addition).
+    \item $U_4 = \text{span}\left[\begin{bmatrix} 1 \\ -1 \\ 0 \end{bmatrix}, \begin{bmatrix} 2 \\ 0 \\ 3 \end{bmatrix}\right]$ : \textbf{Oui}, tout sous-espace engendré par une famille de vecteurs est un sous-espace vectoriel.
+\end{enumerate}
+
+\subsection*{Corrigé de l'Exercice 6}
+\begin{enumerate}
+    \item La matrice $B = [v_1 \mid v_2 \mid v_3] = \begin{bmatrix} 1 & 0 & 1 \\ 1 & 1 & 0 \\ 0 & 1 & 1 \end{bmatrix}$ a pour déterminant $\det(B) = 1(1 - 0) - 0 + 1(1 - 0) = 2 \ne 0$ (3 pivots). Les 3 vecteurs de $\mathbb{R}^3$ sont donc linéairement indépendants et forment une base de $\mathbb{R}^3$.
+    \item On résout $\alpha_1 v_1 + \alpha_2 v_2 + \alpha_3 v_3 = x$, soit $\begin{cases} \alpha_1 + \alpha_3 = 4 \\ \alpha_1 + \alpha_2 = 2 \\ \alpha_2 + \alpha_3 = 6 \end{cases}$. En sommant les 3 équations : $2(\alpha_1 + \alpha_2 + \alpha_3) = 12 \implies \alpha_1 + \alpha_2 + \alpha_3 = 6$. On en déduit immédiatement : $\alpha_1 = 6 - 6 = \mathbf{0}$, $\alpha_2 = 6 - 4 = \mathbf{2}$, et $\alpha_3 = 6 - 2 = \mathbf{4}$.
+\end{enumerate}
+
+\subsection*{Corrigé de l'Exercice 7}
+\begin{enumerate}
+    \item Échelonnons $A \in \mathbb{R}^{3 \times 4}$ :
+    \[
+    \begin{bmatrix} 1 & -1 & 2 & 0 \\ 2 & -2 & 5 & 1 \\ -1 & 1 & -1 & 1 \end{bmatrix}
+    \xrightarrow[\substack{L_2 \leftarrow L_2 - 2L_1 \\ L_3 \leftarrow L_3 + L_1}]{}
+    \begin{bmatrix} 1 & -1 & 2 & 0 \\ 0 & 0 & 1 & 1 \\ 0 & 0 & 1 & 1 \end{bmatrix}
+    \xrightarrow[\substack{L_3 \leftarrow L_3 - L_2 \\ L_1 \leftarrow L_1 - 2L_2}]{}
+    \begin{bmatrix} \mathbf{1} & -1 & 0 & -2 \\ 0 & 0 & \mathbf{1} & 1 \\ 0 & 0 & 0 & 0 \end{bmatrix}
+    \]
+    Il y a 2 pivots (colonnes 1 et 3), donc $\text{rk}(A) = \dim(\text{Im}(\Phi)) = \mathbf{2}$. Les colonnes 1 et 3 de la matrice $A$ initiale forment une base de $\text{Im}(\Phi)$ : $\left( \begin{bmatrix} 1 \\ 2 \\ -1 \end{bmatrix}, \begin{bmatrix} 2 \\ 5 \\ -1 \end{bmatrix} \right)$.
+    \item Les variables libres sont $x_2 = \lambda_1$ et $x_4 = \lambda_2$, avec $x_1 = \lambda_1 + 2\lambda_2$ et $x_3 = -\lambda_2$. Une base de $\ker(\Phi)$ est donc formée des $\mathbf{2}$ vecteurs $\left( \begin{bmatrix} 1 \\ 1 \\ 0 \\ 0 \end{bmatrix}, \begin{bmatrix} 2 \\ 0 \\ -1 \\ 1 \end{bmatrix} \right)$. On vérifie le théorème du rang : $\dim(\ker(\Phi)) + \text{rk}(A) = 2 + 2 = 4 = \dim(\mathbb{R}^4)$.
+    \item $\Phi$ \textbf{n'est pas injective} car $\dim(\ker(\Phi)) = 2 \ne 0$. $\Phi$ \textbf{n'est pas surjective} car $\dim(\text{Im}(\Phi)) = 2 < 3 = \dim(\mathbb{R}^3)$.
+\end{enumerate}
+
+\subsection*{Corrigé de l'Exercice 8}
+\begin{enumerate}
+    \item $S = \begin{bmatrix} 1 & 2 \\ 1 & 1 \end{bmatrix}$, de déterminant $\det(S) = 1 - 2 = -1$, donc $S^{-1} = -\begin{bmatrix} 1 & -2 \\ -1 & 1 \end{bmatrix} = \begin{bmatrix} -1 & 2 \\ 1 & -1 \end{bmatrix}$.
+    \item $\tilde{A}_\Phi = S^{-1} A_\Phi S = \begin{bmatrix} -1 & 2 \\ 1 & -1 \end{bmatrix} \begin{bmatrix} 4 & -2 \\ 1 & 1 \end{bmatrix} \begin{bmatrix} 1 & 2 \\ 1 & 1 \end{bmatrix} = \begin{bmatrix} -2 & 4 \\ 3 & -3 \end{bmatrix} \begin{bmatrix} 1 & 2 \\ 1 & 1 \end{bmatrix} = \begin{bmatrix} \mathbf{2} & \mathbf{0} \\ \mathbf{0} & \mathbf{3} \end{bmatrix}$.
+    \item La matrice $\tilde{A}_\Phi$ est \textbf{diagonale} ! Les vecteurs $b_1$ et $b_2$ sont les vecteurs propres de $A_\Phi$ associés aux valeurs propres $\lambda_1 = 2$ et $\lambda_2 = 3$ (ce qui fera le pont avec le Chapitre 4 sur la diagonalisation).
+\end{enumerate}
+
+\subsection*{Corrigé de l'Exercice 9}
+\begin{enumerate}
+    \item Les 4 fenêtres $2 \times 2$ de $X$ (haut-gauche, haut-droite, bas-gauche, bas-droite) rangées en colonnes donnent :
+    \[
+    X_{\text{col}} = \begin{bmatrix}
+    1 & 2 & 3 & 1 \\
+    2 & 0 & 1 & 2 \\
+    3 & 1 & 0 & 4 \\
+    1 & 2 & 4 & 1
+    \end{bmatrix}, \qquad w_{\text{row}} = \begin{bmatrix} 1 & -1 & 0 & 2 \end{bmatrix}
+    \]
+    \item Produit matriciel :
+    \[
+    y = w_{\text{row}} X_{\text{col}} = \begin{bmatrix} 1-2+0+2 & 2-0+0+4 & 3-1+0+8 & 1-2+0+2 \end{bmatrix} = \begin{bmatrix} 1 & 6 & 10 & 1 \end{bmatrix}
+    \]
+    En remettant sous forme $2 \times 2$, on obtient la carte d'activation convolutive exacte : $Y = \begin{bmatrix} 1 & 6 \\ 10 & 1 \end{bmatrix}$.
+\end{enumerate}
+
+\subsection*{Corrigé de l'Exercice 10}
+\begin{enumerate}
+    \item Nombre d'éléments de $\Delta W$ : $512 \times 256 = 131\,072$ flottants. En \texttt{Float32} (4 octets), le volume est de $131\,072 \times 4 = 524\,288\text{ octets} = \mathbf{512\text{ Ko}}$.
+    \item Avec la factorisation de rang $r = 16$ ($\Delta W \approx U V^\top$), on ne transmet que $U \in \mathbb{R}^{512 \times 16}$ et $V \in \mathbb{R}^{256 \times 16}$, soit :
+    \[
+    N_{\text{comp}} = 16 \times (512 + 256) = 16 \times 768 = \mathbf{12\,288\text{ flottants}} \implies 12\,288 \times 4\text{ octets} = \mathbf{48\text{ Ko}}
+    \]
+    Le gain de bande passante est de $1 - \frac{48}{512} = \mathbf{90{,}625\,\%}$ d'économie réseau !
+\end{enumerate}
+
+\end{document}

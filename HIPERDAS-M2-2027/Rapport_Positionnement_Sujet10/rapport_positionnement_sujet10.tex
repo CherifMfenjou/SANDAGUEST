@@ -1,0 +1,170 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+\usepackage[top=1.8cm,bottom=2.2cm,left=2.3cm,right=2.3cm]{geometry}
+\usepackage{graphicx}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{setspace}
+\usepackage{hyperref}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{array}
+
+\hypersetup{colorlinks=true,linkcolor=black,citecolor=black,urlcolor=black}
+
+\onehalfspacing
+\setlength{\parskip}{0.55em}
+\setlength{\parindent}{0pt}
+
+\titleformat{\section}{\normalsize\bfseries}{\thesection.}{0.6em}{}
+\titlespacing*{\section}{0pt}{1.25em}{0.5em}
+
+\setlist[enumerate]{leftmargin=1.6em,itemsep=0.7em,topsep=0.5em,parsep=0.28em}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small UYI- HIPERDAS}
+\fancyhead[R]{\small Sujet n$^{\circ}$10 : CNN distribués}
+\fancyfoot[L]{\small MFENJOU ANAS CHERIF}
+\fancyfoot[R]{\small \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.3pt}
+
+\begin{document}
+
+\noindent
+\begin{minipage}[c]{0.36\textwidth}
+\centering
+{\footnotesize\bfseries REPUBLIQUE DU CAMEROUN}\\[0.12em]
+{\footnotesize\itshape Paix -- Travail -- Patrie}\\[-0.08em]
+{\tiny -.-.-.-}\\[0.18em]
+{\small\bfseries UNIVERSITÉ DE YAOUNDÉ I}\\[0.08em]
+{\footnotesize\bfseries Faculté des Sciences}\\[0.04em]
+{\footnotesize\itshape Département d'Informatique}\\[0.04em]
+{\footnotesize B.P. 812 Yaoundé}
+\end{minipage}%
+\begin{minipage}[c]{0.28\textwidth}
+\centering
+\includegraphics[height=2.45cm]{logo_universite.png}
+\end{minipage}%
+\begin{minipage}[c]{0.36\textwidth}
+\centering
+{\footnotesize\bfseries REPUBLIC OF CAMEROON}\\[0.12em]
+{\footnotesize\itshape Peace -- Work -- Fatherland}\\[-0.08em]
+{\tiny -.-.-.-}\\[0.18em]
+{\small\bfseries UNIVERSITY OF YAOUNDÉ I}\\[0.08em]
+{\footnotesize\bfseries Faculty of Science}\\[0.04em]
+{\footnotesize\itshape Department of Computer Science}\\[0.04em]
+{\footnotesize P.O. Box 812 Yaoundé}
+\end{minipage}
+
+\vspace{0.35em}
+{\centering\hrule height 0.7pt\par}
+\vspace{0.45em}
+
+\begin{center}
+{\small HIPERDAS, Master 2 Informatique Fondamentale}\\[0.12em]
+{\small Spécialité : Systèmes et Réseaux}\\[0.5em]
+{\large\bfseries Rapport de positionnement bibliographique}\\[0.38em]
+{\normalsize Sujet n$^{\circ}$10 : Apprentissage distribué des CNNs\\[0.1em]
+sur un réseau de smartphones}\\[0.5em]
+{\small \textbf{MFENJOU ANAS CHERIF}  \textbf{21T2330}   \qquad Date :24 août 2026}
+\end{center}
+
+\vspace{0.15em}
+{\centering\hrule height 0.35pt\par}
+\vspace{0.25em}
+
+\section{Introduction et formulation du sujet}
+
+\indent Mon sujet porte sur l'apprentissage distribué de réseaux de neurones convolutifs (CNNs) sur un réseau de smartphones, plutôt que sur un cluster de serveurs ou de GPU. En le lisant, j'y vois trois questions qui se croisent. D'abord, un CNN coûte cher à entraîner dès que le volume d'images grandit. Ensuite, il faut répartir données et calculs entre des nœuds qui n'ont ni la même puissance ni la même disponibilité. Enfin, le téléphone impose ses propres limites : batterie, mémoire, Wi-Fi instable, permissions Android, et besoin de synchroniser les mises à jour.
+
+Le corpus obligatoire du sujet 10 se compose du mémoire de Guebou sur les CNN parallèles~\cite{guebou}, de l'article de Zhang et al.\ sur une flotte de smartphones~\cite{zhangflotte}, de l'architecture de Salem~\cite{salem} et des dépôts de calcul volontaire Android~\cite{repos}. J'y ajoute aussi le deep learning distribué cloud et smartphones de Jiang et al.~\cite{jiang}, ainsi que la parallélisation d'un apprentissage par renforcement~\cite{messirl}.
+
+La question que je retiens est la suivante : comment partitionner les données, synchroniser les mises à jour et agréger les contributions de $N$ smartphones Android pour entraîner un CNN ?
+
+\section{Synthèse critique des documents du sujet 10}
+
+\indent Le mémoire de Guebou~\cite{guebou} applique un CNN à la détection du paludisme sur des images de frottis sanguins. Le texte est dense sur les fondements (couches, convolution, SGD synchrone ou asynchrone). J'ai dû le relire par morceaux. L'apport principal, pour moi, n'est pas le diagnostic médical en soi, mais le constat que l'entraînement séquentiel devient trop long, et la réponse proposée : un parallélisme de données centré sur la partie convolutive, exécuté sur une machine à 8 cœurs. Les résultats rapportés indiquent un speedup d'environ 2,075, pour une accuracy de 50\,\%. L'auteure évoque aussi le parallélisme de modèle et le pipeline, et ouvre, en perspective, vers un cadre distribué. C'est précisément cet écart que mon sujet doit combler : on reste ici en mémoire partagée, pas sur un réseau de téléphones.
+
+Zhang et al.~\cite{zhangflotte} montrent qu'une collection de smartphones peut former un réseau de capteurs mécaniques utilisable sur le terrain. L'architecture couple une application Android (Gobannos) et un serveur de contrôle (PhoneFleet). Un protocole UDP atteint une précision d'horloge d'environ 60\,\textmu s. Les essais (chaîne de téléphones, mesures d'accélération) confirment qu'on peut orchestrer à distance, stocker localement et tenir malgré l'hétérogénéité. Mon profil système me pousse à regarder surtout ce motif : app locale, serveur orchestrateur, synchronisation, gestion des nœuds. En revanche, l'objectif reste la mesure physique. Rien n'est dit sur l'entraînement d'un CNN. On peut transposer le schéma, pas le contenu métier.
+
+Salem~\cite{salem} est le texte le plus proche de la couche « machine learning sur téléphones ». Firebase sert à l'authentification et au stockage ; des Cloud Functions (Evaluator, Distributor) répartissent le travail ; une application Ionic exécute une régression linéaire (JS-Regression). Chaque appareil reçoit un score EV selon le matériel, le temps de participation et la part de ressources concédée ; la taille du sous-jeu alloué en dépend. La preuve de concept agrège par moyenne des prédictions. La partie sur le score EV m'a demandé une relecture : l'idée d'une politique d'allocation est claire, mais le passage d'une régression à un CNN n'est pas traité. Un CNN ne se résume pas à une moyenne de sorties. Il faut plutôt une moyenne de poids (type FedAvg), un runtime mobile adapté, et une gestion de modèles plus volumineux.
+
+Les dépôts~\cite{repos} (awesome-volunteer-computing et distributed-computing-android) ne sont pas des articles. Ils donnent un état de l'existant pour découper des tâches, les envoyer à un worker Android, récupérer un résultat et gérer les reprises. C'est un point d'entrée pragmatique pour un prototype, sans repartir de zéro.
+
+\section{Documents complémentaires des sujets 8, 11 et 14}
+
+Le papier de Jiang et al.~\cite{jiang} m'a paru plus proche de mon sujet que je ne l'imaginais. Les données restent sur le téléphone ; on partage des paramètres (voire une fraction de gradients) ; un serveur cloud construit un modèle de consensus. Les auteurs montrent qu'on peut retrouver un comportement proche de l'entraînement centralisé, tout en réduisant le trafic. Ce n'est pas un CNN d'images, mais le schéma cloud et smartphones et le partage partiel de paramètres collent directement à ce que je dois concevoir.
+
+Zhang, Zhu et al.~\cite{great} (sujet 11, document sur GREAT / Alpha-GossipSGD) traitent l'apprentissage collaboratif sur mobiles IoT : réseau peu fiable, ressources limitées, convergence lente. Chaque nœud choisit ses partenaires selon la fiabilité du lien. C'est utile pour les déconnexions Android. Le sujet 11, dans son ensemble, porte toutefois sur les HMM ; les deux textes introductifs aux chaînes de Markov cachées n'alimentent pas un CNN. Je les distingue donc du document mobile, le seul pertinent ici.
+
+Du côté parallélisme, Messi Nguélé et al.\ accélèrent un apprentissage par renforcement pour le diagnostic médical~\cite{messirl}, puis, dans un autre travail~\cite{messirnn}, un RNN/LSTM sur une machine 32 cœurs (1,5\,GHz, 62\,Go de RAM). Pour plus de 100k commentaires, l'agrégation implicite donne un F1 de 0,922 et un speedup de 7, contre 0,874 et 5 avec une agrégation explicite. Ces deux textes me servent de référence méthodologique (mesurer le speedup, comparer des stratégies d'agrégation). Ils restent toutefois sur multi-cœur local. 
+\section{Positionnement global et problème opérationnel}
+
+\indent Les lectures se répartissent en quatre couches. La couche modèle vient surtout de Guebou~\cite{guebou} : structure du CNN, passe avant/arrière, parallélisme de données sur la convolution. La couche parallélisme/agrégation s'appuie sur~\cite{guebou,messirl,messirnn} : speedup, workers, agrégation explicite ou implicite. La couche système est fournie par Zhang et al.~\cite{zhangflotte}, Salem~\cite{salem}, Jiang et al.~\cite{jiang} et GREAT~\cite{great} : orchestration, score EV, données locales, fiabilité des liens. La couche outillage~\cite{repos} accélère un premier worker Android.
+
+Aucun de ces textes, pris seul, n'entraîne un CNN sur une flotte de téléphones. Guebou s'arrête au multi-cœur. Zhang orchestre des capteurs. Salem exécute une régression. Jiang et GREAT distribuent du deep learning mobile, sans viser la convolution sur images. C'est cet écart que le sujet 10 doit combler.
+
+Le problème opérationnel que j'en tire est donc : partitionner les lots (éventuellement selon un score de capacité), laisser chaque smartphone entraîner localement, renvoyer des poids ou des gradients, les agréger (FedAvg ou variante robuste aux absents), puis redistribuer le modèle. Les métriques qui m'intéressent, au-delà de l'accuracy ou du F1, sont le temps d'entraînement global, le volume échangé, la batterie et la tenue aux déconnexions.
+
+Du côté réseau, trois points me semblent décisifs et peu traités ensemble dans le corpus. Un téléphone peut disparaître au milieu d'un round : l'agrégation doit tolérer des absents, ce que GREAT esquisse via la fiabilité des liens, mais pas pour un CNN. Les poids d'un CNN pèsent aussi plus qu'un vecteur de régression ; le partage partiel de Jiang devient alors une piste concrète, pas un détail. Enfin, l'horloge à 60\,\textmu s de Zhang est largement suffisante pour du FedAvg périodique, où l'on parle plutôt de secondes ou de minutes entre deux agrégations.
+
+\section{Ce que je peux tester tout de suite}
+
+\indent Je n'ai pas encore de plateforme complète. Les cinq essais ci-dessous restent faisables maintenant, à partir des lectures.
+
+\begin{enumerate}
+\item \textbf{Baseline CNN locale.}
+
+\indent Reprendre l'esprit de Guebou~\cite{guebou} sur un petit jeu (MNIST ou CIFAR-10 réduit) : entraînement séquentiel, puis multi-processus sur PC. Mesurer le temps, l'accuracy et le speedup. Cela fixe une référence avant tout envoi vers des téléphones.
+
+\item \textbf{Simulation multi-nœuds.}
+
+\indent Découper le jeu en shards, lancer $N$ workers Python, agréger périodiquement les poids (moyenne type FedAvg). Faire varier le nombre de nœuds, la fréquence de synchro et la taille des shards, en analogie avec le score EV de Salem~\cite{salem}. Observer l'effet de l'hétérogénéité sans matériel mobile.
+
+\item \textbf{Lecture outillée des dépôts~\cite{repos}.}
+
+\indent Identifier le cycle de vie d'une tâche (réception, exécution, renvoi, reprise). Repérer ce qui est réutilisable pour un worker CNN, et ce qui ne l'est pas (tâches génériques, pas de tenseurs).
+
+\item \textbf{Prototype minimal smartphone.}
+
+\indent Application Android ou runtime TensorFlow Lite / PyTorch Mobile : quelques batches locaux, envoi des poids vers un serveur Flask. Valider sérialisation, latence et reconnectivité, sur le motif Gobannos/PhoneFleet~\cite{zhangflotte}.
+
+\item \textbf{Profil matériel.}
+
+\indent Sur deux ou trois téléphones (ou émulateurs), noter cœurs, RAM disponible, charge CPU et chute de batterie pendant un court entraînement. Esquisser une règle d'allocation inspirée de l'Evaluator de Salem~\cite{salem}.
+\end{enumerate}
+
+\indent Ces tests ne démontrent pas encore le sujet dans son ensemble. Ils permettent de passer de la lecture à une première vérification : le CNN et le speedup d'un côté, l'orchestration et l'hétérogénéité de l'autre.
+
+\section{Conclusion}
+
+\indent Les documents du sujet 10, même complétés par les textes proches des sujets 8, 11 et 14, ne traitent pas, isolément, l'apprentissage distribué de CNNs sur smartphones. Leur assemblage dessine toutefois un périmètre net. Guebou fournit le cœur CNN et le parallélisme de données. Zhang et Salem, avec Jiang et GREAT, donnent la couche flotte, allocation et apprentissage sur appareil. Les dépôts Android accélèrent un prototype. Le travail à venir consiste à relier ces pièces par un protocole d'agrégation de poids adapté aux contraintes mobiles, en commençant par les cinq essais ci-dessus.
+
+\renewcommand{\refname}{Références}
+\begin{thebibliography}{8}
+\setlength{\itemsep}{0.4em}
+\bibitem{guebou}
+GUEBOU BOUYIM Ghislaine. \textit{Détection du paludisme en utilisant les réseaux de neurones convolutifs parallèles}. Mémoire de Master, Université de Yaoundé I, 2022/2023. (\texttt{sujet\_10\_\_doc\_01.pdf})
+\bibitem{zhangflotte}
+ZHANG Jishen, MOKUS Nicolas, CASOLI Jules, EDDI Antonin, PERRARD Stéphane. Distributed network of smartphone sensors: A new tool for scientific field measurements. \textit{Measurement}, 267, 120462, 2026. (\texttt{sujet\_10\_\_doc\_02.pdf})
+\bibitem{salem}
+SALEM Hamza. \textit{Distributed Computing System On a Smartphones-based Network}. Innopolis University. (\texttt{sujets\_10\_11\_14\_\_doc\_tronc\_commun\_02.pdf})
+\bibitem{repos}
+Dépôts : \url{https://github.com/ranjithrajv/awesome-volunteer-computing} et \url{https://github.com/Ghost---Shadow/distributed-computing-android}. (\texttt{sujets\_10\_11\_14\_\_doc\_tronc\_commun\_01.txt})
+\bibitem{messirl}
+MESSI NGUELE Thomas, NZEKON NZEKO'O Armel Jacques, TANEKEU Bill Jordan. Reinforcement Learning Parallelization for Automatic Disease Diagnosis. Manuscrit EAAI. (\texttt{sujet\_14\_\_doc\_01.pdf})
+\bibitem{jiang}
+JIANG Haotian, STARKMAN James, LEE Yu-Ju, CHEN Huan, QIAN Xiaoye, HUANG Ming-Chun. Distributed Deep Learning Optimized System over the Cloud and Smart Phone Devices. \textit{IEEE Transactions on Mobile Computing}. (\texttt{sujet\_14\_\_doc\_02.pdf})
+\bibitem{great}
+ZHANG Xiongtao, ZHU Xiaomin, BAO Weidong, YANG Laurence T., WANG Ji, YAN Hui, CHEN Huangke. Distributed Learning on Mobile Devices: a New Approach to Data Mining in the Internet of Things. \textit{IEEE Internet of Things Journal}, 2020. (\texttt{sujet\_11\_\_doc\_03.pdf})
+\bibitem{messirnn}
+MESSI NGUELE Thomas, NZEKON NZEKO'O Armel Jacques, ONANA Damase Donald. Parallelization of Recurrent Neural Network training algorithm with implicit aggregation on multi-core architectures. \textit{ARIMA}, vol.~42, 2024. (\texttt{sujet\_8\_\_doc\_01.pdf})
+\end{thebibliography}
+
+\end{document}

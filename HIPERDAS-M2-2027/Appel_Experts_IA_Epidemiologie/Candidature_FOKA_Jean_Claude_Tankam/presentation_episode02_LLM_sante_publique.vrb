@@ -1,0 +1,16 @@
+\frametitle{6. Méthodologie : La Structure en 4 Blocs d'un Prompt Sécurisé}
+\begin{block}{\footnotesize Le standard de prompt engineering en santé publique conçu par TAG Services}
+{\scriptsize
+\textbf{1. [RÔLE]} Agis comme un biostatisticien senior en santé publique travaillant avec Python et SciPy.\\
+\textbf{2. [CONTEXTE]} Surveillance hebdomadaire d'une flambée de choléra au Cameroun. Les données réelles restent sur mon poste local.\\
+\textbf{3. [SCHÉMA SANS DONNÉES PATIENTS]}\\
+Colonnes : \texttt{date\_notif} (YYYY-MM-DD), \texttt{age} (int), \texttt{district} (str), \texttt{statut} ('Gueri', 'Decede').\\
+\textbf{4. [TÂCHE STRICTE \& CONTRAINTES]}\\
+Écris une fonction Python autonome \texttt{audit\_cholera(df)} qui :
+\begin{enumerate}\setlength{\itemsep}{0.1em}
+    \item Calcule le taux de létalité brut ($CFR = \frac{\text{Décès}}{\text{Total Cas}} \times 100$) et son intervalle exact de Wilson à 95\,\%.
+    \item Génère un rapport de complétude par district.
+    \item Ne donne aucune explication bavarde, produis uniquement le code Python testé et commenté.
+\end{enumerate}
+}
+\end{block}

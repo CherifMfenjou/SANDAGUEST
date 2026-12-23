@@ -1,0 +1,21 @@
+{
+  "run_id": "20261127_002447_fedprox_s42_6a67d3",
+  "created_at_utc": "2026-11-27T00:24:47.548228+00:00",
+  "nom": "Demo Seminaire 10h - FedProx Top25",
+  "proprietaire": "Cherif",
+  "dataset": "mnist",
+  "rounds": 5,
+  "noeuds_par_round": 3,
+  "taille_part": 200,
+  "nb_parts": 6,
+  "epochs": 1,
+  "batch_size": 32,
+  "lr": 0.05,
+  "algorithme": "fedprox",
+  "mu_prox": 0.01,
+  "topk_ratio": 0.25,
+  "partition": "non_iid_shards",
+  "dirichlet_alpha": 0.5,
+  "seed": 42,
+  "echeance_s": 35.0
+}

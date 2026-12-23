@@ -1,0 +1,479 @@
+\documentclass[12pt,aspectratio=169,xcolor=table]{beamer}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{colortbl}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+
+\usetheme{Madrid}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{headline}{}
+
+\setbeamerfont{frametitle}{size=\large,series=\bfseries}
+\setbeamersize{text margin left=0.6cm,text margin right=0.6cm}
+\setlength{\leftmargini}{1.2em}
+
+% Charte graphique sobre et professionnelle
+\definecolor{primary}{RGB}{14, 116, 144}     % Bleu pétrole académique
+\definecolor{secondary}{RGB}{30, 41, 59}    % Gris foncé textuel
+\definecolor{accent}{RGB}{16, 185, 129}      % Vert émeraude validation
+\definecolor{warn}{RGB}{225, 29, 72}        % Rouge vif alerte
+\definecolor{lightbg}{RGB}{241, 245, 249}    % Fond doux
+
+\setbeamercolor{structure}{fg=primary}
+\setbeamercolor{author in head/foot}{fg=white,bg=secondary}
+\setbeamercolor{title in head/foot}{fg=white,bg=primary}
+\setbeamercolor{date in head/foot}{fg=white,bg=secondary}
+
+% Métadonnées
+\title[Séance de Travail — Sujet 10]{Apprentissage Distribué de CNNs\\ sur un Réseau de Smartphones Volontaires}
+\subtitle{Bilan des Avancées : État de l'Art Consolidé, Plateforme Opérationnelle \& Démonstration}
+\author[MFENJOU Anas Cherif]{MFENJOU Anas Cherif \quad (Matricule : 21T2330)}
+\institute[UY1 / HIPERDAS]{Université de Yaoundé I --- Département d'Informatique\\
+Master 2 Recherche en Informatique Fondamentale (HIPERDAS)\\
+\textbf{Encadrement :} Dr MESSI NGUÉLÉ Thomas \& Dr NZEKON Armel Jacques, Chargés de Cours}
+\date{Mardi 17 Novembre 2026 \quad (Séance de 09h00 à 09h30)}
+
+\begin{document}
+
+% =====================================================================
+% SLIDE 1 : TITRE OFFICIEL
+% =====================================================================
+\begin{frame}[plain]
+\begin{center}
+\includegraphics[height=1.05cm]{../logo_universite.png}\\[0.1em]
+{\scriptsize\bfseries UNIVERSITÉ DE YAOUNDÉ I \quad---\quad DÉPARTEMENT D'INFORMATIQUE}\\[0.05em]
+{\tiny Master 2 Recherche Informatique Fondamentale (HIPERDAS)}\\[0.3em]
+
+{\large\bfseries Sujet n$^{\circ}$10 : Apprentissage Distribué des CNNs sur Smartphones}\\[0.2em]
+{\small\bfseries Séance de Travail \& Rapport d'Avancement des Travaux}\\[0.35em]
+
+\begin{beamercolorbox}[rounded=true,shadow=false,center,wd=0.92\textwidth]{lightbg}
+\vspace{0.15em}
+{\footnotesize \textbf{Étudiant Chercheur :} MFENJOU ANAS CHERIF \quad (21T2330)}\\[0.12em]
+{\footnotesize \textbf{Sous la direction de :}}\\[0.05em]
+{\footnotesize \textbf{Dr MESSI NGUÉLÉ Thomas}, Chargé de Cours \quad|\quad \textbf{Dr NZEKON Armel Jacques}, Chargé de Cours}\\[0.1em]
+{\scriptsize Mardi 17 Novembre 2026 \quad|\quad Séance de travail : 09h00 -- 09h30}
+\vspace{0.15em}
+\end{beamercolorbox}
+\end{center}
+\end{frame}
+
+% =====================================================================
+% SLIDE 2 : SYNTHÈSE GLOBALE DE L'AVANCEMENT
+% =====================================================================
+\begin{frame}{Vue d'Ensemble : 5 Chantiers Majeurs Menés}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.48\textwidth}
+\begin{block}{\footnotesize 1. Consolidation Académique \& Biblio}
+\begin{itemize}\setlength{\itemsep}{0.15em}
+    \item {\scriptsize \textbf{Corpus de 30 articles récents} (2017--2026) téléchargés et classés en 4 sous-thèmes.}
+    \item {\scriptsize Identification de l'\textbf{article pivot} : \emph{Rama et al. (2024)} sur les CNNs distribués sur mobiles.}
+    \item {\scriptsize État de l'art formalisé sous LaTeX (550+ lignes).}
+\end{itemize}
+\end{block}
+
+\begin{block}{\footnotesize 2. Maîtrise Théorique et Syllabus}
+\begin{itemize}\setlength{\itemsep}{0.15em}
+    \item {\scriptsize Syllabus progressif en \textbf{13 modules} (M0 à M12).}
+    \item {\scriptsize Rédaction du cours de base M0 (20 pages, démonstrations, 10 exercices corrigés).}
+\end{itemize}
+\end{block}
+\end{column}
+
+\begin{column}{0.48\textwidth}
+\begin{block}{\footnotesize 3. Plateforme Logicielle Opérationnelle}
+\begin{itemize}\setlength{\itemsep}{0.15em}
+    \item {\scriptsize \textbf{Moteur cnn.js} : passe avant \& rétropropagation en pur JS (sans dépendance).}
+    \item {\scriptsize \textbf{Zéro Installation} : accès web universel (iOS/Android) sous bac à sable sécurisé.}
+    \item {\scriptsize Télémétrie W3C (Screen WakeLock, Batterie).}
+\end{itemize}
+\end{block}
+
+\begin{block}{\footnotesize 4. Optimisation et Tolérance aux Pannes}
+\begin{itemize}\setlength{\itemsep}{0.15em}
+    \item {\scriptsize \textbf{Compression Top-$k$} : -63\,\% de bande passante.}
+    \item {\scriptsize \textbf{Consensus FedAvg/FedProx} : résistant au Non-IID.}
+    \item {\scriptsize \textbf{Heartbeat \& Timeout} : gestion du churn.}
+\end{itemize}
+\end{block}
+\end{column}
+\end{columns}
+\end{frame}
+
+% =====================================================================
+% SLIDE 3 : POSITIONNEMENT BIBLIOGRAPHIQUE
+% =====================================================================
+\begin{frame}{État de l'Art : Positionnement par Rapport à l'Existant}
+\begin{table}[h]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{l c c c c p{4.2cm}}
+\toprule
+\textbf{Approche / Système} & \textbf{CNN 2D} & \textbf{Mobile} & \textbf{Zéro Inst.} & \textbf{Non-IID} & \textbf{Limites majeures vis-à-vis du Sujet 10} \\
+\midrule
+BOINC / VolunSys-UY1 & Non & Non & Non & Non & Conçus pour PC sédentaires (Linux/macOS), script root. \\
+Salem et al. (Innopolis 2023) & Non & Oui & Non & Faible & Modèles linéaires simples ; aucun tenseur CNN 4D. \\
+Guebou Bouyim (UY1 2023) & Oui & Non & Non & N/A & Parallélisme mémoire partagée sur un seul PC multi-cœurs. \\
+Rama et al. (2024 - Pivot) & Oui & Oui & Non & Moyenne & Cluster mobile dédié ; pas d'accès web ni de churn ouvert. \\
+\midrule
+\rowcolor{primary!10}
+\textbf{Notre Plateforme (Sujet 10)} & \textbf{Oui} & \textbf{Oui} & \textbf{Oui (PWA)} & \textbf{Forte} & \textbf{CNN complet + Web sandbox + Tolérance pannes + Top-$k$}. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{block}{\footnotesize Verrou Scientifique Ouvert Levé par nos Travaux}
+{\scriptsize Concilier l'intensité de calcul et mémoire de la \textbf{rétropropagation d'un CNN} avec la volatilité d'une flotte de \textbf{smartphones grand public}, sans imposer le téléchargement d'une application native intrusive.}
+\end{block}
+\end{frame}
+
+% =====================================================================
+% SLIDE 4 : PARCOURS THÉORIQUE & SYLLABUS M0-M12
+% =====================================================================
+\begin{frame}{Socle Théorique Rigoureux : Syllabus et Prérequis}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.50\textwidth}
+{\footnotesize\bfseries Cadrage Pédagogique (13 Modules)}
+\begin{itemize}\setlength{\itemsep}{0.2em}
+    \item {\scriptsize \textbf{M0--M1} : Algèbre linéaire, calcul tensoriel 4D, Python scientifique \& JavaScript typé (\texttt{Float32Array}).}
+    \item {\scriptsize \textbf{M2--M4} : Minimisation du risque empirique, descente de gradient stochastique (SGD), rétropropagation exacte.}
+    \item {\scriptsize \textbf{M5--M6} : CNNs, opérations convolutives, saturation de la RAM (cartes d'activation), régularisation.}
+    \item {\scriptsize \textbf{M7--M10} : Calcul distribué, FedAvg, Données Non-IID, FedProx, compression Top-$k$ avec Error Feedback.}
+    \item {\scriptsize \textbf{M11--M12} : Contraintes SoC ARM, thermique, APIs Web W3C et méthodologie de recherche.}
+\end{itemize}
+\end{column}
+
+\begin{column}{0.48\textwidth}
+\begin{block}{\footnotesize Réalisation Concrète du Module M0}
+\begin{itemize}\setlength{\itemsep}{0.15em}
+    \item {\scriptsize \textbf{Document de 20 pages} rédigé et compilé en PDF avec démonstrations intégrales.}
+    \item {\scriptsize \textbf{10 exercices corrigés pas à pas} (transformation \texttt{im2col}, factorisation de rang faible LoRA, théorème du rang).}
+    \item {\scriptsize \textbf{TP Python vérifié} : validation du gradient checking ($<10^{-7}$), simulation Dirichlet $\text{Dir}(\alpha)$, et sparsification Top-$k$.}
+\end{itemize}
+\end{block}
+
+\begin{center}
+{\scriptsize \textbf{Document généré} : \texttt{00\_SYLLABUS.pdf} (10 p.) \& \texttt{Chapitre\_02\_Algebre\_Lineaire.pdf} (20 p.)}
+\end{center}
+\end{column}
+\end{columns}
+\end{frame}
+
+% =====================================================================
+% SLIDE 5 : ARCHITECTURE LOGICIELLE (ZÉRO INSTALLATION)
+% =====================================================================
+\begin{frame}{Architecture de la Plateforme : Le Choix du Web Sandbox}
+\begin{center}
+\resizebox{0.92\textwidth}{!}{%
+\begin{tikzpicture}[
+    node distance=0.6cm and 0.6cm,
+    box/.style={rectangle, draw=primary, fill=primary!8, rounded corners=3pt, minimum height=0.7cm, align=center, font=\scriptsize\bfseries},
+    client/.style={rectangle, draw=accent, fill=accent!10, rounded corners=3pt, minimum height=0.7cm, align=center, font=\scriptsize\bfseries},
+    arrow/.style={-{Stealth[length=2mm]}, thick, draw=secondary}
+]
+\node[box, minimum width=6.2cm] (srv) {Serveur Coordinateur Centralisé (FastAPI / Python)\\
+\tiny Ordonnanceur tolérant aux pannes \quad|\quad Agrégateur FedAvg / FedProx \quad|\quad Registre de Flotte};
+
+\node[client, below left=0.9cm and -0.6cm of srv, minimum width=3.4cm] (c1) {Smartphone 1 (Android / Chrome)\\
+\tiny Moteur \texttt{cnn.js} \quad|\quad WakeLock\\
+\tiny Quota : 1h / Batterie > 20\%};
+
+\node[client, below=0.9cm of srv, minimum width=3.4cm] (c2) {Smartphone 2 (iPhone / Safari)\\
+\tiny Moteur \texttt{cnn.js} \quad|\quad WakeLock\\
+\tiny Quota : Charge secteur uniquement};
+
+\node[client, below right=0.9cm and -0.6cm of srv, minimum width=3.4cm] (c3) {Smartphone 3 (Android / Firefox)\\
+\tiny Nœud lent / Déconnexions\\
+\tiny Détection par Heartbeat};
+
+\draw[arrow] (srv.south) -- node[left, font=\tiny] {Poids $w_t$ + Mini-lots} (c1.north);
+\draw[arrow] (c1.north) -- node[right, font=\tiny] {$\text{Top}_k(\Delta w^1)$} (srv.south);
+\draw[arrow] (srv.south) -- (c2.north);
+\draw[arrow] (c2.north) -- (srv.south);
+\draw[arrow] (srv.south) -- (c3.north);
+\draw[arrow] (c3.north) -- (srv.south);
+\end{tikzpicture}%
+}
+\end{center}
+
+\vspace{-0.4em}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.48\textwidth}
+{\scriptsize \textbf{Pourquoi le Web plutôt qu'un APK Android ?}}
+\begin{itemize}\setlength{\itemsep}{0.1em}
+    \item {\tiny \textbf{Zéro barrière} : scan d'un QR code, aucune installation.}
+    \item {\tiny \textbf{Multi-plateforme} : tourne à l'identique sur iOS et Android.}
+    \item {\tiny \textbf{Sécurité} : confinement strict, zéro accès aux données privées.}
+\end{itemize}
+\end{column}
+\begin{column}{0.48\textwidth}
+{\scriptsize \textbf{Intégration des APIs Standards W3C :}}
+\begin{itemize}\setlength{\itemsep}{0.1em}
+    \item {\tiny \textbf{Screen WakeLock API} : écran maintenu allumé pendant le calcul.}
+    \item {\tiny \textbf{Battery Status API} : exclusion automatique si batterie $<20\,\%$.}
+    \item {\tiny \textbf{Float32Array} : calcul tensoriel contigu sans surcoût mémoire.}
+\end{itemize}
+\end{column}
+\end{columns}
+\end{frame}
+
+% =====================================================================
+% SLIDE 6 : ALGORITHMIQUE & OPTIMISATION RÉSEAU (TOP-K)
+% =====================================================================
+\begin{frame}{Algorithmique : Convergence Non-IID et Compression Top-$k$}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.48\textwidth}
+{\footnotesize\bfseries 1. Consensus Fédéré sous Données Non-IID}
+\begin{itemize}\setlength{\itemsep}{0.15em}
+    \item {\scriptsize Dérive des modèles locaux (\emph{Client Drift}) due aux classes asymétriques sur chaque smartphone.}
+    \item {\scriptsize \textbf{Formulation FedProx} implémentée :
+    \[
+    \min_{w} F_k(w) + \frac{\mu}{2}\|w - w_t\|_2^2
+    \]
+    Le terme proximal borne la dérive locale et accepte les mises à jour partielles des téléphones lents.}
+\end{itemize}
+\end{column}
+
+\begin{column}{0.48\textwidth}
+{\footnotesize\bfseries 2. Sparsification Top-$k$ + Error Feedback}
+\begin{itemize}\setlength{\itemsep}{0.15em}
+    \item {\scriptsize Émission des $k$ plus grands gradients ($k = 25\,\%$) :
+    \[
+    u_t^k = e_t^k + \Delta w_t^k, \quad g_t^k = \text{Top}_k(u_t^k)
+    \]}
+    \item {\scriptsize Mémorisation du résidu non transmis :
+    \[
+    e_{t+1}^k = u_t^k - g_t^k
+    \]}
+    \item {\scriptsize \textbf{Résultat mesuré} : payload réseau réduit de \textbf{13,9 Mo à 5,2 Mo (-63\,\%)} sans dégradation de la convergence.}
+\end{itemize}
+\end{column}
+\end{columns}
+\end{frame}
+
+% =====================================================================
+% SLIDE 7 : TOLÉRANCE AUX PANNES & CHURN
+% =====================================================================
+\begin{frame}{Tolérance aux Pannes et Gestion Réelle du Churn}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.50\textwidth}
+{\footnotesize\bfseries Le Problème du Churn Mobile}
+\begin{itemize}\setlength{\itemsep}{0.2em}
+    \item {\scriptsize Déconnexion imprévisible lors d'un appel entrant, fermeture du navigateur ou sortie de couverture Wi-Fi.}
+    \item {\scriptsize Dans un système naïf : le round entier est bloqué par le travailleur disparu.}
+\end{itemize}
+
+\vspace{0.2em}
+{\footnotesize\bfseries Protocole de Tolérance Implémenté}
+\begin{enumerate}\setlength{\itemsep}{0.2em}
+    \item {\scriptsize \textbf{Battement de cœur (Heartbeat)} toutes les 3 secondes.}
+    \item {\scriptsize \textbf{Seuil d'inactivité} : si aucun signal après 8--15s, le nœud est déclaré défaillant.}
+    \item {\scriptsize \textbf{Réaffectation dynamique} : le mini-lot orphelin est renvoyé à un nœud disponible.}
+\end{enumerate}
+\end{column}
+
+\begin{column}{0.48\textwidth}
+\begin{block}{\footnotesize Validation Expérimentale du Churn}
+\begin{itemize}\setlength{\itemsep}{0.15em}
+    \item {\scriptsize Simulation d'une coupure brutale sur 1 smartphone parmi 3 en plein milieu du round.}
+    \item {\scriptsize \textbf{Constat} : détection en 8,2 s, réaffectation du lot, round achevé avec succès par les nœuds survivants.}
+    \item {\scriptsize \textbf{Impact sur le modèle} : aucune perte de gradient, convergence préservée.}
+\end{itemize}
+\end{block}
+
+\begin{center}
+\includegraphics[width=0.85\textwidth,height=2.3cm]{../logo_universite.png}
+\end{center}
+\end{column}
+\end{columns}
+\end{frame}
+
+% =====================================================================
+% SLIDE 8 : RÉSULTATS EXPÉRIMENTAUX MAJEURS
+% =====================================================================
+\begin{frame}{Résultats Expérimentaux Obtenus}
+\begin{center}
+\resizebox{0.96\textwidth}{!}{%
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{lccc}
+\toprule
+\textbf{Configuration Expérimentale} & \textbf{Précision (Accuracy)} & \textbf{Trafic Réseau / Round} & \textbf{Stabilité} \\
+\midrule
+Entraînement Centralisé (Baseline) & 98,20\,\% & N/A & N/A \\
+Distribué 3 Téléphones --- Régime IID & \textbf{97,61\,\%} & 13,9 Mo & 100\,\% \\
+Distribué 3 Téléphones --- Non-IID sévère & \textbf{89,06\,\%} & 13,9 Mo & 100\,\% \\
+Distribué + Compression Top-25\,\% & \textbf{88,95\,\%} & \textbf{5,2 Mo (-63\,\%)} & 100\,\% \\
+Distribué avec panne injectée (Churn) & \textbf{88,80\,\%} & 5,8 Mo & Reprise auto. \\
+\bottomrule
+\end{tabular}%
+}
+\end{center}
+
+\vspace{-0.2em}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.48\textwidth}
+\begin{block}{\footnotesize Vitesse de Calcul Mesurée}
+{\scriptsize Le moteur \texttt{cnn.js} traite environ \textbf{780 images/seconde} sur processeur ARM moderne, garantissant des temps de round inférieurs à 20 secondes sur Wi-Fi.}
+\end{block}
+\end{column}
+\begin{column}{0.48\textwidth}
+\begin{block}{\footnotesize Validation de la Rétropropagation}
+{\scriptsize Tests de gradient unitaire : écart relatif entre \texttt{cnn.js}, \texttt{NumPy} et \texttt{PyTorch} inférieur à $\mathbf{10^{-7}}$.}
+\end{block}
+\end{column}
+\end{columns}
+\end{frame}
+
+% =====================================================================
+% SLIDE 9 : DISPOSITIF DE DÉMONSTRATION EN DIRECT
+% =====================================================================
+\begin{frame}{Prototype Opérationnel : Prêt pour Démonstration}
+\begin{center}
+{\small\bfseries La plateforme est déployée et prête à être testée en direct durant la séance :}\\[0.3em]
+\end{center}
+
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.32\textwidth}
+\begin{block}{\centering \footnotesize 1. Coordinateur Web}
+{\scriptsize
+\begin{itemize}\setlength{\itemsep}{0.1em}
+    \item Tableau de bord temps réel.
+    \item Visualisation de la flotte active (RAM, batterie, débit).
+    \item Lancement et suivi des rounds FedAvg.
+\end{itemize}
+}
+\end{block}
+\end{column}
+
+\begin{column}{0.34\textwidth}
+\begin{block}{\centering \footnotesize 2. Volontaire Mobile}
+{\scriptsize
+\begin{itemize}\setlength{\itemsep}{0.1em}
+    \item Scan du QR Code d'accès.
+    \item Choix du quota \& batterie.
+    \item Calcul en arrière-plan visible avec jauge de progression.
+\end{itemize}
+}
+\end{block}
+\end{column}
+
+\begin{column}{0.32\textwidth}
+\begin{block}{\centering \footnotesize 3. Tolérance aux Pannes}
+{\scriptsize
+\begin{itemize}\setlength{\itemsep}{0.1em}
+    \item Fermeture volontaire d'un onglet en cours de round.
+    \item Visualisation de l'alerte et de la réaffectation.
+\end{itemize}
+}
+\end{block}
+\end{column}
+\end{columns}
+
+\vspace{0.4em}
+\begin{center}
+{\footnotesize \textbf{Accès serveur local} : \texttt{http://localhost:8000} \quad|\quad Point d'accès Wi-Fi ouvert pour test sur smartphone}
+\end{center}
+\end{frame}
+
+% =====================================================================
+% SLIDE 10 : SYNERGIE & MUTUALISATION HIPERDAS
+% =====================================================================
+\begin{frame}{Mutualisation et Synergie avec les Projets HIPERDAS}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.50\textwidth}
+{\footnotesize\bfseries Vision d'un Écosystème Partagé}
+\begin{itemize}\setlength{\itemsep}{0.2em}
+    \item {\scriptsize La plateforme coordinatrice développée pour le Sujet 10 ne se limite pas aux CNNs.}
+    \item {\scriptsize Le protocole de \textbf{gestion de flotte, d'ordonnancement sensible aux ressources et de tolérance aux pannes} est générique.}
+\end{itemize}
+
+\vspace{0.2em}
+{\footnotesize\bfseries Articulation avec les Camarades de Master}
+\begin{itemize}\setlength{\itemsep}{0.15em}
+    \item {\scriptsize \textbf{Sujet Partenaire HMM (Modèles de Markov)} : distribution des étapes forward-backward Baum-Welch.}
+    \item {\scriptsize \textbf{Sujet Partenaire GNN (Graphes)} : partitionnement de sous-graphes sur smartphones.}
+\end{itemize}
+\end{column}
+
+\begin{column}{0.48\textwidth}
+\begin{block}{\footnotesize Socle Commun Validé}
+\begin{itemize}\setlength{\itemsep}{0.15em}
+    \item {\scriptsize Une seule infrastructure d'accès Web universel pour le laboratoire.}
+    \item {\scriptsize Capacité de fédérer simultanément les smartphones d'une salle de classe pour des calculs scientifiques.}
+\end{itemize}
+\end{block}
+
+\begin{center}
+\begin{tikzpicture}
+\node[draw=primary, fill=primary!10, rounded corners, font=\scriptsize\bfseries, align=center] {
+Coordinateur Universel UY1\\
+\tiny (Enregistrement, Heartbeat, Consentement, Agrégation)\\[0.2em]
+$\swarrow$ \qquad $\downarrow$ \qquad $\searrow$\\
+\tiny CNN (Sujet 10) \quad HMM \quad GNN
+};
+\end{tikzpicture}
+\end{center}
+\end{column}
+\end{columns}
+\end{frame}
+
+% =====================================================================
+% SLIDE 11 : PLANNING & PROCHAINES ÉTAPES
+% =====================================================================
+\begin{frame}{Planning et Prochaines Étapes Immédiates}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.48\textwidth}
+{\footnotesize\bfseries À Très Court Terme (Fin Novembre)}
+\begin{itemize}\setlength{\itemsep}{0.2em}
+    \item {\scriptsize \textbf{Campagne de mesures in-situ} avec une flotte réelle d'étudiants (5 à 10 smartphones physiques sur le campus).}
+    \item {\scriptsize Mesure précise de la \textbf{température CPU} ($^\circ$C) et du \textbf{déchargement de batterie} ($\Delta\,\%$ et mAh) lors de rounds successifs.}
+    \item {\scriptsize Test comparatif réseau local Wi-Fi vs 4G/LTE camerounaise.}
+\end{itemize}
+\end{column}
+
+\begin{column}{0.48\textwidth}
+{\footnotesize\bfseries Rédaction du Mémoire (Décembre -- Janvier)}
+\begin{itemize}\setlength{\itemsep}{0.2em}
+    \item {\scriptsize \textbf{Chapitre 1 \& 2} : finalisation de l'état de l'art consolidé et du cadre théorique (déjà bien avancés).}
+    \item {\scriptsize \textbf{Chapitre 3} : spécification formelle de l'architecture et du protocole de consensus.}
+    \item {\scriptsize \textbf{Chapitre 4} : analyse statistique des résultats expérimentaux et discussion.}
+\end{itemize}
+\end{column}
+\end{columns}
+
+\vspace{0.5em}
+\begin{block}{\footnotesize Objectif pour la Séance d'Aujourd'hui}
+{\scriptsize Recueillir les retours de l'encadreur sur le dimensionnement des tests in-situ et valider le plan de rédaction du mémoire.}
+\end{block}
+\end{frame}
+
+% =====================================================================
+% SLIDE 12 : CONCLUSION & ÉCHANGES
+% =====================================================================
+\begin{frame}{Conclusion et Échanges}
+\begin{center}
+\vspace{0.4em}
+{\Large\bfseries Merci pour votre attention}\\[0.6em]
+{\small Je suis à votre disposition pour vos questions, remarques\\ et pour lancer la \textbf{démonstration en direct} sur la machine.}
+\vspace{1.0em}
+
+\begin{beamercolorbox}[rounded=true,shadow=false,center,wd=0.75\textwidth]{lightbg}
+\vspace{0.2em}
+{\footnotesize \textbf{Plateforme active} : \texttt{http://localhost:8000}}\\[0.1em]
+{\scriptsize Prototype opérationnel de calcul distribué de CNNs sur smartphones}
+\vspace{0.2em}
+\end{beamercolorbox}
+\end{center}
+\end{frame}
+
+\end{document}

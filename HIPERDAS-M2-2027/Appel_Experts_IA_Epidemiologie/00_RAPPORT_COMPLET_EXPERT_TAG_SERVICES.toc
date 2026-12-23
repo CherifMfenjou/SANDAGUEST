@@ -1,0 +1,38 @@
+\babel@toc {french}{}\relax 
+\contentsline {section}{\numberline {1}PARTIE I : Mon Profil Scientifique, Technique et Professionnel}{3}{section.1}%
+\contentsline {subsection}{\numberline {1.1}1. Mon Rôle et mon Ancrage Institutionnel chez TAG Services}{3}{subsection.1.1}%
+\contentsline {subsection}{\numberline {1.2}2. Mes Travaux de Recherche Scientifique en Intelligence Artificielle}{3}{subsection.1.2}%
+\contentsline {subsection}{\numberline {1.3}3. Mes Compétences en Mathématiques, Modélisation et Biostatistique}{4}{subsection.1.3}%
+\contentsline {subsection}{\numberline {1.4}4. Mes Compétences de Développement et d'Ingénierie Logicielle}{4}{subsection.1.4}%
+\contentsline {section}{\numberline {2}PARTIE II : Analyse du Programme et Stratégie de Positionnement}{5}{section.2}%
+\contentsline {subsection}{\numberline {2.1}Grille d'Évaluation de mon Adéquation aux 15 Épisodes}{5}{subsection.2.1}%
+\contentsline {subsection}{\numberline {2.2}Mon Positionnement Stratégique}{6}{subsection.2.2}%
+\contentsline {section}{\numberline {3}PARTIE III : Rapport Scientifique et Technique Approfondi : Épisode 1}{7}{section.3}%
+\contentsline {subsection}{\numberline {3.1}Thème : « L'Épidémiologiste Augmenté par l'IA : que change l'IA dans la pratique quotidienne ? »}{7}{subsection.3.1}%
+\contentsline {subsubsection}{\numberline {3.1.1}1. Réponses Détaillées aux 5 Questions Destinées à l'Expert}{7}{subsubsection.3.1.1}%
+\contentsline {subsubsection}{\numberline {3.1.2}2. Cas Pratique Résolu : Traitement de 300 Notifications Hebdomadaires de Choléra}{8}{subsubsection.3.1.2}%
+\contentsline {paragraph}{Énoncé opérationnel :}{8}{paragraph*.1}%
+\contentsline {paragraph}{Comparaison Méthodologique :}{8}{paragraph*.2}%
+\contentsline {paragraph}{Architecture de la Solution Technique (Code Python reproductible) :}{9}{paragraph*.3}%
+\contentsline {subsubsection}{\numberline {3.1.3}3. Livrable Opérationnel : Les 10 Tâches de l'Épidémiologiste Augmentées Dès Aujourd'hui}{9}{subsubsection.3.1.3}%
+\contentsline {section}{\numberline {4}PARTIE IV : Rapport Scientifique et Technique Approfondi : Épisode 2}{10}{section.4}%
+\contentsline {subsection}{\numberline {4.1}Thème : « ChatGPT, Claude, Gemini… que peut réellement faire un LLM pour la santé publique ? »}{10}{subsection.4.1}%
+\contentsline {subsubsection}{\numberline {4.1.1}1. Réponses Détaillées aux 5 Questions Destinées à l'Expert}{10}{subsubsection.4.1.1}%
+\contentsline {subsubsection}{\numberline {4.1.2}2. Kit Officiel des 20 Prompts Professionnels pour l'Épidémiologiste}{12}{subsubsection.4.1.2}%
+\contentsline {section}{\numberline {5}PARTIE V : Rapport Scientifique et Technique Approfondi : Épisode 3}{13}{section.5}%
+\contentsline {subsection}{\numberline {5.1}Thème : « Garbage In, Garbage Out : peut-on faire de l'IA avec de mauvaises données de santé ? »}{13}{subsection.5.1}%
+\contentsline {subsubsection}{\numberline {5.1.1}1. Réponses Détaillées aux 5 Questions Destinées à l'Expert}{13}{subsubsection.5.1.1}%
+\contentsline {subsubsection}{\numberline {5.1.2}2. Fondements Mathématiques : Théorie de Rubin et Preuve Numérique}{14}{subsubsection.5.1.2}%
+\contentsline {paragraph}{Typologie des Données Manquantes selon Donald Rubin (1976) :}{14}{paragraph*.4}%
+\contentsline {paragraph}{Cas Pratique Résolu : Base A vs Base B sur le Choléra au Cameroun :}{14}{paragraph*.5}%
+\contentsline {paragraph}{Résultats de notre Simulation Numérique (reproductible) :}{14}{paragraph*.6}%
+\contentsline {subsubsection}{\numberline {5.1.3}3. Livrable Opérationnel : Checklist « AI-Ready Health Data » en 20 Critères}{14}{subsubsection.5.1.3}%
+\contentsline {section}{\numberline {6}PARTIE VI : Rapport Scientifique et Technique Approfondi : Épisode 8}{16}{section.6}%
+\contentsline {subsection}{\numberline {6.1}Thème : « Prédire les Épidémies : peut-on vraiment prédire une épidémie avec l'IA ? »}{16}{subsection.6.1}%
+\contentsline {subsubsection}{\numberline {6.1.1}1. Réponses Détaillées aux 5 Questions Destinées à l'Expert}{16}{subsubsection.6.1.1}%
+\contentsline {subsubsection}{\numberline {6.1.2}2. Modélisation Hybride Mécaniste SIWR + Machine Learning pour le Choléra}{17}{subsubsection.6.1.2}%
+\contentsline {paragraph}{Formulation du Modèle Différentiel SIWR :}{17}{paragraph*.7}%
+\contentsline {paragraph}{Hybridation avec le Machine Learning (XGBoost Résiduel) :}{17}{paragraph*.8}%
+\contentsline {section}{\numberline {7}PARTIE VII : Conclusion et Engagement Institutionnel de TAG Services}{18}{section.7}%
+\contentsline {subsection}{\numberline {7.1}Ce que j'apporte en tant qu'Expert}{18}{subsection.7.1}%
+\contentsline {subsection}{\numberline {7.2}Coordonnées Officielles}{18}{subsection.7.2}%

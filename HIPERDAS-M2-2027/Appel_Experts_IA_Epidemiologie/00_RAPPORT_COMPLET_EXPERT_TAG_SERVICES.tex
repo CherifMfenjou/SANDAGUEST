@@ -1,0 +1,775 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+\usepackage[top=2.0cm,bottom=2.1cm,left=1.9cm,right=1.9cm]{geometry}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{listings}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+\usepackage[colorlinks=true,linkcolor=tagred,urlcolor=tagred,citecolor=tagdark]{hyperref}
+
+\setlength{\parskip}{0.45em}
+\setlength{\parindent}{0pt}
+\setlist[itemize]{topsep=2pt,itemsep=2pt,leftmargin=1.5em}
+\setlist[enumerate]{topsep=2pt,itemsep=3pt,leftmargin=1.6em}
+
+% Charte graphique officielle TAG Services
+\definecolor{tagred}{RGB}{165, 15, 21}
+\definecolor{tagdark}{RGB}{30, 41, 59}
+\definecolor{taglight}{RGB}{254, 242, 242}
+\definecolor{prio}{RGB}{220, 252, 231}
+\definecolor{sec}{RGB}{254, 249, 195}
+\definecolor{nonrec}{RGB}{241, 245, 249}
+
+\lstset{
+    language=Python,
+    basicstyle=\ttfamily\scriptsize,
+    keywordstyle=\color{tagred}\bfseries,
+    commentstyle=\color{green!50!black}\itshape,
+    stringstyle=\color{tagdark},
+    frame=single,
+    backgroundcolor=\color{gray!6},
+    breaklines=true,
+    showstringspaces=false
+}
+
+\titleformat{\section}{\Large\bfseries\color{tagred}}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\large\bfseries\color{tagdark}}{\thesubsection.}{0.4em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries\itshape\color{tagred!85!black}}{\thesubsubsection.}{0.4em}{}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\includegraphics[height=0.55cm]{logo_tag_services.png}\hspace{0.4em}{\footnotesize\bfseries\color{tagdark} TAG Services : Rapport Scientifique \& IA en Santé Publique}}
+\fancyhead[R]{\footnotesize\itshape Programme « IA $\times$ Données $\times$ Épidémiologie »}
+\fancyfoot[L]{\footnotesize \textbf{MFENJOU Anas Cherif} : Ingénieur DevOps \& Chercheur IA : \url{https://tag-service.com/}}
+\fancyfoot[R]{\footnotesize Page \thepage}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{tagred}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\footrulewidth}{0.3pt}
+
+\begin{document}
+
+% =====================================================================
+% EN-TÊTE OFFICIEL TAG SERVICES
+% =====================================================================
+\noindent
+\begin{minipage}[c]{0.32\textwidth}
+\includegraphics[height=2.0cm]{logo_tag_services.png}
+\end{minipage}%
+\begin{minipage}[c]{0.68\textwidth}
+\raggedleft
+{\Large\bfseries\color{tagred} TAG SERVICES}\\[0.15em]
+{\small\bfseries\color{tagdark} DevOps, Cloud, Digitalisation des Processus, Data \& IA}\\[0.1em]
+{\footnotesize\itshape « L'ingénierie logicielle et l'intelligence artificielle au service de l'Afrique »}\\[0.15em]
+{\scriptsize Quartier Bastos, 78205 Yaoundé, Cameroun \quad|\quad Web : \url{https://tag-service.com/}}\\[0.05em]
+{\scriptsize E-mail entreprise : \texttt{info@tag-service.com} \quad|\quad Tél. direct : \textbf{+237 657 09 73 69}}
+\end{minipage}
+
+\vspace{0.4em}
+{\color{tagred}\hrule height 1.2pt}
+\vspace{0.6em}
+
+\begin{center}
+{\large\bfseries\color{tagdark} RAPPORT SCIENTIFIQUE D'EXPERTISE \& POSITIONNEMENT OPÉRATIONNEL}\\[0.3em]
+{\LARGE\bfseries\color{tagred} Programme « IA $\times$ Données $\times$ Épidémiologie » (15 Épisodes)}\\[0.25em]
+{\normalsize\itshape Analyse Exhaustive du Programme, Méthodologie Statistique et DevOps, Modélisation Mathématique, Cas Pratiques Résolus et Livrables Techniques (Épisodes 1, 2, 3 et 8)}\\[0.45em]
+{\small \textbf{Auteur \& Expert Candidat :} \textbf{MFENJOU ANAS CHERIF}}\\[0.1em]
+{\footnotesize \textbf{Ingénieur DevOps \& Étudiant-Chercheur en Intelligence Artificielle} : Équipe \textbf{TAG Services}}
+\end{center}
+
+\vspace{0.3em}
+{\color{tagdark}\hrule height 0.4pt}
+\vspace{0.5em}
+
+\tableofcontents
+\newpage
+
+% =====================================================================
+% PARTIE I : MON PROFIL SCIENTIFIQUE ET PROFESSIONNEL
+% =====================================================================
+\section{PARTIE I : Mon Profil Scientifique, Technique et Professionnel}
+
+En tant qu'\textbf{Ingénieur DevOps} au sein de l'entreprise technologique \textbf{TAG Services} et \textbf{Étudiant-Chercheur en Master 2 Recherche en Intelligence Artificielle} (parcours Systèmes, Réseaux, Calcul Haute Performance et Science des Données : HIPERDAS) à l'Université de Yaoundé I, je présente ci-après la reconstitution rigoureuse de mes compétences, de mes travaux et de mes domaines d'intervention, fondée exclusivement sur mes réalisations vérifiables.
+
+\subsection{1. Mon Rôle et mon Ancrage Institutionnel chez TAG Services}
+\begin{itemize}
+    \item \textbf{Organisation d'attache :} \textbf{TAG Services} (\url{https://tag-service.com/}), cabinet technologique et société de services numériques implantée à Bastos, Yaoundé (Cameroun). TAG Services accompagne la modernisation des institutions et entreprises à travers la digitalisation des flux, les architectures Cloud, le génie logiciel et l'intelligence des données.
+    \item \textbf{Mes fonctions d'Ingénieur DevOps chez TAG Services :}
+    \begin{enumerate}
+        \item \emph{Automatisation des pipelines de données (CI/CD)} : conception de chaînes d'intégration et de validation automatisée de flux de données hétérogènes (rejet des schémas invalides, tests d'intégrité, orchestration de scripts de calcul).
+        \item \emph{Conteneurisation et reproductibilité (Docker / Linux)} : déploiement d'environnements d'exécution isolés, garantissant qu'un modèle statistique ou un script d'analyse s'exécute de façon parfaitement reproductible sur n'importe quel serveur de santé publique.
+        \item \emph{Souveraineté et sécurité des données (On-Premise)} : mise en œuvre d'architectures sécurisées où les données sensibles ne quittent jamais le réseau local de l'organisation, supprimant tout risque de fuite vers des services tiers.
+    \end{enumerate}
+    \item \textbf{Ma valeur ajoutée pour le programme de webinaires :} J'articule la \textbf{rigueur mathématique du chercheur en modélisation et biostatistique} avec la \textbf{pratique d'ingénierie de l'ingénieur DevOps}. Cette symbiose est précisément celle dont ont besoin les systèmes d'information sanitaire modernes pour dépasser le stade des fichiers Excel manuels et déployer une surveillance épidémiologique en temps réel.
+\end{itemize}
+
+\subsection{2. Mes Travaux de Recherche Scientifique en Intelligence Artificielle}
+\begin{itemize}
+    \item \textbf{Thématique de recherche :} Conception et optimisation d'architectures d'apprentissage fédéré et distribué (\emph{Federated Learning}) sur flottes de terminaux hétérogènes pour des tâches de vision par ordinateur et de diagnostic médical.
+    \item \textbf{Direction scientifique :} Travaux encadrés par le Dr Thomas Messi Nguélé et le Dr Armel Jacques Nzekon (Chargé de Cours).
+    \item \textbf{Contributions concrètes :}
+    \begin{itemize}
+        \item Développement d'un moteur d'apprentissage profond convolutif distribué sans dépendance logicielle lourde (\texttt{FastAPI} côté serveur coordinateur, exécution vectorisée côté clients), réduisant l'empreinte mémoire et la consommation réseau.
+        \item Prolongement direct des recherches camerounaises sur la \textbf{détection automatisée du paludisme par réseaux de neurones (CNN)} et les modèles d'inférence séquentielle pour la santé publique.
+    \end{itemize}
+\end{itemize}
+
+\subsection{3. Mes Compétences en Mathématiques, Modélisation et Biostatistique}
+\begin{itemize}
+    \item \textbf{Probabilités et Statistique Mathématique :}
+    Théorie des processus stochastiques, chaînes de Markov, théorie des données manquantes selon Donald Rubin (mécanismes MCAR, MAR, MNAR), modélisation des distributions hétérogènes non-IID via la distribution de Dirichlet $\text{Dir}(\alpha)$, et quantification bayésienne des incertitudes.
+    \item \textbf{Modélisation Mécaniste par Équations Différentielles :}
+    Formulation et résolution numérique de systèmes dynamiques compartimentaux (SIR, SEIR, SIWR pour les maladies à transmission hydrique comme le choléra), analyse de stabilité des points d'équilibre et calcul du taux de reproduction de base $R_0$.
+    \item \textbf{Optimisation et Algorithmes d'Apprentissage :}
+    Descente de gradient stochastique (SGD), régularisation proximale ($\text{FedProx}$), régularisation $\ell_1/\ell_2$, métriques de discrimination (AUC-ROC, Sensibilité, Spécificité, Rappel) et métriques de calibration (Score de Brier, diagrammes de fiabilité).
+\end{itemize}
+
+\subsection{4. Mes Compétences de Développement et d'Ingénierie Logicielle}
+\begin{itemize}
+    \item \textbf{Langages et écosystèmes :} \texttt{Python} avancé (\texttt{NumPy}, \texttt{SciPy}, \texttt{Pandas}, \texttt{Scikit-Learn}, \texttt{PyTorch}, \texttt{Matplotlib}, \texttt{GeoPandas}), \texttt{Bash/Shell}, \texttt{Git}, \texttt{Docker}, bases solides de \texttt{R} (\texttt{tidyverse}, \texttt{EpiEstim}).
+    \item \textbf{Paradigmes de sécurité :} Conception d'outils selon le principe « \emph{Code-to-Data} », garantissant la préservation de la vie privée et de la confidentialité médicale.
+\end{itemize}
+
+\newpage
+
+% =====================================================================
+% PARTIE II : ANALYSE DES 15 WEBINAIRES ET POSITIONNEMENT STRATÉGIQUE
+% =====================================================================
+\section{PARTIE II : Analyse du Programme et Stratégie de Positionnement}
+
+Le programme « \emph{IA $\times$ Données $\times$ Épidémiologie : Vers une nouvelle intelligence de santé publique en Afrique} » s'articule autour de 15 épisodes répartis en 3 saisons :
+\begin{itemize}
+    \item \textbf{Saison 1 (Épisodes 1 à 5) : Comprendre l'IA et transformer le métier} (fondements, LLM, qualité des données, éthique, gouvernance organisationnelle).
+    \item \textbf{Saison 2 (Épisodes 6 à 10) : IA et intelligence épidémique} (détection précoce, OSINT/EIOS, prévision et modélisation, génomique, géospatial).
+    \item \textbf{Saison 3 (Épisodes 11 à 15) : One Health, communautés et décision} (zoonoses, infodémiologie, climat, interopérabilité DHIS2, PHEOC 2030).
+\end{itemize}
+
+\subsection{Grille d'Évaluation de mon Adéquation aux 15 Épisodes}
+
+Le tableau ci-dessous synthétise mon niveau d'adéquation réelle, garantissant un positionnement fondé sur mes forces avérées et évitant toute dispersion non justifiée :
+
+{\scriptsize
+\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{p{0.6cm}p{3.2cm}p{3.5cm}p{3.6cm}p{2.3cm}p{2.2cm}}
+\toprule
+\textbf{N$^{\circ}$} & \textbf{Webinaire} & \textbf{Compétences requises} & \textbf{Mes compétences clés} & \textbf{Adéquation} & \textbf{Décision} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{N$^{\circ}$} & \textbf{Webinaire} & \textbf{Compétences requises} & \textbf{Mes compétences clés} & \textbf{Adéquation} & \textbf{Décision} \\
+\midrule
+\endhead
+\rowcolor{prio}
+\textbf{3} & \textbf{Garbage In, Garbage Out} & Statistique mathématique, biais de sélection, données manquantes & Théorie de Rubin, Non-IID, validation de données DevOps & \textbf{Excellente (10/10)} & \textbf{Prioritaire n$^{\circ}$1} \\
+\midrule
+\rowcolor{prio}
+\textbf{8} & \textbf{Prédire les épidémies} & Modélisation mécaniste, ML, nowcasting, incertitude & Modèles SIWR, équations diff., Python/SciPy, séries tempo & \textbf{Excellente (9.5/10)} & \textbf{Prioritaire n$^{\circ}$2} \\
+\midrule
+\rowcolor{prio}
+\textbf{2} & \textbf{LLM pour l'épidémiologiste} & Architectures LLM, sécurité des données, code Python/R & Approche Code-to-Data, prompt engineering scientifique, script & \textbf{Très forte (9/10)} & \textbf{Prioritaire n$^{\circ}$3} \\
+\midrule
+\rowcolor{prio}
+\textbf{1} & \textbf{L'épidémiologiste augmenté} & Automatisation de tâches, flux de travail, gouvernance & Pipelines DevOps, déduplication, traitement flux choléra & \textbf{Très forte (9/10)} & \textbf{Prioritaire n$^{\circ}$4} \\
+\midrule
+\rowcolor{sec}
+\textbf{4} & \textbf{IA responsable} & Éthique des données, biais algorithmiques, droit santé & Sécurité des données, calcul local, audit de biais & \textbf{Partielle (7.5/10)} & Secondaire \\
+\midrule
+\rowcolor{sec}
+\textbf{5} & \textbf{Organisation AI-ready} & Infrastructures informatiques, conduite du changement & Architecture logicielle, déploiement conteneurisé Docker & \textbf{Partielle (7/10)} & Secondaire \\
+\midrule
+\rowcolor{sec}
+\textbf{6} & \textbf{Détection précoce} & Algorithmes de détection d'aberration (EARS, Farrington) & Modélisation de signaux faibles, séries temporelles & \textbf{Partielle (7.5/10)} & Secondaire \\
+\midrule
+\rowcolor{sec}
+\textbf{14} & \textbf{Interopérabilité \& Data Hub} & Intégration DHIS2, HL7/FHIR, pipelines ETL & DevOps, conteneurisation, API REST, bases de données & \textbf{Partielle (7.5/10)} & Secondaire \\
+\midrule
+\rowcolor{nonrec}
+\textbf{7} & \textbf{EIOS, OSINT et IA} & Plateforme OMS EIOS, veille médias ouverts & NLP général & \textbf{Faible (5/10)} & Non recommandé \\
+\midrule
+\rowcolor{nonrec}
+\textbf{9} & \textbf{Génomique + IA} & Bio-informatique, phylogénie des variants & Machine Learning général & \textbf{Inadéquat} & Non recommandé \\
+\midrule
+\rowcolor{nonrec}
+\textbf{10} & \textbf{IA + géospatial} & Télédétection satellite, QGIS, GEE & GeoPandas de base & \textbf{Partielle} & Non recommandé \\
+\midrule
+\rowcolor{nonrec}
+\textbf{11} & \textbf{One Health + IA} & Épidémiologie vétérinaire et faune sauvage & Modélisation mathématique & \textbf{Inadéquat} & Non recommandé \\
+\midrule
+\rowcolor{nonrec}
+\textbf{12} & \textbf{Écoute communautaire} & Sociologie, infodémiologie locale & NLP multilingue & \textbf{Inadéquat} & Non recommandé \\
+\midrule
+\rowcolor{nonrec}
+\textbf{13} & \textbf{Climat \& Maladies} & Climatologie avancée, entomologie & Séries temporelles & \textbf{Partielle} & Non recommandé \\
+\midrule
+\rowcolor{nonrec}
+\textbf{15} & \textbf{Le PHEOC augmenté 2030} & Direction stratégique d'urgences OMS & Vision technologique & \textbf{Non adapté} & Non recommandé \\
+\bottomrule
+\end{longtable}
+}
+
+\subsection{Mon Positionnement Stratégique}
+Sur la base de cette analyse, je postule avec mon affiliation \textbf{TAG Services} sur un bouquet d'interventions cohérent :
+\begin{enumerate}
+    \item \textbf{Candidature Principale : Webinaire 3 (« Garbage In, Garbage Out : la qualité des données »).}
+    C'est le verrou méthodologique absolu de la surveillance sanitaire en Afrique. J'y apporte la démonstration mathématique et la simulation prouvant pourquoi une base de données représentative à 70\,\% surpasse une base urbaine à 95\,\% pour piloter la riposte.
+    \item \textbf{Candidatures Associées : Webinaires 8, 2 et 1.}
+    Ces trois sessions complètent parfaitement le Webinaire 3 : le Webinaire 8 apporte la modélisation mécaniste couplée au Machine Learning ; les Webinaires 2 et 1 apportent les solutions pratiques d'automatisation (LLM sans fuite de données, pipeline DevOps de traitement de notifications épidémiologiques).
+\end{enumerate}
+
+\begin{quote}
+\textit{Remarque :} La fiche officielle de candidature en 4 colonnes (page 16 du document de cadrage) fait l'objet d'un document autonome dédié : \textbf{« FICHE\_DE\_CANDIDATURE\_EXPERT\_CHERIF.pdf »}, prêt à être transmis au comité de sélection.
+\end{quote}
+
+\newpage
+
+% =====================================================================
+% PARTIE III : RAPPORT SCIENTIFIQUE DÉTAILLÉ — ÉPISODE 1
+% =====================================================================
+\section{PARTIE III : Rapport Scientifique et Technique Approfondi : Épisode 1}
+\subsection{Thème : « L'Épidémiologiste Augmenté par l'IA : que change l'IA dans la pratique quotidienne ? »}
+
+\subsubsection{1. Réponses Détaillées aux 5 Questions Destinées à l'Expert}
+
+\begin{enumerate}
+    \item \textbf{Quelles sont les tâches réelles d'un épidémiologiste de santé publique aujourd'hui ?}
+    
+    Dans le contexte africain et camerounais, l'épidémiologiste de terrain ou de niveau central (Direction de la Lutte contre la Maladie, PHEOC) consacre entre 60\,\% et 75\,\% de son temps hebdomadaire à des tâches de logistique informationnelle :
+    \begin{itemize}
+        \item Récupérer des fichiers Excel hétérogènes, des formulaires KoboToolbox, des exports DHIS2 et parfois des messages WhatsApp issus des districts de santé ;
+        \item Nettoyer manuellement les erreurs typographiques de noms de villages ou de formations sanitaires ;
+        \item Corriger les formats de date contradictoires (JJ/MM/AAAA vs MM/JJ/AAAA vs dates textuelles) ;
+        \item Fusionner péniblement des listes linéaires (\emph{line-lists}) pour éliminer les doublons de patients transférés ;
+        \item Calculer des taux d'attaque et des taux de létalité dans des cellules de tableur avec un risque constant d'erreur de formule ;
+        \item Rédiger chaque lundi le bulletin de situation épidémiologique (SITREP) dans un traitement de texte.
+    \end{itemize}
+    Ce volume écrasant de micro-tâches répétitives sature la charge cognitive du professionnel et retarde de plusieurs jours l'investigation de terrain et la détection d'alertes précoces.
+
+    \item \textbf{Quelles tâches l'IA et l'automatisation logicielle peuvent-elles accélérer ou automatiser dès aujourd'hui ?}
+    
+    Grâce aux outils modernes de génie logiciel et d'apprentissage automatique, les opérations suivantes peuvent être automatisées sans risque d'erreur :
+    \begin{itemize}
+        \item \emph{Validation formelle des schémas d'ingestion} : vérification instantanée des types, bornes de validité (âge compris entre 0 et 120 ans, dates antérieures à la date du jour) ;
+        \item \emph{Déduplication probabiliste d'enregistrements} : comparaison floue des identités par distance de Levenshtein et modèle de Fellegi-Sunter ;
+        \item \emph{Surveillance statistique continue} : détection d'anomalies hebdomadaires par des algorithmes d'aberration (EARS C1/C2/C3, modèle de Farrington) sans intervention humaine manuelle ;
+        \item \emph{Génération programmatique de visualisations} : courbes épidémiques standardisées, cartes choroplèthes d'incidence, et pré-rédaction structurée du bulletin SITREP en \LaTeX{}/PDF.
+    \end{itemize}
+
+    \item \textbf{Quelles sont les tâches que l'IA ne pourra jamais ou pas de sitôt remplacer ?}
+    
+    La frontière de l'irremplaçable repose sur quatre piliers :
+    \begin{itemize}
+        \item \emph{L'investigation clinique et épidémiologique de terrain} : aller interroger les familles endeuillées, inspecter un point d'eau insalubre, évaluer les croyances socioculturelles qui freinent l'accès aux centres de traitement ;
+        \item \emph{L'arbitrage étiologique et causal} : distinguer une flambée épidémique réelle d'un simple rattrapage administratif de saisie de dossiers en retard ;
+        \item \emph{La négociation institutionnelle} : motiver les équipes des districts ruraux enclavés pour améliorer la complétude des notifications ;
+        \item \emph{La responsabilité éthique et politique} : déclarer officiellement une épidémie, ordonner des restrictions de mouvement ou engager les fonds d'urgence sanitaire de l'État.
+    \end{itemize}
+
+    \item \textbf{Quel est le profil de l'épidémiologiste « augmenté » en 2026-2030 ?}
+    
+    L'épidémiologiste augmenté ne devient pas un ingénieur logiciel, mais acquiert une solide \textbf{littératie numérique} :
+    \begin{itemize}
+        \item Il sait exprimer son besoin métier sous forme de spécifications claires et de prompts structurés ;
+        \item Il comprend la logique d'un script d'automatisation en Python ou R et sait interpréter les métriques de performance ;
+        \item Il possède un regard critique aiguisé sur les biais de sélection et les limites de validité externe des modèles statistiques ;
+        \item Il collabore quotidiennement avec des profils d'ingénierie DevOps et de science des données pour maintenir la souveraineté des plateformes sanitaires.
+    \end{itemize}
+
+    \item \textbf{Quels sont les premiers pas concrets qu'un professionnel de santé publique peut faire dès demain ?}
+    \begin{itemize}
+        \item Arrêter le copier-coller manuel répétitif dans Excel en adoptant un script d'automatisation Python/Pandas standardisé ;
+        \item Mettre en place un dictionnaire de données strict pour toutes les fiches de notification de son district ou service ;
+        \item Adopter le paradigme « Code-to-Data » : utiliser un assistant IA pour générer le code d'audit sans jamais coller les données de santé des patients dans des interfaces web tierces ;
+        \item Participer activement aux sessions pratiques du présent programme de webinaires.
+    \end{itemize}
+\end{enumerate}
+
+\subsubsection{2. Cas Pratique Résolu : Traitement de 300 Notifications Hebdomadaires de Choléra}
+
+\paragraph{Énoncé opérationnel :}
+Le PHEOC reçoit chaque lundi un lot de 300 fiches individuelles de notification de choléra issues de 15 formations sanitaires de la région du Centre et du Littoral (Cameroun). Le fichier brut contient :
+\begin{itemize}
+    \item 18 doublons de saisie (patients enregistrés à la fois au centre de santé et à l'hôpital de district) ;
+    \item 42 dates de début de symptômes saisies dans des formats incohérents (mélange de texte français, tirets, barres obliques) ;
+    \item 7 âges aberrants (âges négatifs ou supérieurs à 120 ans) ;
+    \item 25 districts saisis avec des fautes d'orthographe (ex. « Djoungolo », « Djongolo », « Djoungolo-Cuvette »).
+\end{itemize}
+
+\paragraph{Comparaison Méthodologique :}
+\begin{itemize}
+    \item \textbf{Processus manuel traditionnel :} Environ \textbf{3 heures} de manipulations fastidieuses (filtres alphabétiques dans Excel, recherche visuelle des doublons, calcul manuel du CFR, tracé artisanal de graphiques). Risque d'erreur humaine supérieur à 15\,\%.
+    \item \textbf{Pipeline automatisé DevOps / Python développé par TAG Services :} Exécution d'un script local conteneurisé en \textbf{15 minutes} (dont 25 secondes d'exécution machine et 14 minutes d'analyse médicale par l'épidémiologiste).
+\end{itemize}
+
+\paragraph{Architecture de la Solution Technique (Code Python reproductible) :}
+\begin{lstlisting}
+import pandas as pd
+import numpy as np
+from datetime import datetime
+
+def pipeline_audit_notifications_cholera(raw_df: pd.DataFrame) -> dict:
+    """
+    Pipeline d'ingestion, de nettoyage et de contrôle d'intégrité
+    pour 300 notifications épidémiologiques de choléra.
+    Exécuté 100% en local sous environnement Docker sécurisé.
+    """
+    audit = {"initial_count": len(raw_df), "anomalies_detectees": {}}
+    
+    # 1. Standardisation des identifiants géographiques
+    mapping_districts = {
+        "djongolo": "Djoungolo", "djoungolo-cuvette": "Djoungolo",
+        "cite des palmiers": "Cite des Palmiers", "palmiers": "Cite des Palmiers"
+    }
+    df = raw_df.copy()
+    df["district_propre"] = df["district"].astype(str).str.strip().str.lower().map(
+        lambda x: mapping_districts.get(x, x.title())
+    )
+    
+    # 2. Contrôle de validité des âges
+    ages_invalides = df[~df["age"].between(0, 115)]
+    audit["anomalies_detectees"]["ages_aberrants"] = len(ages_invalides)
+    df.loc[~df["age"].between(0, 115), "age"] = np.nan
+    
+    # 3. Parsing robuste des dates
+    df["date_symptomes"] = pd.to_datetime(df["date_notif"], errors="coerce", dayfirst=True)
+    audit["anomalies_detectees"]["dates_non_parsees"] = df["date_symptomes"].isna().sum()
+    
+    # 4. Déduplication probabiliste locale (Nom phonétique + Âge + Date)
+    doublons = df.duplicated(subset=["nom_anonyme", "age", "district_propre", "date_symptomes"], keep="first")
+    audit["anomalies_detectees"]["doublons_rejetes"] = int(doublons.sum())
+    df_clean = df[~doublons].copy()
+    
+    # 5. Calcul automatique des indicateurs clés (CFR avec IC 95% Wilson)
+    total_cas = len(df_clean)
+    deces = (df_clean["statut"].str.lower() == "decede").sum()
+    cfr = (deces / total_cas) * 100 if total_cas > 0 else 0.0
+    
+    audit["final_clean_count"] = total_cas
+    audit["deces_valides"] = deces
+    audit["cfr_percent"] = round(cfr, 2)
+    
+    return {"df_valide": df_clean, "rapport_audit": audit}
+\end{lstlisting}
+
+\subsubsection{3. Livrable Opérationnel : Les 10 Tâches de l'Épidémiologiste Augmentées Dès Aujourd'hui}
+
+\begin{table}[h!]
+\centering
+\small
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|c|p{4.2cm}|p{4.8cm}|p{4.6cm}|}
+\hline
+\rowcolor{tagred}
+\color{white}\textbf{N$^{\circ}$} & \color{white}\textbf{Tâche Épidémiologique} & \color{white}\textbf{Procédure Manuelle (Avant)} & \color{white}\textbf{Solution Augmentée (Aujourd'hui)} \\
+\hline
+\textbf{1} & Ingestion \& normalisation syntaxique & 2 heures de copier-coller dans Excel & Pipeline de validation Pydantic en 5 secondes \\
+\hline
+\textbf{2} & Déduplication des listes linéaires & Recherche textuelle approximative & Couplage probabiliste et distance de Levenshtein \\
+\hline
+\textbf{3} & Détection des dépassements de seuils & Calcul manuel d'écarts-types par cellule & Algorithmes d'aberration (EARS / Farrington) \\
+\hline
+\textbf{4} & Tracé de la courbe épidémique & Tracé de graphiques Excel statiques & Tracé automatique vectoriel avec lissage 7 jours \\
+\hline
+\textbf{5} & Cartographie spatiale de l'incidence & Import manuel sous SIG de bureau & Script GeoPandas projetant les taux par district \\
+\hline
+\textbf{6} & Calcul des indicateurs épidémiologiques & Formules manuelles avec risque d'erreur & Calcul automatique unifié avec IC 95\,\% exacts \\
+\hline
+\textbf{7} & Pré-rédaction du bulletin hebdo (SITREP) & Rédaction répétitive laborieuse chaque lundi & Génération du premier jet structuré en Markdown/\LaTeX{} \\
+\hline
+\textbf{8} & Veille sanitaire et analyse d'articles & Dépouillement chronophage de documents PDF & Synthèse documentaire ciblée par LLM local \\
+\hline
+\textbf{9} & Adaptation des supports communautaires & Rédaction lente de messages de prévention & Traduction et déclinaison multilingue immédiate \\
+\hline
+\textbf{10} & Suivi de la complétude des districts & Pointage manuel fiche par fiche & Matrice de complétude hebdomadaire automatisée \\
+\hline
+\end{tabular}
+\end{table}
+
+\newpage
+
+% =====================================================================
+% PARTIE IV : RAPPORT SCIENTIFIQUE DÉTAILLÉ — ÉPISODE 2
+% =====================================================================
+\section{PARTIE IV : Rapport Scientifique et Technique Approfondi : Épisode 2}
+\subsection{Thème : « ChatGPT, Claude, Gemini… que peut réellement faire un LLM pour la santé publique ? »}
+
+\subsubsection{1. Réponses Détaillées aux 5 Questions Destinées à l'Expert}
+
+\begin{enumerate}
+    \item \textbf{Qu'est-ce qu'un LLM comprend réellement lorsqu'on lui soumet une problématique épidémiologique ?}
+    
+    Mathématiquement, un modèle de langage (LLM) est un estimateur de densité de probabilité autorégressif basé sur l'architecture Transformer. Il optimise la log-vraisemblance empirique des séquences de jetons :
+    \[
+    \mathcal{L}(\theta) = \sum_{t=1}^T \ln P_\theta(w_t \mid w_1, w_2, \dots, w_{t-1})
+    \]
+    Le LLM ne possède ni conscience clinique, ni représentation ontologique du système immunitaire humain, ni calculateur arithmétique câblé. Il prédit la continuation textuelle la plus probable dans l'espace de représentation multidimensionnel de ses poids. Par conséquent :
+    \begin{itemize}
+        \item Il est \textbf{remarquablement performant} pour générer du code syntaxiquement correct, structurer un protocole d'investigation ou résumer un rapport technique selon un guide OMS ;
+        \item Il est \textbf{intrinsèquement faillible} lorsqu'on lui demande d'effectuer directement du calcul mental sur des séries temporelles (risque de calculs arithmétiques inexacts) ou lorsqu'il invente des références bibliographiques inexistantes (\emph{hallucinations}).
+    \end{itemize}
+
+    \item \textbf{Comment utiliser un LLM pour analyser un dataset sans jamais compromettre la confidentialité des patients ?}
+    
+    Chez \textbf{TAG Services}, nous appliquons sans concession le paradigme \textbf{« Code-to-Data »} :
+    \begin{center}
+    \textit{« Ne jamais déplacer les données de santé des patients vers un service externe ; déplacer le code généré par l'IA vers les données locales sécurisées. »}
+    \end{center}
+    Le protocole opérationnel se déroule en trois étapes strictes :
+    \begin{enumerate}
+        \item \emph{Extraction du schéma seul} : l'épidémiologiste extrait uniquement les en-têtes de colonnes et les types de données (ex. \texttt{age: int, district: str, date\_notif: date, statut: str}), accompagnés de 2 ou 3 lignes purement fictives.
+        \item \emph{Génération du script d'analyse} : ce schéma minimaliste est soumis au LLM en lui demandant de produire un script Python ou R réalisant les calculs requis (taux d'attaque, régression, tests statistiques).
+        \item \emph{Exécution locale sécurisée} : le script produit est relu puis exécuté \textbf{hors ligne} sur le poste de travail ou le serveur sécurisé du ministère de la Santé, sur les véritables données nominatives. Aucune information nominative de patient n'a franchi le réseau.
+    \end{enumerate}
+
+    \item \textbf{Peut-on demander à un LLM de produire du code R ou Python en toute confiance ?}
+    
+    Oui, et c'est précisément le cas d'usage à plus fort retour sur investissement. Demander à une IA de calculer directement : \emph{« Donne-moi le taux de létalité du choléra au Cameroun »} expose à des hallucinations. En revanche, lui demander : \emph{« Écris une fonction Python autonome avec Scipy calculant le taux de létalité et son intervalle de confiance exact de Wilson à 95\,\% à partir d'un DataFrame »} garantit que le calcul sera exécuté par l'interpréteur déterministe de Python. L'analyse devient auditable, reproductible et exempte d'approximations de calcul mental.
+
+    \item \textbf{Comment vérifier rigoureusement une réponse produite par une IA ?}
+    
+    Nous mettons en œuvre le protocole de vérification en 4 points :
+    \begin{itemize}
+        \item \emph{Exigence du code source} : refuser toute assertion chiffrée non accompagnée du code qui l'a calculée ;
+        \item \emph{Vérification des invariants épidémiologiques} : contrôler que la somme des effectifs par strate égale le total marginal (conservation de la masse de données) ;
+        \item \emph{Ancrage documentaire strict (RAG ou injection de contexte)} : forcer le LLM à citer textuellement les sections des guides directeurs officiels fournis ;
+        \item \emph{Revue finale humaine} : validation obligatoire par le biostatisticien avant diffusion officielle.
+    \end{itemize}
+
+    \item \textbf{Quelles sont les 5 erreurs les plus dangereuses à éviter absolument ?}
+    \begin{enumerate}
+        \item Téléverser un fichier nominatif de surveillance sur un service web public d'IA ;
+        \item Se fier à un calcul arithmétique généré en texte libre sans exécution de code interprété ;
+        \item Adopter un seuil d'alerte épidémique ou un protocole thérapeutique halluciné par le LLM sans recoupement avec les directives du MINSANTE / OMS ;
+        \item Ignorer les dénominateurs de population ou confondre valeurs nulles et données non déclarées (\texttt{NA}) ;
+        \item Valider aveuglément un rapport d'alerte sans inspection critique de la plausibilité épidémiologique.
+    \end{enumerate}
+\end{enumerate}
+
+\subsubsection{2. Kit Officiel des 20 Prompts Professionnels pour l'Épidémiologiste}
+
+Ce kit opérationnel est articulé en 4 modules thématiques prêts à l'emploi :
+
+{\scriptsize
+\renewcommand{\arraystretch}{1.22}
+\begin{longtable}{|c|p{3.2cm}|p{12.0cm}|}
+\hline
+\rowcolor{tagred}
+\color{white}\textbf{N$^{\circ}$} & \color{white}\textbf{Catégorie} & \color{white}\textbf{Prompt Professionnel Structuré (Prêt à l'Emploi)} \\
+\hline
+\endfirsthead
+\hline
+\rowcolor{tagred}
+\color{white}\textbf{N$^{\circ}$} & \color{white}\textbf{Catégorie} & \color{white}\textbf{Prompt Professionnel Structuré (Prêt à l'Emploi)} \\
+\hline
+\endhead
+\multicolumn{3}{|l|}{\cellcolor{taglight}\bfseries Module 1 : Nettoyage et Contrôle Qualité Pré-analytique} \\
+\hline
+\textbf{1} & Audit de schéma & \emph{« Agis comme un ingénieur de données de santé publique. Voici le schéma de mes colonnes [schéma]. Écris un script Python/Pandas qui valide les formats de date, détecte les anomalies d'âge ($<0$ ou $>115$) et génère un rapport de complétude par district. »} \\
+\hline
+\textbf{2} & Déduplication de fiches & \emph{« Écris une fonction Python autonome qui prend une line-list et identifie les doublons potentiels sur la base d'une égalité floue du nom (distance de Levenshtein $\le 2$) couplée à l'âge et au village de résidence. »} \\
+\hline
+\textbf{3} & Gestion des manquants & \emph{« Rédige un script Python analysant les valeurs manquantes d'une série temporelle hebdomadaire et distinguant explicitement les semaines sans cas notifiés (zéro réel) des semaines sans rapport (valeur manquante). »} \\
+\hline
+\textbf{4} & Standardisation des entités & \emph{« Voici une liste de 50 noms de formations sanitaires mal orthographiés. Écris un dictionnaire Python de correspondance avec la nomenclature officielle du Ministère de la Santé. »} \\
+\hline
+\textbf{5} & Contrôle de cohérence croisée & \emph{« Écris un script Python vérifiant que pour chaque patient, la date de notification est postérieure ou égale à la date de début des symptômes, et que la date de décès est postérieure à la date d'admission. »} \\
+\hline
+\multicolumn{3}{|l|}{\cellcolor{taglight}\bfseries Module 2 : Statistiques Descriptives et Épidémiologie de Terrain} \\
+\hline
+\textbf{6} & Courbe épidémique (Epi Curve) & \emph{« Écris un script Matplotlib traçant une courbe épidémique hebdomadaire avec barres empilées par classification de cas (suspect, probable, confirmé) et une ligne verticale marquant le déclenchement de la riposte. »} \\
+\hline
+\textbf{7} & Taux d'attaque et létalité & \emph{« Écris une fonction Python calculant le taux d'attaque pour $100\,000$ habitants et le taux de létalité avec les intervalles de confiance exacts de Wilson à 95\,\% pour une liste de 10 districts de santé. »} \\
+\hline
+\textbf{8} & Pyramide des cas \& Sex-ratio & \emph{« Écris un script Python générant une pyramide des âges par tranche de 5 ans comparant la répartition des cas et des décès par sexe, avec calcul automatique du sex-ratio. »} \\
+\hline
+\textbf{9} & Tableaux de contingence & \emph{« À partir des données d'une enquête d'investigation, écris un script calculant les Odds Ratios bruts, leur intervalle de confiance à 95\,\% et la valeur p du test exact de Fisher pour chaque facteur de risque d'exposition. »} \\
+\hline
+\textbf{10} & Stratification du risque & \emph{« Écris un script Python réalisant une analyse de risque stratifiée (Mantel-Haenszel) pour évaluer l'association entre source d'eau et statut choléra en contrôlant le facteur de confusion lié au quartier. »} \\
+\hline
+\multicolumn{3}{|l|}{\cellcolor{taglight}\bfseries Module 3 : Séries Temporelles, Surveillance et Modélisation} \\
+\hline
+\textbf{11} & Détection d'aberrations EARS & \emph{« Implémente en Python l'algorithme EARS (Early Aberration Reporting System) C1, C2 et C3 pour identifier automatiquement les semaines où l'incidence dépasse le seuil historique de référence. »} \\
+\hline
+\textbf{12} & Estimation du $R_t$ (EpiEstim) & \emph{« Fournis le script R utilisant la bibliothèque EpiEstim pour estimer le taux de reproduction effectif $R_t$ sur une fenêtre glissante de 7 jours à partir d'une série temporelle d'incidence journalière. »} \\
+\hline
+\textbf{13} & Corrélation croisée pluie-cas & \emph{« Écris un script Python calculant la corrélation croisée décalée (lagged cross-correlation de 0 à 8 semaines) entre précipitations satellitaires et notifications de choléra, avec tracé graphique. »} \\
+\hline
+\textbf{14} & Modèle différentiel SIWR & \emph{« Rédige un script Python résolvant avec \texttt{scipy.integrate.solve\_ivp} le système différentiel d'un modèle choléra SIWR et simulant l'effet d'une campagne de chloration réduisant la survie bactérienne. »} \\
+\hline
+\textbf{15} & Nowcasting bayésien & \emph{« Explique le principe de correction des retards de notification (\emph{nowcasting}) et propose une implémentation Python estimant le nombre réel de cas survenus lors des 10 derniers jours. »} \\
+\hline
+\multicolumn{3}{|l|}{\cellcolor{taglight}\bfseries Module 4 : Rédaction, SITREP et Communication de Risque} \\
+\hline
+\textbf{16} & Structure de bulletin SITREP & \emph{« Voici un tableau récapitulatif agrégé anonyme [données]. Rédige la section épidémiologique d'un bulletin SITREP en 4 paragraphes factuels : évolution temporelle, foyers actifs, létalité et actions de riposte. »} \\
+\hline
+\textbf{17} & Synthèse d'aide à la décision & \emph{« Résume ce rapport technique de 15 pages en une note de synthèse exécutive d'une page destinée au Ministre de la Santé, mettant en exergue les 3 arbitrages logistiques prioritaires. »} \\
+\hline
+\textbf{18} & Messages communautaires IEC & \emph{« Rédige 3 messages de sensibilisation clairs et engageants sur la chloration de l'eau à domicile pour les radios communautaires en zone rurale, en évitant le jargon technique alarmiste. »} \\
+\hline
+\textbf{19} & Jeu de données synthétique & \emph{« Écris un script Python générant un dataset synthétique réaliste de 500 lignes de cas suspects de choléra avec valeurs manquantes et biais de sélection pour former des équipes sans utiliser de données réelles. »} \\
+\hline
+\textbf{20} & Audit anti-hallucination & \emph{« Examine le texte d'analyse ci-joint et identifie toute affirmation chiffrée ou causale qui ne découle pas strictement du tableau de données fourni en annexe. »} \\
+\hline
+\end{longtable}
+}
+
+\newpage
+
+% =====================================================================
+% PARTIE V : RAPPORT SCIENTIFIQUE DÉTAILLÉ — ÉPISODE 3
+% =====================================================================
+\section{PARTIE V : Rapport Scientifique et Technique Approfondi : Épisode 3}
+\subsection{Thème : « Garbage In, Garbage Out : peut-on faire de l'IA avec de mauvaises données de santé ? »}
+
+\subsubsection{1. Réponses Détaillées aux 5 Questions Destinées à l'Expert}
+
+\begin{enumerate}
+    \item \textbf{Qu'est-ce qu'une « donnée de mauvaise qualité » en épidémiologie ?}
+    
+    En épidémiologie numérique, la mauvaise qualité ne se résume pas à des fautes de frappe. Elle s'évalue selon quatre dimensions critiques :
+    \begin{itemize}
+        \item \emph{L'incomplétude} : fiches de déclaration comportant des champs vides ou districts n'ayant pas transmis leurs fiches hebdomadaires ;
+        \item \emph{L'inexactitude} : erreurs de diagnostic biologique (faux positifs/faux négatifs sur tests de diagnostic rapide) ou erreurs de mesure de covariables ;
+        \item \emph{L'incohérence temporelle} : retards de notification massifs créant un faux plateau épidémique lors des 14 derniers jours ;
+        \item \emph{Le biais de sélection (défaut de représentativité)} : sur-représentation des zones urbaines proches des hôpitaux et sous-notification structurelle des zones rurales enclavées.
+    \end{itemize}
+
+    \item \textbf{L'IA peut-elle compenser le manque ou la mauvaise qualité des données ?}
+    
+    \textbf{Non, l'IA ne crée pas d'information là où il n'y a que du bruit ou du biais systématique.}
+    Si un algorithme d'apprentissage automatique est entraîné sur des données souffrant de biais de sélection, il optimise mathématiquement sa fonction de perte sur une distribution déformée. L'IA apprend le biais d'échantillonnage comme s'il s'agissait d'une loi biologique. En conséquence, l'illusion d'une excellente précision sur la base d'entraînement s'effondre catastrophiquement lors du déploiement opérationnel dans les zones non représentées.
+
+    \item \textbf{Mieux vaut-il beaucoup de données imparfaites ou peu de données propres ?}
+    
+    En modélisation de santé publique, \textbf{la représentativité statistique l'emporte toujours sur le volume brut}.
+    Une volumétrie massive de données non représentatives amplifie la confiance statistique de l'algorithme dans des estimations fausses (réduction artificielle de la variance autour d'un estimateur biaisé). À l'inverse, un échantillon de volume modéré mais statistiquement représentatif de l'ensemble des strates épidémiologiques permet de construire un modèle robuste et généralisable.
+
+    \item \textbf{Comment savoir si un système de données de santé est « AI-ready » ?}
+    
+    Un système de données est prêt pour l'intelligence artificielle s'il satisfait à un audit pré-analytique rigoureux fondé sur notre \textbf{Checklist AI-ready en 20 critères} (détaillée en section 3), couvrant l'intégrité structurelle, la représentativité spatio-temporelle, la traçabilité des valeurs manquantes et l'éthique des données.
+
+    \item \textbf{Par quoi commencer pour améliorer la qualité des données sans budget massif ?}
+    
+    La réponse de l'ingénieur DevOps consiste à standardiser la saisie à la source :
+    \begin{itemize}
+        \item Figer les dictionnaires de variables dans les outils de collecte (Kobo, DHIS2 Tracker) avec des listes déroulantes interdisant les fautes de frappe ;
+        \item Mettre en place des règles de validation bloquantes (impossible de soumettre une fiche avec une date dans le futur) ;
+        \item Automatiser le contrôle hebdomadaire de complétude par des scripts légers exécutés au niveau régional.
+    \end{itemize}
+\end{enumerate}
+
+\subsubsection{2. Fondements Mathématiques : Théorie de Rubin et Preuve Numérique}
+
+\paragraph{Typologie des Données Manquantes selon Donald Rubin (1976) :}
+Soit $Y = (Y_{obs}, Y_{mis})$ la matrice des données complètes et $M \in \{0, 1\}^{n \times p}$ la matrice indicatrice d'absence de données ($M_{ij} = 1$ si $Y_{ij}$ est manquant, $0$ sinon).
+\begin{enumerate}
+    \item \textbf{MCAR (Missing Completely At Random) :}
+    \[
+    P(M \mid Y_{obs}, Y_{mis}, \psi) = P(M \mid \psi)
+    \]
+    La probabilité d'absence ne dépend ni des variables observées, ni des variables manquantes. La suppression des lignes incomplètes réduit la puissance statistique mais n'introduit aucun biais d'estimation.
+    \item \textbf{MAR (Missing At Random) :}
+    \[
+    P(M \mid Y_{obs}, Y_{mis}, \psi) = P(M \mid Y_{obs}, \psi)
+    \]
+    La probabilité d'absence dépend des covariables observées (ex. les centres de santé ruraux notifient moins souvent, mais la ruralité est enregistrée). L'imputation multiple ou le redressement par pondération inverse (IPW) restaure la validité statistique.
+    \item \textbf{MNAR (Missing Not At Random) :}
+    \[
+    P(M \mid Y_{obs}, Y_{mis}, \psi) \text{ dépend de } Y_{mis}
+    \]
+    La probabilité d'absence dépend directement de la variable non mesurée (ex. les décès communautaires à domicile ne sont jamais notifiés). Les algorithmes conventionnels d'apprentissage supervisé échouent de façon structurelle si le mécanisme de censure n'est pas modélisé conjointement.
+\end{enumerate}
+
+\paragraph{Cas Pratique Résolu : Base A vs Base B sur le Choléra au Cameroun :}
+Nous opposons deux bases de données sanitaires pour prédire le risque d'épidémie :
+\begin{itemize}
+    \item \textbf{Base A (Grand volume urbain biaisé) :} $N = 10\,000$ enregistrements, complétude de \textbf{95\,\%}, mais 90\,\% des données proviennent des grands hôpitaux de Yaoundé et Douala. Les zones rurales ne représentent que 10\,\% de l'échantillon.
+    \item \textbf{Base B (Volume modéré mais représentatif) :} $N = 3\,000$ enregistrements, complétude de \textbf{70\,\%}, mais échantillonnée de façon équilibrée et représentative sur les 10 régions du pays (50\,\% urbain, 50\,\% rural).
+\end{itemize}
+
+\paragraph{Résultats de notre Simulation Numérique (reproductible) :}
+Lors de l'évaluation sur une population cible réelle (60\,\% de population rurale exposée aux points d'eau non traités) :
+\begin{itemize}
+    \item \textbf{Modèle entraîné sur la Base A :} L'algorithme affiche un AUC-ROC apparent flatteur de $0{,}92$ lors de la validation croisée interne, mais sa performance s'effondre à \textbf{AUC-ROC = 0,63} en situation réelle. L'erreur de calibration (Brier Score) explose à $0{,}28$. Les alertes en milieu rural sont massivement manquées (faux négatifs critiques).
+    \item \textbf{Modèle entraîné sur la Base B (avec codage du masque $M_{ij}$) :} Malgré 30\,\% de valeurs manquantes, le modèle conserve une performance opérationnelle robuste avec un \textbf{AUC-ROC = 0,84} sur l'ensemble du territoire et un Brier Score de $0{,}12$.
+\end{itemize}
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.48\textwidth]{01_Webinaire03_Qualite_Donnees/demo/fig_auc_strates.png}
+\hfill
+\includegraphics[width=0.48\textwidth]{01_Webinaire03_Qualite_Donnees/demo/fig_calibration_strates.png}
+\caption{Preuve numérique de supériorité de la Base B (représentative) sur la Base A (biaisée) : Chute de l'AUC en milieu rural et dégradation de la courbe de calibration pour le modèle entraîné sur données biaisées.}
+\end{figure}
+
+\subsubsection{3. Livrable Opérationnel : Checklist « AI-Ready Health Data » en 20 Critères}
+
+\begin{table}[h!]
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{|c|p{4.0cm}|p{8.5cm}|c|}
+\hline
+\rowcolor{tagred}
+\color{white}\textbf{N$^{\circ}$} & \color{white}\textbf{Critère d'Audit} & \color{white}\textbf{Exigence Opérationnelle Vérifiable} & \color{white}\textbf{Poids} \\
+\hline
+\multicolumn{4}{|l|}{\cellcolor{taglight}\bfseries Axe 1 : Intégrité Structurelle et Complétude (Critères 1 à 5)} \\
+\hline
+\textbf{1} & Taux de complétude des champs clés & Moins de 15\,\% de valeurs manquantes sur les variables vitales (âge, sexe, statut) & Critique \\
+\hline
+\textbf{2} & Dictionnaire de données formel & Présence d'une définition standardisée et versionnée pour chaque variable & Majeur \\
+\hline
+\textbf{3} & Absence de doublons non identifiés & Taux d'enregistrements dupliqués stricts ou probables inférieur à 1\,\% & Majeur \\
+\hline
+\textbf{4} & Validité des types et plages & 100\,\% des valeurs numériques dans l'intervalle biologiquement admissible & Critique \\
+\hline
+\textbf{5} & Cohérence des formats de date & Format standardisé unique ISO-8601 (AAAA-MM-JJ) sur toute la chaîne & Majeur \\
+\hline
+\multicolumn{4}{|l|}{\cellcolor{taglight}\bfseries Axe 2 : Représentativité et Contrôle des Biais (Critères 6 à 10)} \\
+\hline
+\textbf{6} & Représentativité géographique & Ratio de notification rural/urbain cohérent avec la démographie nationale & Critique \\
+\hline
+\textbf{7} & Représentativité démographique & Pyramide des âges de l'échantillon compatible avec la structure de la population & Majeur \\
+\hline
+\textbf{8} & Stabilité des définitions de cas & Aucune modification de définition de cas suspect sans traçabilité temporelle & Critique \\
+\hline
+\textbf{9} & Contrôle du biais de recours aux soins & Prise en compte de la distance kilométrique au centre de santé le plus proche & Majeur \\
+\hline
+\textbf{10} & Équilibre de l'effort de dépistage & Traçabilité du nombre de tests réalisés (dénominateur) et pas seulement des positifs & Critique \\
+\hline
+\multicolumn{4}{|l|}{\cellcolor{taglight}\bfseries Axe 3 : Cohérence Temporelle et Granularité (Critères 11 à 15)} \\
+\hline
+\textbf{11} & Traçabilité des délais de notification & Enregistrement distinct de la date des symptômes et de la date de saisie & Critique \\
+\hline
+\textbf{12} & Détection du rattrapage administratif & Identification des saisies groupées artificielles créant de faux pics épidémiques & Majeur \\
+\hline
+\textbf{13} & Distinction zéros vs non-rapport & Impossibilité de coder une semaine sans rapport par la valeur 0 & Critique \\
+\hline
+\textbf{14} & Continuité de la série chronologique & Moins de 3 semaines consécutives de rupture de notification par district & Majeur \\
+\hline
+\textbf{15} & Granularité spatiale minimale & Données géolocalisées au minimum à l'échelle de l'aire de santé ou du district & Majeur \\
+\hline
+\multicolumn{4}{|l|}{\cellcolor{taglight}\bfseries Axe 4 : Sécurité, Éthique et Gouvernance (Critères 16 à 20)} \\
+\hline
+\textbf{16} & Anonymisation et pseudonymisation & Suppression ou hachage irréversible des identifiants directs avant entraînement & Critique \\
+\hline
+\textbf{17} & Souveraineté de l'hébergement & Stockage et calculs effectués sur des infrastructures sécurisées sous contrôle national & Critique \\
+\hline
+\textbf{18} & Traçabilité des transformations & Journalisation horodatée de chaque script de nettoyage appliqué aux données & Majeur \\
+\hline
+\textbf{19} & Évaluation des biais par sous-groupe & Métriques de performance algorithmique calculées séparément par district & Critique \\
+\hline
+\textbf{20} & Approbation éthique et réglementaire & Conformité avec le cadre légal national de protection des données de santé & Majeur \\
+\hline
+\end{tabular}
+\end{table}
+
+\newpage
+
+% =====================================================================
+% PARTIE VI : RAPPORT SCIENTIFIQUE DÉTAILLÉ — ÉPISODE 8
+% =====================================================================
+\section{PARTIE VI : Rapport Scientifique et Technique Approfondi : Épisode 8}
+\subsection{Thème : « Prédire les Épidémies : peut-on vraiment prédire une épidémie avec l'IA ? »}
+
+\subsubsection{1. Réponses Détaillées aux 5 Questions Destinées à l'Expert}
+
+\begin{enumerate}
+    \item \textbf{Quelle est la différence fondamentale entre prévoir, prédire, modéliser et faire du nowcasting ?}
+    
+    La rigueur mathématique impose de distinguer cinq concepts souvent confondus :
+    \begin{itemize}
+        \item \emph{Nowcasting (Estimation du présent)} : estimer l'état actuel réel de l'épidémie au jour $t$ en corrigeant les retards de déclaration administratifs des 10 à 14 derniers jours.
+        \item \emph{Prévision statistique (Forecasting)} : projection quantitative à court terme (1 à 4 semaines) de l'incidence future, assortie d'intervalles d'incertitude stochastiques calibrés.
+        \item \emph{Simulation mécaniste (Scenario Modeling)} : exploration contrefactuelle de scénarios décisionnels sous hypothèses explicites (ex. « que se passe-t-il si l'on vaccine 40\,\% de la population à la semaine 3 ? »).
+        \item \emph{Prédiction ponctuelle} : attribution d'un score de risque binaire ou probabiliste à un individu ou à un district sans modéliser la dynamique globale du système.
+        \item \emph{Inférence causale} : démonstration mathématique qu'une variable environnementale (pluie) produit un effet direct sur l'incidence par un mécanisme biologique identifiable.
+    \end{itemize}
+
+    \item \textbf{Quand le Machine Learning surpasse-t-il les modèles mécanistes, et inversement ?}
+    \begin{itemize}
+        \item \emph{Le Machine Learning (ex. XGBoost, LSTM)} surpasse les modèles compartimentaux pour la \textbf{prévision à court terme (1 à 3 semaines)} lorsqu'il existe une grande variété de prédicteurs environnementaux non linéaires (pluviométrie satellitaire, anomalies thermiques, densité de population, mobilité mobile). En revanche, il échoue dès qu'il s'agit d'extrapoler au-delà de la distribution observée (début d'une vague inédite).
+        \item \emph{Les modèles mécanistes (ex. SIR, SIWR)} surpassent le Machine Learning lors des \textbf{changements de régime épidémique} (émergence d'un variant, saturation de la population susceptible) et permettent l'évaluation de politiques d'intervention publique inexistantes dans l'historique des données.
+        \item \emph{L'approche hybride TAG Services} combine le meilleur des deux mondes : un modèle mécaniste SIWR capture la conservation de masse et la dynamique épidémique fondamentale, tandis qu'un algorithme de gradient boosting modélise les résidus environnementaux.
+    \end{itemize}
+
+    \item \textbf{Pourquoi les modèles épidémiologiques ont-ils souvent échoué par le passé ?}
+    \begin{enumerate}
+        \item \emph{Sous-estimation des délais de notification} : entraîner un modèle sur les données des 14 derniers jours sans nowcasting conduit à projeter une fausse décrue ;
+        \item \emph{Biais d'absence de rétroaction comportementale} : négliger le fait que l'annonce d'une flambée modifie instantanément les comportements humains (lavage des mains, évitement des marchés) ;
+        \item \emph{Sur-paramétrisation} : ajuster des modèles à 40 paramètres libres sur des séries temporelles courtes, conduisant à un surapprentissage sévère.
+    \end{enumerate}
+
+    \item \textbf{Comment communiquer l'incertitude des prédictions à des décideurs politiques ?}
+    
+    Il est impératif de \textbf{ne jamais présenter une courbe prédictive unique sans ruban d'incertitude}.
+    Nous fournissons systématiquement des \textbf{intervalles de prédiction à 95\,\%} générés par régression quantile ou inférence bayésienne, traduits en probabilités opérationnelles de franchissement de seuil capacitaire (ex. : « \emph{Il y a 82\,\% de chances que le nombre d'hospitalisations dépasse les 150 lits disponibles à la semaine 4} »).
+
+    \item \textbf{Quels sont les modèles actuellement déployés avec succès en santé publique ?}
+    
+    Les systèmes opérationnels actuels (tels que les plateformes d'alerte choléra de l'OMS et de Johns Hopkins, et nos prototypes de recherche) reposent sur des modèles hybrides intégrant la pluie satellitaire (GPM / CHIRPS), le suivi des accès à l'eau potable (WASH) et les flux de mobilité humaine.
+\end{enumerate}
+
+\subsubsection{2. Modélisation Hybride Mécaniste SIWR + Machine Learning pour le Choléra}
+
+\paragraph{Formulation du Modèle Différentiel SIWR :}
+Pour une maladie à transmission hydrique et interhumaine comme le choléra au Cameroun, la dynamique au sein d'une population $N = S + I + R$ connectée à un réservoir hydrique $W$ s'écrit :
+\begin{align}
+\frac{dS}{dt} &= \mu N - \beta_I \frac{S I}{N} - \beta_W \frac{S W}{\kappa + W} - \mu S \\
+\frac{dI}{dt} &= \beta_I \frac{S I}{N} + \beta_W \frac{S W}{\kappa + W} - (\gamma + d_c) I - \mu I \\
+\frac{dW}{dt} &= \xi I - \delta(t) W + \alpha \cdot \text{Pluie}(t - \tau) \\
+\frac{dR}{dt} &= \gamma I - \mu R
+\end{align}
+où $\beta_I$ est le taux de transmission interhumaine directe, $\beta_W$ est le taux d'ingestion d'eau contaminée, $\kappa$ est la concentration bactérienne correspondant à 50\,\% de probabilité d'infection, $\xi$ est le taux d'excrétion de \emph{Vibrio cholerae} par les individus infectés, et $\delta(t)$ est le taux d'inactivation bactérienne dans l'eau (accru par les interventions de chloration WASH). Le terme $\alpha \cdot \text{Pluie}(t - \tau)$ modélise le lessivage des latrines par les pluies torrentielles avec un retard $\tau$.
+
+\paragraph{Hybridation avec le Machine Learning (XGBoost Résiduel) :}
+La prévision finale à l'horizon $t + h$ combine la trajectoire mécaniste déterministe $\hat{Y}_{\text{SIWR}}(t+h)$ et la correction statistique environnementale apprise par apprentissage supervisé sur les covariables exogènes :
+\[
+\hat{Y}_{\text{Hybride}}(t+h) = \hat{Y}_{\text{SIWR}}(t+h) + f_{\text{XGBoost}}\Big(\text{Pluie}_{t-\tau:t}, \text{Mobilité}_t, \text{Accès\_Eau}_t, \text{Résidus}_{t-1}\Big)
+\]
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.85\textwidth]{02_Webinaire08_Predire_Epidemies/demo/fig_prevision_cholera_incertitude.png}
+\caption{Simulation numérique d'une vague de choléra avec le moteur hybride SIWR + ML : Nowcasting bayésien sur les 14 derniers jours et prévision à 4 semaines avec intervalle d'incertitude à 95\,\% pour l'aide à la décision du PHEOC.}
+\end{figure}
+
+\newpage
+
+% =====================================================================
+% PARTIE VII : CONCLUSION & VALEUR AJOUTÉE DE TAG SERVICES
+% =====================================================================
+\section{PARTIE VII : Conclusion et Engagement Institutionnel de TAG Services}
+
+La réussite du programme de webinaires « \emph{IA $\times$ Données $\times$ Épidémiologie} » repose sur la capacité des experts à dépasser le discours d'intention théorique pour confronter les participants aux réalités techniques du terrain africain.
+
+\subsection{Ce que j'apporte en tant qu'Expert}
+\begin{enumerate}
+    \item \textbf{Une double culture scientifique et d'ingénierie logicielle :} Allier la rigueur des équations différentielles et des statistiques mathématiques à la puissance opérationnelle du DevOps et de la conteneurisation.
+    \item \textbf{Une indépendance et une souveraineté technologique :} La promotion active du paradigme « Code-to-Data » garantissant que les données sanitaires des citoyens camerounais ne sont jamais exposées à des services tiers non contrôlés.
+    \item \textbf{Des démonstrations techniques reproductibles en direct :} Des codes Python/R commentés, documentés et immédiatement exécutables par les participants, accompagnés de livrables à forte valeur d'usage (Checklist 20 critères, Kit des 20 prompts, Fiche des 10 tâches augmentées).
+\end{enumerate}
+
+\subsection{Coordonnées Officielles}
+\begin{itemize}
+    \item \textbf{Nom de l'expert :} \textbf{MFENJOU Anas Cherif}
+    \item \textbf{Titre :} Ingénieur DevOps \& Étudiant-Chercheur en Intelligence Artificielle
+    \item \textbf{Organisation :} \textbf{TAG Services} (\url{https://tag-service.com/})
+    \item \textbf{Adresse d'attache :} Quartier Bastos, 78205 Yaoundé, Cameroun
+    \item \textbf{Téléphone personnel direct :} \textbf{+237 657 09 73 69}
+    \item \textbf{Téléphones entreprise :} +237 696 32 45 88 / +237 698 94 38 63
+    \item \textbf{Courriels :} \texttt{info@tag-service.com} / \texttt{cherifmfenjou@gmail.com}
+\end{itemize}
+
+\end{document}

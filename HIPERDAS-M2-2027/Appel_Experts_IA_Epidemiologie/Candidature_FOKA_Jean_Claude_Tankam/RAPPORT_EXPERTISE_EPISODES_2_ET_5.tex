@@ -1,0 +1,414 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+\usepackage[top=2.0cm,bottom=2.1cm,left=1.9cm,right=1.9cm]{geometry}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{listings}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+\usepackage[colorlinks=true,linkcolor=tagred,urlcolor=tagred,citecolor=tagdark]{hyperref}
+
+\setlength{\parskip}{0.45em}
+\setlength{\parindent}{0pt}
+\setlist[itemize]{topsep=2pt,itemsep=2pt,leftmargin=1.5em}
+\setlist[enumerate]{topsep=2pt,itemsep=3pt,leftmargin=1.6em}
+
+% Charte graphique officielle TAG Services
+\definecolor{tagred}{RGB}{165, 15, 21}
+\definecolor{tagdark}{RGB}{30, 41, 59}
+\definecolor{taglight}{RGB}{254, 242, 242}
+\definecolor{prio}{RGB}{220, 252, 231}
+\definecolor{boxblue}{RGB}{239, 246, 255}
+
+\lstset{
+    language=Python,
+    basicstyle=\ttfamily\scriptsize,
+    keywordstyle=\color{tagred}\bfseries,
+    commentstyle=\color{green!50!black}\itshape,
+    stringstyle=\color{tagdark},
+    frame=single,
+    backgroundcolor=\color{gray!6},
+    breaklines=true,
+    showstringspaces=false
+}
+
+\titleformat{\section}{\Large\bfseries\color{tagred}}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\large\bfseries\color{tagdark}}{\thesubsection.}{0.4em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries\itshape\color{tagred!85!black}}{\thesubsubsection.}{0.4em}{}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\includegraphics[height=0.55cm]{logo_tag_services.png}\hspace{0.4em}{\footnotesize\bfseries\color{tagdark} TAG Services : Rapport d'Expertise Webinaires 2 \& 5}}
+\fancyhead[R]{\footnotesize\itshape Programme « IA $\times$ Données $\times$ Épidémiologie »}
+\fancyfoot[L]{\footnotesize \textbf{TANKAM FOKA} : Directeur Général : \url{https://tag-service.com/}}
+\fancyfoot[R]{\footnotesize Page \thepage}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{tagred}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\footrulewidth}{0.3pt}
+
+\begin{document}
+
+% =====================================================================
+% EN-TÊTE OFFICIEL
+% =====================================================================
+\noindent
+\begin{minipage}[c]{0.32\textwidth}
+\includegraphics[height=2.0cm]{logo_tag_services.png}
+\end{minipage}%
+\begin{minipage}[c]{0.68\textwidth}
+\raggedleft
+{\Large\bfseries\color{tagred} TAG SERVICES SARL}\\[0.15em]
+{\small\bfseries\color{tagdark} Digitalisation des Processus, Architectures Cloud, Data \& IA}\\[0.1em]
+{\footnotesize\itshape « L'ingénierie et la gouvernance technologique au service de la santé publique »}\\[0.15em]
+{\scriptsize Quartier Bastos, 78205 Yaoundé, Cameroun $\cdot$ Web : \url{https://tag-service.com/}}\\[0.05em]
+{\scriptsize Courriel : \texttt{info@tag-service.com} $\cdot$ Tél : \textbf{+237 696 32 45 88} / \textbf{+237 698 94 38 63}}
+\end{minipage}
+
+\vspace{0.4em}
+{\color{tagred}\hrule height 1.2pt}
+\vspace{0.6em}
+
+\begin{center}
+{\large\bfseries\color{tagdark} RAPPORT TECHNIQUE D'EXPERTISE \& POSITIONNEMENT STRATÉGIQUE}\\[0.3em]
+{\LARGE\bfseries\color{tagred} Webinaires 2 \& 5 : Des Outils d'IA à la Maturité Organisationnelle}\\[0.25em]
+{\normalsize\itshape « ChatGPT, Claude, Gemini… pour la Santé Publique » \& « Construire une Organisation « AI-Ready » »}\\[0.45em]
+{\small \textbf{Expert Candidat :} \textbf{TANKAM FOKA}}\\[0.1em]
+{\footnotesize \textbf{Directeur Général \& Architecte en Systèmes d'Information} : \textbf{TAG Services SARL}}
+\end{center}
+
+\vspace{0.3em}
+{\color{tagdark}\hrule height 0.4pt}
+\vspace{0.5em}
+
+\begin{tcolorbox}[colback=boxblue,colframe=tagdark,title={\bfseries Synthèse Exécutive du Document}]
+Ce rapport constitue le dossier technique complet de positionnement de \textbf{M. TANKAM FOKA}, Directeur Général de TAG Services, pour l'animation des \textbf{Épisodes 2 et 5} du programme de webinaires \emph{« IA $\times$ Données $\times$ Épidémiologie »}. Il formalise de manière exhaustive :
+1. L'adéquation parfaite entre le profil d'architecte des systèmes d'information / Digital Health Lead et les exigences des épisodes 2 et 5 ;
+2. Le traitement approfondi de l'Épisode 2 (sécurité Code-to-Data, cas pratique choléra, kit complet des 20 prompts) ;
+3. Le traitement approfondi de l'Épisode 5 (infrastructures souveraines, gouvernance des données, équipe pluridisciplinaire, méthode agile 90 jours, modélisation complète du PHEOC camerounais augmenté et Modèle de Maturité AI-Ready).
+\end{tcolorbox}
+
+\tableofcontents
+\newpage
+
+% =====================================================================
+% PARTIE I : MON PROFIL ET MA VISION DE DIRIGEANT TECHNOLOGIQUE
+% =====================================================================
+\section{PARTIE I : Mon Profil Professionnel et ma Vision Technologique}
+
+\subsection{1. Présentation de mon Profil et Fonctions au sein de TAG Services}
+En tant que \textbf{Fondateur et Directeur Général de TAG Services SARL} à Yaoundé (Bastos), j'interviens comme architecte des systèmes d'information, stratège de la transformation numérique et expert en digitalisation des processus pour les organisations d'Afrique centrale.
+
+\begin{itemize}
+    \item \textbf{Ingénierie des Systèmes et Automatisation :} Diplômé en sciences de l'ingénieur, ayant développé des travaux de recherche appliquée sur les systèmes de mesure et de simulation en temps réel, je conçois les technologies numériques non pas comme des gadgets isolés, mais comme des architectures résilientes devant fonctionner sous fortes contraintes opérationnelles (intermittence énergétique, déconnexion réseau, impératif de souveraineté locale).
+    \item \textbf{Pilotage de la Transformation Organisationnelle :} Chez TAG Services, j'accompagne au quotidien les PME, les grands comptes et les institutions publiques dans la transition numérique de leurs flux métiers. Cette pratique me confère une expertise directe sur la conduite du changement, la réingénierie des processus et l'intégration de progiciels, évitant l'écueil classique de la fascination béate pour la technologie.
+    \item \textbf{Engagements dans la Santé et l'Intelligence Numérique :} J'ai collaboré au développement de plateformes numériques à fort impact et piloté des coopérations stratégiques internationales en appui au secteur sanitaire.
+\end{itemize}
+
+\subsection{2. Pourquoi mon Profil est Idéal pour les Épisodes 2 et 5}
+Les organisateurs de l'appel à experts recherchent explicitement :
+\begin{itemize}
+    \item Pour l'\textbf{Épisode 2} : Un profil capable de démystifier les LLM, de garantir l'absence totale de fuite de données nominatives de patients, de concevoir des scripts d'audit fiables et de fournir un kit de prompts standardisé pour la santé publique.
+    \item Pour l'\textbf{Épisode 5} : Un profil de \textbf{Chief Data Officer (CDO)}, de \textbf{Digital Health Lead} et d'\textbf{Architecte des systèmes de santé numérique}, capable d'expliquer comment concevoir les infrastructures, réorganiser les équipes, gouverner les données et structurer la montée en maturité d'un Centre d'Opérations d'Urgence de Santé Publique (PHEOC).
+\end{itemize}
+En conjuguant la vision managériale d'un dirigeant d'entreprise technologique avec la maîtrise des architectures Cloud et locales, j'apporte aux participants une perspective pragmatique, concrète et immédiatement actionnable.
+
+\newpage
+
+% =====================================================================
+% PARTIE II : ANALYSE DES ÉPISODES 2 ET 5 ET POSITIONNEMENT STRATÉGIQUE
+% =====================================================================
+\section{PARTIE II : Analyse Stratégique des Webinaires 2 et 5}
+
+\subsection{1. Continuité Logique entre l'Outil (Épisode 2) et l'Organisation (Épisode 5)}
+La Saison 1 du programme est conçue pour « Comprendre l'IA et transformer le métier ». Les Épisodes 2 et 5 forment une dyade indissociable :
+
+\begin{figure}[h!]
+\centering
+\begin{tikzpicture}[scale=0.95]
+    \node[draw=tagdark, fill=white, rounded corners=4pt, text width=6.5cm, minimum height=3.2cm, align=left] at (0,0) {
+        \textbf{\color{tagdark} ÉPISODE 2 : L'Échelle de l'Outil et de l'Agent}\\[0.3em]
+        $\bullet$ Comment utiliser ChatGPT, Claude, Gemini au quotidien ?\\
+        $\bullet$ Quelle sécurité pour les données nominatives ?\\
+        $\bullet$ Comment faire du prompt engineering fiable ?\\
+        $\bullet$ Analyse technique d'une line-list choléra.
+    };
+    
+    \draw[-{Stealth[length=3mm]}, line width=1.5pt, draw=tagred] (3.8,0) -- (5.2,0);
+    \node[text=tagred, font=\scriptsize\bfseries] at (4.5,0.4) {Passage};
+    \node[text=tagred, font=\scriptsize\bfseries] at (4.5,-0.4) {d'échelle};
+    
+    \node[draw=tagred, fill=taglight, rounded corners=4pt, text width=6.5cm, minimum height=3.2cm, align=left] at (9,0) {
+        \textbf{\color{tagred} ÉPISODE 5 : L'Échelle Systémique et Institutionnelle}\\[0.3em]
+        $\bullet$ L'organisation est-elle mature pour l'IA ?\\
+        $\bullet$ Quelles infrastructures et gouvernance mettre en place ?\\
+        $\bullet$ Quels profils humains recruter et former ?\\
+        $\bullet$ Modélisation du PHEOC camerounais augmenté.
+    };
+\end{tikzpicture}
+\caption{Articulation stratégique : du copilote individuel (Épisode 2) à l'organisation globale AI-Ready (Épisode 5).}
+\end{figure}
+
+Cette continuité permet à mon intervention d'éviter le piège de la discussion technique déconnectée : nous montrons d'abord ce que l'IA fait bien sur un poste de travail individuel (Épisode 2), puis nous montrons comment institutionnaliser ces gains au niveau d'un centre d'urgence national (Épisode 5).
+
+\subsection{2. Grille de Positionnement Synthétique}
+
+\begin{table}[h!]
+\centering
+\small
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|p{3.8cm}|p{5.5cm}|p{5.5cm}|}
+\hline
+\rowcolor{tagred}
+\color{white}\textbf{Critère de Cadrage} & \color{white}\textbf{Épisode 2 (LLM en Santé Publique)} & \color{white}\textbf{Épisode 5 (Organisation AI-Ready)} \\
+\hline
+\textbf{Titre Officiel} & \emph{ChatGPT, Claude, Gemini… que peut réellement faire un LLM pour la santé publique ?} & \emph{Construire une organisation de santé publique « AI-ready »} \\
+\hline
+\textbf{Slogan d'Accroche} & « Ton assistant IA peut-il devenir ton copilote en épidémiologie ? » & « Avant d'acheter une IA, êtes-vous vraiment prêt à l'utiliser ? » \\
+\hline
+\textbf{Objectif Central} & Passer du discours général à des usages professionnels concrets sans risque. & Passer de l'outil individuel à la transformation organisationnelle pérenne. \\
+\hline
+\textbf{Cas Pratique Résolu} & Line-list choléra de 300 cas au Cameroun (anomalies, indicateurs, synthèse). & Modélisation de la chaîne de décision complète d'un PHEOC camerounais augmenté. \\
+\hline
+\textbf{Livrable Opérationnel} & \textbf{Kit de 20 Prompts Professionnels} structurés pour l'épidémiologiste. & \textbf{Modèle de Maturité « AI-ready PHEOC »} en 5 échelons progressifs. \\
+\hline
+\end{tabular}
+\end{table}
+
+\newpage
+
+% =====================================================================
+% PARTIE III : RAPPORT EXHAUSTIF — ÉPISODE 2 (LLM POUR LA SANTÉ PUBLIQUE)
+% =====================================================================
+\section{PARTIE III : Rapport Technique Exhaustif : Épisode 2}
+\subsection{Thème : « ChatGPT, Claude, Gemini… que peut réellement faire un LLM pour la santé publique ? »}
+
+\subsubsection{1. Réponses Détaillées aux 5 Questions Clés de l'Expert}
+
+\begin{enumerate}
+    \item \textbf{Qu'est-ce qu'un LLM comprend réellement lorsqu'on lui donne une problématique épidémiologique ?}
+    
+    Il est impératif d'expliquer sans détours que les grands modèles de langage (\emph{Large Language Models}) sont des \textbf{prédicteurs statistiques autorégressifs de texte} fondés sur l'architecture Transformer. Mathématiquement, ils maximisent la log-vraisemblance empirique :
+    \[
+    \mathcal{L}(\theta) = \sum_{t=1}^T \ln P_\theta(w_t \mid w_1, w_2, \dots, w_{t-1})
+    \]
+    Le LLM ne dispose d'aucune conscience médicale, d'aucun modèle physiologique du corps humain et d'aucune calculatrice arithmétique interne. Il prédit la séquence de jetons la plus vraisemblable compte tenu de son contexte. Par conséquent :
+    \begin{itemize}
+        \item \textbf{Points forts majeurs :} Structurer des protocoles d'investigation, traduire des consignes épidémiologiques en code Python/R syntaxiquement exact, reformuler des synthèses de situation selon les gabarits de l'OMS, traduire des messages de prévention en langues locales.
+        \item \textbf{Points faibles critiques :} Réalisation de calculs arithmétiques de tête (divisions de grands nombres), respect déterministe de contraintes strictes, et tendance à halluciner des références d'articles scientifiques ou des seuils d'alerte inexistants.
+    \end{itemize}
+
+    \item \textbf{Comment utiliser un LLM pour analyser un dataset sans jamais compromettre la confidentialité ?}
+    
+    Chez \textbf{TAG Services}, nous érigeons en principe absolu le paradigme \textbf{« Code-to-Data »} :
+    \begin{center}
+    \textit{« Ne jamais déplacer les données de santé des patients vers un service externe ; déplacer le code généré par l'IA vers les données locales souveraines. »}
+    \end{center}
+    Le protocole opérationnel que je démontre se compose de trois étapes infaillibles :
+    \begin{enumerate}
+        \item \emph{Extraction du schéma seul} : l'épidémiologiste extrait uniquement les en-têtes de colonnes et les types de données (ex. \texttt{age: int, district: str, date\_symptomes: date, issue: str}), accompagnés de 2 lignes purement fictives.
+        \item \emph{Génération du script d'analyse} : ce schéma minimaliste est soumis au LLM en lui demandant de produire un script Python réalisant les calculs statistiques complexes (taux d'attaque, régression, tests d'hypothèse).
+        \item \emph{Exécution locale sécurisée} : le script produit est relu puis exécuté \textbf{100\,\% hors ligne} sur le poste de travail ou le serveur du PHEOC, sur les véritables données nominatives. Aucune information patient n'a franchi le réseau.
+    \end{enumerate}
+
+    \item \textbf{Peut-on demander à un LLM de produire du code R ou Python en toute confiance ?}
+    
+    Oui, et c'est très exactement son usage le plus précieux. Lorsqu'on demande à un LLM : \emph{« Quel est le taux de létalité du choléra au Cameroun en semaine 12 ? »}, le modèle risque de fournir un chiffre approximatif ou halluciné. En revanche, si on lui demande : \emph{« Écris une fonction Python autonome avec SciPy calculant le taux de létalité et son intervalle de confiance exact de Wilson à 95\,\% à partir d'un DataFrame »}, le script généré délègue le calcul au moteur déterministe de Python. L'analyse devient auditable, reproductible et exempte de biais arithmétiques.
+
+    \item \textbf{Comment vérifier rigoureusement une réponse produite par une IA ?}
+    
+    J'impose un protocole de vérification en 4 points :
+    \begin{itemize}
+        \item \emph{Exigence systématique du code source} : refuser toute assertion statistique non accompagnée du script de calcul ;
+        \item \emph{Vérification des invariants épidémiologiques} : contrôler que la somme des effectifs par sous-groupe égale le total marginal (conservation des masses) ;
+        \item \emph{Ancrage documentaire strict (RAG)} : obliger le modèle à citer le numéro de page exact du guide officiel fourni ;
+        \item \emph{Validation finale par l'expert humain} : tout rapport officiel doit faire l'objet d'une signature médicale.
+    \end{itemize}
+
+    \item \textbf{Quelles sont les 5 erreurs les plus dangereuses en santé publique ?}
+    \begin{enumerate}
+        \item Copier-coller des listes nominatives de patients dans des outils d'IA web publics ;
+        \item Accepter un résultat statistique généré en texte brut sans code exécutable ;
+        \item Adopter un protocole thérapeutique ou un seuil d'alerte halluciné par l'IA sans recoupement officiel ;
+        \item Oublier les dénominateurs de population ou confondre les valeurs nulles avec des données non déclarées (\texttt{NA}) ;
+        \item Diffuser un bulletin d'urgence (SITREP) généré automatiquement sans relecture médicale experte.
+    \end{enumerate}
+\end{enumerate}
+
+\subsubsection{2. Cas Pratique Résolu : Analyse d'un Dataset Choléra au Cameroun}
+Pour la démonstration en direct de l'Épisode 2, nous soumettons un schéma de données répliquant la surveillance du choléra au Cameroun et comparons les performances :
+
+\begin{table}[h!]
+\centering
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{|p{3.5cm}|p{5.5cm}|p{5.5cm}|}
+\hline
+\rowcolor{tagred}
+\color{white}\textbf{Tâche Demandée} & \color{white}\textbf{Ce que le LLM Réalise avec Succès} & \color{white}\textbf{Ce que le LLM Échoue à Accomplir} \\
+\hline
+\textbf{1. Identifier les anomalies} & Écrit le script détectant les dates futures, les âges hors limites ($>115$) et les doublons orthographiques. & Ne peut pas interpréter si un pic de cas relève d'une vraie flambée ou d'un rattrapage de saisie. \\
+\hline
+\textbf{2. Proposer des indicateurs} & Programme le calcul du taux d'attaque pour $100\,000$ habitants et le CFR avec IC 95\,\% de Wilson. & Oublie d'ajuster si une formation sanitaire rurale a interrompu ses déclarations. \\
+\hline
+\textbf{3. Produire la synthèse} & Structure un premier jet élégant de SITREP respectant les rubriques de l'OMS. & Incapable de décider s'il faut déclarer officiellement l'épidémie ou ordonner un cordon sanitaire. \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsubsection{3. Livrable Opérationnel : Le Kit des 20 Prompts Professionnels}
+Le livrable de l'Épisode 2 est articulé en 4 modules thématiques prêts à l'emploi (reproduit intégralement dans mes supports pour être transmis aux participants).
+
+\newpage
+
+% =====================================================================
+% PARTIE IV : RAPPORT EXHAUSTIF — ÉPISODE 5 (ORGANISATION « AI-READY »)
+% =====================================================================
+\section{PARTIE IV : Rapport Technique Exhaustif : Épisode 5}
+\subsection{Thème : « Construire une organisation de santé publique « AI-ready » »}
+
+\subsubsection{1. Réponses Détaillées aux 5 Questions Clés de l'Expert}
+
+\begin{enumerate}
+    \item \textbf{Quelles infrastructures techniques faut-il mettre en place ?}
+    
+    L'expérience de terrain montre qu'il est utopique et dangereux de fonder la surveillance sanitaire africaine sur des architectures 100\,\% Cloud dépendantes de liaisons internet transatlantiques. Je préconise une \textbf{architecture hybride résiliente en trois niveaux} :
+    \begin{itemize}
+        \item \emph{Niveau Central (PHEOC National) :} Serveurs On-Premise sécurisés dotés de cartes graphiques dédiées (ex. serveurs GPU pour inférence locale de modèles d'IA légers et modèles prédictifs compartimentaux).
+        \item \emph{Niveau Intermédiaire (Délégations Régionales de Santé) :} Serveurs de stockage et d'agrégation capables de fonctionner en mode déconnecté.
+        \item \emph{Niveau Périphérique (Districts Sanitaires) :} Passerelles locales conteneurisées sous Docker sur des postes standards, réalisant la validation syntaxique des fiches à la saisie sans internet, avec synchronisation asynchrone par micro-paquets dès la reprise de connexion.
+    \end{itemize}
+
+    \item \textbf{Quelles compétences humaines sont nécessaires au sein de l'équipe ?}
+    
+    Une organisation AI-ready ne recrute pas uniquement des data scientists : elle brise les silos entre médecine et informatique en réunissant 5 compétences clés :
+    \begin{enumerate}
+        \item \emph{Le Chief Data Officer (CDO) Sanitaire} : garant de la vision stratégique et de l'interopérabilité des flux ;
+        \item \emph{L'Épidémiologiste Augmenté} : médecin ou biostatisticien comprenant la logique des données et sachant auditer le comportement des modèles ;
+        \item \emph{L'Ingénieur DevOps / Data Engineer} : spécialiste de la conteneurisation, de l'orchestration des pipelines de données et de la disponibilité des serveurs ;
+        \item \emph{Le Modélisateur / Biostatisticien} : capable d'hybrider les systèmes mécanistes et le Machine Learning ;
+        \item \emph{Le Délégué à la Protection des Données (DPO)} : juriste garantissant la conformité légale et le secret médical.
+    \end{enumerate}
+
+    \item \textbf{Quelles données sont indispensables avant d'envisager l'IA ?}
+    
+    Avant d'acheter ou d'entraîner le moindre modèle, l'organisation doit assainir et normaliser \textbf{trois gisements fondamentaux} :
+    \begin{itemize}
+        \item Les données de surveillance de routine (\texttt{DHIS2}) avec un dictionnaire de variables unifié ;
+        \item Les listes linéaires (\emph{line-lists}) de flambées épidémiques avec identifiants géographiques standardisés ;
+        \item Les référentiels de population et les données contextuelles (pluviométrie, points d'eau WASH, cartographie des formations sanitaires).
+    \end{itemize}
+
+    \item \textbf{Quels processus doivent être réorganisés ?}
+    
+    Il s'agit de passer du modèle hérité du papier (collecte réactive hebdomadaire avec synthèse manuelle le lundi) à un \textbf{processus de surveillance continue en boucle fermée} :
+    \begin{center}
+    \textbf{Ingestion continue $\to$ Contrôle qualité automatisé $\to$ Détection d'anomalies $\to$ Évaluation des risques $\to$ Pré-rédaction SITREP $\to$ Arbitrage humain.}
+    \end{center}
+
+    \item \textbf{Comment commencer avec un petit projet pilote sans budget massif ?}
+    
+    Je préconise la \textbf{méthode agile en 90 jours} développée par TAG Services :
+    \begin{itemize}
+        \item \emph{Jours 1 à 30 (Cadrage) :} Choisir une pathologie cible à fort impact (le choléra) et restreindre le périmètre à deux districts sanitaires pilotes. Figer les dictionnaires de données.
+        \item \emph{Jours 31 à 60 (Déploiement MVP) :} Déployer un pipeline local d'ingestion et de contrôle automatique sous Docker sans coût de licence.
+        \item \emph{Jours 61 à 75 (Test double aveugle) :} Faire tourner le pipeline en parallèle du processus manuel classique pour mesurer le gain de temps et le taux d'erreur évité.
+        \item \emph{Jours 76 à 90 (Restitution \& Échelle) :} Présenter les résultats mesurés aux autorités et bailleurs pour engager l'extension régionale.
+    \end{itemize}
+\end{enumerate}
+
+\subsubsection{2. Cas Pratique Résolu : Modélisation du PHEOC Camerounais Augmenté}
+Nous concevons l'architecture d'un Centre d'Opérations d'Urgence de Santé Publique (PHEOC) camerounais où l'intelligence artificielle s'insère à chaque maillon de la chaîne opérationnelle sans jamais confisquer la responsabilité humaine :
+
+\begin{figure}[h!]
+\centering
+\begin{tikzpicture}[
+    node distance=0.45cm,
+    stepbox/.style={rectangle, draw=tagdark, fill=white, rounded corners=3pt, minimum height=1.3cm, text width=2.1cm, align=center, font=\tiny},
+    ai/.style={rectangle, draw=tagred, fill=taglight, rounded corners=3pt, minimum height=1.3cm, text width=2.1cm, align=center, font=\tiny},
+    arrow/.style={-{Stealth[length=2.2mm]}, thick, draw=tagred}
+]
+\node[stepbox] (p1) {\textbf{1. Surveillance}\\Flux continus DHIS2, Labos, fiches Kobo, rumeurs EIOS};
+\node[ai, right=of p1] (p2) {\textbf{2. Détection Signal}\\Filtre statistique d'aberration (EARS) : alerte précoce};
+\node[ai, right=of p2] (p3) {\textbf{3. Analyse}\\Nowcasting des retards, courbes épidémiques instantanées};
+\node[stepbox, right=of p3] (p4) {\textbf{4. Risk Assess}\\Estimation $R_t$, croisement pluie/eau, matrice de risque};
+\node[ai, right=of p4] (p5) {\textbf{5. SITREP}\\Pré-rédaction automatique du bulletin en \LaTeX{}/PDF};
+\node[stepbox, right=of p5] (p6) {\textbf{6. Décision}\\Validation médicale, arbitrage ministre, riposte terrain};
+
+\draw[arrow] (p1) -- (p2);
+\draw[arrow] (p2) -- (p3);
+\draw[arrow] (p3) -- (p4);
+\draw[arrow] (p4) -- (p5);
+\draw[arrow] (p5) -- (p6);
+\end{tikzpicture}
+\caption{Chaîne opérationnelle du PHEOC augmenté par l'IA : les boîtes rouges représentent les étapes accélérées par l'IA ; les boîtes blanches restent sous la gouvernance exclusive des équipes de santé.}
+\end{figure}
+
+\subsubsection{3. Livrable Opérationnel : Le Modèle de Maturité « AI-Ready PHEOC »}
+Ce modèle d'évaluation institutionnelle se structure en 5 échelons progressifs :
+
+\begin{table}[h!]
+\centering
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{|c|p{3.2cm}|p{5.5cm}|p{5.0cm}|}
+\hline
+\rowcolor{tagred}
+\color{white}\textbf{Niveau} & \color{white}\textbf{Échelon de Maturité} & \color{white}\textbf{Indicateurs Techniques Vérifiables} & \color{white}\textbf{Gouvernance \& Processus} \\
+\hline
+\textbf{1} & \textbf{Initial / Artisanal} & Saisie papier, tableurs Excel locaux disparates, aucune validation formelle. & Décisions prises avec 7 à 14 jours de retard, erreurs de frappe massives. \\
+\hline
+\textbf{2} & \textbf{Numérisé} & Formulaires Kobo / DHIS2 en place, stockage centralisé, exports CSV manuels. & Données disponibles mais dépouillement encore hebdomadaire et manuel. \\
+\hline
+\textbf{3} & \textbf{Standardisé \& Intégré} & Référentiels géographiques stricts, contrôle qualité automatisé, déduplication. & Tableaux de bord de routine fiables, début d'automatisation des SITREP. \\
+\hline
+\textbf{4} & \textbf{Augmenté par l'IA} & Pipelines conteneurisés locaux, nowcasting opérationnel, copilotes LLM souverains. & Détection des signaux faibles sous 48h, gain de 80\,\% sur le temps de rapportage. \\
+\hline
+\textbf{5} & \textbf{Prospectif / Systémique} & Modèles hybrides mécanistes + ML, veille One Health intégrée, simulation de riposte. & Centre d'opérations d'urgence proactif anticipant les besoins logistiques. \\
+\hline
+\end{tabular}
+\caption{Modèle de Maturité « AI-Ready PHEOC » développé par TAG Services.}
+\end{table}
+
+\newpage
+
+% =====================================================================
+% PARTIE V : CONCLUSION ET ENGAGEMENT DE TAG SERVICES
+% =====================================================================
+\section{PARTIE V : Conclusion et Engagement de TAG Services}
+
+Le succès de l'intégration de l'intelligence artificielle en santé publique en Afrique ne dépendra pas de la sophistication théorique des algorithmes, mais de la \textbf{maturité des organisations qui les déploient} et de la \textbf{sécurité des protocoles adoptés}.
+
+En animant les \textbf{Épisodes 2 et 5}, j'apporte aux participants du programme :
+\begin{enumerate}
+    \item Une vision de dirigeant technologique ancrée dans la réalité des systèmes d'information africains ;
+    \item Des méthodes rigoureuses de sécurisation des données (paradigme Code-to-Data, conteneurisation Docker, souveraineté On-Premise) ;
+    \item Des livrables directement transposables (Kit de 20 Prompts et Modèle de Maturité PHEOC).
+\end{enumerate}
+
+\vspace{1.0em}
+\begin{center}
+{\color{tagred}\hrule height 1.2pt}
+\vspace{0.6em}
+{\small\bfseries\color{tagdark} DOSSIER SOUMIS PAR :}\\[0.3em]
+{\Large\bfseries\color{tagred} TANKAM FOKA}\\[0.15em]
+{\footnotesize Directeur Général \& Architecte en Systèmes d'Information}\\[0.05em]
+{\footnotesize \textbf{TAG Services SARL} $\cdot$ Quartier Bastos, 78205 Yaoundé, Cameroun}\\[0.1em]
+{\scriptsize Tél direct : \textbf{+237 698 94 38 63} $\cdot$ Email : \texttt{info@tag-service.com} $\cdot$ Web : \url{https://tag-service.com/}}
+\end{center}
+
+\end{document}
+

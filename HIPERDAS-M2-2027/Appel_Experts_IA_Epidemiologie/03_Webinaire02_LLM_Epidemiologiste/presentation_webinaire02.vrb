@@ -1,0 +1,21 @@
+\frametitle{6. Exemple de Prompt Professionnel Type (Structure en 4 Blocs)}
+\begin{block}{\footnotesize Structure standardisée d'un prompt épidémiologique robuste}
+{\scriptsize
+\textbf{[RÔLE]} Tu es un biostatisticien senior en santé publique travaillant avec Python et pandas.\\
+\textbf{[CONTEXTE]} Nous surveillons une flambée de choléra. Les données locales sont sur ma machine.\\
+\textbf{[FORMAT DES DONNÉES (SANS DONNÉES PATIENTS)]}\\
+Colonnes : \texttt{date\_notif} (YYYY-MM-DD), \texttt{district} (str), \texttt{age} (int), \texttt{sexe} (M/F), \texttt{statut} (Cas suspect, Cas confirmé, Décédé).\\
+\textbf{[TÂCHE]} Écris une fonction Python autonome \texttt{audit\_cholera(df)} qui :
+\begin{enumerate}\setlength{\itemsep}{0.1em}
+    \item Vérifie qu'aucune date n'est dans le futur ni antérieure au début d'année.
+    \item Calcule le taux de complétude de chaque colonne en pourcentage.
+    \item Calcule le taux de létalité brut ($CFR = \frac{\text{Décès}}{\text{Cas}} \times 100$) et son IC 95\,\% selon Wilson.
+    \item Renvoie un tableau récapitulatif sans afficher aucune donnée nominative.
+\end{enumerate}
+}
+\end{block}
+
+\vspace{0.2em}
+\begin{exampleblock}{\footnotesize Résultat}
+{\scriptsize Le LLM produit un code Python mathématiquement exact, auditable et réutilisable, exécuté localement sans risque.}
+\end{exampleblock}

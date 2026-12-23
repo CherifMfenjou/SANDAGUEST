@@ -1,0 +1,557 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+\usepackage[top=2cm,bottom=2.2cm,left=2.2cm,right=2.2cm]{geometry}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{microtype}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{xcolor}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage[colorlinks=true,linkcolor=blue!70!black,citecolor=blue!70!black,urlcolor=blue!70!black]{hyperref}
+
+% Configuration des marges et espacements
+\setlength{\parskip}{0.45em}
+\setlength{\parindent}{1.2em}
+
+% Formatage des titres
+\titleformat{\section}{\large\bfseries\color{blue!80!black}}{\thesection.}{0.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{black}}{\thesubsection.}{0.5em}{}
+\titleformat{\subsubsection}{\small\bfseries\itshape\color{black!80}}{\thesubsubsection.}{0.4em}{}
+
+\titlespacing*{\section}{0pt}{1.3em}{0.4em}
+\titlespacing*{\subsection}{0pt}{1.0em}{0.3em}
+\titlespacing*{\subsubsection}{0pt}{0.7em}{0.2em}
+
+% En-tête et pied de page
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\itshape État de l'Art : Apprentissage Distribué de CNNs sur Réseau de Smartphones}
+\fancyhead[R]{\footnotesize\thepage}
+\fancyfoot[L]{\footnotesize Master 2 Informatique Fondamentale --- UY1}
+\fancyfoot[R]{\footnotesize MFENJOU ANAS CHERIF (21T2330)}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.3pt}
+
+\begin{document}
+
+% =====================================================================
+% EN-TÊTE INSTITUTIONNEL
+% =====================================================================
+\noindent
+\begin{minipage}[c]{0.36\textwidth}
+\centering
+{\footnotesize\bfseries RÉPUBLIQUE DU CAMEROUN}\\[0.1em]
+{\footnotesize\itshape Paix -- Travail -- Patrie}\\[-0.08em]
+{\tiny -.-.-.-}\\[0.15em]
+{\small\bfseries UNIVERSITÉ DE YAOUNDÉ I}\\[0.05em]
+{\footnotesize\bfseries Faculté des Sciences}\\[0.04em]
+{\footnotesize\itshape Département d'Informatique}\\[0.04em]
+{\footnotesize B.P. 812 Yaoundé}
+\end{minipage}%
+\begin{minipage}[c]{0.28\textwidth}
+\centering
+\includegraphics[height=2.3cm]{../logo_universite.png}
+\end{minipage}%
+\begin{minipage}[c]{0.36\textwidth}
+\centering
+{\footnotesize\bfseries REPUBLIC OF CAMEROON}\\[0.1em]
+{\footnotesize\itshape Peace -- Work -- Fatherland}\\[-0.08em]
+{\tiny -.-.-.-}\\[0.15em]
+{\small\bfseries UNIVERSITY OF YAOUNDÉ I}\\[0.05em]
+{\footnotesize\bfseries Faculty of Science}\\[0.04em]
+{\footnotesize\itshape Department of Computer Science}\\[0.04em]
+{\footnotesize P.O. Box 812 Yaoundé}
+\end{minipage}
+
+\vspace{0.4em}
+{\centering\hrule height 0.8pt\par}
+\vspace{0.6em}
+
+\begin{center}
+{\large\bfseries ÉTAT DE L'ART ACADÉMIQUE}\\[0.3em]
+{\Large\bfseries Apprentissage Distribué de Réseaux de Neurones Convolutifs (CNNs) sur un Réseau de Smartphones Volontaires}\\[0.5em]
+{\small\textbf{Parcours :} Master 2 Recherche en Informatique Fondamentale (HIPERDAS)}\\[0.3em]
+{\small\textbf{Auteur :} \textbf{MFENJOU ANAS CHERIF} \quad (Matricule : \textbf{21T2330})}\\[0.2em]
+{\small\textbf{Sous la direction de :} \textbf{Dr MESSI NGUÉLÉ Thomas}, Chargé de Cours}
+\end{center}
+
+\vspace{0.3em}
+{\centering\hrule height 0.4pt\par}
+\vspace{0.8em}
+
+% =====================================================================
+% RÉSUMÉ & ABSTRACT
+% =====================================================================
+\noindent\textbf{\large Résumé}---
+L'essor des réseaux de neurones convolutifs (CNNs) s'est historiquement appuyé sur des infrastructures massives de calcul haute performance (datacenters et fermes de processeurs graphiques GPU). En Afrique subsaharienne, l'absence de telles infrastructures matérielles couplée aux coûts rédhibitoires des instances de calcul cloud constitue un frein majeur au développement de modèles adaptés aux réalités locales. À l'opposé, la démocratisation massive des smartphones dote la population d'une puissance agrégée de calcul considérable sous forme de processeurs ARM hétérogènes, souvent inactifs lors des périodes de repos ou de charge. Le calcul volontaire distribué sur smartphone apparaît dès lors comme une alternative prometteuse pour démocratiser l'entraînement de CNNs. Toutefois, cette approche se heurte à des verrous scientifiques et techniques fondamentaux : l'hétérogénéité statistique des données locales (Non-IID), le goulot d'étranglement de la communication sur liaisons mobiles asymétriques, l'instabilité de la flotte liée aux déconnexions aléatoires (\emph{churn rate}), et les contraintes physiques des terminaux (épuisement de batterie, limitation thermique ou \emph{thermal throttling}). Le présent document dresse un état de l'art exhaustif et critique de la littérature couvrant les paradigmes du calcul distribué, les algorithmes d'apprentissage fédéré (FedAvg, FedProx, SCAFFOLD), les mécanismes de compression par sparsification Top-$k$, ainsi que les architectures de calcul volontaire, de BOINC et VolunSys-UY1 jusqu'aux récents modèles de sélection sensible aux ressources (Salem et al.). Enfin, nous analysons le dilemme entre applications natives et moteurs web dans un bac à sable sécurisé pour justifier le positionnement de notre architecture.
+
+\vspace{0.4em}
+\noindent\textbf{Mots-clés :} Calcul Volontaire Mobile, Réseaux de Neurones Convolutifs (CNN), Apprentissage Fédéré, FedAvg, Données Non-IID, Compression Top-$k$, Screen WakeLock, Tolérance aux Pannes, VolunSys-UY1.
+
+\vspace{0.8em}
+\noindent\textbf{\large Abstract}---
+The exponential progress of Convolutional Neural Networks (CNNs) has traditionally relied on high-performance computing clusters and centralized GPU datacenters. In resource-constrained environments such as sub-Saharan Africa, the scarcity of local high-performance hardware and the financial barrier of enterprise cloud infrastructure severely hinder contextual model training. Conversely, the pervasive proliferation of consumer smartphones offers vast untapped aggregate processing power across multi-core ARM architectures. Mobile volunteer computing therefore represents an attractive paradigm for democratizing deep learning. Nevertheless, harnessing mobile clusters poses severe scientific challenges: statistical heterogeneity across distributed datasets (Non-IID), severe communication bottlenecks over asymmetrical wireless channels, dynamic node churn, and acute device constraints encompassing battery drain and CPU thermal throttling. This state-of-the-art report provides a comprehensive review of distributed CNN paradigms, federated consensus algorithms (FedAvg, FedProx, SCAFFOLD), gradient sparsification schemes (Top-$k$), and volunteer computing systems from legacy BOINC and VolunSys-UY1 to resource-aware scheduling mechanisms (Salem et al.). We evaluate native execution versus browser-based zero-installation web sandboxes, laying a solid theoretical and architectural foundation for our thesis.
+
+\vspace{0.4em}
+\noindent\textbf{Keywords:} Mobile Volunteer Computing, Convolutional Neural Networks, Federated Learning, FedAvg, Non-IID Data, Top-$k$ Sparsification, Fault Tolerance, Battery Awareness.
+
+\vspace{1.0em}
+
+% =====================================================================
+% SECTION 1 : INTRODUCTION ET CONTEXTE
+% =====================================================================
+\section{Introduction et Contexte Scientifique}
+
+L'apprentissage profond (\emph{Deep Learning}), et plus spécifiquement les réseaux de neurones convolutifs (CNNs) introduits par LeCun et al.~\cite{lecun1998}, constituent le socle des avancées contemporaines en vision par ordinateur (reconnaissance de formes, imagerie médicale, détection phytosanitaire, classification documentaire). Cependant, l'entraînement de ces architectures exige des millions d'opérations en virgule flottante et une bande passante mémoire substantielle, mobilisant traditionnellement des clusters centralisés équipés d'accélérateurs matériels dédiés (GPU/TPU)~\cite{krizhevsky2012}.
+
+Dans les pays en développement, et particulièrement au Cameroun, l'acquisition et la maintenance de fermes de serveurs dédiées au calcul intensif se heurtent à des contraintes économiques majeures, des coûts d'énergie prohibitifs et des instabilités régulières du réseau électrique. De surcroît, la dépendance envers les géants du cloud pour entraîner des modèles pré-entraînés en Occident engendre un biais algorithmique documenté. Comme l'ont démontré Buolamwini et Gebru~\cite{buolamwini2018}, les systèmes commerciaux de vision entraînés sur des données non contextualisées affichent des taux d'erreur pouvant atteindre 34,7\,\% sur les visages de populations à peau foncée, contre moins de 1\,\% sur les populations caucasiennes. La réappropriation de l'intelligence artificielle passe ainsi nécessairement par la capacité d'entraîner des modèles localement, à partir de corpus locaux.
+
+Face à la pénurie d'ordinateurs personnels sédentaires, le smartphone s'impose comme le terminal informatique universellement disponible. Les appareils d'entrée et de milieu de gamme embarquent aujourd'hui des processeurs ARM 64-bits comprenant entre 4 et 8 cœurs, couplés à des puces graphiques (GPU Mali, Adreno) et parfois des accélérateurs tensoriels (NPU)~\cite{ignatov2018}. Cette flotte mobile, bien qu'individuellement limitée, représente une capacité collective de calcul colossal lorsqu'elle est interconnectée.
+
+Le passage d'une simple inférence locale (\emph{On-Device Inference}) à un entraînement distribué collaboratif (\emph{On-Device Collaborative Training}) constitue une rupture de paradigme. Dès lors, le problème fondamental peut être formulé ainsi :
+\begin{quote}
+\itshape
+Comment organiser, synchroniser et agréger l'entraînement d'un réseau convolutif sur un parc hétérogène de smartphones volontaires, soumis à des contraintes énergétiques strictes, des liaisons réseau asymétriques et un taux élevé de déconnexions inopinées, tout en garantissant une convergence mathématique rigoureuse ?
+\end{quote}
+
+Le présent document structure l'état de l'art en six axes thématiques majeurs : les fondements du parallélisme pour CNNs, les algorithmes d'apprentissage fédéré face à l'hétérogénéité Non-IID, les méthodes de compression de communication, l'évolution du calcul volontaire du PC vers le mobile, les contraintes physiques des smartphones et les technologies d'exécution associées.
+
+% =====================================================================
+% SECTION 2 : FONDEMENTS DU PARALLÉLISME POUR CNN
+% =====================================================================
+\section{Fondements du Parallélisme pour Réseaux Convolutifs}
+
+\subsection{Architecture et Profil Computationnel d'un CNN}
+Un réseau de neurones convolutif se compose d'un empilement de blocs d'extraction de caractéristiques et d'un classifieur dense. L'opération convolutive élémentaire d'un tenseur d'entrée $X \in \mathbb{R}^{C_{in} \times H \times W}$ par un ensemble de filtres $W \in \mathbb{R}^{C_{out} \times C_{in} \times K \times K}$ avec biais $b \in \mathbb{R}^{C_{out}}$ génère une carte d'activation $Y \in \mathbb{R}^{C_{out} \times H' \times W'}$ définie par :
+\begin{equation}
+Y_{c, i, j} = \sigma \left( b_c + \sum_{m=1}^{C_{in}} \sum_{u=0}^{K-1} \sum_{v=0}^{K-1} W_{c, m, u, v} \cdot X_{m, i+u, j+v} \right)
+\label{eq:conv}
+\end{equation}
+où $\sigma(\cdot)$ est une fonction d'activation non-linéaire (typiquement $\text{ReLU}(z) = \max(0, z)$).
+
+L'analyse de complexité met en évidence deux propriétés fondamentales :
+\begin{enumerate}
+    \item \textbf{Intensité de calcul des convolutions :} Plus de 85\,\% à 90\,\% des opérations arithmétiques (FLOPs) se concentrent dans les couches convolutives en raison du produit de convolution glissant.
+    \item \textbf{Intensité mémoire de la rétropropagation :} L'exécution de la rétropropagation du gradient nécessite la mémorisation de l'ensemble des tenseurs intermédiaires $X$ et $Y$ lors de la passe avant (\emph{forward pass}) afin de calculer les gradients $\frac{\partial \mathcal{L}}{\partial W}$ et $\frac{\partial \mathcal{L}}{\partial X}$. Sur un smartphone disposant d'un espace mémoire allouable restreint (128 à 512 Mo pour une application d'arrière-plan), la taille des cartes d'activation constitue le facteur limitant prépondérant~\cite{albericio2016}.
+\end{enumerate}
+
+\subsection{Taxonomie du Parallélisme en Apprentissage Profond}
+Dans la littérature du calcul haute performance (HPC), trois grandes approches de parallélisation se distinguent~\cite{ben-nun2019} :
+
+\begin{itemize}
+    \item \textbf{Parallélisme de modèle (\emph{Model Parallelism}) :} Les différentes couches ou sous-ensembles de filtres d'un même réseau sont segmentés et répartis sur des nœuds distincts. Cette approche exige une synchronisation à ultra-basse latence entre chaque couche successive, ce qui est strictement irréalisable sur un réseau mobile où le temps d'aller-retour réseau (RTT) oscille entre 30 ms et 200 ms.
+    \item \textbf{Parallélisme de pipeline (\emph{Pipeline Parallelism}) :} Différents mini-lots progressent à travers des partitions séquentielles du modèle (ex. GPipe~\cite{huang2019}). Cette technique nécessite une stabilité absolue des nœuds sous peine de paralyser le pipeline entier à la moindre défaillance d'un terminal.
+    \item \textbf{Parallélisme de données (\emph{Data Parallelism}) :} Chaque nœud détient une réplique complète du modèle $w_t$. Le corpus global d'apprentissage $\mathcal{D} = \bigcup_{k=1}^K \mathcal{D}_k$ est fragmenté entre les nœuds. Chaque nœud calcule les gradients sur sa partition locale de données $\mathcal{D}_k$, puis un protocole de consensus consolide un modèle global mis à jour.
+\end{itemize}
+
+\textbf{Conclusion comparative :} En raison de la mémoire finie, de l'indépendance de traitement requise et de la forte volatilité des téléphones, \textbf{le parallélisme de données est l'unique stratégie viable} pour l'apprentissage distribué sur flotte mobile.
+
+% =====================================================================
+% SECTION 3 : APPRENTISSAGE FÉDÉRÉ ET CONVERGENCE NON-IID
+% =====================================================================
+\section{Apprentissage Fédéré : Algorithmes et Convergence}
+
+\subsection{Formalisation Mathématique et Algorithme FedAvg}
+L'apprentissage fédéré (\emph{Federated Learning}), formalisé par McMahan et al. (2017) chez Google~\cite{mcmahan2017}, vise à minimiser une fonction de perte globale sur $K$ terminaux sans jamais rapatrier les données brutes sur un serveur central :
+\begin{equation}
+\min_{w \in \mathbb{R}^d} f(w) \quad \text{avec} \quad f(w) = \sum_{k=1}^K \frac{n_k}{n} F_k(w)
+\label{eq:fl_objective}
+\end{equation}
+où $n_k = |\mathcal{D}_k|$ est le nombre d'échantillons sur le terminal $k$, $n = \sum_{k=1}^K n_k$ est le volume total, et $F_k(w) = \frac{1}{n_k} \sum_{i \in \mathcal{D}_k} \ell(w; x_i, y_i)$ est la fonction de perte locale.
+
+Dans l'algorithme de référence \textbf{FedAvg} (\emph{Federated Averaging}), à chaque round de communication $t = 0, 1, \dots, T-1$ :
+\begin{enumerate}
+    \item Le coordinateur diffuse le modèle global courant $w_t$ à un sous-ensemble actif $S_t \subseteq \{1, \dots, K\}$ de clients.
+    \item Chaque client sélectionné $k \in S_t$ effectue $E$ époques locales de descente de gradient stochastique (SGD) avec un pas d'apprentissage $\eta$ :
+    \begin{equation}
+    w_{t+1}^k = w_t - \eta \nabla F_k(w_t) \quad \text{(ou itération sur plusieurs mini-lots)}
+    \label{eq:local_sgd}
+    \end{equation}
+    \item Le coordinateur collecte les modèles locaux et effectue une moyenne pondérée par la taille des fragments :
+    \begin{equation}
+    w_{t+1} = \sum_{k \in S_t} \frac{n_k}{\sum_{j \in S_t} n_j} w_{t+1}^k
+    \label{eq:fedavg_agg}
+    \end{equation}
+\end{enumerate}
+
+Le pseudo-code formel est consigné dans l'Algorithme~\ref{alg:fedavg}.
+
+\begin{algorithm}[h!]
+\caption{Algorithme Federated Averaging (FedAvg)~\cite{mcmahan2017}}
+\label{alg:fedavg}
+\begin{algorithmic}[1]
+\Statex \textbf{Côté Serveur Coordinateur :}
+\State Initialiser les poids globaux $w_0$
+\For{chaque round $t = 0, 1, \dots, T-1$}
+    \State $S_t \leftarrow$ (sélectionner un sous-ensemble aléatoire de $m \le K$ clients éligibles)
+    \For{chaque client $k \in S_t$ \textbf{en parallèle}}
+        \State $w_{t+1}^k \leftarrow \text{ClientUpdate}(k, w_t)$
+    \EndFor
+    \State $w_{t+1} \leftarrow \sum_{k \in S_t} \frac{n_k}{\sum_{j \in S_t} n_j} w_{t+1}^k$
+\EndFor
+\Statex
+\Statex \textbf{Côté Client Volontaire $k$ :} $\text{ClientUpdate}(k, w)$ :
+\State $\mathcal{B} \leftarrow$ (partitionner $\mathcal{D}_k$ en mini-lots de taille $B$)
+\For{chaque époque locale $e = 1$ à $E$}
+    \For{chaque mini-lot $b \in \mathcal{B}$}
+        \State $w \leftarrow w - \eta \nabla \ell(w; b)$
+    \EndFor
+\EndFor
+\State \textbf{retourner} $w$ au coordinateur
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Le Verrou de l'Hétérogénéité Statistique (Données Non-IID)}
+L'hypothèse classique d'indépendance et d'identique distribution des données (IID) est systématiquement violée sur smartphone. Les utilisateurs génèrent des données asymétriques reflétant leurs comportements spécifiques. La littérature formalise trois types de biais Non-IID~\cite{kairouz2021} :
+\begin{enumerate}
+    \item \textbf{Biais de distribution des étiquettes (\emph{Label Skew}) :} $P_i(y) \ne P_j(y)$ entre terminaux $i$ et $j$. Exemple : un utilisateur ne photographie que des véhicules, un autre que des animaux.
+    \item \textbf{Biais de caractéristiques (\emph{Feature Skew}) :} $P_i(x | y) \ne P_j(x | y)$. Exemple : variations d'éclairage ou de résolution selon les capteurs photo des différents smartphones.
+    \item \textbf{Biais de quantité (\emph{Quantity Skew}) :} $n_i \gg n_j$, créant une domination des terminaux les plus actifs.
+\end{enumerate}
+
+Ce phénomène engendre la \textbf{dérive du modèle local} (\emph{Client Drift}) : sous données Non-IID, les minima locaux $\arg\min F_k(w)$ divergent significativement de l'optimum global $\arg\min f(w)$. La moyenne arithmétique de FedAvg tend alors à osciller ou à converger vers un modèle sous-optimal.
+
+\subsection{Extensions Algorithmiques de Régularisation}
+Pour pallier la dérive sous contrainte Non-IID, plusieurs extensions ont été introduites :
+
+\paragraph{FedProx (Li et al., 2020)~\cite{li2020fedprox}}
+FedProx introduit un terme de régularisation proximale dans la fonction d'objectif locale du client :
+\begin{equation}
+\min_{w} h_k(w; w_t) = F_k(w) + \frac{\mu}{2} \|w - w_t\|_2^2
+\label{eq:fedprox}
+\end{equation}
+Le paramètre $\mu \ge 0$ contrôle la pénalité appliquée à l'éloignement vis-à-vis du modèle global $w_t$. FedProx apporte une double contribution essentielle pour notre sujet :
+\begin{itemize}
+    \item Il borne mathématiquement la dérive induite par les distributions Non-IID.
+    \item Il autorise des solutions inexactes ($\gamma$-inexact updates) : les smartphones lents ou à bout de souffle n'ont pas besoin d'achever toutes leurs époques pour soumettre une contribution valide, éliminant ainsi le problème des nœuds retardataires (\emph{stragglers}).
+\end{itemize}
+
+\paragraph{SCAFFOLD (Karimireddy et al., 2020)~\cite{karimireddy2020}}
+SCAFFOLD utilise des variables de contrôle (\emph{control variates}) $c$ et $c_k$ estimant la direction moyenne du gradient global et des gradients locaux afin de corriger la trajectoire SGD. Bien qu'efficace, SCAFFOLD double le volume de paramètres à stocker et à transmettre, ce qui le rend pénalisant sur des téléphones aux bandes passantes réduites.
+
+% =====================================================================
+% SECTION 4 : COMPRESSION ET SPARSFICATION
+% =====================================================================
+\section{Compression de Communication et Économie de Bande Passante}
+
+\subsection{Le Goulot d'Étranglement Réseau}
+Sur un réseau de smartphones, la communication sans fil (Wi-Fi 2.4/5 GHz ou données mobiles 4G/LTE) est intrinsèquement asymétrique : le débit montant (\emph{uplink}) est 3 à 10 fois inférieur au débit descendant (\emph{downlink}), avec une consommation d'énergie radio significative pour chaque mégaoctet émis~\cite{bonawitz2019}. Transmettre l'intégralité des paramètres à chaque round représente un frein critique à l'échelle.
+
+\subsection{\texorpdfstring{Techniques de Sparsification et Opérateur Top-$k$}{Techniques de Sparsification et Opérateur Top-k}}
+La sparsification consiste à ne transmettre qu'un sous-ensemble strict des coordonnées du tenseur de gradient ou de mise à jour $\Delta w = w_{t+1}^k - w_t$~\cite{aji2017}.
+
+L'opérateur \textbf{Top-$k$} applique un masque binaire sélectionnant les $k$ coordonnées de plus grande magnitude :
+\begin{equation}
+[\text{Top}_k(v)]_i = 
+\begin{cases} 
+v_i & \text{si } |v_i| \ge \tau_k \\ 
+0 & \text{sinon} 
+\end{cases}
+\label{eq:topk}
+\end{equation}
+où $\tau_k$ est le $k$-ième plus grand élément de $|v|$ en valeur absolue.
+
+Pour prévenir l'accumulation de biais et la perte d'information sur les paramètres de faible magnitude, l'algorithme maintient un accumulateur de résidus local (\emph{Error Feedback})~\cite{karimireddy2019} :
+\begin{equation}
+e_{t+1}^k = e_t^k + \Delta w_t^k - \text{Top}_k(e_t^k + \Delta w_t^k)
+\label{eq:error_feedback}
+\end{equation}
+Les coordonnées non émises au round $t$ s'accumulent dans $e^k$ et sont automatiquement transmises dès que leur magnitude cumulée dépasse le seuil $\tau_k$.
+
+Comme le confirment les travaux de Jiang et al.~\cite{jiang2020}, l'application d'un taux de sparsification de 75\,\% ($k = 0{,}25 \cdot d$) permet de diviser la consommation réseau par un facteur 2,7 sans altérer le taux de convergence d'un CNN.
+
+% =====================================================================
+% SECTION 5 : DU CALCUL VOLONTAIRE CLASSIQUE AU SMARTPHONE
+% =====================================================================
+\section{Du Calcul Volontaire Classique au Calcul Volontaire sur Smartphone}
+
+\subsection{L'Héritage du Calcul Volontaire sur Ordinateur}
+Le calcul volontaire (\emph{Volunteer Computing} ou \emph{Public-Resource Computing}) a été popularisé au début des années 2000 par des projets tels que SETI@home et la plateforme middleware \textbf{BOINC} (Berkeley Open Infrastructure for Network Computing), développée par David Anderson~\cite{anderson2004}. Le principe repose sur le don de cycles CPU inoccupés par des particuliers au profit de projets scientifiques d'intérêt public.
+
+Dans le contexte de l'Université de Yaoundé I, cette vision a été concrétisée par des initiatives telles que \textbf{VolunSys-UY1 (VC-UY)}, un système conçu pour fédérer les ordinateurs de bureau du département d'informatique et des étudiants. Comme l'illustre son guide officiel d'installation, VolunSys-UY1 repose sur l'architecture suivante :
+\begin{itemize}
+    \item Inscription sur un portail web centralisé ;
+    \item Accès à un script d'installation système ;
+    \item Exécution d'une commande d'amorce en ligne de commande dans un terminal Linux ou macOS (\texttt{curl | bash}) ;
+    \item Déploiement d'un démon système en arrière-plan (\emph{background daemon}) persistant, bénéficiant d'une alimentation sur secteur continue et d'un réseau Ethernet stable.
+\end{itemize}
+
+\subsection{La Rupture Paradigmatique du Smartphone}
+Transposer cette méthodologie sur une flotte de smartphones constitue une impossibilité technique et ergonomique. Comme le synthétise le Tableau~\ref{tab:pc_vs_smartphone}, les postulats du calcul sur ordinateur ne sont plus valides sur mobile.
+
+\begin{table}[h!]
+\centering
+\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{p{4.2cm}p{5.5cm}p{5.5cm}}
+\toprule
+\textbf{Caractéristique} & \textbf{Calcul Volontaire PC (ex. VolunSys-UY1)} & \textbf{Calcul Volontaire Smartphone} \\
+\midrule
+\textbf{Alimentation} & Secteur permanent (220V), batterie non critique. & Batterie limitée (Li-ion), sensibilité à l'échauffement. \\
+\textbf{Connectivité} & Ethernet filaire ou Wi-Fi fixe, débit stable. & Wi-Fi intermittent, 4G/LTE mobile avec quotas payants. \\
+\textbf{Mobilité \& Disponibilité} & Postes sédentaires, churn faible à moyen. & Mobilité permanente, déconnexions imprévisibles (churn élevé). \\
+\textbf{Modèle de sécurité OS} & Accès terminal, droits root/sudo, démons. & Bac à sable strict (iOS/Android), processus de fond tués. \\
+\textbf{Installation logicielle} & Script bash (\texttt{curl | bash}), binaire compilé. & Zéro terminal, rejet des APKs inconnus, Safari/Chrome. \\
+\bottomrule
+\end{tabular}
+\caption{Comparaison des contraintes fondamentales entre calcul volontaire PC et smartphone.}
+\label{tab:pc_vs_smartphone}
+\end{table}
+
+\subsection{Analyse Critique des Travaux Existants sur Smartphone}
+Plusieurs contributions récentes ont tenté d'adapter l'apprentissage automatique au smartphone :
+
+\paragraph{Système FedPMR et Travaux de Salem (Innopolis, 2023)~\cite{salem2023}}
+Salem étudie la formation d'un cluster d'apprentissage distribué à base de smartphones. Sa contribution centrale réside dans la démonstration que la \textbf{ressource déclarée par le volontaire ne correspond presque jamais à la ressource réellement exploitable}. Salem propose une fonction de score évaluant la capacité effective d'un smartphone :
+\begin{equation}
+C_{\text{réelle}} = V_{\text{mesurée}} \times \left( \frac{T_{\text{calcul}}}{T_{\text{aller-retour}}} \right) \times \Phi(\text{Batterie}, \text{Température})
+\label{eq:salem_score}
+\end{equation}
+où $\Phi$ est une fonction d'admissibilité pénalisant les téléphones en surchauffe (> 45$^\circ$C) ou sous le seuil critique d'autonomie (< 20\%). Toutefois, la preuve de concept de Salem s'arrête à des modèles linéaires et n'implémente pas les tenseurs 4D d'un CNN.
+
+\paragraph{Système GREAT (Zhang et al., 2020)~\cite{zhang2020}}
+Zhang et al. conçoivent une architecture d'apprentissage tolérante aux partitions réseau et aux déconnexions basée sur un protocole décentralisé (Alpha-GossipSGD). Les contributions sont agrégées de proche en proche par consensus épidémique. Cependant, leur formalisme vise l'Internet des objets (IoT) et n'aborde pas l'entraînement complet de modèles de vision.
+
+\paragraph{Architecture Cloud-Smartphone (Jiang et al., 2020)~\cite{jiang2020}}
+Jiang et al. déploient un banc d'essai expérimental de 7 smartphones physiques pour de la reconnaissance d'activité par capteurs inertiels. Leurs résultats corroborent l'efficacité de la sparsification de gradients, mais le cadre se limite à une application native Android sur un corpus de petite taille, sans mécanisme universel d'accès multi-plateforme.
+
+\paragraph{Travaux Locaux UY1 (Guebou Bouyim, 2023)~\cite{guebou2023}}
+Au département d'informatique de l'UY1, Guebou Bouyim a exploré la parallélisation de CNNs pour la détection du paludisme. Son implémentation a démontré un facteur d'accélération de 2,075 en parallélisant les convolutions sur les 8 cœurs d'un processeur multi-cœur. Cependant, ce travail était cantonné à la mémoire partagée d'une seule machine sédentaire, sans communication réseau ni architecture distribuée.
+
+% =====================================================================
+% SECTION 6 : CONTRAINTES PHYSIQUES ET TECHNOLOGIES D'EXÉCUTION
+% =====================================================================
+\section{Contraintes Physiques et Technologies d'Exécution Mobile}
+
+\subsection{Phénomène de Throttling Thermique (\emph{Thermal Throttling})}
+Les smartphones ne disposent pas de dissipation thermique active (ventilateurs). Lorsque les cœurs de calcul du CPU exécutent des boucles convolutives intensives, la température de la puce (SoC) croît exponentiellement. Pour éviter la destruction du silicium, le régulateur thermique du noyau Android/iOS abaisse drastiquement la fréquence d'horloge du processeur (mécanisme de \emph{DVFS} - Dynamic Voltage and Frequency Scaling)~\cite{albericio2016}. Des mesures in-situ montrent qu'un cœur ARM Cortex-X2 peut voir sa fréquence d'horloge chuter de 2{,}8 GHz à 1{,}1 GHz après seulement 4 minutes de calcul continu, divisant sa vitesse d'échantillonnage par plus de deux.
+
+\subsection{Le Dilemme d'Exécution : Application Native vs Bac à Sable Web}
+Pour exécuter un CNN sur smartphone, deux voies technologiques s'opposent :
+
+\begin{enumerate}
+    \item \textbf{L'Application Native (Android APK / iOS App) :}
+    Développée en Java/Kotlin ou Swift, elle s'appuie sur des bibliothèques telles que PyTorch Mobile, TensorFlow Lite ou ONNX Runtime. Bien qu'elle permette un accès direct aux unités vectorielles NEON et au GPU, elle présente des inconvénients rédhibitoires pour le calcul volontaire :
+    \begin{itemize}
+        \item Barrière psychologique de l'installation : les utilisateurs refusent d'installer un fichier APK non vérifié en raison des risques de sécurité ;
+        \item Incompatibilité écosystémique : deux bases de code distinctes sont requises pour Android et iOS ;
+        \item Cycle de mise à jour lourd : toute modification de l'architecture du modèle impose une recompilation et un retéléchargement complet.
+    \end{itemize}
+
+    \item \textbf{Le Client Web Progressif en Bac à Sable (PWA / Pure JS / WebAssembly) :}
+    L'utilisateur ouvre une simple URL ou scanne un QR Code. Le code s'exécute immédiatement dans le moteur JavaScript du navigateur (V8 sur Chrome Android, JavaScriptCore sur Safari iOS).
+    \begin{itemize}
+        \item \textbf{Zéro Installation :} Aucune permission système requise, adoption immédiate sans friction ;
+        \item \textbf{Sécurité garantie par conception :} Le bac à sable du navigateur interdit formellement tout accès aux photos, messages, contacts ou fichiers du volontaire ;
+        \item \textbf{APIs Standards W3C :} La norme moderne offre l'API \textbf{Screen WakeLock} (pour empêcher l'extinction de l'écran pendant le round) et l'API \textbf{Battery Status} (pour surveiller l'autonomie et conditionner le calcul au branchement sur secteur).
+    \end{itemize}
+\end{enumerate}
+
+Le Tableau~\ref{tab:native_vs_web} synthétise cette analyse comparative.
+
+\begin{table}[h!]
+\centering
+\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}p{3.4cm}p{6.3cm}p{6.3cm}}
+\toprule
+\textbf{Critère} & \textbf{Application Native (TFLite / APK)} & \textbf{Client Web Sandbox (PWA / JS)} \\
+\midrule
+\textbf{Friction d'adoption} & Très élevée (téléchargement, alertes de sécurité). & Nulle (accès instantané par lien ou QR Code). \\
+\textbf{Compatibilité OS} & Cloisonnée (Android uniquement sans portage iOS). & Universelle (Android, iOS, iPadOS, desktop). \\
+\textbf{Confidentialité perçue} & Méfiance (crainte d'accès aux données privées). & Totale (confinement strict dans le bac à sable). \\
+\textbf{Accélération matérielle} & GPU natif, NPU (Vulkan, NNAPI). & CPU multithread / WebAssembly / WebGPU (émergent). \\
+\textbf{Cycle de vie} & Démons d'arrière-plan tués agressivement par l'OS. & Session active au premier plan avec Screen WakeLock. \\
+\bottomrule
+\end{tabular*}
+\caption{Synthèse comparative entre application native et bac à sable web sur smartphone.}
+\label{tab:native_vs_web}
+\end{table}
+
+% =====================================================================
+% SECTION 7 : SYNTHÈSE CRITIQUE ET MATRICE COMPARATIVE
+% =====================================================================
+\section{Synthèse Critique de la Littérature et Matrice Comparative}
+
+Le Tableau~\ref{tab:matrice_comparative} présente une synthèse comparative des systèmes majeurs de la littérature selon sept dimensions critiques : le support du parallélisme de données pour CNNs, l'absence d'installation requise, la tolérance aux pannes et déconnexions, la gestion des distributions Non-IID, la compression de communication, la conscience énergétique/thermique et la validation sur terminaux physiques.
+
+\begin{table}[h!]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lccccccp{2.4cm}}
+\toprule
+\textbf{Système} & \textbf{CNN 2D} & \textbf{Zéro Inst.} & \textbf{Tolér. Churn} & \textbf{Non-IID} & \textbf{Compress.} & \textbf{Thermique/Bat.} & \textbf{Cible Matérielle} \\
+\midrule
+BOINC~\cite{anderson2004} & Non & Non & Moyenne & Non & Non & Non & Postes sédentaires \\
+VolunSys-UY1 & Non & Non & Faible & Non & Non & Non & PC (Linux/macOS) \\
+FedAvg standard~\cite{mcmahan2017} & Oui & Non & Faible & Faible & Non & Non & Simulation Python \\
+FedProx~\cite{li2020fedprox} & Oui & Non & Moyenne & Forte & Non & Non & Simulation Python \\
+GREAT~\cite{zhang2020} & Non & Non & Forte & Moyenne & Non & Non & Nœuds IoT \\
+Salem et al.~\cite{salem2023} & Non & Non & Forte & Faible & Non & Oui & Flotte Smartphone \\
+Jiang et al.~\cite{jiang2020} & Non & Non & Faible & Moyenne & Oui (Top-$k$) & Non & Smartphones (7) \\
+Guebou Bouyim~\cite{guebou2023} & Oui & Non & Nulle & N/A & N/A & Non & 1 PC Multi-cœurs \\
+Rama et al.~\cite{rama2026} & Oui & Non & Faible & Moyenne & Non & Non & Cluster mobile/Edge \\
+\midrule
+\textbf{Notre Plateforme} & \textbf{Oui} & \textbf{Oui (PWA)} & \textbf{Forte (Heartbeat)} & \textbf{Forte} & \textbf{Oui (-63\%)} & \textbf{Oui (W3C API)} & \textbf{Smartphones (iOS/And.)} \\
+\bottomrule
+\end{tabular*}
+\caption{Matrice comparative des architectures distribuées et positionnement de notre contribution.}
+\label{tab:matrice_comparative}
+\end{table}
+
+\subsection{Identification des Verrous Scientifiques Ouverts}
+L'analyse croisée de la littérature met en exergue trois verrous scientifiques non résolus conjointement :
+\begin{enumerate}
+    \item \textbf{L'absence de solution unifiée combinant CNN et zéro installation mobile :} Les systèmes de calcul volontaire actuels (BOINC, VolunSys-UY1) sont cantonnés aux PC, tandis que les travaux d'apprentissage fédéré mobile imposent des bibliothèques lourdes ou des APKs natifs incompatibles avec iOS.
+    \item \textbf{L'absence d'ordonnanceur conscient de la disparité déclarée vs réelle pour CNNs :} Le modèle de Salem n'a jamais été articulé avec un consensus d'apprentissage fédéré convolutif sous contrainte de bande passante.
+    \item \textbf{Le manque d'évaluation in-situ en environnement africain :} Les rares bancs d'essai existants (Jiang et al.) sont calibrés sur des réseaux 5G/Wi-Fi 6 de pays développés, occultant la réalité des réseaux mobiles camerounais (latences variables, connectivité intermittente).
+\end{enumerate}
+
+% =====================================================================
+% SECTION 8 : POSITIONNEMENT ET ARCHITECTURE DU PROJET
+% =====================================================================
+\section{Positionnement Scientifique et Architecture Cible}
+
+Pour lever l'ensemble des verrous identifiés, notre projet de recherche propose une architecture modulaire novatrice reposant sur trois piliers complémentaires :
+
+\begin{figure}[h!]
+\centering
+\fbox{
+\begin{minipage}{0.94\textwidth}
+\centering
+\small
+\vspace{0.3em}
+\textbf{\large Architecture de Calcul Volontaire Mobile pour CNNs}\\[0.3em]
+\textbf{[Serveur Coordinateur Centralisé Léger (Ubuntu / FastAPI)]}\\[0.1em]
+\scriptsize Registre des Nœuds \quad|\quad Modèle de Capacité Réelle (Salem) \quad|\quad Ordonnanceur Tolérant aux Pannes\\[0.1em]
+$\Downarrow$ \scriptsize Distribution Poids $w_t$ + Fragment $\mathcal{D}_k$ \qquad $\Uparrow$ \scriptsize Collecte Poids Compressés (Top-$k$ Sparsifiés)\\[0.2em]
+\textbf{[Flotte Universelle de Smartphones Volontaires]}\\[0.1em]
+\scriptsize Moteur CNN pur JavaScript (\texttt{cnn.js}) sans dépendance \quad|\quad Écran maintenu par Screen WakeLock\\[0.1em]
+\scriptsize Télémétrie Batterie W3C \quad|\quad Confinement étanche dans le Bac à Sable Navigateur (Chrome / Safari)\\[0.3em]
+\end{minipage}
+}
+\caption{Schéma de principe de l'architecture distribuée proposée.}
+\label{fig:archi}
+\end{figure}
+
+\begin{enumerate}
+    \item \textbf{Un moteur convolutif universel en JavaScript pur (\texttt{cnn.js}) :}
+    Fonctionnant dans n'importe quel navigateur mobile sans installation préalable, ce moteur implémente de bout en bout la passe avant et la rétropropagation d'un CNN (Conv2D, ReLU, MaxPool2D, Softmax, SGD). Sa conformité mathématique exacte avec les implémentations serveurs PyTorch et NumPy a été formellement validée par des tests unitaires de gradient ($\text{erreur} < 10^{-7}$).
+    \item \textbf{Un ordonnanceur conscient des ressources réelles :}
+    Le coordinateur évalue chaque terminal selon son temps réel d'exécution et de transmission, tout en respectant strictement le consentement du volontaire (quota horaire, calcul restreint aux périodes de recharge sur secteur, arrêt immédiat sous 20\,\% de batterie).
+    \item \textbf{Une compression réseau agressive par sparsification Top-$k$ :}
+    En n'émettant que le quartile supérieur des poids mis à jour (Top-25\%) avec mémoire résiduelle locale, le volume réseau par round passe de 13,9 Mo à 5,2 Mo (-63\,\%), garantissant la scalabilité du cluster.
+\end{enumerate}
+
+\subsection{Mutualisation et Synergie avec les Projets Partenaires}
+Cette plateforme s'inscrit au cœur des travaux du laboratoire HIPERDAS de l'Université de Yaoundé I. Le protocole de battement de cœur, la gestion de flotte et l'interface de coordination sont conçus pour être universels : ils serviront de socle commun pour mutualiser les calculs avec les sujets partenaires portant sur les modèles de Markov cachés (HMM) et les réseaux de neurones sur graphes (GNN).
+
+% =====================================================================
+% SECTION 9 : CONCLUSION
+% =====================================================================
+\section{Conclusion}
+
+L'apprentissage distribué des réseaux de neurones convolutifs sur un réseau de smartphones volontaires représente une opportunité majeure pour démocratiser l'intelligence artificielle en Afrique subsaharienne. L'analyse critique de l'état de l'art révèle que les approches existantes sont soit restreintes aux ordinateurs de bureau (BOINC, VolunSys-UY1), soit limitées à des modèles non convolutifs ou à des applications natives intrusives. 
+
+La solution développée dans le cadre de ce mémoire lève ces verrous par la combinaison conjointe d'un consensus FedAvg sous régularisation Non-IID, d'une compression Top-$k$ et d'un moteur convolutif pur exécuté dans le bac à sable web des smartphones. Ce document établit le socle théorique formel validant la faisabilité et la pertinence scientifique de notre contribution.
+
+% =====================================================================
+% RÉFÉRENCES BIBLIOGRAPHIQUES
+% =====================================================================
+\renewcommand{\refname}{Références Bibliographiques}
+{\small
+\begin{thebibliography}{25}
+
+\bibitem{lecun1998}
+LECUN Yann, BOTTOU Léon, BENGIO Yoshua, HAFFNER Patrick. Gradient-Based Learning Applied to Document Recognition. \textit{Proceedings of the IEEE}, vol.~86, no.~11, pp.~2278--2324, 1998.
+
+\bibitem{krizhevsky2012}
+KRIZHEVSKY Alex, SUTSKEVER Ilya, HINTON Geoffrey E. ImageNet Classification with Deep Convolutional Neural Networks. \textit{Advances in Neural Information Processing Systems (NeurIPS)}, vol.~25, pp.~1097--1105, 2012.
+
+\bibitem{buolamwini2018}
+BUOLAMWINI Joy, GEBRU Timnit. Gender Shades: Intersectional Accuracy Disparities in Commercial Gender Classification. \textit{Proceedings of the 1st Conference on Fairness, Accountability and Transparency}, PMLR, vol.~81, pp.~77--91, 2018.
+
+\bibitem{ignatov2018}
+IGNATOV Andrey, TIMOFTE Radu, CHOUDHURY Prathmesh \textit{et al.} AI Benchmark: Running Deep Neural Networks on Android Smartphones. \textit{Proceedings of the European Conference on Computer Vision (ECCV) Workshops}, 2018.
+
+\bibitem{albericio2016}
+ALBERICIO Jorge, JUDD Patrick, HEGHERT Patrick \textit{et al.} Cnvlutin: Ineffectual-Neuron-Free Deep Neural Network Computing. \textit{ACM SIGARCH Computer Architecture News}, vol.~44, no.~3, pp.~1--13, 2016.
+
+\bibitem{ben-nun2019}
+BEN-NUN Tal, HOEFLER Torsten. Demystifying Parallel and Distributed Deep Learning: An In-Depth Tour. \textit{ACM Computing Surveys (CSUR)}, vol.~52, no.~4, pp.~1--43, 2019.
+
+\bibitem{huang2019}
+HUANG Yanping, CHENG Youlong, BAPNA Ankur \textit{et al.} GPipe: Efficient Training of Giant Neural Networks using Pipeline Parallelism. \textit{Advances in Neural Information Processing Systems (NeurIPS)}, vol.~32, 2019.
+
+\bibitem{mcmahan2017}
+McMAHAN H. Brendan, MOORE Eider, RAMAGE Daniel, HAMPSON Seth, AGÜERA Y ARCAS Blaise. Communication-Efficient Learning of Deep Networks from Decentralized Data. \textit{Proceedings of the 20th International Conference on Artificial Intelligence and Statistics (AISTATS)}, PMLR, vol.~54, pp.~1273--1282, 2017.
+
+\bibitem{kairouz2021}
+KAIROUZ Peter, McMAHAN H. Brendan, AVENT Brendan \textit{et al.} Advances and Open Problems in Federated Learning. \textit{Foundations and Trends in Machine Learning}, vol.~14, no.~1--2, pp.~1--210, 2021.
+
+\bibitem{li2020fedprox}
+LI Tian, SAHU Anit Kumar, ZAHEER Manzil, SANJABI Maziar, TALWALKAR Ameet, SMITH Virginia. Federated Optimization in Heterogeneous Networks. \textit{Proceedings of Machine Learning and Systems (MLSys)}, vol.~2, pp.~429--450, 2020.
+
+\bibitem{karimireddy2020}
+KARIMIREDDY Sai Praneeth, KALE Satyen, MOHRI Mehryar, REDDI Sashank, STICH Sebastian, SURESH Ananda Theertha. SCAFFOLD: Stochastic Controlled Averaging for Federated Learning. \textit{International Conference on Machine Learning (ICML)}, PMLR, pp.~5132--5143, 2020.
+
+\bibitem{bonawitz2019}
+BONAWITZ Keith, EICHNER Hubert, GUESTRIAN Carlos \textit{et al.} Towards Federated Learning at Scale: System Design. \textit{Proceedings of Machine Learning and Systems (SysML)}, vol.~1, pp.~374--388, 2019.
+
+\bibitem{aji2017}
+AJI Alham Fikri, HEAFIELD Kenneth. Sparse Communication for Distributed Gradient Descent. \textit{Proceedings of the 2017 Conference on Empirical Methods in Natural Language Processing (EMNLP)}, pp.~440--445, 2017.
+
+\bibitem{karimireddy2019}
+KARIMIREDDY Sai Praneeth, REISIZADEH Amirhossein, RAMKUMAR Ramtin, RAMCHANDRAN Kannan. Error Feedback Fixes SignSGD and other Gradient Compression Methods. \textit{Advances in Neural Information Processing Systems (NeurIPS)}, vol.~32, 2019.
+
+\bibitem{jiang2020}
+JIANG Haotian, STARKMAN James, LEE Yu-Ju, CHEN Huan, QIAN Xiaoye, HUANG Ming-Chun. Distributed Deep Learning Optimized System over the Cloud and Smart Phone Devices. \textit{IEEE Transactions on Mobile Computing}, vol.~21, no.~8, pp.~2947--2959, 2020.
+
+\bibitem{anderson2004}
+ANDERSON David P. BOINC: A System for Public-Resource Computing and Storage. \textit{Proceedings of the 5th IEEE/ACM International Workshop on Grid Computing (GRID '04)}, pp.~4--10, 2004.
+
+\bibitem{salem2023}
+SALEM Hamza. \textit{Distributed Computing System on a Smartphones-Based Network}. Master Thesis, Innopolis University, 2023.
+
+\bibitem{zhang2020}
+ZHANG Xiongtao, ZHU Xiaomin, BAO Weidong, YANG Laurence T., WANG Ji, YAN Hui, CHEN Huangke. Distributed Learning on Mobile Devices: A New Approach to Data Mining in the Internet of Things. \textit{IEEE Internet of Things Journal}, vol.~8, no.~10, pp.~8167--8179, 2020.
+
+\bibitem{guebou2023}
+GUEBOU BOUYIM Ghislaine. \textit{Détection du paludisme en utilisant les réseaux de neurones convolutifs parallèles}. Mémoire de Master en Informatique Fondamentale, Université de Yaoundé I, 2023.
+
+\bibitem{seide2014}
+SEIDE Frank, FU Hao, DROPO Jasha, LI Gang, YU Dong. 1-Bit Stochastic Gradient Descent and Application to Data-Parallel Distributed Training of Speech DNNs. \textit{Interspeech 2014}, pp.~1058--1062, 2014.
+
+\bibitem{stich2018}
+STICH Sebastian U., CORDONNIER Jean-Baptiste, JAGGI Martin. Sparsified SGD with Memory. \textit{Advances in Neural Information Processing Systems (NeurIPS)}, vol.~31, pp.~4447--4458, 2018.
+
+\bibitem{caldas2018leaf}
+CALDAS Sebastian, KONEČNÝ Jakub, McMAHAN H. Brendan, TALWALKAR Ameet. LEAF: A Benchmark for Federated Settings. \textit{arXiv preprint arXiv:1812.01097}, 2018.
+
+\bibitem{dinh2020}
+DINH Canh T., TRAN Nguyen H., NGUYEN Tuan Dung. Personalized Federated Learning with Moreau Envelopes. \textit{Advances in Neural Information Processing Systems (NeurIPS)}, vol.~33, pp.~21396--21406, 2020.
+
+\bibitem{wang2020tackling}
+WANG Jianyu, LIU Qinghua, LIANG Hao, JOSHI Gauri, POOR H. Vincent. Tackling the Objective Inconsistency Problem in Heterogeneous Federated Optimization. \textit{Advances in Neural Information Processing Systems (NeurIPS)}, vol.~33, pp.~7611--7623, 2020.
+
+\bibitem{zhao2018nonIID}
+ZHAO Yue, LI Meng, LAI Liangzhen, SUDA Naveen, CIVIN Darryl, CHANDRA Vikas. Federated Learning with Non-IID Data. \textit{arXiv preprint arXiv:1806.00582}, 2018.
+
+\bibitem{rama2026}
+RAMA Pranav, THREADGILL Madison, GERSTLAUER Andreas. Distributed Convolutional Neural Network Training on Mobile and Edge Clusters. In: WEHRMEISTER M.~A. \textit{et al.} (eds.), \textit{Architecting the Future: Intelligent Systems for Embedded AI, Autonomous Technologies, and Digital Twins (IESS 2024)}, IFIP Advances in Information and Communication Technology (IFIPAICT), vol.~760, pp.~61--73, Springer Nature Switzerland, 2026. DOI: \url{https://doi.org/10.1007/978-3-032-07102-6_6}.
+
+\end{thebibliography}
+}
+
+\end{document}

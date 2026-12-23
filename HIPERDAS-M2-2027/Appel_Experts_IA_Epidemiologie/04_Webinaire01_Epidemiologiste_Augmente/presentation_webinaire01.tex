@@ -1,0 +1,297 @@
+\documentclass[11pt,aspectratio=169,xcolor=table]{beamer}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{colortbl}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+
+\usetheme{Madrid}
+\setbeamertemplate{navigation symbols}{}
+
+\setbeamerfont{frametitle}{size=\large,series=\bfseries}
+\setbeamersize{text margin left=0.55cm,text margin right=0.55cm}
+\setlength{\leftmargini}{1.2em}
+
+% Charte graphique officielle TAG Services
+\definecolor{tagred}{RGB}{165, 15, 21}
+\definecolor{tagdark}{RGB}{30, 41, 59}
+\definecolor{accent}{RGB}{16, 185, 129}
+\definecolor{lightbg}{RGB}{254, 242, 242}
+\definecolor{prio}{RGB}{220, 252, 231}
+
+\setbeamercolor{structure}{fg=tagred}
+\setbeamercolor{frametitle}{fg=white,bg=tagred}
+\setbeamercolor{author in head/foot}{fg=white,bg=tagdark}
+\setbeamercolor{title in head/foot}{fg=white,bg=tagred}
+\setbeamercolor{date in head/foot}{fg=white,bg=tagdark}
+
+\addtobeamertemplate{frametitle}{}{%
+\begin{tikzpicture}[remember picture,overlay]
+\node[anchor=north east, yshift=-0.12cm, xshift=-0.25cm] at (current page.north east) {\colorbox{white}{\includegraphics[height=0.58cm]{../logo_tag_services.png}}};
+\end{tikzpicture}%
+}
+
+\title[TAG Services : Épisode 1]{ÉPISODE 1 : L'Épidémiologiste Augmenté par l'IA\\ {\normalsize « Que change l'IA dans la pratique quotidienne ? »}}
+\subtitle{Programme de Webinaires : IA $\times$ Données $\times$ Épidémiologie}
+\author[MFENJOU Anas Cherif (TAG Services)]{MFENJOU Anas Cherif}
+\institute[tag-service.com]{Ingénieur DevOps \& Étudiant-Chercheur en Intelligence Artificielle\\
+\textbf{TAG Services} (\url{https://tag-service.com/}) $\cdot$ Bastos, Yaoundé, Cameroun}
+\date{Saison 1 : Comprendre l'IA et transformer le métier}
+
+\begin{document}
+
+% =====================================================================
+% SLIDE 1 : COUVERTURE PROFESSIONNELLE TAG SERVICES
+% =====================================================================
+\begin{frame}[plain]
+\begin{columns}[c,onlytextwidth]
+\begin{column}{0.28\textwidth}
+\includegraphics[width=0.92\textwidth]{../logo_tag_services.png}
+\end{column}
+\begin{column}{0.70\textwidth}
+{\footnotesize\bfseries\color{tagred} TAG SERVICES : DIGITALISATION, CLOUD, DEVOPS \& IA}\\[0.05em]
+{\tiny \url{https://tag-service.com/} \quad|\quad Bastos, Yaoundé, Cameroun \quad|\quad Tél : +237 657 09 73 69}
+\end{column}
+\end{columns}
+
+\vspace{0.25em}
+{\color{tagred}\hrule height 1.0pt}
+\vspace{0.35em}
+
+\begin{center}
+{\scriptsize\bfseries PROGRAMME DE WEBINAIRES : IA $\times$ DONNÉES $\times$ ÉPIDÉMIOLOGIE (SAISON 1 : ÉPISODE 1)}\\[0.25em]
+{\LARGE\bfseries\color{tagdark} L'Épidémiologiste Augmenté par l'IA}\\[0.15em]
+{\normalsize\bfseries\color{tagred} Que change réellement l'IA dans la pratique quotidienne ?}\\[0.2em]
+{\scriptsize Automatisation des flux de données, frontières éthiques, cas pratique 300 notifications choléra et les 10 tâches augmentées}\\[0.35em]
+
+\begin{beamercolorbox}[rounded=true,shadow=false,center,wd=0.94\textwidth]{lightbg}
+\vspace{0.15em}
+{\footnotesize \textbf{Expert Invité :} \textbf{MFENJOU Anas Cherif} \quad|\quad \textbf{TAG Services} (\url{tag-service.com})}\\[0.08em]
+{\scriptsize Ingénieur DevOps \& Étudiant-Chercheur en Intelligence Artificielle}\\[0.08em]
+{\scriptsize \textbf{Cas pratique :} 300 notifications choléra au Cameroun (de 3h à 15min) \quad|\quad \textbf{Livrable :} Fiche des 10 tâches augmentées}
+\vspace{0.15em}
+\end{beamercolorbox}
+\end{center}
+\end{frame}
+
+% =====================================================================
+% SLIDE 2 : CONTEXTE ET DILEMME QUOTIDIEN
+% =====================================================================
+\begin{frame}{1. Contexte : Le Quotidien de l'Épidémiologiste Saturé par la Routine}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.48\textwidth}
+\begin{block}{\footnotesize Réalité du terrain sanitaire}
+\begin{itemize}\setlength{\itemsep}{0.2em}
+    \item {\scriptsize \textbf{Déluge de données hétérogènes} : fichiers Excel déstructurés, messages WhatsApp de districts, registres papier scannés.}
+    \item {\scriptsize \textbf{Temps perdu en nettoyage manuel} : jusqu'à 70\,\% du temps de travail consacré à corriger des fautes de frappe, réconcilier des formats de date et fusionner des colonnes.}
+    \item {\scriptsize \textbf{Retard de l'alerte} : le bulletin épidémiologique sort souvent 48 à 72 heures après la réception des données brutes.}
+\end{itemize}
+\end{block}
+\end{column}
+
+\begin{column}{0.48\textwidth}
+\begin{alertblock}{\footnotesize La promesse de l'IA bien comprise}
+\begin{itemize}\setlength{\itemsep}{0.2em}
+    \item {\scriptsize \textbf{Pas de remplacement magique} : l'IA ne prend pas de décisions politiques et ne va pas interroger les communautés.}
+    \item {\scriptsize \textbf{Automatisation de la tuyauterie} : éliminer les tâches chronophages à faible valeur ajoutée cognitive.}
+    \item {\scriptsize \textbf{Gain de temps critique} : passer de 3 heures de saisie/nettoyage à 15 minutes d'audit et de validation experte.}
+\end{itemize}
+\end{alertblock}
+\end{column}
+\end{columns}
+\end{frame}
+
+% =====================================================================
+% SLIDE 3 : LA FRONTIÈRE ÉPIDÉMIOLOGIQUE : IA VS JUGEMENT HUMAIN
+% =====================================================================
+\begin{frame}{2. La Frontière : Ce que l'IA Peut Faire vs Le Rôle Humain Irremplaçable}
+\begin{table}[h]
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{p{3.5cm}p{5.0cm}p{4.8cm}}
+\toprule
+\textbf{Domaine d'activité} & \textbf{Ce que l'IA accélère (Copilote)} & \textbf{Le jugement humain irremplaçable} \\
+\midrule
+\textbf{Collecte \& Ingestion} & Validation de schéma, détection des doublons, standardisation automatique des formats de date. & Négocier l'accès aux données avec les districts réticents, motiver les agents de terrain. \\
+\textbf{Détection d'anomalies} & Algorithmes statistiques (EARS, Farrington, isolation forest) signalant un dépassement de seuil. & Distinguer une vraie flambée épidémique d'un simple rattrapage administratif de saisie. \\
+\textbf{Analyse causale} & Calcul d'odds-ratio, ajustement de modèles multivariés, génération de courbes en 10 secondes. & Formuler les hypothèses étiologiques, comprendre les déterminants socioculturels locaux. \\
+\textbf{Prise de décision} & Simulation de scénarios d'allocation de lits ou de vaccins sous contraintes. & Décider de déclarer officiellement une épidémie et ordonner un cordon sanitaire. \\
+\bottomrule
+\end{tabular}
+\end{table}
+\end{frame}
+
+% =====================================================================
+% SLIDE 4 : CAS PRATIQUE : TRAITEMENT DE 300 NOTIFICATIONS DE CHOLÉRA
+% =====================================================================
+\begin{frame}{3. Cas Pratique : 300 Notifications Hebdomadaires de Choléra au Cameroun}
+\begin{center}
+\resizebox{0.96\textwidth}{!}{%
+\begin{tikzpicture}[
+    node distance=0.55cm,
+    raw/.style={rectangle, draw=tagred, fill=lightbg, rounded corners=3pt, minimum height=1.1cm, text width=2.9cm, align=center, font=\scriptsize},
+    proc/.style={rectangle, draw=tagdark, fill=white, rounded corners=3pt, minimum height=1.1cm, text width=2.9cm, align=center, font=\scriptsize},
+    res/.style={rectangle, draw=accent, fill=prio, rounded corners=3pt, minimum height=1.1cm, text width=2.9cm, align=center, font=\scriptsize},
+    arrow/.style={-{Stealth[length=2.2mm]}, thick, draw=tagdark}
+]
+\node[raw] (n1) {\textbf{300 Fiches Brutes}\\Formats disparates, 18 doublons, 42 dates invalides, 7 âges aberrants ($>120$)};
+\node[proc, right=of n1] (n2) {\textbf{Pipeline DevOps / IA}\\Script de parsing Pydantic + Regex + Déduplication probabiliste};
+\node[proc, right=of n2] (n3) {\textbf{Audit Instantané}\\Rapport d'anomalies généré en 8 secondes, 0 fuite de données};
+\node[res, right=of n3] (n4) {\textbf{Restitution 15 min}\\Courbe épi, carte SIG et tableau de bord prêts pour validation};
+
+\draw[arrow] (n1) -- (n2);
+\draw[arrow] (n2) -- (n3);
+\draw[arrow] (n3) -- (n4);
+\end{tikzpicture}%
+}
+\end{center}
+
+\vspace{0.2em}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.48\textwidth}
+\begin{block}{\footnotesize Méthode Manuelle Traditionnelle (3 heures)}
+{\scriptsize Saisie ligne par ligne sur Excel, recherche manuelle des doublons par filtre alphabétique, erreurs de frappe récurrentes, fatigue cognitive.}
+\end{block}
+\end{column}
+\begin{column}{0.48\textwidth}
+\begin{exampleblock}{\footnotesize Approche Augmentée TAG Services (15 minutes)}
+{\scriptsize Exécution d'un script Python local conteneurisé : 20 secondes de traitement machine + 14 minutes d'interprétation épidémiologique par l'expert.}
+\end{exampleblock}
+\end{column}
+\end{columns}
+\end{frame}
+
+% =====================================================================
+% SLIDE 5 : ARCHITECTURE DEVOPS / MLOPS POUR LA SANTÉ PUBLIQUE
+% =====================================================================
+\begin{frame}{4. L'Apport DevOps : Industrialiser les Données Sanitaires}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.50\textwidth}
+{\footnotesize\bfseries Principes DevOps appliqués à l'Épidémiologie}
+\begin{itemize}\setlength{\itemsep}{0.2em}
+    \item {\scriptsize \textbf{Reproductibilité totale} : scripts versionnés sous Git, environnements figés sous Docker.}
+    \item {\scriptsize \textbf{Validation automatique (CI)} : rejet immédiat des listes linéaires corrompues dès réception.}
+    \item {\scriptsize \textbf{Souveraineté des données} : pipelines exécutés à 100\,\% sur des serveurs locaux ou au sein du PHEOC sans dépendance cloud externe.}
+    \item {\scriptsize \textbf{Traçabilité d'audit} : journalisation horodatée de chaque transformation subie par une notification.}
+\end{itemize}
+\end{column}
+
+\begin{column}{0.48\textwidth}
+\begin{tcolorbox}[colback=lightbg,colframe=tagred,title={\footnotesize Pourquoi le profil DevOps est crucial}]
+{\scriptsize « L'IA n'est performante que si la tuyauterie informatique sous-jacente est infaillible. Le DevOps garantit que le flux de données propre arrive en temps réel entre les mains de l'épidémiologiste. »}
+\end{tcolorbox}
+\end{column}
+\end{columns}
+\end{frame}
+
+% =====================================================================
+% SLIDE 6 : LES 10 TÂCHES AUGMENTÉES (PARTIE 1 : INGESTION & ANALYSE)
+% =====================================================================
+\begin{frame}{5. Livrable : Les 10 Tâches Augmentées Dès Aujourd'hui (1/2)}
+\begin{table}[h]
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{cp{3.5cm}p{4.0cm}p{4.2cm}}
+\toprule
+\textbf{N$^{\circ}$} & \textbf{Tâche Épidémiologique} & \textbf{Méthode Manuelle (Avant)} & \textbf{Assistance IA / DevOps (Maintenant)} \\
+\midrule
+\textbf{1} & Triage \& harmonisation des notifications & 1 à 2 heures de copier-coller dans Excel & Pipeline Python/Pandas validant les types en 5 secondes \\
+\textbf{2} & Déduplication des line-lists & Recherche fastidieuse par nom et âge & Algorithme de distance de Levenshtein et couplage probabiliste \\
+\textbf{3} & Détection des dépassements de seuil & Calcul de moyennes mobiles par colonne & Détection statistique continue (EARS / Farrington) \\
+\textbf{4} & Courbe épidémique journalière/hebdo & Tracé manuel sous tableur avec erreurs & Tracé automatique haute résolution sauvegardé en PDF \\
+\textbf{5} & Cartographie des cas par district & Saisie manuelle dans QGIS & Script GeoPandas projetant les taux d'attaque instantanément \\
+\bottomrule
+\end{tabular}
+\end{table}
+\end{frame}
+
+% =====================================================================
+% SLIDE 7 : LES 10 TÂCHES AUGMENTÉES (PARTIE 2 : SITREP & VEILLE)
+% =====================================================================
+\begin{frame}{6. Livrable : Les 10 Tâches Augmentées Dès Aujourd'hui (2/2)}
+\begin{table}[h]
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{cp{3.5cm}p{4.0cm}p{4.2cm}}
+\toprule
+\textbf{N$^{\circ}$} & \textbf{Tâche Épidémiologique} & \textbf{Méthode Manuelle (Avant)} & \textbf{Assistance IA / DevOps (Maintenant)} \\
+\midrule
+\textbf{6} & Calcul des indicateurs clés (CFR, Tx Attaque) & Risque d'erreur de formule dans les cellules & Calcul unifié avec intervalles de confiance exacts à 95\,\% \\
+\textbf{7} & Pré-rédaction du bulletin hebdo (SITREP) & Rédaction laborieuse répétitive chaque lundi & Génération du premier jet structuré en Markdown/\LaTeX{} \\
+\textbf{8} & Veille sanitaire et détection de signaux & Lecture manuelle de dizaines de sites d'actualités & Scraping ciblé et résumé automatique via LLM local \\
+\textbf{9} & Traduction et vulgarisation IEC & Rédaction manuelle de messages communautaires & Adaptation multilingue (Français, Anglais, langues locales) \\
+\textbf{10} & Audit de complétude et relance des districts & Vérification manuelle district par district & Matrice de complétude automatique signalant les retards \\
+\bottomrule
+\end{tabular}
+\end{table}
+\end{frame}
+
+% =====================================================================
+% SLIDE 8 : LE PROFIL DE L'ÉPIDÉMIOLOGISTE AUGMENTÉ (2026-2030)
+% =====================================================================
+\begin{frame}{7. Profil de l'Épidémiologiste en 2026-2030 \& Premiers Pas Concrets}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.48\textwidth}
+\begin{block}{\footnotesize Les 3 piliers du profil augmenté}
+\begin{enumerate}\setlength{\itemsep}{0.2em}
+    \item {\scriptsize \textbf{Littératie en code \& données} : savoir lire et exécuter un script Python/R sans être développeur de métier.}
+    \item {\scriptsize \textbf{Esprit critique face à l'IA} : identifier immédiatement les hallucinations et biais d'échantillonnage.}
+    \item {\scriptsize \textbf{Sens aigu de la gouvernance} : garantir la confidentialité absolue des données de santé.}
+\end{enumerate}
+\end{block}
+\end{column}
+
+\begin{column}{0.48\textwidth}
+\begin{exampleblock}{\footnotesize Premiers pas concrets dès demain}
+\begin{enumerate}\setlength{\itemsep}{0.2em}
+    \item {\scriptsize Remplacer les calculs manuels répétitifs par un script Python d'automatisation.}
+    \item {\scriptsize Rédiger des prompts standardisés avec le paradigme \emph{Code-to-Data}.}
+    \item {\scriptsize Adopter un outil de contrôle de version (Git) pour l'historique des analyses.}
+    \item {\scriptsize Suivre la Saison 1 des webinaires IA $\times$ Épidémiologie.}
+\end{enumerate}
+\end{exampleblock}
+\end{column}
+\end{columns}
+\end{frame}
+
+% =====================================================================
+% SLIDE 9 : SYNTHÈSE & CONTACT TAG SERVICES
+% =====================================================================
+\begin{frame}{8. Synthèse \& Accompagnement par TAG Services}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.50\textwidth}
+{\footnotesize\bfseries Ce Qu'il Faut Retenir}
+\begin{itemize}\setlength{\itemsep}{0.25em}
+    \item {\scriptsize L'IA ne remplace pas l'épidémiologiste : \textbf{l'épidémiologiste qui utilise l'IA remplacera celui qui ne l'utilise pas}.}
+    \item {\scriptsize L'alliance \textbf{DevOps + Modélisation Mathématique} constitue le socle indispensable pour une surveillance sanitaire en temps réel.}
+    \item {\scriptsize Les compétences existent au Cameroun pour déployer ces outils dès aujourd'hui.}
+\end{itemize}
+\end{column}
+
+\begin{column}{0.48\textwidth}
+\begin{beamercolorbox}[rounded=true,shadow=false,center,wd=\textwidth]{lightbg}
+\vspace{0.2em}
+\includegraphics[height=0.75cm]{../logo_tag_services.png}\\[0.15em]
+{\footnotesize\bfseries TAG SERVICES}\\[0.05em]
+{\scriptsize \textbf{Ingénierie DevOps, Cloud, Data \& Intelligence Artificielle}}\\[0.1em]
+{\tiny Déploiement de plateformes d'analyse locale, formation technique, souveraineté numérique.}\\[0.15em]
+{\tiny \textbf{Web :} \url{https://tag-service.com/}}\\[0.05em]
+{\tiny \textbf{Contact :} \texttt{info@tag-service.com} $\cdot$ Bastos, Yaoundé}\\[0.05em]
+{\tiny \textbf{Expert :} MFENJOU Anas Cherif $\cdot$ Tél : \textbf{+237 657 09 73 69}}
+\vspace{0.2em}
+\end{beamercolorbox}
+\end{column}
+\end{columns}
+\end{frame}
+
+\end{document}

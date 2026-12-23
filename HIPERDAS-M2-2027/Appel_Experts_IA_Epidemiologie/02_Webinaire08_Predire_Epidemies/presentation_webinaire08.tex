@@ -1,0 +1,279 @@
+\documentclass[11pt,aspectratio=169,xcolor=table]{beamer}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{colortbl}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+
+\usetheme{Madrid}
+\setbeamertemplate{navigation symbols}{}
+
+\setbeamerfont{frametitle}{size=\large,series=\bfseries}
+\setbeamersize{text margin left=0.55cm,text margin right=0.55cm}
+\setlength{\leftmargini}{1.2em}
+
+% Charte graphique officielle TAG Services
+\definecolor{tagred}{RGB}{165, 15, 21}
+\definecolor{tagdark}{RGB}{30, 41, 59}
+\definecolor{accent}{RGB}{16, 185, 129}
+\definecolor{lightbg}{RGB}{254, 242, 242}
+
+\setbeamercolor{structure}{fg=tagred}
+\setbeamercolor{frametitle}{fg=white,bg=tagred}
+\setbeamercolor{author in head/foot}{fg=white,bg=tagdark}
+\setbeamercolor{title in head/foot}{fg=white,bg=tagred}
+\setbeamercolor{date in head/foot}{fg=white,bg=tagdark}
+
+% Logo TAG Services dans l'en-tête de chaque slide
+\addtobeamertemplate{frametitle}{}{%
+\begin{tikzpicture}[remember picture,overlay]
+\node[anchor=north east, yshift=-0.12cm, xshift=-0.25cm] at (current page.north east) {\colorbox{white}{\includegraphics[height=0.58cm]{../logo_tag_services.png}}};
+\end{tikzpicture}%
+}
+
+\title[TAG Services : Épisode 8]{ÉPISODE 8 : Prédire les Épidémies\\ {\normalsize « Peut-on vraiment prédire une épidémie avec l'IA ? »}}
+\subtitle{Programme de Webinaires : IA $\times$ Données $\times$ Épidémiologie}
+\author[MFENJOU Anas Cherif (TAG Services)]{MFENJOU Anas Cherif}
+\institute[tag-service.com]{Ingénieur DevOps \& Étudiant-Chercheur en Intelligence Artificielle\\
+\textbf{TAG Services} (\url{https://tag-service.com/}) $\cdot$ Bastos, Yaoundé, Cameroun}
+\date{Saison 2 : IA et intelligence épidémique}
+
+\begin{document}
+
+% =====================================================================
+% SLIDE 1 : COUVERTURE PROFESSIONNELLE TAG SERVICES
+% =====================================================================
+\begin{frame}[plain]
+\begin{columns}[c,onlytextwidth]
+\begin{column}{0.28\textwidth}
+\includegraphics[width=0.92\textwidth]{../logo_tag_services.png}
+\end{column}
+\begin{column}{0.70\textwidth}
+{\footnotesize\bfseries\color{tagred} TAG SERVICES : DIGITALISATION, CLOUD, DEVOPS \& IA}\\[0.05em]
+{\tiny \url{https://tag-service.com/} \quad|\quad Bastos, Yaoundé, Cameroun \quad|\quad Tél : +237 657 09 73 69}
+\end{column}
+\end{columns}
+
+\vspace{0.25em}
+{\color{tagred}\hrule height 1.0pt}
+\vspace{0.35em}
+
+\begin{center}
+{\scriptsize\bfseries PROGRAMME DE WEBINAIRES : IA $\times$ DONNÉES $\times$ ÉPIDÉMIOLOGIE (SAISON 2 : ÉPISODE 8)}\\[0.25em]
+{\LARGE\bfseries\color{tagdark} Prédire les Épidémies avec l'IA}\\[0.15em]
+{\normalsize\bfseries\color{tagred} « Peut-on vraiment prédire une épidémie avec l'IA ? »}\\[0.2em]
+{\scriptsize Modélisation mécaniste (SIWR), Machine Learning, Nowcasting et Quantification de l'Incertitude}\\[0.35em]
+
+\begin{beamercolorbox}[rounded=true,shadow=false,center,wd=0.94\textwidth]{lightbg}
+\vspace{0.15em}
+{\footnotesize \textbf{Expert Invité :} \textbf{MFENJOU Anas Cherif} \quad|\quad \textbf{TAG Services} (\url{tag-service.com})}\\[0.08em]
+{\scriptsize Ingénieur DevOps \& Étudiant-Chercheur en Intelligence Artificielle}\\[0.08em]
+{\scriptsize \textbf{Cas pratique :} Prévision du choléra au Cameroun (Pluviométrie + Eau + Cas + Mobilité) \quad|\quad \textbf{Livrable :} Prototype prédictif}
+\vspace{0.15em}
+\end{beamercolorbox}
+\end{center}
+\end{frame}
+
+% =====================================================================
+% SLIDE 2 : QUESTION CLÉ 1 — PRÉVOIR VS PRÉDIRE VS NOWCASTING VS CAUSAL
+% =====================================================================
+\begin{frame}{1. Question Clé n$^{\circ}$1 : Prévoir, Prédire, Nowcasting et Simulation}
+\begin{table}[h]
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{p{2.6cm}p{4.3cm}p{3.6cm}p{3.0cm}}
+\toprule
+\textbf{Paradigme} & \textbf{Question opérationnelle résolue} & \textbf{Formulation mathématique} & \textbf{Horizon décisionnel} \\
+\midrule
+\textbf{Nowcasting} & Combien de cas ont réellement eu lieu cette semaine malgré les retards de saisie ? & $\mathbb{E}[Y_t^{\text{final}} \mid Y_t^{\text{observé}}, \Delta t]$ & Temps présent $t = 0$ \\
+\textbf{Prédiction ML} (\emph{Prediction}) & Quels districts présentent le score de vulnérabilité le plus élevé ? & $\hat{p}_i = f_w(x_i) \in [0, 1]$ & Classement spatial de risque \\
+\textbf{Prévision} (\emph{Forecasting}) & Quelle est la trajectoire probable des cas à $t+1 \dots t+4$ semaines ? & $P(Y_{t+1:t+h} \mid \mathcal{H}_t, X_{\text{météo}})$ & Court terme (1 à 4 sem.) \\
+\textbf{Simulation causale / Mécaniste} & Quel sera l'impact si l'on chlore 80\,\% des points d'eau ou vaccine ? & Intervention $do(\beta_W \leftarrow \alpha \beta_W)$ & Évaluation de riposte \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{block}{\footnotesize Distinction essentielle pour les équipes de surveillance}
+{\scriptsize \textbf{Prédire} exploite une corrélation statistique pour estimer un état ; \textbf{Prévoir} projette un processus dynamique dans le futur avec son cône d'incertitude ; \textbf{Simuler} évalue l'effet causal d'une intervention humaine.}
+\end{block}
+\end{frame}
+
+% =====================================================================
+% SLIDE 3 : MODÉLISATION MÉCANISTE DU CHOLÉRA (SIWR) VS ML
+% =====================================================================
+\begin{frame}{2. Modèle Mécaniste Compartimental (SIWR) vs Machine Learning}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.49\textwidth}
+\begin{block}{\footnotesize 1. Modèle Mécaniste SIWR (Codeço)}
+{\scriptsize Couple la dynamique humaine $(S, I, R)$ et la concentration bactérienne aquatique $W$ amplifiée par la pluie $P(t)$ et le défaut d'eau potable $(1 - A_i)$ :
+\[
+\begin{cases}
+\frac{dS_i}{dt} = \mu N_i - \lambda_i(t) S_i - \mu S_i \\
+\frac{dI_i}{dt} = \lambda_i(t) S_i - (\gamma + \mu + \alpha) I_i \\
+\frac{dW_i}{dt} = \xi(1 + \theta P_i(t))(1 - A_i)I_i - \delta W_i
+\end{cases}
+\]
+avec $\lambda_i(t) = \beta_H \frac{I_i}{N_i} + \beta_W(1-A_i)\frac{W_i}{K+W_i}$.}
+\end{block}
+\end{column}
+
+\begin{column}{0.48\textwidth}
+\begin{block}{\footnotesize 2. Approche Machine Learning Pur}
+{\scriptsize Estime directement la fonction de régression autorégressive non linéaire :
+\[
+\hat{Y}_{i, t+h} = f_w\big(Y_{i, t-L:t}, P_{i, t-L:t}, A_i, D_i, M_{ij}\big)
+\]
+\begin{itemize}\setlength{\itemsep}{0.15em}
+    \item \textbf{Avantage ML :} absorbe facilement des dizaines de signaux météo et spatiaux sans imposer de forme analytique rigide.
+    \item \textbf{Limite ML :} ignore l'épuisement du réservoir de susceptibles $S_t$ et ne peut simuler une vaccination inédite.
+\end{itemize}}
+\end{block}
+\end{column}
+\end{columns}
+\end{frame}
+
+% =====================================================================
+% SLIDE 4 : QUESTION CLÉ 2 & 3 — DONNÉES NÉCESSAIRES ET CHOIX ML VS MÉCANISTE
+% =====================================================================
+\begin{frame}{3. Questions Clés n$^{\circ}$2 \& n$^{\circ}$3 : Données Requises et Choix du Modèle}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.46\textwidth}
+{\footnotesize\bfseries Q2. Les 5 piliers de données indispensables}
+\begin{enumerate}\setlength{\itemsep}{0.2em}
+    \item {\scriptsize \textbf{Historique épidémiologique} : cas et décès hebdomadaires par date d'apparition.}
+    \item {\scriptsize \textbf{Forçage hydro-climatique} : pluviométrie cumulée ($t-1, t-2$), inondations, température.}
+    \item {\scriptsize \textbf{Vulnérabilité WASH} : taux d'accès à l'eau potable améliorée et assainissement par aire.}
+    \item {\scriptsize \textbf{Démographie \& Mobilité} : densité, axes routiers, marchés périodiques.}
+    \item {\scriptsize \textbf{Interventions passées} : campagnes de vaccination (VCO) et chloration.}
+\end{enumerate}
+\end{column}
+
+\begin{column}{0.51\textwidth}
+\begin{block}{\footnotesize Q3. Quand préférer le ML aux modèles mécanistes ?}
+\begin{itemize}\setlength{\itemsep}{0.15em}
+    \item {\scriptsize \textbf{Préférer le Machine Learning} pour la détection d'anomalies et la \textbf{prévision opérationnelle à court terme (1 à 3 semaines)} guidée par des variables environnementales (pluie, humidité, mobilité).}
+    \item {\scriptsize \textbf{Préférer le Modèle Mécaniste} en début de flambée (peu de données historiques) et pour comparer des \textbf{scénarios d'intervention contrefactuels}.}
+    \item {\scriptsize \textbf{La synthèse recommandée par TAG Services :} l'architecture \textbf{Hybride SIWR + ML} où le ML prédit le paramètre $\beta_t(X_{\text{météo}})$ injecté dans le modèle compartimental.}
+\end{itemize}
+\end{block}
+\end{column}
+\end{columns}
+\end{frame}
+
+% =====================================================================
+% SLIDE 5 : QUESTION CLÉ 4 — POURQUOI LES MODÈLES ÉCHOUENT-ILS ?
+% =====================================================================
+\begin{frame}{4. Question Clé n$^{\circ}$4 : Pourquoi les Modèles Échouent-ils Parfois ?}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.48\textwidth}
+\begin{alertblock}{\footnotesize 1. Rétroaction comportementale et sanitaire}
+{\scriptsize Une prévision d'épidémie déclenche des mesures d'urgence (chloration, sensibilisation) qui abaissent $\mathcal{R}_t < 1$ : la prévision initiale paraît « fausse » précisément parce qu'elle a permis d'éviter la catastrophe.}
+\end{alertblock}
+
+\begin{block}{\footnotesize 2. Troncature à droite (\emph{Right-Censoring})}
+{\scriptsize Les cas des 10 derniers jours ne sont pas encore tous remontés au niveau central, créant chaque semaine l'illusion d'un pic déjà dépassé.}
+\end{block}
+\end{column}
+
+\begin{column}{0.48\textwidth}
+\begin{block}{\footnotesize 3. Sur-dispersion et Super-Propagation}
+{\scriptsize En phase initiale, la transmission suit une loi Binomiale Négative très dispersée : un seul rassemblement ou puits contaminé fait bifurquer la courbe.}
+\end{block}
+
+\begin{block}{\footnotesize 4. Dérive Non-IID inter-districts}
+{\scriptsize Un modèle entraîné sur les données de Douala ou Yaoundé échoue lorsqu'il est appliqué sans recalibration à un district rural de l'Extrême-Nord.}
+\end{block}
+\end{column}
+\end{columns}
+\end{frame}
+
+% =====================================================================
+% SLIDE 6 : DÉMONSTRATION DU CAS PRATIQUE CHOLÉRA AU CAMEROUN
+% =====================================================================
+\begin{frame}{5. Cas Pratique : Prévision Hybride du Choléra au Cameroun}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.57\textwidth}
+\begin{center}
+\includegraphics[width=\textwidth]{demo/fig_prevision_cholera_incertitude.png}
+\end{center}
+\end{column}
+
+\begin{column}{0.41\textwidth}
+{\footnotesize\bfseries Fonctionnement du Prototype}
+\begin{itemize}\setlength{\itemsep}{0.18em}
+    \item {\scriptsize \textbf{Panneau supérieur :} suivi des anomalies pluviométriques hebdomadaires (choc d'inondation autour de la semaine 52).}
+    \item {\scriptsize \textbf{Panneau inférieur :} prévision hors échantillon (après la ligne verticale rouge $t=75$) combinant l'inertie épidémique ($\log(1+I_{t-1})$) et le forçage pluviométrique retardé.}
+    \item {\scriptsize \textbf{Bande rouge :} intervalle de prédiction calibré à \textbf{95\,\%} capturant l'incertitude aléatoire et paramétrique.}
+\end{itemize}
+\end{column}
+\end{columns}
+\end{frame}
+
+% =====================================================================
+% SLIDE 7 : QUESTION CLÉ 5 — COMMUNIQUER L'INCERTITUDE AUX DÉCIDEURS
+% =====================================================================
+\begin{frame}{6. Question Clé n$^{\circ}$5 : Communiquer l'Incertitude aux Décideurs}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.48\textwidth}
+\begin{alertblock}{\footnotesize Pratiques à proscrire en PHEOC}
+\begin{itemize}\setlength{\itemsep}{0.2em}
+    \item {\scriptsize Annoncer un nombre unique sans intervalle (« \emph{Il y aura 340 cas la semaine prochaine} »).}
+    \item {\scriptsize Présenter des courbes à 6 mois sans préciser les hypothèses sous-jacentes.}
+    \item {\scriptsize Utiliser un jargon purement statistique (RMSE, log-loss) non relié aux capacités hospitalières.}
+\end{itemize}
+\end{alertblock}
+\end{column}
+
+\begin{column}{0.48\textwidth}
+\begin{exampleblock}{\footnotesize Standard de communication recommandé}
+\begin{itemize}\setlength{\itemsep}{0.2em}
+    \item {\scriptsize \textbf{Probabilité de franchissement de seuil} : « \emph{Probabilité de 84\,\% de dépasser le seuil d'alerte de 20 cas/semaine dans ce district sous 14 jours} ».}
+    \item {\scriptsize \textbf{Fourchette opérationnelle (IC 50\,\% et 95\,\%)} : scénario médian + scénario pessimiste dimensionnant les stocks de SRO et solutés.}
+\end{itemize}
+\end{exampleblock}
+\end{column}
+\end{columns}
+\end{frame}
+
+% =====================================================================
+% SLIDE 8 : LIVRABLE & CONCLUSION TAG SERVICES
+% =====================================================================
+\begin{frame}{7. Livrable : Prototype Conceptuel de Prévision \& Conclusion}
+\begin{center}
+\resizebox{0.96\textwidth}{!}{%
+\begin{tikzpicture}[
+    node distance=0.5cm,
+    box/.style={rectangle, draw=tagred, fill=lightbg, rounded corners=3pt, minimum height=1.15cm, text width=3.1cm, align=center, font=\scriptsize},
+    arrow/.style={-{Stealth[length=2.2mm]}, thick, draw=tagred}
+]
+\node[box] (b1) {\textbf{1. Ingestion Multi-Sources}\\Pluviométrie, cas DHIS2, accès eau WASH, densité, mobilité};
+\node[box, right=of b1] (b2) {\textbf{2. Correction Nowcasting}\\Redressement bayésien des retards des 14 derniers jours};
+\node[box, right=of b2] (b3) {\textbf{3. Moteur Hybride SIWR+ML}\\Prédiction à 1 à 4 semaines + simulation d'intervention WASH};
+\node[box, right=of b3] (b4) {\textbf{4. Tableau de Bord PHEOC}\\Carte de probabilité de dépassement de capacité + IC 95\,\%};
+
+\draw[arrow] (b1) -- (b2);
+\draw[arrow] (b2) -- (b3);
+\draw[arrow] (b3) -- (b4);
+\end{tikzpicture}%
+}
+\end{center}
+
+\vspace{0.3em}
+\begin{beamercolorbox}[rounded=true,shadow=false,center,wd=0.94\textwidth]{lightbg}
+\vspace{0.15em}
+\includegraphics[height=0.65cm]{../logo_tag_services.png}\\[0.1em]
+{\footnotesize \textbf{Merci pour votre attention : Place aux Questions et Échanges}}\\[0.05em]
+{\scriptsize \textbf{MFENJOU Anas Cherif} : \textbf{TAG Services} (\url{https://tag-service.com/} $\cdot$ Bastos, Yaoundé $\cdot$ Tél : \textbf{+237 657 09 73 69})}
+\vspace{0.15em}
+\end{beamercolorbox}
+\end{frame}
+
+\end{document}

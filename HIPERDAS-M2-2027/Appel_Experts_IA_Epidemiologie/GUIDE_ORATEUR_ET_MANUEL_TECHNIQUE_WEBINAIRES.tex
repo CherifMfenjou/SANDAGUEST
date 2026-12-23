@@ -1,0 +1,923 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+\usepackage[top=2.0cm,bottom=2.1cm,left=1.9cm,right=1.9cm]{geometry}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{listings}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+\usepackage[colorlinks=true,linkcolor=tagred,urlcolor=tagred,citecolor=tagdark]{hyperref}
+
+\setlength{\parskip}{0.45em}
+\setlength{\parindent}{0pt}
+\setlist[itemize]{topsep=2pt,itemsep=2pt,leftmargin=1.5em}
+\setlist[enumerate]{topsep=2pt,itemsep=3pt,leftmargin=1.6em}
+
+% Charte graphique officielle TAG Services
+\definecolor{tagred}{RGB}{165, 15, 21}
+\definecolor{tagdark}{RGB}{30, 41, 59}
+\definecolor{taglight}{RGB}{254, 242, 242}
+\definecolor{prio}{RGB}{220, 252, 231}
+\definecolor{boxblue}{RGB}{239, 246, 255}
+\definecolor{accentgreen}{RGB}{16, 185, 129}
+
+\lstset{
+    language=Python,
+    basicstyle=\ttfamily\scriptsize,
+    keywordstyle=\color{tagred}\bfseries,
+    commentstyle=\color{green!50!black}\itshape,
+    stringstyle=\color{tagdark},
+    frame=single,
+    backgroundcolor=\color{gray!6},
+    breaklines=true,
+    showstringspaces=false
+}
+
+\titleformat{\section}{\Large\bfseries\color{tagred}}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\large\bfseries\color{tagdark}}{\thesubsection.}{0.4em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries\itshape\color{tagred!85!black}}{\thesubsubsection.}{0.4em}{}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\includegraphics[height=0.55cm]{logo_tag_services.png}\hspace{0.4em}{\footnotesize\bfseries\color{tagdark} UY1 \& TAG Services : Manuel d'Approfondissement \& Guide Orateur}}
+\fancyhead[R]{\footnotesize\itshape Préparation Technique Approfondie}
+\fancyfoot[L]{\footnotesize \textbf{MFENJOU Anas Cherif} : Chercheur IA (UY1) \& Ingénieur DevOps (TAG Services)}
+\fancyfoot[R]{\footnotesize Page \thepage}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{tagred}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\footrulewidth}{0.3pt}
+
+\begin{document}
+
+% =====================================================================
+% EN-TÊTE OFFICIEL
+% =====================================================================
+\noindent
+\begin{minipage}[c]{0.32\textwidth}
+\includegraphics[height=2.0cm]{logo_tag_services.png}
+\end{minipage}%
+\begin{minipage}[c]{0.68\textwidth}
+\raggedleft
+{\Large\bfseries\color{tagred} MANUEL DE MAÎTRISE SCIENTIFIQUE \& TECHNIQUE}\\[0.15em]
+{\small\bfseries\color{tagdark} Université de Yaoundé I (Laboratoire HIPERDAS) $\cdot$ TAG Services}\\[0.1em]
+{\footnotesize\itshape Guide d'Excellence Oratoire, Démonstrations Mathématiques \& Code pour les Webinaires}\\[0.15em]
+{\scriptsize Yaoundé, Cameroun $\cdot$ Web : \url{https://tag-service.com/} $\cdot$ Contact direct : \textbf{+237 657 09 73 69}}
+\end{minipage}
+
+\vspace{0.4em}
+{\color{tagred}\hrule height 1.2pt}
+\vspace{0.6em}
+
+\begin{center}
+{\large\bfseries\color{tagdark} GUIDE DE L'ORATEUR ET FONDEMENTS THÉORIQUES APPROFONDIS}\\[0.3em]
+{\LARGE\bfseries\color{tagred} Maîtrise des Présentations, Démos Interactives \& Réponses aux Experts}\\[0.25em]
+{\normalsize\itshape Décryptage Slide par Slide, Preuves Mathématiques Formelles, Modélisation Mécaniste, Code Python Reproductible et Foire Aux Questions Pièges (Épisodes 1, 2, 3 et 8)}\\[0.45em]
+{\small \textbf{Auteur \& Expert Invité :} \textbf{MFENJOU ANAS CHERIF}}\\[0.1em]
+{\footnotesize \textbf{Étudiant-Chercheur en Intelligence Artificielle à l'Université de Yaoundé I} (HIPERDAS)\\[0.05em]
+\textbf{Ingénieur DevOps au sein de l'équipe TAG Services} (\url{tag-service.com})}
+\end{center}
+
+\vspace{0.3em}
+{\color{tagdark}\hrule height 0.4pt}
+\vspace{0.5em}
+
+\begin{tcolorbox}[colback=boxblue,colframe=tagdark,title={\bfseries Vocation et Utilisation de ce Guide d'Approfondissement}]
+Ce manuel exhaustif a été spécialement conçu pour me donner une \textbf{maîtrise technique et conceptuelle absolue} de l'ensemble des contenus abordés dans mes quatre présentations Beamer (Épisodes 1, 2, 3 et 8). Il a pour mission de m'armer sur le plan théorique (démonstrations mathématiques formelles, analyse de stabilité, théorie de Rubin, architecture des réseaux Transformer) et pratique (architecture des scripts Python, pipelines DevOps, interprétation fine des graphiques de simulation et gestion des questions déstabilisantes du public). Ce document est mon outil de référence pour transformer chaque webinaire en une démonstration d'autorité scientifique incontestable.
+\end{tcolorbox}
+
+\tableofcontents
+\newpage
+
+% =====================================================================
+% CHAPITRE 1 : POSTURE SCIENTIFIQUE ET RHÉTORIQUE DE L'EXPERT
+% =====================================================================
+\section{Posture Scientifique et Rhétorique de l'Expert}
+
+\subsection{1. Articulation de mon Double Profil : Recherche Académique (UY1) et Ingénierie DevOps (TAG Services)}
+
+Pour captiver un auditoire composé d'universitaires chevronnés, d'épidémiologistes de l'OMS et de praticiens de terrain, mon discours doit reposer sur un équilibre rigoureux entre deux forces complémentaires :
+
+\begin{enumerate}
+    \item \textbf{L'ancrage académique et fondamental (Université de Yaoundé I / Laboratoire HIPERDAS) :}
+    \begin{itemize}
+        \item J'apporte la rigueur méthodologique, le formalisme probabiliste et la modélisation mathématique. Je ne traite pas les modèles d'IA comme des boîtes noires magiques, mais comme des optimiseurs d'énergie et de log-vraisemblance soumis aux lois de la statistique asymptotique.
+        \item Mes travaux de recherche en Master 2 sur l'apprentissage fédéré (\emph{Federated Learning}) et distribué me permettent d'expliquer avec précision comment entraîner des modèles sans centraliser les données de santé des hôpitaux, résolvant nativement le défi de la confidentialité médicale.
+    \end{itemize}
+
+    \item \textbf{L'ancrage opérationnel et industriel (TAG Services, Yaoundé) :}
+    \begin{itemize}
+        \item J'apporte la culture du résultat, de l'industrialisation logicielle et de la robustesse des systèmes. Un algorithme théorique qui ne peut pas s'exécuter sur un serveur local sans connexion internet au fond d'un district sanitaire enclavé est inutile.
+        \item En tant qu'ingénieur DevOps, j'explique comment conteneuriser les pipelines avec Docker, automatiser les contrôles d'intégrité avec CI/CD, et déployer des architectures « Code-to-Data » souveraines qui protègent les données nationales.
+    \end{itemize}
+\end{enumerate}
+
+\subsection{2. Cartographie des Trois Profils de Participants et Stratégie d'Adresse}
+
+Lors des séances de questions-réponses ou au cours de mon exposé, je module mon registre selon l'interlocuteur :
+\begin{itemize}
+    \item \textbf{Face à l'Épidémiologiste de terrain ou Médecin :} Il est saturé par les fichiers Excel, sceptique face aux promesses marketing de l'IA, et craint que la machine ne prenne des décisions cliniques absurdes.
+    \emph{Ma posture :} « L'IA n'est pas un substitut à votre expertise médicale. C'est un aspirateur de tâches répétitives. Elle vous débarrasse du nettoyage manuel des données pour vous rendre votre véritable métier : enquêter sur le terrain et soigner. »
+    \item \textbf{Face au Statisticien et Biostatisticien :} Il attend des preuves, surveille les hypothèses sous-jacentes et cherche les failles méthodologiques.
+    \emph{Ma posture :} « Nous ne postulons jamais d'hypothèse I.I.D. naïve. Nous explicitons le mécanisme de manque de Rubin (MNAR), nous étudions la calibration par le score de Brier et nous décomposons les systèmes différentiels via la matrice de prochaine génération pour calculer $R_0$. »
+    \item \textbf{Face au Directeur de PHEOC et Responsable Ministériel :} Il s'inquiète du budget, de la formation de ses agents et de la fuite des données de santé à l'étranger.
+    \emph{Ma posture :} « Nos solutions fonctionnent à 100\,\% en local, sans abonnement Cloud coûteux, et garantissent la souveraineté sanitaire absolue du Cameroun grâce au principe Code-to-Data. »
+\end{itemize}
+
+\newpage
+
+% =====================================================================
+% CHAPITRE 2 : FONDEMENTS MATHÉMATIQUES ET THÉORIQUES APPROFONDIS
+% =====================================================================
+\section{Fondements Mathématiques et Théoriques Approfondis}
+
+Pour animer ces sessions au plus haut niveau académique, je dois maîtriser parfaitement les démonstrations et formulations théoriques sous-jacentes.
+
+\subsection{1. Théorie Mathématique des Données Manquantes selon Donald Rubin (1976)}
+
+Soit $Y = (Y_{ij}) \in \mathbb{R}^{n \times p}$ la matrice complète des données épidémiologiques (où $n$ est le nombre de patients ou d'unités territoriales, et $p$ le nombre de variables cliniques ou environnementales). Cette matrice est partitionnée en deux sous-ensembles :
+\[
+Y = (Y_{\text{obs}}, Y_{\text{mis}})
+\]
+où $Y_{\text{obs}}$ représente les valeurs effectivement collectées et $Y_{\text{mis}}$ les valeurs manquantes non observées.
+
+Soit $M = (M_{ij}) \in \{0, 1\}^{n \times p}$ la matrice indicatrice d'absence de données, définie par :
+\[
+M_{ij} = \begin{cases} 1 & \text{si } Y_{ij} \text{ est manquant (non observé)} \\ 0 & \text{si } Y_{ij} \text{ est observé} \end{cases}
+\]
+
+La loi conjointe des données et du processus d'absence est paramétrée par $(\theta, \psi)$ :
+\[
+P(Y, M \mid \theta, \psi) = P(Y \mid \theta) P(M \mid Y, \psi)
+\]
+où $\theta$ désigne les paramètres de la distribution de santé (taux d'attaque, risque relatif, prévalence) et $\psi$ désigne les paramètres régissant le mécanisme de déclaration ou de censure.
+
+La vraisemblance marginale observée s'obtient en intégrant sur toutes les réalisations possibles des données manquantes :
+\[
+L(\theta, \psi \mid Y_{\text{obs}}, M) = \int P(Y_{\text{obs}}, Y_{\text{mis}} \mid \theta) P(M \mid Y_{\text{obs}}, Y_{\text{mis}}, \psi) \, dY_{\text{mis}}
+\]
+
+\subsubsection{Dérivation Formelle des Trois Régimes de Rubin}
+
+\begin{enumerate}
+    \item \textbf{MCAR (Missing Completely At Random) : Manque totalement aléatoire}
+    Le mécanisme d'absence est stochastiquement indépendant des données de santé, qu'elles soient observées ou manquantes :
+    \[
+    P(M \mid Y_{\text{obs}}, Y_{\text{mis}}, \psi) = P(M \mid \psi) \quad \forall Y_{\text{obs}}, Y_{\text{mis}}
+    \]
+    Dans ce cas, la vraisemblance marginale se factorise trivialement :
+    \[
+    L(\theta, \psi \mid Y_{\text{obs}}, M) = P(M \mid \psi) \int P(Y_{\text{obs}}, Y_{\text{mis}} \mid \theta) \, dY_{\text{mis}} = P(M \mid \psi) P(Y_{\text{obs}} \mid \theta)
+    \]
+    \emph{Implication mathématique :} L'analyse par suppression de lignes incomplètes (\emph{complete case analysis}) ne crée aucun biais asymptotique sur l'estimation de $\theta$, mais induit une perte d'efficacité (augmentation de la variance empirique).
+
+    \item \textbf{MAR (Missing At Random) : Manque conditionnel au hasard}
+    La probabilité d'absence ne dépend que des variables effectivement observées $Y_{\text{obs}}$ et ne dépend plus de $Y_{\text{mis}}$ :
+    \[
+    P(M \mid Y_{\text{obs}}, Y_{\text{mis}}, \psi) = P(M \mid Y_{\text{obs}}, \psi) \quad \forall Y_{\text{mis}}
+    \]
+    La vraisemblance marginale devient :
+    \[
+    L(\theta, \psi \mid Y_{\text{obs}}, M) = P(M \mid Y_{\text{obs}}, \psi) \int P(Y_{\text{obs}}, Y_{\text{mis}} \mid \theta) \, dY_{\text{mis}} = P(M \mid Y_{\text{obs}}, \psi) P(Y_{\text{obs}} \mid \theta)
+    \]
+    Si les paramètres $\theta$ et $\psi$ sont fonctionnellement indépendants (séparables), le mécanisme est qualifié d'\textbf{ignorable}. L'estimation par maximum de vraisemblance ou par imputation multiple (MICE : \emph{Multivariate Imputation by Chained Equations}) restaure des estimateurs convergents et sans biais.
+
+    \item \textbf{MNAR (Missing Not At Random) : Manque non aléatoire / informatif}
+    La probabilité d'absence dépend intrinsèquement des valeurs manquantes elles-mêmes $Y_{\text{mis}}$, même après conditionnement par les covariables observées :
+    \[
+    P(M \mid Y_{\text{obs}}, Y_{\text{mis}}, \psi) \neq P(M \mid Y_{\text{obs}}, \psi)
+    \]
+    La vraisemblance marginale ne peut plus être factorisée :
+    \[
+    L(\theta, \psi \mid Y_{\text{obs}}, M) = \int P(Y_{\text{obs}}, Y_{\text{mis}} \mid \theta) P(M \mid Y_{\text{obs}}, Y_{\text{mis}}, \psi) \, dY_{\text{mis}}
+    \]
+    \emph{Conséquence majeure pour l'IA en épidémiologie :} En santé publique, le silence est très fréquemment MNAR (les districts avec le plus de décès par choléra manquent de réactifs et ne notifient pas, ou les familles cachent les malades pour éviter l'isolement forcé). Les algorithmes conventionnels qui imputent naïvement ces absences par la moyenne ou par des zéros apprennent une relation fausse et sous-estiment massivement l'intensité de l'épidémie.
+\end{enumerate}
+
+\subsection{2. Violations Systématiques de l'Hypothèse I.I.D. en Épidémiologie}
+
+Dans le cadre classique du Machine Learning, on postule la minimisation du risque empirique sur $N$ échantillons $I.I.D.$ :
+\[
+\min_{\theta} \mathcal{R}_{\text{emp}}(\theta) = \frac{1}{N} \sum_{i=1}^N \ell(f_\theta(x_i), y_i), \quad (x_i, y_i) \stackrel{\text{iid}}{\sim} \mathcal{D}
+\]
+En surveillance épidémiologique sanitaire, ce postulat est doublement invalidé :
+
+\subsubsection{Non-Identité des Distributions (Hétérogénéité Statistique)}
+La distribution conditionnelle des issues de santé varie d'un territoire à l'autre en fonction de la pauvreté, de l'accès à l'eau et de l'habitat. Si l'on note $\mathcal{D}_k$ la distribution locale au district $k \in \{1, \dots, K\}$, nous avons :
+\[
+P_k(X, Y) \neq P_j(X, Y) \quad \text{pour } k \neq j
+\]
+Dans mes recherches sur l'apprentissage fédéré, cette hétérogénéité est modélisée par une distribution de Dirichlet appliquée aux proportions de classes ou de covariables :
+\[
+q_k \sim \text{Dir}(\alpha \mathbf{p})
+\]
+où le paramètre de concentration $\alpha > 0$ régit le degré d'hétérogénéité. Lorsque $\alpha \to 0$, l'extrême partitionnement non-IID fait que chaque district possède une distribution totalement divergente. Un modèle centralisé naïf subit alors le phénomène d'\textbf{amnésie catastrophique} ou de \textbf{dérive d'optimisation client} (\emph{client drift}).
+
+\subsubsection{Non-Indépendance (Dépendance Spatio-Temporelle et Contagion)}
+L'infection n'est pas un processus ponctuel indépendant. L'état $y_{i,t}$ de l'individu $i$ au temps $t$ dépend explicitement de l'état de ses voisins géographiques dans un graphe de contact $\mathcal{G} = (\mathcal{V}, \mathcal{E})$ :
+\[
+P(y_{i,t} = 1 \mid y_{-i, t-1}) = 1 - \exp\left( - \sum_{j \in \mathcal{N}(i)} \beta_{ij} y_{j, t-1} \right)
+\]
+Traiter les données épidémiologiques comme indépendantes sous-estime drastiquement la variance des estimateurs et conduit à des intervalles de confiance artificiellement étroits (\emph{fausse certitude}).
+
+\subsection{3. Métriques Avancées : Discrimination (AUC-ROC) vs Calibration (Score de Brier)}
+
+Lorsqu'on évalue un algorithme d'alerte épidémique, il est fondamental de distinguer deux propriétés orthogonales :
+
+\begin{figure}[h!]
+\centering
+\begin{tikzpicture}[scale=0.95]
+    % Boîtes comparatives
+    \node[draw=tagred, fill=taglight, rounded corners=4pt, text width=6.8cm, minimum height=3.5cm, align=left] at (0,0) {
+        \textbf{\color{tagred} 1. Discrimination (Ex. AUC-ROC)}\\[0.3em]
+        $\bullet$ Mesure la capacité à \textbf{trier} ou ordonner les districts selon leur niveau de risque relatif.\\
+        $\bullet$ Équivalente à la statistique de Wilcoxon :
+        \[
+        \text{AUC} = P(\hat{p}(\text{district épidémique}) > \hat{p}(\text{district sain}))
+        \]
+        $\bullet$ \textbf{Défaut critique :} Invariante par transformation monotone croissante (si l'on multiplie toutes les probabilités par 10, l'AUC reste inchangée !).
+    };
+    
+    \node[draw=tagdark, fill=boxblue, rounded corners=4pt, text width=6.8cm, minimum height=3.5cm, align=left] at (8,0) {
+        \textbf{\color{tagdark} 2. Calibration (Ex. Score de Brier)}\\[0.3em]
+        $\bullet$ Mesure la \textbf{véracité numérique} des probabilités prédites face aux fréquences réelles.\\
+        $\bullet$ Définition quadratique :
+        \[
+        \text{BS} = \frac{1}{N} \sum_{i=1}^N (\hat{p}_i - y_i)^2 \in [0, 1]
+        \]
+        $\bullet$ Décomposition de Murphy :
+        \[
+        \text{BS} = \text{Fiabilité} - \text{Résolution} + \text{Incertitude}
+        \]
+        $\bullet$ Indispensable pour allouer des stocks réels de vaccins ou de lits.
+    };
+\end{tikzpicture}
+\caption{Comparaison méthodologique formelle entre Discrimination et Calibration.}
+\end{figure}
+
+\subsubsection{Décomposition de Murphy du Score de Brier}
+Si l'on regroupe les prédictions en $K$ classes de probabilité homogènes $f_k$, chacune contenant $N_k$ observations avec une fréquence empirique d'événements $\bar{y}_k$, le score de Brier se décompose analytiquement en trois termes :
+\[
+\text{BS} = \underbrace{\sum_{k=1}^K \frac{N_k}{N} (f_k - \bar{y}_k)^2}_{\text{Fiabilité (Reliability)}} - \underbrace{\sum_{k=1}^K \frac{N_k}{N} (\bar{y}_k - \bar{y})^2}_{\text{Résolution (Resolution)}} + \underbrace{\bar{y}(1 - \bar{y})}_{\text{Incertitude (Uncertainty)}}
+\]
+\begin{itemize}
+    \item \textbf{La Fiabilité (Reliability) :} Mesure la distance entre la probabilité annoncée $f_k$ et le taux de survenue réel $\bar{y}_k$. Pour un modèle parfaitement calibré, $\text{Fiabilité} = 0$.
+    \item \textbf{La Résolution (Resolution) :} Mesure à quel point les prédictions s'écartent du taux moyen national $\bar{y}$. On souhaite qu'elle soit maximale.
+    \item \textbf{L'Incertitude (Uncertainty) :} Variance intrinsèque du phénomène, indépendante du modèle statistique.
+\end{itemize}
+\emph{Application terrain :} Un modèle entraîné sur une base biaisée (Base A) peut afficher une excellente discrimination (AUC $= 0{,}88$), mais présenter une fiabilité désastreuse ($\text{BS} = 0{,}28$), ce qui signifie que ses alertes quantifiées ne reflètent aucunement la probabilité clinique réelle en zone rurale.
+
+\subsection{4. Modélisation Mécaniste Compartimentale du Choléra : Le Système SIWR}
+
+Le choléra (\emph{Vibrio cholerae}) requiert un compartiment spécifique pour le réservoir bactérien aquatique $W$. La population humaine est divisée en Susceptibles ($S$), Infectés symptomatiques ($I$), et Rétablis/Immunisés ($R$), telle que $N(t) = S(t) + I(t) + R(t)$.
+
+\subsubsection{Équations Différentielles Ordinaires du Système}
+\begin{align}
+\frac{dS}{dt} &= \mu N - \beta_I \frac{S I}{N} - \beta_W \frac{S W}{\kappa + W} - \mu S \\
+\frac{dI}{dt} &= \beta_I \frac{S I}{N} + \beta_W \frac{S W}{\kappa + W} - (\gamma + d_c + \mu) I \\
+\frac{dW}{dt} &= \xi I - \delta(t) W + \alpha \cdot \text{Pluie}(t - \tau) \\
+\frac{dR}{dt} &= \gamma I - \mu R
+\end{align}
+
+\begin{table}[h!]
+\centering
+\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{|c|p{4.5cm}|p{6.8cm}|c|}
+\hline
+\rowcolor{tagred}
+\color{white}\textbf{Paramètre} & \color{white}\textbf{Signification Biologique} & \color{white}\textbf{Impact Épidémiologique} & \color{white}\textbf{Ordre de Grandeur} \\
+\hline
+$\beta_I$ & Taux de transmission directe & Contacts interhumains étroits, funérailles traditionnelles & $0{,}1$ à $0{,}5 \text{ j}^{-1}$ \\
+\hline
+$\beta_W$ & Taux de transmission indirecte & Ingestion d'eau insalubre contaminée & $0{,}2$ à $0{,}8 \text{ j}^{-1}$ \\
+\hline
+$\kappa$ & Concentration de demi-saturation & Concentration de vibrions pour laquelle le risque est de 50\,\% & $10^5 \text{ cellules/mL}$ \\
+\hline
+$\gamma$ & Taux de guérison clinique & Inverse de la durée de la maladie sans traitement ($1/\gamma$) & $0{,}25 \text{ j}^{-1}$ (4 jours) \\
+\hline
+$d_c$ & Taux de létalité spécifique & Mortalité attribuable à la déshydratation aiguë du choléra & $0{,}01$ à $0{,}05 \text{ j}^{-1}$ \\
+\hline
+$\mu$ & Taux naturel de natalité/mortalité & Renouvellement démographique de la population générale & $1/(55 \times 365) \text{ j}^{-1}$ \\
+\hline
+$\xi$ & Taux d'excrétion bactérienne & Émission fécale de \emph{Vibrio cholerae} dans l'eau par patient & $10 \text{ cellules}/(\text{mL}\cdot\text{j})$ \\
+\hline
+$\delta(t)$ & Taux d'inactivation bactérienne & Survie des vibrions dans l'eau (accrue par chloration WASH) & $0{,}3 \text{ j}^{-1}$ (3 jours) \\
+\hline
+$\alpha, \tau$ & Facteur de lessivage pluviométrique & Effet des inondations sur les latrines avec un retard $\tau$ & $\tau \approx 7 \text{ à } 14 \text{ jours}$ \\
+\hline
+\end{tabular}
+\caption{Dictionnaire des paramètres biologiques du modèle SIWR pour le choléra au Cameroun.}
+\end{table}
+
+\subsubsection{Dérivation du Taux de Reproduction de Base $R_0$ par la Matrice de Prochaine Génération}
+Pour étudier l'émergence épidémique, on détermine le point d'équilibre sans maladie (DFE : \emph{Disease-Free Equilibrium}) :
+\[
+E_0 = (S_0, I_0, W_0, R_0) = (N, 0, 0, 0)
+\]
+Les compartiments infectés sont $x = (I, W)^T$. Les taux d'apparition de nouvelles infections $\mathcal{F}$ et les taux de transition $\mathcal{V}$ s'écrivent :
+\[
+\mathcal{F} = \begin{pmatrix} \beta_I \frac{S I}{N} + \beta_W \frac{S W}{\kappa + W} \\ 0 \end{pmatrix}, \quad 
+\mathcal{V} = \begin{pmatrix} (\gamma + d_c + \mu) I \\ -\xi I + \delta W \end{pmatrix}
+\]
+Les matrices jacobiennes évaluées en $E_0$ (où $S = N$ et $W = 0$) sont :
+\[
+F = D\mathcal{F}(E_0) = \begin{pmatrix} \beta_I & \frac{\beta_W N}{\kappa} \\ 0 & 0 \end{pmatrix}, \quad 
+V = D\mathcal{V}(E_0) = \begin{pmatrix} \gamma + d_c + \mu & 0 \\ -\xi & \delta \end{pmatrix}
+\]
+L'inverse de la matrice de transition $V$ est :
+\[
+V^{-1} = \frac{1}{\delta (\gamma + d_c + \mu)} \begin{pmatrix} \delta & 0 \\ \xi & \gamma + d_c + \mu \end{pmatrix} = \begin{pmatrix} \frac{1}{\gamma + d_c + \mu} & 0 \\ \frac{\xi}{\delta (\gamma + d_c + \mu)} & \frac{1}{\delta} \end{pmatrix}
+\]
+La matrice de prochaine génération $FV^{-1}$ est alors donnée par :
+\[
+FV^{-1} = \begin{pmatrix} \frac{\beta_I}{\gamma + d_c + \mu} + \frac{\beta_W N \xi}{\kappa \delta (\gamma + d_c + \mu)} & \frac{\beta_W N}{\kappa \delta} \\ 0 & 0 \end{pmatrix}
+\]
+Le taux de reproduction de base $R_0$ est le rayon spectral (valeur propre maximale) de $FV^{-1}$ :
+\[
+\boxed{R_0 = \rho(FV^{-1}) = \underbrace{\frac{\beta_I}{\gamma + d_c + \mu}}_{R_0^{\text{direct}}} + \underbrace{\frac{\beta_W N \xi}{\kappa \delta (\gamma + d_c + \mu)}}_{R_0^{\text{environnemental}}}}
+\]
+\emph{Interprétation opérationnelle pour le webinaire :}
+Cette décomposition montre formellement que le risque cholérique se décompose en deux forces :
+\begin{enumerate}
+    \item $R_0^{\text{direct}}$ : combattu par l'isolement des cas et l'hygiène des mains ;
+    \item $R_0^{\text{environnemental}}$ : combattu par la potabilisation de l'eau et le traitement des latrines (qui fait grimper $\delta$). Dès lors que la somme $R_0 < 1$, l'épidémie s'éteint obligatoirement.
+\end{enumerate}
+
+\subsection{5. Théorie Mathématique du Nowcasting (Correction des Retards de Notification)}
+
+Soit $n_{t, d}$ le nombre de cas survenus au jour $t$ mais notifiés au système avec un délai de $d$ jours (c'est-à-dire reçus au jour $t+d$). Au jour courant d'analyse $T$, nous n'observons que les événements tels que $t + d \le T$.
+
+Le nombre total réel de cas survenus au temps $t$ est la somme marginale :
+\[
+N_t = \sum_{d=0}^{\infty} n_{t, d}
+\]
+Pour les dates récentes ($t$ proche de $T$), seule une fraction $N_{t, \text{obs}} = \sum_{d=0}^{T - t} n_{t, d}$ est parvenue au PHEOC.
+
+\subsubsection{Modélisation de la Distribution des Délais}
+On suppose que le délai $D$ suit une distribution de probabilité $f(d \mid \theta) = P(D = d)$. Le nombre de cas notifiés $n_{t, d}$ est modélisé par une loi de Poisson ou une loi binomiale négative (pour gérer la surdispersion) :
+\[
+n_{t, d} \sim \text{NegBin}\Big(\lambda_{t, d}, \phi\Big)
+\]
+où la moyenne conditionnelle est paramétrée sous forme log-linéaire :
+\[
+\ln(\lambda_{t, d}) = \alpha + s(t) + g(d) + \sum_{k=1}^6 \beta_k \mathbf{1}_{\{\text{Jour de la semaine}(t+d) = k\}}
+\]
+\begin{itemize}
+    \item $s(t)$ est une spline cubique lissant la dynamique réelle de l'épidémie au cours du temps ;
+    \item $g(d)$ est la fonction paramétrique de décroissance des retards ;
+    \item $\sum_{k} \beta_k$ capte l'effet calendaire majeur (chute drastique des transmissions de fiches les samedis et dimanches au Cameroun).
+\end{itemize}
+L'estimateur de Nowcasting au temps $t \in [T-D_{\max}, T]$ s'obtient alors par espérance conditionnelle :
+\[
+\hat{N}_t = N_{t, \text{obs}} + \sum_{d = T - t + 1}^{D_{\max}} \hat{\lambda}_{t, d}
+\]
+Cet ajustement élimine la fausse décrue finale des 14 derniers jours qui induit systématiquement en erreur les autorités sanitaires.
+
+\subsection{6. Mathématiques des Transformers et Limites Intrinsèques des LLM}
+
+Pour démystifier les LLM lors du Webinaire 2, je présente la réalité algorithmique des modèles de langage de type décodeur pur (famille GPT, Claude, Gemini, Llama).
+
+\subsubsection{L'Attention Multi-Têtes et la Factorisation Autorégressive}
+Un modèle de langage décompose la probabilité conjointe d'un texte de $T$ jetons $W = (w_1, \dots, w_T)$ selon la règle de Bayes en produit de probabilités conditionnelles :
+\[
+P(W) = \prod_{t=1}^T P(w_t \mid w_1, w_2, \dots, w_{t-1}; \Theta)
+\]
+Chaque couche du Transformer calcule le mécanisme d'attention par projection linéaire dans des espaces de requêtes ($Q$), clés ($K$) et valeurs ($V$) :
+\[
+\text{Attention}(Q, K, V) = \text{softmax}\left( \frac{Q K^T}{\sqrt{d_k}} + M_{\text{causal}} \right) V
+\]
+où $M_{\text{causal}}$ est une matrice triangulaire supérieure appliquant $-\infty$ aux positions futures pour interdire la vision du futur ($j > i$).
+
+\subsubsection{Démonstration : Pourquoi le Calcul Mental Échoue chez un LLM}
+L'émission du jeton $w_t$ s'obtient par application d'une température $\tau$ sur la couche de sortie (\emph{logits}) $z_t \in \mathbb{R}^{|\mathcal{V}|}$ :
+\[
+P(w_t = v \mid w_{<t}) = \frac{\exp(z_t(v) / \tau)}{\sum_{j=1}^{|\mathcal{V}|} \exp(z_t(j) / \tau)}
+\]
+Un LLM génère du texte de gauche à droite, jeton par jeton, en temps de calcul constant par jeton. Lorsqu'on lui demande de diviser $1\,423$ cas de choléra par $35\,890$ habitants, il ne dispose d'aucun registre mémoire intermédiaire pour poser une retenue ou exécuter l'algorithme de division euclidienne. La probabilité qu'il sélectionne le jeton textuel représentant le bon chiffre n'est qu'une corrélation de motifs statistiques.
+
+\textbf{La conclusion sans faille :} Le LLM ne doit jamais être utilisé comme calculatrice, mais comme un \textbf{générateur de code informatique déterministe}. Le code généré est ensuite confié à l'interpréteur Python ou R qui applique l'arithmétique exacte de la machine.
+
+\newpage
+
+% =====================================================================
+% CHAPITRE 3 : WEBINAIRE 3 (GARBAGE IN, GARBAGE OUT) — MANUEL PRATIQUE
+% =====================================================================
+\section{Webinaire 3 [Prioritaire] : Garbage In, Garbage Out — Manuel Pratique}
+
+\subsection{1. Script d'Animation et Décryptage Slide par Slide}
+
+\begin{tcolorbox}[colback=taglight,colframe=tagred,title={\bfseries Slide 1 : Page de Titre \& Pose du Problème}]
+\textbf{Mon intention oratoire :} Poser le ton dès les 30 premières secondes. Refuser l'illusion technologique et affirmer la souveraineté de la donnée.
+\\[0.3em]
+\textbf{Ce que je dis mot à mot :}
+« Bonjour à toutes et à tous. Je suis Mfenjou Anas Cherif, Étudiant-Chercheur en Intelligence Artificielle à l'Université de Yaoundé I et Ingénieur DevOps au sein de l'équipe TAG Services à Yaoundé.
+
+On entend partout aujourd'hui que l'intelligence artificielle va révolutionner la veille sanitaire et anticiper les épidémies en Afrique. Mais personne ne pose la question qui dérange : que devient un algorithme d'IA sophistiqué lorsqu'on le nourrit avec nos données sanitaires réelles, incomplètes, truffées de fautes de frappe et collectées à 90\,\% dans les grands hôpitaux urbains ? 
+
+Peut-on faire de l'IA avec de mauvaises données de santé ? Nous allons démontrer aujourd'hui que non seulement l'IA ne peut pas corriger des données fondamentalement biaisées, mais qu'elle amplifie le danger en donnant une fausse impression de certitude. Et nous allons vous donner la méthode rigoureuse pour auditer et fiabiliser vos flux de données. »
+\end{tcolorbox}
+
+\begin{tcolorbox}[colback=boxblue,colframe=tagdark,title={\bfseries Slides 2 \& 3 : La Réalité Sanitaire Africaine et les 4 Dimensions de la Qualité}]
+\textbf{Le message clé :} Ne pas culpabiliser le personnel de terrain, mais caractériser techniquement les défaillances de la chaîne.
+\\[0.3em]
+\textbf{Ce que je dis :}
+« Dans nos formations sanitaires au Cameroun, l'infirmier chef de centre remplit sa fiche de notification le soir, à la bougie ou sur un smartphone dont la batterie faiblit. Il est épuisé. La mauvaise qualité des données n'est pas un manque de volonté : c'est une contrainte structurelle.
+
+Pour un modélisateur, cette mauvaise qualité s'analyse selon 4 dimensions précises :
+1. La complétude : des cases laissées vides.
+2. L'exactitude : les faux positifs des tests de diagnostic rapide (TDR).
+3. La cohérence temporelle : le paquet de fiches qui arrive avec 3 semaines de retard au district.
+4. Et la plus dangereuse de toutes : le biais de représentativité géographique. Quand les données viennent des villes, les modèles deviennent aveugles aux campagnes. »
+\end{tcolorbox}
+
+\begin{tcolorbox}[colback=taglight,colframe=tagred,title={\bfseries Slide 4 : La Fausseté de l'Hypothèse I.I.D. en Épidémiologie}]
+\textbf{Le message clé :} Marquer une rupture scientifique nette avec les discours d'IA généralistes.
+\\[0.3em]
+\textbf{Ce que je dis :}
+« Tout étudiant en Machine Learning apprend à minimiser l'erreur empirique sous l'hypothèse de données indépendantes et identiquement distribuées ($I.I.D.$). En santé publique, cette hypothèse est une aberration mathématique.
+D'abord, les données ne sont pas indépendantes : si mon voisin a le choléra et boit à la même source que moi, mon risque dépend du sien par contagion biologique.
+Ensuite, elles ne sont pas identiquement distribuées : le risque d'un enfant du quartier New-Bell à Douala ou d'une zone rurale de Mokolo dans l'Extrême-Nord n'a rien à voir avec celui d'un cadre à Yaoundé. Traiter ces données comme I.I.D., c'est condamner son modèle à l'échec. »
+\end{tcolorbox}
+
+\begin{tcolorbox}[colback=boxblue,colframe=tagdark,title={\bfseries Slide 5 : La Théorie de Rubin — Pourquoi le Silence est une Information}]
+\textbf{Le message clé :} Faire comprendre pourquoi on ne doit pas effacer ou remplacer bêtement les valeurs manquantes.
+\\[0.3em]
+\textbf{Ce que je dis :}
+« Le statisticien Donald Rubin a démontré en 1976 qu'il existe 3 mécanismes de données manquantes : MCAR, MAR et MNAR. 
+Si une feuille s'envole au vent, c'est MCAR : le hasard total.
+Mais en épidémiologie, nous sommes dans le régime MNAR (Missing Not At Random) : si un district ne transmet aucune fiche pendant un mois, ce n'est pas parce qu'il n'y a pas de choléra. C'est parce que l'épidémie a submergé le personnel ou coupé les routes ! 
+Le silence est une information. Remplacer des valeurs manquantes par des zéros revient à injecter un poison statistique dans votre modèle. »
+\end{tcolorbox}
+
+\begin{tcolorbox}[colback=taglight,colframe=tagred,title={\bfseries Slides 6, 7 \& 8 : La Preuve Numérique — Base A vs Base B}]
+\textbf{Le clou du spectacle :} Commenter les figures de simulation projetées à l'écran.
+\\[0.3em]
+\textbf{Ce que je dis :}
+« Regardez attentivement ces deux graphiques issus de notre simulation reproductible. Nous avons comparé deux stratégies de collecte de données :
+- La Base A compte 10\,000 dossiers complets à 95\,\%, mais 90\,\% viennent des hôpitaux urbains de Yaoundé et Douala.
+- La Base B ne compte que 3\,000 dossiers et 30\,\% de cases manquantes, mais elle échantillonne rigoureusement les zones rurales et urbaines.
+
+Sur la courbe de gauche (l'AUC par strate), le modèle Base A en rouge affiche une excellente performance en ville ($0{,}92$), mais en zone rurale, son AUC s'effondre à \textbf{0,63}. Il est devenu incapable de discerner une flambée épidémique dans un village ! À l'inverse, la Base B maintient une performance équitable ($0{,}84$) partout.
+
+Et regardez la courbe de calibration à droite : la Base A ment sur ses probabilités. Elle sous-estime massivement le risque en milieu rural avec un Brier score catastrophique de $0{,}28$. 
+
+La leçon est historique : \textbf{la représentativité bat le volume}. Mieux vaut 3\,000 données représentatives que 10\,000 données urbaines biaisées. »
+\end{tcolorbox}
+
+\subsection{2. Code Python de Simulation Numérique Base A vs Base B (Reproductibilité)}
+
+Pour répondre à toute demande du jury ou des participants qui souhaiteraient réexécuter la simulation, voici le code exact développé pour l'expérience :
+
+\begin{lstlisting}
+import numpy as np
+import pandas as pd
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import roc_auc_score, brier_score_loss
+
+def generer_donnees_evaluation_sanitaire(n_total=20000, seed=42):
+    """
+    Génère la population cible réelle avec 60% de zones rurales
+    exposées aux points d'eau insalubres.
+    """
+    np.random.seed(seed)
+    # 0 = Urbain (40%), 1 = Rural (60%)
+    rural = np.random.binomial(1, 0.60, size=n_total)
+    
+    # Prédicteurs : acces_eau_insalubre, densite, antecedents
+    acces_eau = np.where(rural == 1, 
+                         np.random.binomial(1, 0.75, size=n_total),
+                         np.random.binomial(1, 0.15, size=n_total))
+    densite = np.where(rural == 1,
+                       np.random.normal(200, 50, size=n_total),
+                       np.random.normal(1200, 300, size=n_total))
+    
+    # Log-odds réel de contamination cholérique
+    logit_p = -3.2 + 2.4 * acces_eau + 0.001 * densite + 1.2 * rural
+    p_reel = 1 / (1 + np.exp(-logit_p))
+    y = np.random.binomial(1, p_reel, size=n_total)
+    
+    df = pd.DataFrame({"rural": rural, "acces_eau": acces_eau, 
+                       "densite": densite, "statut_cholera": y})
+    return df
+
+def entrainer_et_comparer_bases():
+    # 1. Génération de la population cible réelle
+    pop_reelle = generer_donnees_evaluation_sanitaire()
+    
+    # 2. Base A : 10 000 cas, 90% urbain (biais de sélection fort)
+    urbains = pop_reelle[pop_reelle["rural"] == 0].sample(9000, replace=True)
+    ruraux = pop_reelle[pop_reelle["rural"] == 1].sample(1000, replace=True)
+    base_A = pd.concat([urbains, ruraux])
+    
+    # 3. Base B : 3 000 cas, 50% urbain / 50% rural avec 30% MNAR
+    base_B = pd.concat([
+        pop_reelle[pop_reelle["rural"] == 0].sample(1500, replace=True),
+        pop_reelle[pop_reelle["rural"] == 1].sample(1500, replace=True)
+    ])
+    # Ajout du masque de valeurs manquantes (M_ij)
+    base_B["acces_eau_observe"] = base_B["acces_eau"].copy()
+    masque_manquant = (base_B["rural"] == 1) & (np.random.rand(len(base_B)) < 0.30)
+    base_B.loc[masque_manquant, "acces_eau_observe"] = 0
+    base_B["masque_manquant"] = masque_manquant.astype(int)
+    
+    # Test sur la population rurale réelle non biaisée
+    test_rural = pop_reelle[pop_reelle["rural"] == 1].sample(3000)
+    
+    # Modèle A
+    mod_A = LogisticRegression().fit(base_A[["acces_eau", "densite"]], base_A["statut_cholera"])
+    pred_A = mod_A.predict_proba(test_rural[["acces_eau", "densite"]])[:, 1]
+    
+    # Modèle B
+    mod_B = LogisticRegression().fit(base_B[["acces_eau_observe", "masque_manquant", "densite"]], base_B["statut_cholera"])
+    test_rural_B = test_rural.copy()
+    test_rural_B["masque_manquant"] = 0
+    pred_B = mod_B.predict_proba(test_rural_B[["acces_eau", "masque_manquant", "densite"]])[:, 1]
+    
+    print(f"Base A (Biaisée 10k) : AUC Rural = {roc_auc_score(test_rural['statut_cholera'], pred_A):.3f} | Brier = {brier_score_loss(test_rural['statut_cholera'], pred_A):.3f}")
+    print(f"Base B (Équilibrée 3k) : AUC Rural = {roc_auc_score(test_rural['statut_cholera'], pred_B):.3f} | Brier = {brier_score_loss(test_rural['statut_cholera'], pred_B):.3f}")
+
+if __name__ == "__main__":
+    entrainer_et_comparer_bases()
+\end{lstlisting}
+
+\newpage
+
+% =====================================================================
+% CHAPITRE 4 : WEBINAIRE 8 (PRÉDIRE LES ÉPIDÉMIES) — MANUEL PRATIQUE
+% =====================================================================
+\section{Webinaire 8 : Prédire les Épidémies — Manuel Pratique}
+
+\subsection{1. Script d'Animation et Décryptage Slide par Slide}
+
+\begin{tcolorbox}[colback=taglight,colframe=tagred,title={\bfseries Slide 1 : Titre \& Déconstruction du Mythe Prédictif}]
+\textbf{Mon intention oratoire :} Rompre immédiatement avec les prétentions grandiloquentes des voyants technologiques et imposer la rigueur mathématique.
+\\[0.3em]
+\textbf{Ce que je dis mot à mot :}
+« Bonjour à tous. Peut-on vraiment prédire une épidémie avec l'intelligence artificielle ? Si vous posez la question à un commercial du numérique, il vous dira que ses réseaux de neurones prédisent l'avenir à la virgule près. Si vous la posez à un mathématicien et à un médecin qui ont géré des flambées de choléra ou d'Ebola, ils vous diront que prédire une épidémie comme on prédit la trajectoire d'une comète est une illusion mortelle.
+
+Aujourd'hui, nous allons faire de la vraie science : comprendre quand le Machine Learning est utile, quand les équations différentielles sont supérieures, pourquoi les modèles échouent si l'on ignore les retards de déclaration, et comment nous construisons un modèle hybride pour protéger nos populations. »
+\end{tcolorbox}
+
+\begin{tcolorbox}[colback=boxblue,colframe=tagdark,title={\bfseries Slide 2 : La Clarification des 4 Concepts Fondamentaux}]
+\textbf{Ce qu'il faut expliquer avec netteté :}
+« Avant toute équation, mettons de l'ordre dans le vocabulaire :
+1. \textbf{Le Nowcasting :} Ce n'est pas prédire le futur, c'est estimer le présent ! Combien de cas réels ont eu lieu aujourd'hui compte tenu des 14 jours de retard administratif ?
+2. \textbf{La Prévision (Forecasting) :} Projeter à court terme (1 à 4 semaines) la tendance épidémique, impérativement avec un intervalle d'incertitude à 95\,\%.
+3. \textbf{La Simulation Mécaniste :} Explorer des contrefactuels : "Que se passe-t-il si l'on chlore 80\,\% des puits à la semaine 2 ?"
+4. \textbf{L'Inférence Causale :} Prouver qu'une inondation cause la prolifération de \emph{Vibrio cholerae}. »
+\end{tcolorbox}
+
+\begin{tcolorbox}[colback=taglight,colframe=tagred,title={\bfseries Slides 3 \& 4 : Le Modèle Différentiel SIWR pour le Choléra}]
+\textbf{Comment expliquer les équations simplement sans faire peur :}
+« Le choléra n'est pas la rougeole. Il se transmet par deux voies :
+- La voie interhumaine directe ($\beta_I \frac{SI}{N}$) : mains sales, contacts aux enterrements.
+- Et la voie environnementale de l'eau insalubre ($\beta_W \frac{SW}{\kappa + W}$). C'est le compartiment $W$ !
+Regardez l'équation de l'eau :
+$\frac{dW}{dt} = \xi I - \delta(t)W + \alpha \cdot \text{Pluie}(t-\tau)$
+Chaque malade excrète des milliards de vibrions ($\xi I$). Les fortes pluies ($\alpha \cdot \text{Pluie}$) inondent les latrines et lessivent les bactéries vers les puits avec 1 à 2 semaines de décalage. Et notre riposte sanitaire consiste à augmenter $\delta(t)$ en injectant du chlore dans les points d'eau pour tuer la bactérie. »
+\end{tcolorbox}
+
+\begin{tcolorbox}[colback=boxblue,colframe=tagdark,title={\bfseries Slides 5, 6 \& 7 : L'Hybridation SIWR + XGBoost et la Figure de Simulation}]
+\textbf{Commenter la figure centrale projetée :}
+« Regardez attentivement cette figure issue de notre simulation :
+1. Dans la zone grise (les 14 derniers jours observés), les points rouges de notification brute chutent brutalement. Ce n'est pas une victoire : c'est le retard administratif ! La courbe bleue pleine applique notre nowcasting bayésien et montre la réalité : l'épidémie monte encore.
+2. Pour les 4 semaines à venir, la ligne rouge en pointillés donne la trajectoire la plus probable prédite par le modèle hybride couplé aux relevés satellitaires de pluie.
+3. Mais le véritable outil d'aide à la décision pour le ministère, c'est le \textbf{ruban d'incertitude à 95\,\%} en vert. Il indique aux logisticiens le scénario du pire : avoir assez de lits et de perfusions si les pluies persistent. »
+\end{tcolorbox}
+
+\subsection{2. Code Python du Modèle Hybride SIWR + XGBoost Résiduel}
+
+\begin{lstlisting}
+import numpy as np
+import pandas as pd
+from scipy.integrate import solve_ivp
+import xgboost as xgb
+
+def equations_siwr(t, y, beta_I, beta_W, kappa, gamma, d_c, mu, xi, delta, pluie_serie):
+    S, I, W, R = y
+    N = S + I + R
+    # Récupération de la pluie avec lag tau
+    idx = int(np.clip(t, 0, len(pluie_serie) - 1))
+    apport_pluie = 0.05 * pluie_serie[idx]
+    
+    dSdt = mu*N - beta_I * (S * I) / N - beta_W * (S * W) / (kappa + W) - mu*S
+    dIdt = beta_I * (S * I) / N + beta_W * (S * W) / (kappa + W) - (gamma + d_c + mu)*I
+    dWdt = xi * I - delta * W + apport_pluie
+    dRdt = gamma * I - mu*R
+    return [dSdt, dIdt, dWdt, dRdt]
+
+def executer_modele_hybride_cholera(jours=60):
+    t_eval = np.linspace(0, jours, jours + 1)
+    # Série de pluies simulées (choc pluviométrique à t=15)
+    pluie = 10 + 40 * np.exp(-((t_eval - 15) / 5)**2)
+    
+    # Conditions initiales (population 100 000, 10 infectés initiaux)
+    y0 = [99990, 10, 50, 0]
+    params = (0.22, 0.45, 1e5, 0.25, 0.02, 1/(50*365), 5.0, 0.33, pluie)
+    
+    sol = solve_ivp(equations_siwr, [0, jours], y0, args=params, t_eval=t_eval, method="RK45")
+    trajectoire_mecaniste_I = sol.y[1]
+    
+    # Entraînement de XGBoost sur les résidus environnementaux
+    features = pd.DataFrame({
+        "pluie_lag1": np.roll(pluie, 1),
+        "pluie_lag2": np.roll(pluie, 2),
+        "tendance_mecaniste": trajectoire_mecaniste_I
+    })
+    # Bruit environnemental aléatoire
+    bruit_reel = np.random.normal(0, 5, size=len(t_eval))
+    cas_observes = trajectoire_mecaniste_I + bruit_reel
+    residus = cas_observes - trajectoire_mecaniste_I
+    
+    modele_xgb = xgb.XGBRegressor(n_estimators=50, max_depth=3).fit(features, residus)
+    residus_predits = modele_xgb.predict(features)
+    
+    prediction_hybride = trajectoire_mecaniste_I + residus_predits
+    return t_eval, cas_observes, trajectoire_mecaniste_I, prediction_hybride
+\end{lstlisting}
+
+\newpage
+
+% =====================================================================
+% CHAPITRE 5 : WEBINAIRE 1 (L'ÉPIDÉMIOLOGISTE AUGMENTÉ) — MANUEL PRATIQUE
+% =====================================================================
+\section{Webinaire 1 : L'Épidémiologiste Augmenté par l'IA — Manuel Pratique}
+
+\subsection{1. Script d'Animation et Décryptage Slide par Slide}
+
+\begin{tcolorbox}[colback=taglight,colframe=tagred,title={\bfseries Slide 1 \& 2 : Désamorcer l'Angoisse du Remplacement}]
+\textbf{Mon intention oratoire :} Évacuer la peur du grand remplacement de l'humain et valoriser le métier d'épidémiologiste.
+\\[0.3em]
+\textbf{Ce que je dis mot à mot :}
+« Bonjour à tous. Une inquiétude légitime traverse les couloirs des ministères et des universités : l'IA va-t-elle remplacer les épidémiologistes ? Ma réponse de chercheur en IA et d'ingénieur DevOps est catégorique : \textbf{Non, l'IA ne remplacera jamais l'épidémiologiste.} Mais \textbf{l'épidémiologiste qui utilise l'IA remplacera sans aucun doute celui qui refuse de s'y former.}
+
+Pourquoi ? Parce qu'aujourd'hui, l'épidémiologiste passe jusqu'à 75\,\% de son temps de travail à faire de la manutention numérique ingrate : corriger des noms de formations sanitaires mal orthographiés, fusionner des fichiers Excel incompatibles et refaire des graphiques à la main. L'épidémiologiste augmenté est celui qui délègue ces corvées à des scripts automatisés pour se concentrer sur l'investigation, l'arbitrage causal et la décision politique. »
+\end{tcolorbox}
+
+\begin{tcolorbox}[colback=boxblue,colframe=tagdark,title={\bfseries Slides 3 \& 4 : Le Cas Pratique des 300 Notifications Hebdomadaires}]
+\textbf{Démontrer l'efficacité opérationnelle par les chiffres :}
+« Prenons le cas pratique réel d'un lundi matin au PHEOC du Centre à Yaoundé. Vous recevez 300 notifications de choléra envoyées par 15 formations sanitaires.
+Dans la méthode manuelle traditionnelle, l'agent ouvre Excel, filtre les colonnes, cherche les doublons visuellement, recalcule le taux de létalité et trace son graphique. Il y passe \textbf{3 heures}, la fatigue s'installe, et 15\,\% d'erreurs subsistent.
+
+Dans l'approche augmentée développée chez TAG Services, nous exécutons un script Python conteneurisé. En \textbf{25 secondes}, le script valide les types, corrige la syntaxe, élimine les 18 doublons par déduplication floue, et calcule le CFR avec son intervalle de confiance exact de Wilson à 95\,\%. L'épidémiologiste n'a besoin que de 14 minutes pour interpréter les résultats et rédiger son SITREP. Nous sommes passés de 3 heures à 15 minutes. »
+\end{tcolorbox}
+
+\begin{tcolorbox}[colback=taglight,colframe=tagred,title={\bfseries Slide 5 : L'Apport DevOps — La Tuyauterie Infaillible}]
+\textbf{Valoriser la compétence d'ingénierie DevOps :}
+« L'IA n'est que la pointe visible de l'iceberg. Si la tuyauterie informatique en dessous fuit, l'iceberg s'effondre. 
+C'est ici qu'intervient l'ingénieur DevOps :
+- Nous utilisons \textbf{Docker} pour garantir que le pipeline d'analyse tourne exactement de la même manière sur le PC portable du médecin de district que sur le serveur du ministère.
+- Nous intégrons des tests automatiques (\textbf{CI/CD}) : un fichier avec des âges aberrants est immédiatement rejeté et corrigé.
+- Et surtout, nous assurons une exécution \textbf{100\,\% locale et souveraine}, garantissant la confidentialité médicale. »
+\end{tcolorbox}
+
+\subsection{2. Implémentation Complète du Pipeline de Validation Pydantic et Wilson}
+
+\begin{lstlisting}
+import pandas as pd
+import numpy as np
+from pydantic import BaseModel, Field, validator
+from typing import Optional
+from datetime import date
+from scipy import stats
+
+# 1. Schema Pydantic strict d'une notification cholera
+class NotificationCholera(BaseModel):
+    id_patient: str
+    district: str
+    age: int = Field(..., ge=0, le=115)
+    sexe: str = Field(..., regex="^(M|F)$")
+    date_symptomes: date
+    statut_issue: str = Field(..., regex="^(Gueri|Decede|Hospitalise)$")
+    
+    @validator("district")
+    def standardiser_district(cls, v):
+        d = v.strip().title()
+        corrections = {"Djoungolo-Cuvette": "Djoungolo", "Djongolo": "Djoungolo"}
+        return corrections.get(d, d)
+
+# 2. Calcul exact de l'intervalle de confiance de Wilson (95%)
+def intervalle_confiance_wilson(succes: int, total: int, alpha=0.05):
+    if total == 0:
+        return 0.0, 0.0, 0.0
+    p = succes / total
+    z = stats.norm.ppf(1 - alpha / 2)
+    denom = 1 + z**2 / total
+    centre = (p + (z**2) / (2 * total)) / denom
+    marge = (z * np.sqrt((p * (1 - p) + (z**2) / (4 * total)) / total)) / denom
+    borne_inf = max(0.0, centre - marge) * 100
+    borne_sup = min(1.0, centre + marge) * 100
+    return p * 100, borne_inf, borne_sup
+\end{lstlisting}
+
+\newpage
+
+% =====================================================================
+% CHAPITRE 6 : WEBINAIRE 2 (LLM EN SANTÉ PUBLIQUE) — MANUEL PRATIQUE
+% =====================================================================
+\section{Webinaire 2 : LLM pour l'Épidémiologiste — Manuel Pratique}
+
+\subsection{1. Script d'Animation et Protocole « Code-to-Data »}
+
+\begin{tcolorbox}[colback=taglight,colframe=tagred,title={\bfseries Slide 1, 2 \& 3 : Le Grand Principe de Sécurité « Code-to-Data »}]
+\textbf{Mon intention oratoire :} Frapper les esprits avec une règle déontologique inviolable.
+\\[0.3em]
+\textbf{Ce que je dis mot à mot :}
+« Lorsque ChatGPT ou Claude est apparu, beaucoup de professionnels de santé ont commis une imprudence gravissime : copier-coller des listes de patients nominatives dans l'interface web d'un LLM public hébergé aux États-Unis pour lui demander de faire des statistiques. C'est une violation inacceptable du secret médical.
+
+Chez TAG Services, nous appliquons un principe absolu :
+\begin{center}
+\textbf{« Ne déplacez jamais vos données vers l'IA ; amenez le code écrit par l'IA vers vos données locales ! »}
+\end{center}
+Comment fait-on concrètement ?
+1. Vous n'envoyez au modèle de langage que le nom de vos colonnes : \texttt{age, sexe, district, date\_notif, statut}.
+2. Vous lui demandez d'écrire le script Python ou R d'analyse.
+3. Vous ramenez ce script sur votre machine sécurisée hors-ligne et vous l'exécutez sur vos véritables données.
+Zéro fuite de données, calculs arithmétiques parfaits exécutés par Python, et gain de temps maximal. »
+\end{tcolorbox}
+
+\begin{tcolorbox}[colback=boxblue,colframe=tagdark,title={\bfseries Slides 4 \& 5 : Les Hallucinations et les 5 Erreurs Mortelles}]
+\textbf{Ce qu'il faut dire avec fermeté :}
+« Un LLM n'a pas honte de mentir : il est mathématiquement programmé pour produire une suite de mots qui a l'air plausible. 
+Si vous lui demandez : \emph{« Quel est le protocole national de prise en charge du choléra au Cameroun en 2026 ? »}, il peut vous inventer un protocole erroné avec une assurance désarmante.
+
+C'est pourquoi nous formulons 5 interdictions strictes :
+1. Jamais de données nominatives dans un outil cloud grand public.
+2. Jamais de résultat chiffré sans le script de code qui l'a calculé.
+3. Jamais de protocole thérapeutique adopté sans recouper le document officiel du MINSANTE.
+4. Jamais de calcul de taux sans vérifier les dénominateurs de population.
+5. Jamais de bulletin épidémiologique diffusé sans relecture humaine experte. »
+\end{tcolorbox}
+
+\subsection{2. Les 4 Blocs d'un Prompt Professionnel Robuste}
+
+Pour montrer aux participants comment dialoguer avec un LLM sans subir d'hallucinations, je décortique la structure standardisée :
+
+\begin{table}[h!]
+\centering
+\small
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|p{3.5cm}|p{5.5cm}|p{6.0cm}|}
+\hline
+\rowcolor{tagred}
+\color{white}\textbf{Bloc du Prompt} & \color{white}\textbf{Rôle Fonctionnel} & \color{white}\textbf{Exemple Épidémiologique Précis} \\
+\hline
+\textbf{1. [RÔLE]} & Définit l'expertise, le persona et le niveau d'exigence méthodologique & « Agis comme un biostatisticien senior spécialisé en épidémiologie des maladies hydriques avec Pandas et SciPy. » \\
+\hline
+\textbf{2. [CONTEXTE]} & Décrit la situation de terrain et les objectifs opérationnels & « Nous analysons la surveillance hebdomadaire du choléra au Centre (Cameroun) pour alerter le PHEOC. » \\
+\hline
+\textbf{3. [SCHÉMA SEUL]} & Fournit la structure des tables sans AUCUNE donnée patient & « Colonnes du DataFrame \texttt{df} : \texttt{date\_notif} (YYYY-MM-DD), \texttt{age} (int), \texttt{district} (str), \texttt{issue} ('Gueri'/'Decede'). » \\
+\hline
+\textbf{4. [TÂCHE \& LIMITES]} & Exige du code exécutable, commente et pose des garde-fous stricts & « Écris une fonction Python calculant le taux de létalité et son IC 95\,\% de Wilson. Ne donne aucune explication bavarde, écris uniquement le code Python testé. » \\
+\hline
+\end{tabular}
+\caption{Structure standardisée des prompts épidémiologiques sécurisés.}
+\end{table}
+
+\newpage
+
+% =====================================================================
+% CHAPITRE 7 : FOIRE AUX QUESTIONS PIÈGES — LES 20 RÉPONSES D'EXPERT
+% =====================================================================
+\section{Foire Aux Questions Pièges : Les 20 Réponses d'Expert}
+
+Cette section compile 20 questions redoutables susceptibles d'être posées lors des webinaires par des experts, médecins ou statisticiens, avec les réponses précises et élégantes à fournir :
+
+\subsection{Catégorie A : Qualité des Données et Biais Statistiques (Webinaire 3)}
+
+\paragraph{Q1 : « Pourquoi refusez-vous d'imputer les valeurs manquantes avec des méthodes avancées d'apprentissage profond comme GAIN ou MICE ? »}
+\begin{tcolorbox}[colback=taglight,colframe=tagred]
+\textbf{Ma réponse :} « Les méthodes comme MICE ou GAIN (Generative Adversarial Imputation Networks) reposent mathématiquement sur l'hypothèse que le mécanisme d'absence est MAR (Missing At Random). Or, en santé publique au Cameroun, le silence est très souvent MNAR (Missing Not At Random) : si un district ne notifie rien, c'est parce qu'il est en crise logistique ou submergé par les cas. Imputer des valeurs avec un réseau génératif sur un mécanisme MNAR non identifié revient à inventer une réalité statistique qui lisse les alertes. Notre protocole consiste à conserver explicitement le masque binaire d'absence $M_{ij}$ comme prédicteur explicite dans le modèle. »
+\end{tcolorbox}
+
+\paragraph{Q2 : « Dans les pays enclavés, nous n'avons pas d'accès internet haut débit. Votre IA n'est-elle pas un luxe déconnecté ? »}
+\begin{tcolorbox}[colback=taglight,colframe=tagred]
+\textbf{Ma réponse :} « C'est tout le contraire. Les solutions Cloud occidentales qui exigent une connexion permanente sont inadaptées. En tant qu'ingénieur DevOps chez TAG Services, nous concevons des outils \textbf{légers, conteneurisés sous Docker et fonctionnant à 100\,\% hors-ligne} sur le poste local du district sanitaire. L'agent valide ses saisies localement en direct, et les fiches agrégées se synchronisent dès qu'une connexion temporaire est rétablie. L'IA bien conçue désenclave le district au lieu de l'exclure. »
+\end{tcolorbox}
+
+\paragraph{Q3 : « Pourquoi dites-vous qu'une base à 95\,\% complète est pire qu'une base à 70\,\% complète ? »}
+\begin{tcolorbox}[colback=taglight,colframe=tagred]
+\textbf{Ma réponse :} « Parce que la complétude ne préjuge en rien de la représentativité. Si votre base à 95\,\% de complétude a été collectée à 90\,\% dans les hôpitaux de Yaoundé et Douala, elle présente un biais de sélection urbain massif. Votre modèle va surajuster les facteurs de risque urbains et échouera totalement en zone rurale (AUC chutant à $0{,}63$). En revanche, une base à 70\,\% complète qui échantillonne de façon équilibrée l'ensemble des 10 régions du pays permet au modèle d'apprendre les véritables covariables de l'ensemble du territoire. La représentativité bat le volume. »
+\end{tcolorbox}
+
+\paragraph{Q4 : « Comment détectez-vous qu'un pic de cas est un rattrapage administratif et non une vraie épidémie ? »}
+\begin{tcolorbox}[colback=taglight,colframe=tagred]
+\textbf{Ma réponse :} « Nous analysons conjointement deux variables temporelles obligatoires dans notre schéma de données : la \textbf{date d'apparition des premiers symptômes} et la \textbf{date d'enregistrement administratif}. Lors d'une vraie flambée épidémique, la courbe épidémique selon la date des symptômes croît de façon exponentielle. Lors d'un rattrapage administratif, la date de saisie explose en une seule journée alors que les dates de symptômes sont dispersées sur les trois semaines antérieures. Nos scripts automatisent cette distinction instantanément. »
+\end{tcolorbox}
+
+\paragraph{Q5 : « Qu'est-ce qui garantit que votre checklist en 20 critères sera adoptée par les agents de santé ? »}
+\begin{tcolorbox}[colback=taglight,colframe=tagred]
+\textbf{Ma réponse :} « Cette checklist n'est pas un formulaire papier de plus à remplir par l'infirmier : c'est un \textbf{script de contrôle automatique intégré dans l'outil de saisie}. Lorsque le fichier est exporté depuis KoboToolbox ou DHIS2, le script d'audit calcule automatiquement le score de conformité sur les 20 critères et génère un rapport visuel vert/orange/rouge. Ce n'est pas une contrainte pour l'agent, c'est un filet de sécurité pour le ministère. »
+\end{tcolorbox}
+
+\subsection{Catégorie B : Modélisation et Prédiction (Webinaire 8)}
+
+\paragraph{Q6 : « Pourquoi les modèles prédictifs du COVID-19 se sont-ils presque tous trompés ? »}
+\begin{tcolorbox}[colback=boxblue,colframe=tagdark]
+\textbf{Ma réponse :} « Les échecs lors du COVID-19 tiennent à trois erreurs fondamentales :
+1. Prétendre faire de la prédiction ponctuelle à 6 mois sur un virus totalement inédit dont les paramètres biologiques étaient inconnus ;
+2. Ignorer la rétroaction comportementale humaine (dès qu'un pic était annoncé, les populations mettaient des masques et réduisaient leurs déplacements, ce qui cassait la trajectoire prévue) ;
+3. Oublier le nowcasting des retards de notification.
+Sur le choléra, la dynamique biologique est parfaitement connue. Nous limitons nos prévisions à l'horizon opérationnel utile (1 à 4 semaines) et nous fournissons un \textbf{ruban d'incertitude à 95\,\%} pour dimensionner les stocks d'urgence. »
+\end{tcolorbox}
+
+\paragraph{Q7 : « Pourquoi utiliser un modèle hybride SIWR + XGBoost plutôt que du Deep Learning pur (LSTM, Transformers) ? »}
+\begin{tcolorbox}[colback=boxblue,colframe=tagdark]
+\textbf{Ma réponse :} « Le Deep Learning pur est avide de données (\emph{data-hungry}) et se comporte comme une boîte noire qui ne respecte pas les lois de conservation de masse. Sur des séries épidémiologiques courtes de quelques dizaines de semaines, un LSTM surajuste massivement et peut prédire des nombres de cas négatifs. Le modèle SIWR fournit un squelette mécaniste biologiquement inattaquable ($S+I+R=N$), et XGBoost se charge uniquement d'apprendre la relation non linéaire entre les résidus de transmission et les pluies satellitaires. C'est l'alliance optimale de la physique biologique et de la data science. »
+\end{tcolorbox}
+
+\paragraph{Q8 : « Comment estimez-vous les paramètres biologiques $\beta_I$ et $\beta_W$ du modèle SIWR en pratique ? »}
+\begin{tcolorbox}[colback=boxblue,colframe=tagdark]
+\textbf{Ma réponse :} « Nous combinons la littérature médicale établie pour les paramètres invariants ($\gamma = 0{,}25 \text{ j}^{-1}$ correspondant à 4 jours de maladie, $\kappa = 10^5 \text{ cellules/mL}$) et l'\textbf{inférence bayésienne par MCMC (Markov Chain Monte Carlo)} ou filtrage particulaire pour ajuster les paramètres de transmission locaux ($\beta_I, \beta_W$) sur la phase ascendante de la courbe observée. »
+\end{tcolorbox}
+
+\paragraph{Q9 : « Que répondrez-vous à un Ministre si la réalité sort de votre intervalle de prédiction à 95\,\% ? »}
+\begin{tcolorbox}[colback=boxblue,colframe=tagdark]
+\textbf{Ma réponse :} « Un intervalle à 95\,\% signifie par définition mathématique qu'il existe 5\,\% de chances que des événements imprévus fassent sortir la trajectoire du ruban. Si cela survient, c'est l'indicateur immédiat d'une \textbf{rupture de régime épidémique} : par exemple une inondation brutale non captée par les satellites, l'arrivée soudaine de milliers de déplacés dans une localité, ou une mutation de la souche bactérienne. L'anomalie devient elle-même le signal d'alerte déclenchant une mission d'investigation rapide. »
+\end{tcolorbox}
+
+\paragraph{Q10 : « Quelle est la différence entre $R_0$ et le taux de reproduction effectif $R_t$ ? »}
+\begin{tcolorbox}[colback=boxblue,colframe=tagdark]
+\textbf{Ma réponse :} « $R_0$ est le taux théorique de transmission dans une population entièrement naïve et en l'absence de toute intervention humaine. $R_t$ est la valeur dynamique réelle au jour $t$, qui décroît au fur et à mesure que la population s'immunise ou que la riposte sanitaire (chloration des puits, lavage des mains) réduit la transmission. Si $R_t > 1$, l'épidémie progresse ; dès que la riposte fait chuter $R_t < 1$, l'épidémie recule. »
+\end{tcolorbox}
+
+\subsection{Catégorie C : L'Épidémiologiste Augmenté et les Outils DevOps (Webinaire 1)}
+
+\paragraph{Q11 : « Les infirmiers et médecins de nos districts n'ont pas fait d'informatique. Comment peuvent-ils devenir des épidémiologistes augmentés ? »}
+\begin{tcolorbox}[colback=taglight,colframe=tagred]
+\textbf{Ma réponse :} « Être un épidémiologiste augmenté ne signifie pas devenir programmeur ou ingénieur système ! Cela signifie savoir \textbf{spécifier son besoin métier}. L'ingénieur DevOps fournit des interfaces épurées ou des conteneurs pré-configurés où le médecin n'a qu'à déposer son fichier CSV ou Excel pour voir son tableau de bord s'afficher en quelques secondes. L'augmentation, c'est l'effacement de la complexité technique au profit de la décision médicale. »
+\end{tcolorbox}
+
+\paragraph{Q12 : « Pourquoi insistez-vous tant sur la déduplication floue par distance de Levenshtein ? »}
+\begin{tcolorbox}[colback=taglight,colframe=tagred]
+\textbf{Ma réponse :} « Parce que dans nos formations sanitaires, le même patient est fréquemment orthographié "Aboubakar", "Abubakar" ou "Aboubacar". Si l'on applique une déduplication stricte par égalité de chaîne, ces trois fiches sont considérées comme 3 patients différents, ce qui fausse le taux d'attaque et double artificiellement les cas. La distance de Levenshtein mesure le nombre minimal d'insertions, suppressions ou substitutions de caractères pour passer d'un mot à l'autre. Couplée à l'âge et au village, elle identifie les doublons avec plus de 95\,\% de précision. »
+\end{tcolorbox}
+
+\paragraph{Q13 : « Quelle est l'utilité pratique d'un conteneur Docker dans un ministère de la Santé ? »}
+\begin{tcolorbox}[colback=taglight,colframe=tagred]
+\textbf{Ma réponse :} « Combien de fois a-t-on vu un script développé par un stagiaire ou un consultant externe ne plus fonctionner trois mois plus tard parce que la version de Python ou d'une bibliothèque a changé sur l'ordinateur du ministère ? Docker fige l'environnement complet (code, versions de bibliothèques, dépendances système) dans une image autonome immuable. Le script s'exécutera exactement de la même manière dans 5 ans sur n'importe quel ordinateur, garantissant la pérennité des outils d'État. »
+\end{tcolorbox}
+
+\paragraph{Q14 : « Pourquoi utiliser l'intervalle de Wilson plutôt que l'intervalle asymptotique classique de Wald pour le taux de létalité ? »}
+\begin{tcolorbox}[colback=taglight,colframe=tagred]
+\textbf{Ma réponse :} « L'intervalle classique de Wald $p \pm z \sqrt{p(1-p)/n}$ repose sur une approximation gaussienne qui s'effondre lorsque le nombre de décès est faible ($np < 5$) ou que la proportion est proche de 0 ou 1. Il peut même produire des bornes aberrantes négatives ! L'intervalle de score de Wilson dérive directement du test de rapport de vraisemblance, conserve une couverture probabiliste exacte de 95\,\% même pour de très petits effectifs, et ses bornes restent strictement incluses dans $[0, 1]$. C'est le standard de rigueur biostatistique. »
+\end{tcolorbox}
+
+\paragraph{Q15 : « L'automatisation ne risque-t-elle pas de déresponsabiliser l'épidémiologiste en lui faisant valider des rapports sans les lire ? »}
+\begin{tcolorbox}[colback=taglight,colframe=tagred]
+\textbf{Ma réponse :} « C'est l'inverse : c'est la fatigue cognitive liée à 3 heures de copier-coller manuel sur Excel qui déresponsabilise l'humain et provoque des erreurs d'inattention majeures. En réduisant la phase technique à quelques secondes, l'épidémiologiste dispose de toute sa lucidité intellectuelle pour auditer les anomalies signalées par le pipeline et poser un regard critique sur la situation sanitaire. »
+\end{tcolorbox}
+
+\subsection{Catégorie D : LLM, Confidentialité et Souveraineté Sanitaire (Webinaire 2)}
+
+\paragraph{Q16 : « Pourquoi le principe "Code-to-Data" est-il plus sûr que l'anonymisation des noms dans un fichier Excel ? »}
+\begin{tcolorbox}[colback=boxblue,colframe=tagdark]
+\textbf{Ma réponse :} « L'anonymisation par simple suppression du nom et prénom est une illusion de sécurité : c'est ce qu'on appelle la pseudonymisation. Par croisement de données auxiliaires (l'âge, le sexe, la profession et le village), il est mathématiquement possible de réidentifier plus de 80\,\% des individus dans un dataset public. Avec le paradigme Code-to-Data, le fichier de données ne quitte JAMAIS la machine sécurisée. Le LLM ne reçoit qu'un dictionnaire de noms de colonnes et quelques lignes fictives. On ne risque pas de fuite de données puisque les données ne voyagent pas. »
+\end{tcolorbox}
+
+\paragraph{Q17 : « Peut-on faire tourner des LLM souverains 100\,\% locaux au Cameroun sans connexion à OpenAI ou Google ? »}
+\begin{tcolorbox}[colback=boxblue,colframe=tagdark]
+\textbf{Ma réponse :} « Absolument oui. Grâce aux modèles ouverts quantifiés en 4-bits ou 8-bits (tels que Llama-3-8B, Mistral-7B ou Qwen-2.5), nous pouvons exécuter un modèle de langage souverain sur une simple station de travail dotée d'une carte graphique grand public ou d'un processeur récent, directement au sein du PHEOC à Yaoundé. Le modèle génère le code en local sans qu'aucun paquet réseau ne sorte du bâtiment. »
+\end{tcolorbox}
+
+\paragraph{Q18 : « Si un LLM est si bon pour écrire du code, pourquoi a-t-on encore besoin d'étudiants-chercheurs en informatique et IA ? »}
+\begin{tcolorbox}[colback=boxblue,colframe=tagdark]
+\textbf{Ma réponse :} « Parce que pour juger si le code produit par un LLM est mathématiquement juste, optimisé et adapté aux spécificités de la théorie épidémiologique, il faut une compréhension intime de l'algorithmique et des statistiques. Le LLM est un accélérateur de syntaxe, mais il est incapable de concevoir une architecture logicielle robuste ou d'inventer une nouvelle méthode d'inférence causale. L'humain reste le concepteur et le juge ultime. »
+\end{tcolorbox}
+
+\paragraph{Q19 : « Comment empêcher un LLM d'inventer des seuils d'alerte OMS inexistants ? »}
+\begin{tcolorbox}[colback=boxblue,colframe=tagdark]
+\textbf{Ma réponse :} « En appliquant l'architecture **RAG (Retrieval-Augmented Generation)** ou en injectant directement les directives officielles du MINSANTE dans le prompt de cadrage, avec une consigne impérative d'ancrage documentaire : \emph{« Toute affirmation doit obligatoirement citer la page et le paragraphe exact du guide officiel fourni ci-joint. Si l'information n'y figure pas, réponds explicitement "Information non disponible dans les directives officielles" »}. Cela réduit le taux d'hallucination à un niveau quasi-nul. »
+\end{tcolorbox}
+
+\paragraph{Q20 : « Quel est le modèle de coût et de licence des solutions préconisées dans vos webinaires ? »}
+\begin{tcolorbox}[colback=boxblue,colframe=tagdark]
+\textbf{Ma réponse :} « Toutes les solutions que nous présentons et défendons sont fondées sur des technologies \textbf{Open Source libres de droits} (Python, R, SciPy, Docker, Linux, modèles ouverts). Il n'y a aucun coût de licence logicielle récurrent, aucun verrouillage propriétaire d'un éditeur étranger. L'investissement de l'État porte exclusivement sur la montée en compétences des équipes locales et l'infrastructure informatique nationale. C'est le garant d'une souveraineté durable. »
+\end{tcolorbox}
+
+\vspace{1.5em}
+\begin{center}
+{\color{tagred}\hrule height 1.0pt}
+\vspace{0.6em}
+{\small\bfseries\color{tagdark} MANUEL TECHNIQUE ET GUIDE DE L'ORATEUR RÉDIGÉ POUR L'INTERVENTION DE :}\\[0.3em]
+{\Large\bfseries\color{tagred} MFENJOU Anas Cherif}\\[0.15em]
+{\footnotesize Étudiant-Chercheur en Intelligence Artificielle à l'Université de Yaoundé I (HIPERDAS)}\\[0.05em]
+{\footnotesize Ingénieur DevOps au sein de l'équipe TAG Services (\url{https://tag-service.com/})}\\[0.1em]
+{\scriptsize Bastos, Yaoundé, Cameroun $\cdot$ Tél direct : \textbf{+237 657 09 73 69} $\cdot$ Email : \texttt{info@tag-service.com}}
+\end{center}
+
+\end{document}

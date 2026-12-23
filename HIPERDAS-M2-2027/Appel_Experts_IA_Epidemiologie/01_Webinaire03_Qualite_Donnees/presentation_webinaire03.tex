@@ -1,0 +1,425 @@
+\documentclass[11pt,aspectratio=169,xcolor=table]{beamer}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{colortbl}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+
+\usetheme{Madrid}
+\setbeamertemplate{navigation symbols}{}
+
+\setbeamerfont{frametitle}{size=\large,series=\bfseries}
+\setbeamersize{text margin left=0.55cm,text margin right=0.55cm}
+\setlength{\leftmargini}{1.2em}
+
+% Charte graphique officielle TAG Services
+\definecolor{tagred}{RGB}{165, 15, 21}
+\definecolor{tagdark}{RGB}{30, 41, 59}
+\definecolor{accent}{RGB}{16, 185, 129}
+\definecolor{lightbg}{RGB}{254, 242, 242}
+
+\setbeamercolor{structure}{fg=tagred}
+\setbeamercolor{frametitle}{fg=white,bg=tagred}
+\setbeamercolor{author in head/foot}{fg=white,bg=tagdark}
+\setbeamercolor{title in head/foot}{fg=white,bg=tagred}
+\setbeamercolor{date in head/foot}{fg=white,bg=tagdark}
+
+% En-tête permanent avec le logo TAG Services sur chaque diapositive
+\addtobeamertemplate{frametitle}{}{%
+\begin{tikzpicture}[remember picture,overlay]
+\node[anchor=north east, yshift=-0.12cm, xshift=-0.25cm] at (current page.north east) {\colorbox{white}{\includegraphics[height=0.58cm]{../logo_tag_services.png}}};
+\end{tikzpicture}%
+}
+
+\title[TAG Services : Épisode 3]{ÉPISODE 3 : Garbage In, Garbage Out\\ {\normalsize « Peut-on faire de l'IA avec de mauvaises données de santé ? »}}
+\subtitle{Programme de Webinaires : IA $\times$ Données $\times$ Épidémiologie}
+\author[MFENJOU Anas Cherif (TAG Services)]{MFENJOU Anas Cherif}
+\institute[tag-service.com]{Ingénieur DevOps \& Étudiant-Chercheur en Intelligence Artificielle\\
+\textbf{TAG Services} (\url{https://tag-service.com/}) $\cdot$ Bastos, Yaoundé, Cameroun}
+\date{Saison 1 : Comprendre l'IA et transformer le métier}
+
+\begin{document}
+
+% =====================================================================
+% SLIDE 1 : COUVERTURE PROFESSIONNELLE TAG SERVICES
+% =====================================================================
+\begin{frame}[plain]
+\begin{columns}[c,onlytextwidth]
+\begin{column}{0.28\textwidth}
+\includegraphics[width=0.92\textwidth]{../logo_tag_services.png}
+\end{column}
+\begin{column}{0.70\textwidth}
+{\footnotesize\bfseries\color{tagred} TAG SERVICES : DIGITALISATION, CLOUD, DEVOPS \& IA}\\[0.05em]
+{\tiny \url{https://tag-service.com/} \quad|\quad Bastos, Yaoundé, Cameroun \quad|\quad Tél : +237 657 09 73 69}
+\end{column}
+\end{columns}
+
+\vspace{0.25em}
+{\color{tagred}\hrule height 1.0pt}
+\vspace{0.35em}
+
+\begin{center}
+{\scriptsize\bfseries PROGRAMME DE WEBINAIRES : IA $\times$ DONNÉES $\times$ ÉPIDÉMIOLOGIE (SAISON 1 : ÉPISODE 3)}\\[0.25em]
+{\LARGE\bfseries\color{tagdark} Garbage In, Garbage Out}\\[0.15em]
+{\normalsize\bfseries\color{tagred} « Peut-on faire de l'IA avec de mauvaises données de santé ? »}\\[0.2em]
+{\scriptsize Mathématiques des biais de sélection, distributions Non-IID, théorie de Rubin et gouvernance des données}\\[0.35em]
+
+\begin{beamercolorbox}[rounded=true,shadow=false,center,wd=0.94\textwidth]{lightbg}
+\vspace{0.15em}
+{\footnotesize \textbf{Expert Invité :} \textbf{MFENJOU Anas Cherif} \quad|\quad \textbf{TAG Services} (\url{tag-service.com})}\\[0.08em]
+{\scriptsize Ingénieur DevOps \& Étudiant-Chercheur en Intelligence Artificielle}\\[0.08em]
+{\scriptsize \textbf{Cas pratique :} Base A (95\,\% complète mais biaisée) vs Base B (70\,\% complète mais représentative) \quad|\quad \textbf{Livrable :} Checklist 20 critères}
+\vspace{0.15em}
+\end{beamercolorbox}
+\end{center}
+\end{frame}
+
+% =====================================================================
+% SLIDE 2 : CONTEXTE ET PROBLÉMATIQUE EN AFRIQUE
+% =====================================================================
+\begin{frame}{1. Contexte : La Vraie Bataille de l'IA en Santé Publique}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.50\textwidth}
+{\footnotesize\bfseries Les défis de la donnée sanitaire en Afrique (OMS)}
+\begin{itemize}\setlength{\itemsep}{0.2em}
+    \item {\scriptsize \textbf{Fragmentation des sources} : coexistence de registres cliniques papier, feuilles Excel, remontées \texttt{DHIS2} et bulletins hebdomadaires.}
+    \item {\scriptsize \textbf{Fracture de couverture Urbain / Rural} : les hôpitaux des capitales notifient en continu, tandis que les aires rurales enclavées ou inondables souffrent de sous-déclaration chronique.}
+    \item {\scriptsize \textbf{Confusion fréquente} : croire qu'une base volumineuse et « sans cases vides » est automatiquement prête pour l'IA.}
+\end{itemize}
+\end{column}
+
+\begin{column}{0.47\textwidth}
+\begin{block}{\footnotesize Principe fondamental du Machine Learning}
+{\scriptsize Un modèle d'IA ne découvre pas directement la causalité biologique : il apprend les régularités statistiques de la distribution d'entraînement $P_{\text{collecte}}(X, Y)$.}
+\end{block}
+
+\vspace{0.2em}
+\begin{alertblock}{\footnotesize Le piège opérationnel}
+{\scriptsize Si $P_{\text{collecte}} \ne P_{\text{population réelle}}$, l'IA devient un \textbf{amplificateur mathématique des angles morts du système de surveillance}.}
+\end{alertblock}
+\end{column}
+\end{columns}
+\end{frame}
+
+% =====================================================================
+% SLIDE 3 : QUESTION CLÉ 1 — QUALITÉ MINIMALE AVANT D'UTILISER L'IA
+% =====================================================================
+\begin{frame}{2. Question Clé n$^{\circ}$1 : Quelle Qualité Minimale Avant d'Utiliser l'IA ?}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.48\textwidth}
+\begin{block}{\footnotesize 1. Positivité géographique ($\pi_k > 0$)}
+{\scriptsize Chaque strate éco-épidémiologique du pays (urbaine, périurbaine, rurale humide, rurale sèche) doit compter un réseau minimal de sites sentinelles actifs.}
+\end{block}
+
+\begin{block}{\footnotesize 2. Séparation stricte « Zéro » vs « Silence »}
+{\scriptsize Un rapport reçu indiquant $Y = 0$ cas confirmé ne doit \textbf{jamais} être codé comme un rapport non transmis ($Y = \texttt{NA}$).}
+\end{block}
+\end{column}
+
+\begin{column}{0.48\textwidth}
+\begin{block}{\footnotesize 3. Profondeur saisonnière minimale}
+{\scriptsize Disposer d'au moins 52 à 104 semaines consécutives pour distinguer le cycle saisonnier normal (saison des pluies) d'une anomalie épidémique.}
+\end{block}
+
+\begin{block}{\footnotesize 4. Traçabilité de la définition de cas}
+{\scriptsize Distinguer explicitement dans les colonnes : cas suspect clinique, test rapide (TDR) positif et confirmation laboratoire.}
+\end{block}
+\end{column}
+\end{columns}
+
+\vspace{0.3em}
+\begin{center}
+{\scriptsize \textbf{Règle d'expert TAG Services :} On n'attend pas 100\,\% de complétude pour déployer l'IA, mais on exige 100\,\% de clarté sur ce qui est observé vs ce qui est manquant.}
+\end{center}
+\end{frame}
+
+% =====================================================================
+% SLIDE 4 : QUESTION CLÉ 2 — HIÉRARCHIE DES 4 DIMENSIONS
+% =====================================================================
+\begin{frame}{3. Question Clé n$^{\circ}$2 : Complétude, Exactitude, Cohérence, Représentativité}
+\begin{table}[h]
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{1.24}
+\begin{tabular}{p{2.7cm}p{4.3cm}p{3.6cm}p{2.9cm}}
+\toprule
+\textbf{Dimension (par priorité)} & \textbf{Signification épidémiologique} & \textbf{Condition mathématique} & \textbf{Nature de l'erreur} \\
+\midrule
+\textbf{1. Représentativité} \newline \emph{(Priorité absolue)} & Toutes les strates de risque (y compris rurales) sont-elles couvertes ? & $P_{\text{collecte}}(X, Y) \equiv P_{\text{cible}}(X, Y)$ & \textbf{Biais asymptotique irréductible} \\
+\textbf{2. Cohérence} \newline (\emph{Consistency}) & Même définition de cas et même codage entre districts et dans le temps ? & Stabilité de $P(Y \mid X)$ entre sites et périodes & Dérive conceptuelle (\emph{Concept Shift}) \\
+\textbf{3. Exactitude} \newline (\emph{Accuracy}) & Absence d'erreur systématique de mesure ou de diagnostic ? & $\mathbb{E}[\varepsilon_{\text{mesure}}] = 0$ & Bruit d'étiquetage (\emph{Label Noise}) \\
+\textbf{4. Complétude} \newline (\emph{Completeness}) & Proportion de cellules effectivement remplies dans la base & Taux d'observation $1 - P(M=1)$ & Variance d'estimation (corrigible si MAR) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{block}{\footnotesize Pourquoi la Représentativité domine mathématiquement la Complétude}
+{\scriptsize Une donnée complète à 70\,\% mais représentative permet un estimateur \textbf{sans biais} (par imputation conditionnelle + pondération). Une donnée complète à 95\,\% mais amputée des districts ruraux converge vers un modèle \textbf{systématiquement faux} sur le terrain.}
+\end{block}
+\end{frame}
+
+% =====================================================================
+% SLIDE 5 : THÉORIE DE RUBIN DES DONNÉES MANQUANTES
+% =====================================================================
+\begin{frame}{4. Modéliser l'Incomplétude : La Taxonomie de Rubin en Surveillance}
+Soit $M_{ij} \in \{0, 1\}$ l'indicateur de valeur manquante ($M_{ij}=1$ si la donnée est absente).
+
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.32\textwidth}
+\begin{block}{\centering \footnotesize 1. MCAR (Complet. Aléatoire)}
+{\scriptsize
+\[
+P(M \mid X_{\text{obs}}, X_{\text{miss}}) = P(M)
+\]
+\textbf{Cause terrain :} coupure électrique aléatoire ou perte ponctuelle d'un fichier.\\[0.2em]
+\textbf{Traitement :} l'échantillon observé reste représentatif ; simple perte de puissance statistique.
+}
+\end{block}
+\end{column}
+
+\begin{column}{0.33\textwidth}
+\begin{block}{\centering \footnotesize 2. MAR (Aléatoire Condit.)}
+{\scriptsize
+\[
+P(M \mid X_{\text{obs}}, X_{\text{miss}}) = P(M \mid X_{\text{obs}})
+\]
+\textbf{Cause terrain :} le retard dépend de l'éloignement routier du district (variable connue $X_{\text{obs}}$).\\[0.2em]
+\textbf{Traitement :} corrigible par imputation stratifiée et pondération inverse $\pi(X_{\text{obs}})^{-1}$.
+}
+\end{block}
+\end{column}
+
+\begin{column}{0.32\textwidth}
+\begin{alertblock}{\centering \footnotesize 3. MNAR (Non Aléatoire)}
+{\scriptsize
+\[
+P(M \mid X) \text{ dépend de } X_{\text{miss}} \text{ ou } Y
+\]
+\textbf{Cause terrain :} un centre de santé submergé par une flambée de choléra n'a plus le temps de saisir ses rapports.\\[0.2em]
+\textbf{Traitement :} le vecteur $M$ doit être injecté comme variable prédictive dans le modèle !
+}
+\end{alertblock}
+\end{column}
+\end{columns}
+\end{frame}
+
+% =====================================================================
+% SLIDE 6 : QUESTION CLÉ 3 — TRANSFERT DES BIAIS HISTORIQUES
+% =====================================================================
+\begin{frame}{5. Question Clé n$^{\circ}$3 : Comment les Biais Historiques Passent dans l'IA}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.52\textwidth}
+{\footnotesize\bfseries Formulation mathématique du transfert de biais}
+\begin{itemize}\setlength{\itemsep}{0.2em}
+    \item {\scriptsize Risque réel sur le territoire national ($K$ strates) :
+    \[
+    \mathcal{R}_{\text{cible}}(w) = \sum_{k=1}^K p_k \mathcal{R}_k(w)
+    \]}
+    \item {\scriptsize Risque minimisé par l'IA sur les données historiques :
+    \[
+    \mathcal{R}_{\text{biaisé}}(w) = \sum_{k=1}^K \left(\frac{\pi_k p_k}{\sum_j \pi_j p_j}\right) \mathcal{R}_k(w)
+    \]}
+    \item {\scriptsize Si $\pi_{\text{urbain}} = 0{,}90$ et $\pi_{\text{rural}} = 0{,}05$, le gradient global est dominé à plus de 90\,\% par la dynamique urbaine.}
+\end{itemize}
+\end{column}
+
+\begin{column}{0.45\textwidth}
+\begin{alertblock}{\footnotesize La boucle de rétroaction (\emph{Feedback Loop})}
+{\scriptsize
+\begin{enumerate}\setlength{\itemsep}{0.15em}
+    \item Le district rural $D_r$ notifie peu dans le passé ($\pi_r$ faible).
+    \item L'IA prédit un score de risque faussement bas sur $D_r$.
+    \item Les kits de dépistage et équipes sont envoyés ailleurs.
+    \item $D_r$ continue de ne rien notifier : \textbf{le biais s'auto-confirme}.
+\end{enumerate}
+}
+\end{alertblock}
+\end{column}
+\end{columns}
+\end{frame}
+
+% =====================================================================
+% SLIDE 7 : RÉSULTAT EXPÉRIMENTAL SUR LA DÉRIVE NON-IID
+% =====================================================================
+\begin{frame}{6. Preuve Expérimentale : Dégradation d'un Modèle sous Données Non-IID}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.55\textwidth}
+\begin{center}
+\includegraphics[width=\textwidth]{../../simulation_sujet10/figures/fig6_iid_vs_non_iid.png}
+\end{center}
+\end{column}
+
+\begin{column}{0.43\textwidth}
+{\footnotesize\bfseries Expérience menée sur notre banc d'essai}
+\begin{itemize}\setlength{\itemsep}{0.2em}
+    \item {\scriptsize Même architecture de réseau de neurones et même nombre total d'observations ($N = 60\,000$).}
+    \item {\scriptsize \textbf{Collecte représentative (IID)} : convergence rapide à \textbf{97,61\,\%} d'exactitude (perte finale : $0{,}075$).}
+    \item {\scriptsize \textbf{Collecte biaisée par site (Non-IID)} : dérive des gradients locaux (\emph{Client Drift}), l'exactitude plafonne à \textbf{89,06\,\%} et la perte quadruple ($0{,}311$).}
+\end{itemize}
+\end{column}
+\end{columns}
+\end{frame}
+
+% =====================================================================
+% SLIDE 8 : PRÉSENTATION DU CAS PRATIQUE (BASE A VS BASE B)
+% =====================================================================
+\begin{frame}{7. Cas Pratique : Base A (95\,\% Biaisée) vs Base B (70\,\% Représentative)}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.48\textwidth}
+\begin{alertblock}{\footnotesize Base A : 95\,\% complète, mais biaisée}
+\begin{itemize}\setlength{\itemsep}{0.15em}
+    \item {\scriptsize $4\,000$ semaines-districts, seulement 5\,\% de valeurs manquantes.}
+    \item {\scriptsize \textbf{Biais de sélection massif :} 55\,\% Urbain, 35\,\% Périurbain, 7\,\% Rural inondable, 3\,\% Rural enclavé.}
+    \item {\scriptsize Sous-représente les zones où la pluie contamine les puits non protégés.}
+\end{itemize}
+\end{alertblock}
+\end{column}
+
+\begin{column}{0.48\textwidth}
+\begin{exampleblock}{\footnotesize Base B : 70\,\% complète, mais représentative}
+\begin{itemize}\setlength{\itemsep}{0.15em}
+    \item {\scriptsize $4\,000$ semaines-districts, 30\,\% de valeurs manquantes sur les variables de terrain.}
+    \item {\scriptsize \textbf{Couverture équilibrée :} 25\,\% dans chacune des 4 strates du territoire.}
+    \item {\scriptsize Capte fidèlement l'interaction physique \emph{Pluie $\times$ Défaut d'accès à l'eau potable}.}
+\end{itemize}
+\end{exampleblock}
+\end{column}
+\end{columns}
+
+\vspace{0.25em}
+\begin{block}{\footnotesize Piège mathématique n$^{\circ}$1 sur la Base B : ne jamais faire un \texttt{dropna()} brutal}
+{\scriptsize Si 4 variables manquent indépendamment avec une probabilité de 30\,\%, la proportion de lignes entièrement complètes vaut $(0{,}70)^4 = \mathbf{24{,}01\,\%}$ : supprimer les lignes incomplètes détruit \textbf{3\,042 lignes sur 4\,000} (76\,\% des données perdues) !}
+\end{block}
+\end{frame}
+
+% =====================================================================
+% SLIDE 9 : RÉSULTATS CHIFFRÉS DU CAS PRATIQUE (PYTHON / NUMPY)
+% =====================================================================
+\begin{frame}{8. Résultats de la Démonstration Python (20 Répétitions Monte-Carlo)}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.51\textwidth}
+\begin{center}
+\includegraphics[width=\textwidth]{demo/fig_auc_strates.png}
+\end{center}
+\end{column}
+
+\begin{column}{0.47\textwidth}
+\begin{center}
+\includegraphics[width=\textwidth]{demo/fig_calibration_strates.png}
+\end{center}
+\end{column}
+\end{columns}
+
+\vspace{-0.2em}
+\begin{table}[h]
+\centering
+\tiny
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{lcccccc}
+\toprule
+\textbf{Modèle entraîné sur :} & \textbf{AUC Globale} & \textbf{Flambées captées (Top-20\%)} & \textbf{AUC Urbain} & \textbf{AUC Périurb.} & \textbf{AUC Rural Inond.} & \textbf{AUC Rural Enclavé} \\
+\midrule
+\textbf{Base A (95\,\% complète, biaisée)} & $0{,}799 \pm 0{,}008$ & $57{,}0\,\%$ & $0{,}738$ & $0{,}784$ & $0{,}822$ & $0{,}830$ \\
+\rowcolor{prio}
+\textbf{Base B (70\,\% + Imputation \& Masque)} & $\mathbf{0{,}806 \pm 0{,}006}$ & $\mathbf{58{,}9\,\%}$ & $0{,}713$ & $0{,}782$ & $\mathbf{0{,}845}$ & $\mathbf{0{,}860}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+\end{frame}
+
+% =====================================================================
+% SLIDE 10 : QUESTIONS CLÉS 4 & 5 — PROVENANCE ET IA POUR LA QUALITÉ
+% =====================================================================
+\begin{frame}{9. Questions Clés n$^{\circ}$4 et n$^{\circ}$5 : Provenance \& IA pour Nettoyer les Données}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.48\textwidth}
+\begin{block}{\footnotesize Q4. Documenter la provenance (\emph{Data Lineage})}
+\begin{itemize}\setlength{\itemsep}{0.15em}
+    \item {\scriptsize \textbf{Double horodatage obligatoire} : date de début des symptômes ($t_{\text{onset}}$) vs date de saisie ($t_{\text{report}}$).}
+    \item {\scriptsize \textbf{Métadonnée d'origine} : clinique, laboratoire, communauté.}
+    \item {\scriptsize \textbf{Drapeau d'imputation} : colonne booléenne \texttt{is\_imputed} interdisant de confondre une valeur estimée avec une mesure réelle.}
+\end{itemize}
+\end{block}
+\end{column}
+
+\begin{column}{0.48\textwidth}
+\begin{block}{\footnotesize Q5. Utiliser l'IA pour améliorer la qualité ?}
+\begin{itemize}\setlength{\itemsep}{0.15em}
+    \item {\scriptsize \textbf{OUI pour l'audit automatisé} : détection de valeurs aberrantes (\emph{Isolation Forest}, Z-score) et erreurs d'unité.}
+    \item {\scriptsize \textbf{OUI pour la déduplication} : couplage probabiliste des doublons entre centre de santé et labo.}
+    \item {\scriptsize \textbf{NON pour inventer des cas} dans une zone géographique silencieuse sans validation terrain.}
+\end{itemize}
+\end{block}
+\end{column}
+\end{columns}
+\end{frame}
+
+% =====================================================================
+% SLIDE 11 : LIVRABLE — CHECKLIST 20 CRITÈRES AI-READY HEALTH DATA
+% =====================================================================
+\begin{frame}{10. Livrable Opérationnel : Checklist « AI-Ready Health Data » (20 Critères)}
+\begin{table}[h]
+\centering
+\tiny
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{p{3.0cm}p{5.3cm}p{5.3cm}}
+\toprule
+\textbf{Axe d'Audit} & \textbf{Critères 1 à 10 (Représentativité \& Statistique)} & \textbf{Critères 11 à 20 (Traçabilité, Ingénierie \& Gouvernance)} \\
+\midrule
+\textbf{I. Couverture \& Échantillonnage} &
+1. Ratio notifications / population calculé par district.\newline
+2. Liste explicite des aires silencieuses (« zones blanches »).\newline
+3. Présence de toutes les strates (urbain, rural inondable/enclavé).\newline
+4. Profondeur historique $\ge 52$ semaines (cycle pluies/sèche).\newline
+5. Poids de redressement IPW ($\pi_k^{-1}$) estimables. &
+11. Double horodatage : $t_{\text{symptômes}}$ vs $t_{\text{notification}}$.\newline
+12. Niveau de confirmation codé (suspect, probable, confirmé).\newline
+13. Codes géographiques alignés sur la pyramide sanitaire / DHIS2.\newline
+14. Filtre automatique des valeurs hors bornes biologiques.\newline
+15. Déduplication inter-sources (clinique $\leftrightarrow$ laboratoire). \\
+\midrule
+\textbf{II. Manquants \& Validation ML} &
+6. Codage distinct entre zéro cas ($0$) et non-réponse (\texttt{NA}).\newline
+7. Diagnostic formel du mécanisme MCAR / MAR / MNAR.\newline
+8. Ajout des masques binaires de non-réponse $M_{ij} \in \{0,1\}$.\newline
+9. Interdiction du \texttt{dropna()} détruisant $>10\,\%$ du rural.\newline
+10. Étanchéité temporelle stricte (aucune fuite du futur). &
+16. Attribut \texttt{is\_imputed = True} sur toute cellule imputée.\newline
+17. Dénominateurs démographiques $N_i$ à jour par district.\newline
+18. Pseudonymisation complète des identifiants patients.\newline
+19. Évaluation du modèle désagrégée par strate vulnérable.\newline
+20. Validation finale signée par un épidémiologiste référent. \\
+\bottomrule
+\end{tabular}
+\end{table}
+\end{frame}
+
+% =====================================================================
+% SLIDE 12 : CONCLUSION TAG SERVICES
+% =====================================================================
+\begin{frame}{11. Conclusion \& Messages Clés à Retenir}
+\begin{enumerate}\setlength{\itemsep}{0.3em}
+    \item {\footnotesize \textbf{La représentativité prime sur la complétude :} mieux vaut 70\,\% de données couvrant équitablement les zones rurales vulnérables que 95\,\% de données concentrées dans les capitales.}
+    \item {\footnotesize \textbf{Le silence épidémiologique est une information :} conserver le masque binaire des valeurs manquantes ($M_{ij}$) améliore simultanément la discrimination et la calibration des alertes.}
+    \item {\footnotesize \textbf{Auditer par strate avant de déployer :} chez \textbf{TAG Services}, tout pipeline d'IA sanitaire intègre un contrôle de performance désagrégé par district avant sa mise en production.}
+\end{enumerate}
+
+\vspace{0.4em}
+\begin{beamercolorbox}[rounded=true,shadow=false,center,wd=0.94\textwidth]{lightbg}
+\vspace{0.15em}
+\includegraphics[height=0.65cm]{../logo_tag_services.png}\\[0.1em]
+{\footnotesize \textbf{Merci pour votre attention : Place aux Questions et Échanges}}\\[0.05em]
+{\scriptsize \textbf{MFENJOU Anas Cherif} : \textbf{TAG Services} (\url{https://tag-service.com/} $\cdot$ Bastos, Yaoundé $\cdot$ Tél : \textbf{+237 657 09 73 69})}
+\vspace{0.15em}
+\end{beamercolorbox}
+\end{frame}
+
+\end{document}

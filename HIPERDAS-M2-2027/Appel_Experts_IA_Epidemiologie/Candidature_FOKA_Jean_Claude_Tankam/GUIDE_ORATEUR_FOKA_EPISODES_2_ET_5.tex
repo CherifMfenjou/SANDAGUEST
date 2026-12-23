@@ -1,0 +1,285 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+\usepackage[top=2.0cm,bottom=2.1cm,left=1.9cm,right=1.9cm]{geometry}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{listings}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+\usepackage[colorlinks=true,linkcolor=tagred,urlcolor=tagred,citecolor=tagdark]{hyperref}
+
+\setlength{\parskip}{0.45em}
+\setlength{\parindent}{0pt}
+\setlist[itemize]{topsep=2pt,itemsep=2pt,leftmargin=1.5em}
+\setlist[enumerate]{topsep=2pt,itemsep=3pt,leftmargin=1.6em}
+
+% Charte graphique officielle TAG Services
+\definecolor{tagred}{RGB}{165, 15, 21}
+\definecolor{tagdark}{RGB}{30, 41, 59}
+\definecolor{taglight}{RGB}{254, 242, 242}
+\definecolor{prio}{RGB}{220, 252, 231}
+\definecolor{boxblue}{RGB}{239, 246, 255}
+
+\titleformat{\section}{\Large\bfseries\color{tagred}}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\large\bfseries\color{tagdark}}{\thesubsection.}{0.4em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries\itshape\color{tagred!85!black}}{\thesubsubsection.}{0.4em}{}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\includegraphics[height=0.55cm]{logo_tag_services.png}\hspace{0.4em}{\footnotesize\bfseries\color{tagdark} TAG Services : Guide de l'Orateur Épisodes 2 \& 5}}
+\fancyhead[R]{\footnotesize\itshape Préparation aux Interventions Webinaires}
+\fancyfoot[L]{\footnotesize \textbf{TANKAM FOKA} : Directeur Général : \url{https://tag-service.com/}}
+\fancyfoot[R]{\footnotesize Page \thepage}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{tagred}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\footrulewidth}{0.3pt}
+
+\begin{document}
+
+% =====================================================================
+% EN-TÊTE OFFICIEL
+% =====================================================================
+\noindent
+\begin{minipage}[c]{0.32\textwidth}
+\includegraphics[height=2.0cm]{logo_tag_services.png}
+\end{minipage}%
+\begin{minipage}[c]{0.68\textwidth}
+\raggedleft
+{\Large\bfseries\color{tagred} TAG SERVICES SARL}\\[0.15em]
+{\small\bfseries\color{tagdark} Digitalisation des Processus, Architectures Cloud, Data \& IA}\\[0.1em]
+{\footnotesize\itshape Guide d'Excellence Oratoire \& Maîtrise Technique des Démonstrations}\\[0.15em]
+{\scriptsize Quartier Bastos, 78205 Yaoundé, Cameroun $\cdot$ Web : \url{https://tag-service.com/}}\\[0.05em]
+{\scriptsize Courriel : \texttt{info@tag-service.com} $\cdot$ Tél : \textbf{+237 696 32 45 88} / \textbf{+237 698 94 38 63}}
+\end{minipage}
+
+\vspace{0.4em}
+{\color{tagred}\hrule height 1.2pt}
+\vspace{0.6em}
+
+\begin{center}
+{\large\bfseries\color{tagdark} MANUEL DE L'ORATEUR ET GUIDE TECHNIQUE D'EXCELLENCE}\\[0.3em]
+{\LARGE\bfseries\color{tagred} Maîtrise des Présentations Beamer \& Démonstrations (Épisodes 2 \& 5)}\\[0.25em]
+{\normalsize\itshape Décryptage Slide par Slide, Scripts d'Animation Orale, Méthodologie Code-to-Data, Modèle de Maturité PHEOC et Réponses aux Questions Pièges}\\[0.45em]
+{\small \textbf{Orateur \& Expert Invité :} \textbf{TANKAM FOKA}}\\[0.1em]
+{\footnotesize \textbf{Directeur Général \& Architecte en Systèmes d'Information} : \textbf{TAG Services SARL}}
+\end{center}
+
+\vspace{0.3em}
+{\color{tagdark}\hrule height 0.4pt}
+\vspace{0.5em}
+
+\begin{tcolorbox}[colback=boxblue,colframe=tagdark,title={\bfseries Vocation de ce Guide pour M. TANKAM FOKA}]
+Ce guide d'entraînement oratoire a été spécialement composé pour vous donner une \textbf{maîtrise absolue du timing, des arguments d'impact, du script oral et des démonstrations interactives} de vos deux webinaires :
+\begin{itemize}
+    \item \textbf{Épisode 2 :} « ChatGPT, Claude, Gemini… que peut réellement faire un LLM pour la santé publique ? »
+    \item \textbf{Épisode 5 :} « Construire une organisation de santé publique « AI-ready » »
+\end{itemize}
+Il fournit pour chaque diapositive : le message d'accroche, la narration orale fluide, l'explication technique du cas pratique et les réponses tranchantes aux questions pièges des directeurs ministériels, médecins et partenaires techniques.
+\end{tcolorbox}
+
+\tableofcontents
+\newpage
+
+% =====================================================================
+% SECTION 1 : POSTURE ORATOIRE DU DIRIGEANT TECHNOLOGIQUE
+% =====================================================================
+\section{Posture Oratoire et Stratégie d'Influence de l'Expert}
+
+\subsection{1. Votre Rôle : Le Praticien de la Gouvernance face aux Vendeurs d'Illusion}
+Dans le domaine de l'IA en santé publique, la plupart des intervenants tombent dans l'un de ces deux travers :
+\begin{itemize}
+    \item \emph{Le discours commercial naïf :} Promettre que l'IA va « tout résoudre automatiquement », ce qui suscite immédiatement la méfiance des praticiens de santé publique chevronnés.
+    \item \emph{Le jargon académique hermétique :} Parler de tenseurs et de dérivées partielles sans jamais dire comment concrètement un district sanitaire gère ses fiches de notification sans internet.
+\end{itemize}
+
+\textbf{Votre avantage distinctif en tant que Directeur Général de TAG Services :}
+Vous incarnez la \textbf{maturité technologique pragmatique}. 
+\begin{itemize}
+    \item Vous connaissez les réalités du terrain camerounais : pannes de courant, coupures de réseau, résistance des agents au changement, hétérogénéité des formats de données.
+    \item Vous parlez le langage des directeurs et décideurs : retour sur investissement, souveraineté des données, organisation du travail, pérennité des infrastructures et gestion des risques.
+\end{itemize}
+
+\subsection{2. La Règle d'Or des Deux Webinaires}
+\begin{itemize}
+    \item \textbf{Lors de l'Épisode 2 (Les LLM) :} Votre crédo est la \textbf{responsabilité déontologique et la rigueur technique}. Vous démontrez que l'IA générative n'est pas un jouet grand public mais un copilote de programmation, encadré par le principe strict du \textbf{Code-to-Data}.
+    \item \textbf{Lors de l'Épisode 5 (L'Organisation) :} Votre crédo est la \textbf{primauté de l'organisation sur l'outil}. Vous expliquez qu'acheter une IA sans avoir préalablement standardisé ses données et formé ses équipes revient à acheter une Formule 1 sans avoir construit de route bitumée.
+\end{itemize}
+
+\newpage
+
+% =====================================================================
+% SECTION 2 : DÉCRYPTAGE SLIDE PAR SLIDE — ÉPISODE 2 (LLM EN SANTÉ)
+% =====================================================================
+\section{Épisode 2 : Décryptage Slide par Slide et Script d'Animation}
+\subsection{Thème : « ChatGPT, Claude, Gemini… que peut réellement faire un LLM en santé publique ? »}
+
+\begin{tcolorbox}[colback=taglight,colframe=tagred,title={\bfseries Slide 1 : Titre Épuré (Page 1)}]
+\textbf{Ce que vous dites à voix haute (environ 30 sec) :}
+« Bonjour à toutes et à tous. Je suis Tankam Foka, Directeur Général de TAG Services à Yaoundé.
+
+Bienvenue dans cette session de la Saison 1, consacrée à un enjeu décisif pour nos systèmes sanitaires : \textbf{LLM pour l'épidémiologiste}. »
+\end{tcolorbox}
+
+\begin{tcolorbox}[colback=boxblue,colframe=tagdark,title={\bfseries Slide 2 : Cadrage Thématique \& Cas Pratique (Page 2)}]
+\textbf{Ce que vous dites à voix haute (environ 1 min) :}
+« Le sous-titre de notre session pose la question centrale : \textbf{« ChatGPT, Claude, Gemini… pour la Santé Publique : Ton assistant IA peut-il devenir ton copilote en épidémiologie ? »}.
+
+Dans les ministères et les organisations de santé, beaucoup d'agents ont commencé à utiliser ces outils de façon clandestine ou informelle pour rédiger des courriers ou résumer des rapports. Mais lorsqu'il s'agit d'épidémiologie et de santé publique, un assistant IA peut-il véritablement devenir un copilote fiable ? 
+
+Aujourd'hui, nous n'allons pas faire de théorie abstraite. Nous allons montrer concrètement ce qu'un LLM fait remarquablement bien, ce qu'il échoue totalement à faire, comment protéger à 100\,\% la confidentialité médicale grâce au paradigme Code-to-Data, et nous vous remettrons le Kit des 20 prompts professionnels testés pour votre pratique quotidienne. »
+\end{tcolorbox}
+
+\begin{tcolorbox}[colback=boxblue,colframe=tagdark,title={\bfseries Slide 2 : Que Comprend Réellement un LLM ?}]
+\textbf{Le message clé :} Tuer l'illusion magique sans décourager l'auditoire.
+\\[0.3em]
+\textbf{Ce que vous dites :}
+« Commençons par une vérité fondamentale : un LLM ne "comprend" pas ce qu'est une bactérie, un vaccin ou une déshydratation aiguë. Mathématiquement, c'est un prédicteur probabiliste qui devine le mot suivant le plus vraisemblable dans une phrase.
+Par conséquent, si vous lui demandez de calculer directement de tête le taux de létalité d'un grand tableau, il risque de vous inventer un chiffre qui paraît vrai mais qui est faux. En revanche, si vous lui demandez d'\textbf{écrire le script Python ou R} qui réalise ce calcul, son code sera impeccable. Le LLM est un virtuose du code informatique, pas une calculatrice mentale. »
+\end{tcolorbox}
+
+\begin{tcolorbox}[colback=taglight,colframe=tagred,title={\bfseries Slide 3 : La Règle Inviolable du « Code-to-Data »}]
+\textbf{Le clou de la sécurité : la démonstration en 4 temps.}
+\\[0.3em]
+\textbf{Ce que vous dites :}
+« Beaucoup d'agents ont commis l'erreur impardonnable de copier-coller des listes nominatives de malades dans ChatGPT. C'est une violation inacceptable du secret médical. Chez TAG Services, nous appliquons une règle absolue :
+\begin{center}
+\textbf{« Ne déplacez jamais vos données vers l'IA ; amenez le code généré par l'IA vers vos données locales ! »}
+\end{center}
+Comment fait-on ? Regardez le schéma à l'écran :
+1. Les données réelles restent sur votre ordinateur sécurisé, sans quitter le bureau.
+2. Vous ne donnez au LLM que la structure : \emph{"J'ai une colonne âge, une colonne sexe, une colonne district"}.
+3. Le LLM vous écrit le script d'analyse en 10 secondes.
+4. Vous exécutez ce script chez vous, en local. Zéro fuite de données, et des calculs arithmétiques parfaits. »
+\end{tcolorbox}
+
+\begin{tcolorbox}[colback=boxblue,colframe=tagdark,title={\bfseries Slides 6 \& 7 : Le Cas Pratique Choléra et les Prompts}]
+\textbf{Ce que vous montrez en direct :}
+« Prenons notre cas pratique sur le choléra au Cameroun. Nous avons soumis à l'IA un schéma de 300 fiches.
+- Ce qu'elle a fait en 5 secondes : détecter 18 doublons orthographiques (Aboubakar vs Abubakar) et calculer les intervalles de confiance de Wilson à 95\,\%.
+- Ce qu'elle ne peut pas faire : décider si le pic de cas à Djoungolo est une vraie flambée ou un retard de saisie de l'hôpital. La décision reste à 100\,\% entre les mains de l'épidémiologiste. »
+\end{tcolorbox}
+
+\newpage
+
+% =====================================================================
+% SECTION 3 : DÉCRYPTAGE SLIDE PAR SLIDE — ÉPISODE 5 (ORGANISATION)
+% =====================================================================
+\section{Épisode 5 : Décryptage Slide par Slide et Script d'Animation}
+\subsection{Thème : « Construire une organisation de santé publique « AI-ready » »}
+
+\begin{tcolorbox}[colback=taglight,colframe=tagred,title={\bfseries Slide 1 : Titre Épuré (Page 1)}]
+\textbf{Ce que vous dites à voix haute (environ 30 sec) :}
+« Bonjour à toutes et à tous. Je suis Tankam Foka, Directeur Général de TAG Services à Yaoundé.
+
+Bienvenue dans cette session stratégique de la Saison 1 : \textbf{Organisation « AI-ready »}. »
+\end{tcolorbox}
+
+\begin{tcolorbox}[colback=boxblue,colframe=tagdark,title={\bfseries Slide 2 : Cadrage Thématique \& Cas Pratique (Page 2)}]
+\textbf{Ce que vous dites à voix haute (environ 1 min) :}
+« Le thème complet de notre session pose la question directe : \textbf{« Construire une organisation de santé « AI-ready » : Avant d'acheter une IA, êtes-vous vraiment prêt à l'utiliser ? »}.
+
+Dans le secteur du numérique et de la santé, nous voyons trop souvent des institutions dépenser des centaines de milliers de dollars dans des progiciels d'intelligence artificielle ou des plateformes Cloud étrangères, pour constater un an plus tard que personne ne les utilise et que les données du terrain ne rentrent pas.
+
+Aujourd'hui, nous passons de la fascination pour l'outil technologique à la \textbf{maturité organisationnelle}. Nous allons détailler les infrastructures indispensables en Afrique, les compétences humaines à réunir, la modélisation d'un PHEOC camerounais augmenté et nous vous remettrons le \textbf{Modèle de Maturité AI-Ready} pour auditer votre propre organisation. »
+\end{tcolorbox}
+
+\begin{tcolorbox}[colback=boxblue,colframe=tagdark,title={\bfseries Slide 3 : Pourquoi 80\,\% des Projets d'IA Échouent}]
+\textbf{Ce que vous dites :}
+« Les échecs de l'IA en santé publique ne viennent presque jamais des algorithmes : ils viennent de l'organisation. Si vous injectez des données non standardisées, issues de fichiers Excel disparates, dans un modèle d'IA, vous obtiendrez des alertes erronées. Si vos épidémiologistes ne parlent pas à vos informaticiens, vos outils resteront des prototypes de laboratoire. L'IA n'est pas un logiciel qu'on achète sur étagère : c'est une \textbf{capacité organisationnelle systémique} qui exige que les données, les hommes, les infrastructures et les processus soient alignés. »
+\end{tcolorbox}
+
+\begin{tcolorbox}[colback=taglight,colframe=tagred,title={\bfseries Slide 3 : Quelles Infrastructures Réelles pour l'Afrique ?}]
+\textbf{L'argument de dirigeant technologique ancré :}
+« Beaucoup d'experts vous diront : \emph{"Mettez tout dans le Cloud"}. Mais que se passe-t-il dans un district sanitaire de l'Est ou du Nord quand la fibre optique est coupée pendant 5 jours ? Le système de surveillance s'arrête-t-il ? C'est inacceptable.
+Chez TAG Services, nous défendons une architecture hybride souveraine :
+1. Au niveau du PHEOC central : des serveurs On-Premise puissants capables de faire tourner les modèles localement.
+2. Au niveau des districts : des passerelles locales conteneurisées (Docker) qui valident les fiches hors-ligne.
+3. Une synchronisation asynchrone dès que la 4G revient. La souveraineté sanitaire commence par la résilience de ses serveurs. »
+\end{tcolorbox}
+
+\begin{tcolorbox}[colback=boxblue,colframe=tagdark,title={\bfseries Slide 7 : La Méthodologie Agile en 90 Jours}]
+\textbf{Votre recommandation pragmatique pour les bailleurs et directeurs :}
+« Comment commencer sans disposer d'un budget ministériel de 10 millions de dollars ? 
+Appliquez notre méthode agile en 90 jours :
+- Mois 1 : Choisissez une seule maladie à fort impact (le choléra) et 2 districts sanitaires pilotes.
+- Mois 2 : Déployez un pipeline conteneurisé open-source sans coût de licence logicielle.
+- Mois 3 : Faites tourner le système en parallèle du processus manuel et mesurez le temps gagné.
+C'est le succès d'un projet pilote concret qui convaincra les partenaires de financer le passage à l'échelle nationale. »
+\end{tcolorbox}
+
+\begin{tcolorbox}[colback=taglight,colframe=tagred,title={\bfseries Slides 8 \& 9 : Le PHEOC Augmenté et le Modèle de Maturité}]
+\textbf{Commenter la chaîne de décision et le modèle à 5 échelons :}
+« Regardez notre schéma du PHEOC augmenté : l'IA accélère la détection de signaux faibles, le nowcasting et la mise en forme du bulletin SITREP. Mais l'évaluation des risques et la décision d'alerte restent sous le monopole de l'autorité médicale.
+Et notre modèle de maturité en 5 niveaux vous permet dès aujourd'hui de vous situer : êtes-vous au niveau 1 (artisanal papier/Excel), au niveau 2 (numérisé DHIS2), au niveau 3 (standardisé), ou êtes-vous prêts pour le niveau 4 (augmenté par l'IA) ? TAG Services est là pour vous accompagner dans ce passage d'échelon. »
+\end{tcolorbox}
+
+\newpage
+
+% =====================================================================
+% SECTION 4 : FOIRE AUX QUESTIONS PIÈGES — 15 RÉPONSES TRIPE-ACTION
+% =====================================================================
+\section{Foire Aux Questions Pièges : 15 Réponses d'Expert pour M. TANKAM FOKA}
+
+Voici les questions les plus aiguisées que le public, les directeurs d'agences et les médecins pourraient vous poser lors des sessions de questions-réponses, avec la stratégie de réponse idéale à adopter :
+
+\subsection{1. Questions relatives aux LLM et Outils d'IA (Épisode 2)}
+
+\paragraph{Q1 : « Les modèles comme ChatGPT ou Claude évoluent tous les mois. Comment une institution publique peut-elle bâtir des processus stables sur des outils aussi mouvants ? »}
+\begin{tcolorbox}[colback=taglight,colframe=tagred]
+\textbf{Votre réponse :} « C'est précisément pour cela que nous n'intégrons jamais directement les interfaces commerciales changeantes dans le cœur de nos systèmes. Nous utilisons des \textbf{interfaces de programmation standardisées (API)} ou, mieux encore, des \textbf{modèles ouverts souverains (open source)} déployés sur nos propres serveurs. Les invites (prompts) sont encapsulées dans des fonctions logicielles versionnées sous Git. Si le modèle change, la couche métier et les tests de validation restent identiques. La stabilité provient de notre architecture logicielle, pas de l'éditeur de l'IA. »
+\end{tcolorbox}
+
+\paragraph{Q2 : « Ne craignez-vous pas que les soignants utilisent l'IA pour générer de faux rapports cliniques ? »}
+\begin{tcolorbox}[colback=taglight,colframe=tagred]
+\textbf{Votre réponse :} « Le risque d'utilisation abusive existe dès lors qu'il n'y a pas de cadre institutionnel clair. C'est précisément l'objet de notre intervention : passer de l'usage clandestin et désordonné à un \textbf{cadre d'utilisation responsable}. Dans notre protocole, l'IA ne génère jamais de données : elle traite des données saisies et produit du code d'audit. Tout document officiel engage la signature nominative de son auteur médical. L'IA assiste, l'humain répond de ses actes. »
+\end{tcolorbox}
+
+\paragraph{Q3 : « Pourquoi insister sur Python plutôt qu'Excel que tout le monde maîtrise déjà ? »}
+\begin{tcolorbox}[colback=taglight,colframe=tagred]
+\textbf{Votre réponse :} « Excel est un outil de bureau formidable pour des analyses ponctuelles, mais c'est le pire ennemi de la sécurité sanitaire à grande échelle. Une formule effacée par erreur dans une cellule, un tri alphabétique qui décale les colonnes, et c'est tout un bulletin épidémiologique qui devient faux sans laisser de trace. Python permet la \textbf{reproductibilité absolue} : le script s'exécute de façon identique, journalise chaque transformation et audite 10\,000 lignes en 3 secondes. Avec le copilote LLM, l'agent n'a même plus besoin d'être un expert en syntaxe Python : l'IA écrit le code, l'interpréteur garantit la justesse. »
+\end{tcolorbox}
+
+\subsection{2. Questions relatives à la Transformation Organisationnelle (Épisode 5)}
+
+\paragraph{Q4 : « L'achat d'un serveur local pour PHEOC coûte cher. Le Cloud international n'est-il pas plus économique ? »}
+\begin{tcolorbox}[colback=boxblue,colframe=tagdark]
+\textbf{Votre réponse :} « Le Cloud paraît économique au premier abord car il n'y a pas d'investissement matériel initial. Mais faites le calcul sur 3 ou 5 ans : les coûts d'abonnement mensuels, les frais de transfert de données et surtout la facture de connectivité haut débit permanente dépassent largement l'achat d'un serveur sur site. De plus, que vaut l'économie de quelques dollars face au risque d'une coupure réseau en pleine crise sanitaire ou d'une violation de la souveraineté nationale des données de santé ? Chez TAG Services, nous privilégions le calcul local souverain amorti sur la durée. »
+\end{tcolorbox}
+
+\paragraph{Q5 : « Les médecins refusent souvent les outils imposés par les informaticiens. Comment vaincre cette résistance ? »}
+\begin{tcolorbox}[colback=boxblue,colframe=tagdark]
+\textbf{Votre réponse :} « La résistance des médecins est saine et légitime lorsqu'on leur apporte des usines à gaz informatiques qui doublent leur temps de saisie. Chez TAG Services, nous appliquons une démarche inverse : nous n'imposons aucun nouvel outil lourd. Nous prenons leurs fichiers actuels et nous automatisons ce qui les fatigue : le nettoyage des doublons et la génération des graphiques. Quand un médecin constate qu'une tâche qui lui prenait 3 heures le lundi matin est résolue en 15 minutes, la résistance disparaît d'elle-même : il devient le premier ambassadeur de la transformation. »
+\end{tcolorbox}
+
+\paragraph{Q6 : « Par où doit commencer un pays qui n'a pas encore de PHEOC structuré ? »}
+\begin{tcolorbox}[colback=boxblue,colframe=tagdark]
+\textbf{Votre réponse :} « Il doit commencer par le \textbf{Niveau 2 et 3 de notre Modèle de Maturité} : figer les référentiels géographiques et les définitions de cas. Avant de parler d'algorithmes prédictifs, assurez-vous que chaque centre de santé du pays porte un identifiant unique et que la distinction entre un cas suspect et un cas confirmé est uniformément appliquée. C'est sur ce socle propre que l'IA pourra ensuite se greffer avec une efficacité redoutable. »
+\end{tcolorbox}
+
+\vspace{1.5em}
+\begin{center}
+{\color{tagred}\hrule height 1.2pt}
+\vspace{0.6em}
+{\small\bfseries\color{tagdark} MANUEL D'ENTRAÎNEMENT TECHNIQUE ÉDITÉ POUR L'INTERVENTION DE :}\\[0.3em]
+{\Large\bfseries\color{tagred} TANKAM FOKA}\\[0.15em]
+{\footnotesize Directeur Général \& Architecte en Systèmes d'Information}\\[0.05em]
+{\footnotesize \textbf{TAG Services SARL} $\cdot$ Bastos, Yaoundé, Cameroun}\\[0.1em]
+{\scriptsize Tél direct : \textbf{+237 698 94 38 63} $\cdot$ Email : \texttt{info@tag-service.com}}
+\end{center}
+
+\end{document}
+

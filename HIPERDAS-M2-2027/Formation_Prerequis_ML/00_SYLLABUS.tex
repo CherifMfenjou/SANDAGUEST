@@ -1,0 +1,485 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+\usepackage[top=2cm,bottom=2.2cm,left=2.2cm,right=2.2cm]{geometry}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{microtype}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+\usepackage[colorlinks=true,linkcolor=blue!70!black,citecolor=blue!70!black,urlcolor=blue!70!black]{hyperref}
+
+% Configuration des marges et espacements
+\setlength{\parskip}{0.4em}
+\setlength{\parindent}{0pt}
+\setlist[itemize]{topsep=2pt,itemsep=1pt,leftmargin=1.5em}
+\setlist[enumerate]{topsep=2pt,itemsep=2pt,leftmargin=1.6em}
+
+% Formatage des titres
+\titleformat{\section}{\large\bfseries\color{blue!80!black}}{\thesection.}{0.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{black}}{\thesubsection.}{0.5em}{}
+\titleformat{\subsubsection}{\small\bfseries\itshape\color{black!80}}{\thesubsubsection.}{0.4em}{}
+
+\titlespacing*{\section}{0pt}{1.2em}{0.4em}
+\titlespacing*{\subsection}{0pt}{0.9em}{0.3em}
+\titlespacing*{\subsubsection}{0pt}{0.6em}{0.2em}
+
+% En-tête et pied de page
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\itshape Syllabus de Formation Pré-Recherche : ML \& Apprentissage Distribué de CNNs sur Smartphones}
+\fancyhead[R]{\footnotesize\thepage}
+\fancyfoot[L]{\footnotesize Master 2 Informatique Fondamentale (HIPERDAS) --- UY1}
+\fancyfoot[R]{\footnotesize MFENJOU ANAS CHERIF (21T2330)}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.3pt}
+
+\begin{document}
+
+% =====================================================================
+% EN-TÊTE INSTITUTIONNEL
+% =====================================================================
+\noindent
+\begin{minipage}[c]{0.36\textwidth}
+\centering
+{\footnotesize\bfseries RÉPUBLIQUE DU CAMEROUN}\\[0.1em]
+{\footnotesize\itshape Paix -- Travail -- Patrie}\\[-0.08em]
+{\tiny -.-.-.-}\\[0.15em]
+{\small\bfseries UNIVERSITÉ DE YAOUNDÉ I}\\[0.05em]
+{\footnotesize\bfseries Faculté des Sciences}\\[0.04em]
+{\footnotesize\itshape Département d'Informatique}\\[0.04em]
+{\footnotesize B.P. 812 Yaoundé}
+\end{minipage}%
+\begin{minipage}[c]{0.28\textwidth}
+\centering
+\includegraphics[height=2.3cm]{../logo_universite.png}
+\end{minipage}%
+\begin{minipage}[c]{0.36\textwidth}
+\centering
+{\footnotesize\bfseries REPUBLIC OF CAMEROON}\\[0.1em]
+{\footnotesize\itshape Peace -- Work -- Fatherland}\\[-0.08em]
+{\tiny -.-.-.-}\\[0.15em]
+{\small\bfseries UNIVERSITY OF YAOUNDÉ I}\\[0.05em]
+{\footnotesize\bfseries Faculty of Science}\\[0.04em]
+{\footnotesize\itshape Department of Computer Science}\\[0.04em]
+{\footnotesize P.O. Box 812 Yaoundé}
+\end{minipage}
+
+\vspace{0.4em}
+{\centering\hrule height 0.8pt\par}
+\vspace{0.6em}
+
+\begin{center}
+{\large\bfseries SYLLABUS DE FORMATION PRÉ-RECHERCHE}\\[0.3em]
+{\Large\bfseries Fondements du Machine Learning, des Réseaux Convolutifs (CNNs) et du Calcul Distribué sur Réseau de Smartphones}\\[0.5em]
+{\small\textbf{Parcours :} Master 2 Recherche en Informatique Fondamentale (Laboratoire HIPERDAS)}\\[0.3em]
+{\small\textbf{Étudiant Chercheur :} \textbf{MFENJOU ANAS CHERIF} \quad (Matricule : \textbf{21T2330})}\\[0.2em]
+{\small\textbf{Sous la direction de :} \textbf{Dr MESSI NGUÉLÉ Thomas}, Chargé de Cours}
+\end{center}
+
+\vspace{0.3em}
+{\centering\hrule height 0.4pt\par}
+\vspace{0.8em}
+
+% =====================================================================
+% CADRAGE PÉDAGOGIQUE
+% =====================================================================
+\section{Cadrage Pédagogique et Objectifs du Programme}
+
+\begin{itemize}
+    \item \textbf{Public cible (Profil d'entrée) :} Titulaire d'une Licence Fondamentale en Informatique maîtrisant l'algorithmique, les structures de données, la programmation impérative/orientée objet, l'architecture des ordinateurs, les bases des systèmes d'exploitation et des réseaux informatiques, ainsi que le socle mathématique de premier cycle.
+    \item \textbf{Objectif général :} Acquérir en amont \textbf{l'intégralité des concepts mathématiques, algorithmiques et systèmes} requis pour lire et analyser de manière critique les 30 articles scientifiques du corpus \texttt{Articles\_Bibliographie/} sans jamais découvrir de notion fondamentale à la volée dans un article, puis concevoir et expérimenter la plateforme d'apprentissage distribué de CNNs sur smartphones volontaires.
+    \item \textbf{Volume horaire et durée indicative :} 13 modules progressifs (M0 à M12) répartis sur \textbf{10 à 12 semaines} (soit environ 120 à 150 heures de travail théorique et pratique).
+    \item \textbf{Environnement technique de travail :} Python scientifique (\texttt{NumPy}, \texttt{PyTorch}, \texttt{FastAPI}) côté modélisation et serveur coordinateur ; JavaScript moderne (\texttt{ES6+}, \texttt{Float32Array}, APIs Web W3C) côté client smartphone sans installation.
+\end{itemize}
+
+\subsection{Vue d'Ensemble et Ordonnancement des Modules}
+
+\begin{table}[ht!]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{lp{10.2cm}cc}
+\toprule
+\textbf{Code} & \textbf{Intitulé du Module} & \textbf{Durée} & \textbf{Prérequis} \\
+\midrule
+\textbf{M0} & Remise à niveau mathématique ciblée pour le Machine Learning & 1,5 sem. & Licence Info \\
+\textbf{M1} & Outils de calcul : Python scientifique, PyTorch et JavaScript Tensoriel & 0,5 sem. & Licence Info \\
+\textbf{M2} & Fondements de l'Apprentissage Automatique (Machine Learning) & 1,0 sem. & M0, M1 \\
+\textbf{M3} & Optimisation Mathématique : Descente de Gradient et SGD & 1,0 sem. & M0, M2 \\
+\textbf{M4} & Réseaux de Neurones Multicouches (MLP) et Rétropropagation & 1,5 sem. & M3 \\
+\textbf{M5} & Réseaux de Neurones Convolutifs (CNNs) : Théorie et Coût Mémoire & 1,5 sem. & M4 \\
+\textbf{M6} & Ingénierie de l'Entraînement, Régularisation et Évaluation & 0,5 sem. & M5 \\
+\textbf{M7} & Calcul Parallèle, Systèmes Distribués et Calcul Volontaire & 1,0 sem. & Licence Info \\
+\textbf{M8} & Apprentissage Profond Distribué (Parallélisme de Données / Modèle) & 1,0 sem. & M5, M7 \\
+\textbf{M9} & Apprentissage Fédéré (FedAvg, FedProx, SCAFFOLD) et Données Non-IID & 1,0 sem. & M8 \\
+\textbf{M10} & Compression de Communication (Sparsification Top-$k$ et Error Feedback) & 0,5 sem. & M8 \\
+\textbf{M11} & Le Smartphone comme Nœud de Calcul (SoC ARM, Thermique, Web/PWA) & 0,5 sem. & M5, M7 \\
+\textbf{M12} & Méthodologie de Recherche et Lecture Critique d'Articles & Continu & Transversal \\
+\bottomrule
+\end{tabular}
+\caption{Architecture modulaire du syllabus de formation préalable à la recherche.}
+\label{tab:vue_ensemble}
+\end{table}
+
+\subsection{Graphe de Dépendances Pédagogiques}
+
+\begin{center}
+\resizebox{0.98\textwidth}{!}{%
+\begin{tikzpicture}[
+    node distance=0.55cm and 0.8cm,
+    box/.style={rectangle, draw=blue!70!black, fill=blue!4, rounded corners=3pt, minimum height=0.75cm, minimum width=2.3cm, align=center, font=\scriptsize\bfseries},
+    target/.style={rectangle, draw=green!50!black, fill=green!10, rounded corners=3pt, minimum height=0.8cm, minimum width=3.0cm, align=center, font=\scriptsize\bfseries},
+    arrow/.style={-{Stealth[length=2mm]}, thick, draw=black!70}
+]
+\node[box] (m0) {M0 : Maths ML};
+\node[box, below=of m0] (m1) {M1 : Outils JS/Py};
+\node[box, right=of m0, yshift=-0.35cm] (m2) {M2 : Fondements ML};
+\node[box, right=of m2] (m3) {M3 : Optimisation SGD};
+\node[box, right=of m3] (m4) {M4 : MLP \& Backprop};
+\node[box, below=of m4] (m5) {M5 : Réseaux CNN};
+\node[box, left=of m5] (m6) {M6 : Pratique \& Eval};
+\node[box, below=of m1, yshift=-0.2cm] (m7) {M7 : Calcul Distribué};
+\node[box, right=of m7] (m8) {M8 : DL Distribué};
+\node[box, right=of m8] (m9) {M9 : Fédéré \& Non-IID};
+\node[box, below=of m8] (m10) {M10 : Compression Top-$k$};
+\node[box, below=of m9] (m11) {M11 : Nœud Smartphone};
+\node[target, right=of m9, yshift=-0.35cm] (art) {Lecture des 30 Articles\\\& Mémoire M2};
+
+\draw[arrow] (m0) -- (m2);
+\draw[arrow] (m1) -- (m2);
+\draw[arrow] (m2) -- (m3);
+\draw[arrow] (m3) -- (m4);
+\draw[arrow] (m4) -- (m5);
+\draw[arrow] (m5) -- (m6);
+\draw[arrow] (m7) -- (m8);
+\draw[arrow] (m5) -- (m8);
+\draw[arrow] (m8) -- (m9);
+\draw[arrow] (m8) -- (m10);
+\draw[arrow] (m5) -- (m11);
+\draw[arrow] (m7.south) |- (m10.west);
+\draw[arrow] (m9) -- (art);
+\draw[arrow] (m10.east) -| (art.south);
+\draw[arrow] (m11) -- (art);
+\end{tikzpicture}%
+}
+\end{center}
+
+% =====================================================================
+% DÉTAIL DES MODULES M0 À M12
+% =====================================================================
+\section{Programme Détaillé des Modules}
+
+\subsection{Module M0 --- Remise à niveau mathématique pour le Machine Learning}
+\textbf{Objectif :} Manipuler avec aisance tous les objets mathématiques présents dans les preuves et équations des articles d'apprentissage profond et d'apprentissage fédéré.
+\begin{enumerate}
+    \item \textbf{Algèbre linéaire et calcul tensoriel :}
+    \begin{itemize}
+        \item Espaces vectoriels $\mathbb{R}^d$, produit scalaire $\langle u, v \rangle$, normes $\ell_1$, $\ell_2$ ($\|w\|_2$) et norme infinie $\|v\|_\infty$.
+        \item Matrices, produit matriciel, transposition, trace, rang, conditionnement.
+        \item Tenseurs d'ordre 3 et 4 ($\mathbb{R}^{N \times C \times H \times W}$) : indexation, \emph{reshaping}, aplatissement (\emph{flattening}), \emph{broadcasting}.
+    \end{itemize}
+    \item \textbf{Calcul différentiel multivarié :}
+    \begin{itemize}
+        \item Dérivées partielles, vecteur gradient $\nabla f(w) \in \mathbb{R}^d$, matrice jacobienne et matrice hessienne.
+        \item \textbf{Règle de dérivation en chaîne (\emph{Chain Rule})} sur un graphe computationnel (socle de la rétropropagation).
+        \item Développement de Taylor à l'ordre 1 et 2 ; fonctions convexes, fortement convexes ($\mu$-fortement convexes) et fonctions non-convexes.
+        \item Fonctions $L$-lisses (\emph{$L$-smoothness} : $\|\nabla f(x) - \nabla f(y)\|_2 \le L \|x - y\|_2$), inégalité fondamentale de descente utilisée dans toutes les preuves de convergence (McMahan, Li, Stich).
+    \end{itemize}
+    \item \textbf{Probabilités, statistique et théorie de l'information :}
+    \begin{itemize}
+        \item Variables aléatoires discrètes et continues, espérance $\mathbb{E}[\cdot]$, variance $\mathbb{V}(\cdot)$, covariance, espérance conditionnelle.
+        \item Lois classiques : Bernoulli, Catégorielle (Multinoulli), Gaussienne $\mathcal{N}(\mu, \sigma^2)$ et \textbf{Loi de Dirichlet $\text{Dir}(\alpha)$} (utilisée dans la littérature pour partitionner les jeux de données en distributions Non-IID).
+        \item Hypothèse \textbf{IID} (Indépendant et Identiquement Distribué), estimateur sans biais ($\mathbb{E}[g] = \nabla f(w)$), loi des grands nombres.
+        \item Entropie de Shannon, \textbf{entropie croisée (\emph{Cross-Entropy})} et divergence de Kullback-Leibler ($D_{\text{KL}}$).
+    \end{itemize}
+    \item \textbf{Notations de vitesses de convergence :} $O(1/T)$, $O(1/\sqrt{T})$, convergence linéaire vs sous-linéaire.
+\end{enumerate}
+\textbf{Travaux pratiques / Livrable M0 :} Fiche de synthèse mathématique et calcul analytique complet du gradient d'une fonction composée matricielle, vérifié numériquement en Python.
+
+\subsection{Module M1 --- Outils de Calcul : Python Scientifique, PyTorch et JavaScript Tensoriel}
+\textbf{Objectif :} Maîtriser les outils logiciels permettant à la fois de prototyper en laboratoire (Python) et d'exécuter sur smartphone (JavaScript).
+\begin{enumerate}
+    \item \textbf{Calcul vectorisé en Python :} \texttt{NumPy} (\texttt{ndarray}, opérations vectorisées sans boucles \texttt{for}, \texttt{einsum}), visualisation scientifique avec \texttt{Matplotlib}.
+    \item \textbf{Framework de référence PyTorch :} Tenseurs \texttt{torch.Tensor}, différentiation automatique (\texttt{autograd}), construction de modèles (\texttt{nn.Module}), chargement de données (\texttt{Dataset}, \texttt{DataLoader}), extraction et injection de dictionnaires de poids (\texttt{state\_dict}).
+    \item \textbf{JavaScript scientifique pour le navigateur mobile :}
+    \begin{itemize}
+        \item Tableaux typés contigus en mémoire (\texttt{Float32Array}, \texttt{Int32Array}, \texttt{ArrayBuffer}) indispensables pour éviter le surcoût du ramasse-miettes (\emph{Garbage Collector}) sur smartphone.
+        \item Programmation asynchrone (\texttt{Promise}, \texttt{async/await}, API \texttt{fetch}) et sérialisation binaire vs JSON.
+    \end{itemize}
+    \item \textbf{Architecture serveur légère :} API REST et WebSockets avec \texttt{FastAPI} / \texttt{Uvicorn}.
+\end{enumerate}
+\textbf{Travaux pratiques / Livrable M1 :} Benchmark comparatif d'une multiplication matricielle en Python naïf, \texttt{NumPy} vectorisé, \texttt{PyTorch} et JavaScript (\texttt{Float32Array}).
+
+\subsection{Module M2 --- Fondements de l'Apprentissage Automatique (Machine Learning)}
+\textbf{Objectif :} Comprendre la formulation mathématique d'un problème d'apprentissage supervisé et les critères de généralisation.
+\begin{enumerate}
+    \item \textbf{Formalisation de l'apprentissage supervisé :} Espace d'entrée $\mathcal{X}$, espace d'étiquettes $\mathcal{Y}$, distribution inconnue $P(X,Y)$, échantillon d'apprentissage $\mathcal{D} = \{(x_i, y_i)\}_{i=1}^n$.
+    \item \textbf{Minimisation du Risque Empirique (ERM) :}
+    \[
+    \min_{w \in \mathbb{R}^d} F(w) = \frac{1}{n} \sum_{i=1}^n \ell(f_w(x_i), y_i) + \lambda \Omega(w)
+    \]
+    \item \textbf{Modèles linéaires fondamentaux :} Régression linéaire (moindres carrés), classification binaire par régression logistique (fonction sigmoïde), classification multiclasse par \textbf{régression Softmax} et perte d'entropie croisée.
+    \item \textbf{Théorie pratique de la généralisation :}
+    \begin{itemize}
+        \item Découpage Entraînement / Validation / Test et validation croisée ($k$-fold).
+        \item Sous-apprentissage (\emph{underfitting}) vs Sur-apprentissage (\emph{overfitting}) ; compromis biais--variance.
+        \item Régularisation explicite : pénalités $\ell_2$ (\emph{Weight Decay} / Ridge) et $\ell_1$ (Lasso / parcimonie).
+    \end{itemize}
+    \item \textbf{Métriques d'évaluation :} Exactitude (\emph{Accuracy}), matrice de confusion, Précision, Rappel, F1-Score, courbe ROC-AUC.
+\end{enumerate}
+\textbf{Travaux pratiques / Livrable M2 :} Implémentation de bout en bout d'un classifieur Softmax multiclasse sur le jeu de données MNIST en \texttt{NumPy} pur.
+
+\subsection{Module M3 --- Optimisation Mathématique : Descente de Gradient et SGD}
+\textbf{Objectif :} Comprendre le moteur d'entraînement de tous les réseaux de neurones et savoir lire les théorèmes de convergence dans les articles.
+\begin{enumerate}
+    \item \textbf{Descente de gradient déterministe (Full-Batch GD) :} $w_{t+1} = w_t - \eta \nabla F(w_t)$, choix du pas d'apprentissage (\emph{learning rate} $\eta$), divergence en cas de pas trop grand.
+    \item \textbf{Descente de Gradient Stochastique (SGD) et Mini-Batch SGD :}
+    \begin{itemize}
+        \item Estimation sans biais du gradient sur un mini-lot $\mathcal{B}_t$ de taille $B$ : $g_t = \frac{1}{B} \sum_{i \in \mathcal{B}_t} \nabla \ell(w_t; x_i, y_i)$.
+        \item Notion d'\textbf{époque} (\emph{epoch}) vs \textbf{itération} (\emph{step}).
+        \item Impact de la variance du gradient stochastique $\sigma^2$ : pourquoi SGD oscille dans un voisinage de l'optimum si $\eta$ est constant.
+    \end{itemize}
+    \item \textbf{Algorithmes d'optimisation avancés :} SGD avec \emph{Momentum} (Polyak), Nesterov, RMSProp, \textbf{Adam} ; planification du pas (\emph{Learning Rate Schedules} : décroissance par paliers, cosinus, \emph{warm-up}).
+    \item \textbf{Régularisation proximale :} Résolution de $\min_w F(w) + \frac{\mu}{2}\|w - w_0\|_2^2$ (fondement mathématique direct de l'algorithme \textbf{FedProx}).
+\end{enumerate}
+\textbf{Travaux pratiques / Livrable M3 :} Étude expérimentale comparant GD, SGD, Mini-Batch SGD ($B \in \{1, 16, 64, 256\}$), Momentum et Adam sur un problème de classification.
+
+\subsection{Module M4 --- Réseaux de Neurones Multicouches (MLP) et Rétropropagation}
+\textbf{Objectif :} Maîtriser le calcul exact des gradients à travers plusieurs couches et comprendre l'empreinte mémoire de l'entraînement.
+\begin{enumerate}
+    \item \textbf{Du perceptron linéaire au Perceptron Multicouche (MLP) :} Limite du séparateur linéaire (problème XOR), théorème d'approximation universelle.
+    \item \textbf{Fonctions d'activation non-linéaires :} Sigmoïde, Tangente hyperbolique ($\tanh$), \textbf{ReLU} ($\max(0, z)$), Leaky ReLU, GELU : propriétés de leurs dérivées.
+    \item \textbf{Passe avant (\emph{Forward Pass}) et Graphe de Calcul :} Stockage des pré-activations $Z^{[l]} = W^{[l]} A^{[l-1]} + b^{[l]}$ et activations $A^{[l]} = \sigma(Z^{[l]})$.
+    \item \textbf{Algorithme de Rétropropagation du Gradient (\emph{Backpropagation}) :}
+    \begin{itemize}
+        \item Dérivation matricielle exacte de $\frac{\partial \mathcal{L}}{\partial Z^{[l]}}$, $\frac{\partial \mathcal{L}}{\partial W^{[l]}}$ et $\frac{\partial \mathcal{L}}{\partial b^{[l]}}$.
+        \item Simplification remarquable du gradient de la couche finale (Softmax + Entropie Croisée : $\delta^{[L]} = \hat{y} - y$).
+    \end{itemize}
+    \item \textbf{Le Mur de la Mémoire (\emph{Memory Wall}) de la Rétropropagation :} Pourquoi l'inférence ne garde qu'un seul tenseur d'activation en mémoire alors que l'entraînement doit conserver les activations de \textbf{toutes} les couches simultanément jusqu'à la passe arrière.
+    \item \textbf{Stabilité numérique et initialisation :} Disparition et explosion du gradient (\emph{vanishing / exploding gradients}), initialisations de Xavier/Glorot et de \textbf{He (Kaiming)}.
+    \item \textbf{Vérification numérique des gradients (\emph{Gradient Checking}) :} Approximation par différences finies centrées $\frac{\mathcal{L}(w + \varepsilon) - \mathcal{L}(w - \varepsilon)}{2\varepsilon}$ pour certifier l'absence de bug dans une implémentation.
+\end{enumerate}
+\textbf{Travaux pratiques / Livrable M4 :} Implémentation d'un MLP à 3 couches en \texttt{NumPy} avec \emph{Gradient Checking} automatisé ($\text{erreur relative} < 10^{-7}$).
+
+\subsection{Module M5 --- Réseaux de Neurones Convolutifs (CNNs) : Théorie et Coût Mémoire}
+\textbf{Objectif :} Connaître dans les moindres détails mathématiques et algorithmiques l'intérieur d'un CNN (passe avant, passe arrière, complexité en FLOPs et en RAM).
+\begin{enumerate}
+    \item \textbf{Pourquoi les MLP échouent sur les images :} Explosion du nombre de paramètres et perte de la structure spatiale 2D.
+    \item \textbf{Trois principes inductifs des CNNs :} Connectivité locale (champ récepteur), partage des poids (\emph{weight sharing}), équivariance par translation.
+    \item \textbf{La couche de Convolution 2D (\texttt{Conv2D}) :}
+    \begin{itemize}
+        \item Tenseur d'entrée $X \in \mathbb{R}^{C_{in} \times H \times W}$, banc de filtres $W \in \mathbb{R}^{C_{out} \times C_{in} \times K \times K}$, biais $b \in \mathbb{R}^{C_{out}}$.
+        \item Hyperparamètres géométriques : taille de noyau $K$, pas de déplacement (\emph{stride} $S$), remplissage (\emph{zero-padding} $P$) et dimension de sortie :
+        \[
+        H_{out} = \left\lfloor \frac{H_{in} + 2P - K}{S} \right\rfloor + 1, \qquad W_{out} = \left\lfloor \frac{W_{in} + 2P - K}{S} \right\rfloor + 1
+        \]
+    \end{itemize}
+    \item \textbf{Couches de sous-échantillonnage (\emph{Pooling}) :} \texttt{MaxPool2D} et \texttt{AvgPool2D}, invariance locale et réduction de dimension.
+    \item \textbf{Rétropropagation complète à travers un CNN :}
+    \begin{itemize}
+        \item Gradient par rapport aux filtres $\frac{\partial \mathcal{L}}{\partial W}$ (convolution entre l'entrée $X$ et le gradient amont $\frac{\partial \mathcal{L}}{\partial Y}$).
+        \item Gradient par rapport à l'entrée $\frac{\partial \mathcal{L}}{\partial X}$ (convolution transposée / pleine avec les filtres retournés de $180^\circ$).
+        \item Rétropropagation à travers \texttt{MaxPool2D} (routage du gradient vers l'indice du maximum mémorisé lors du \emph{forward}).
+    \end{itemize}
+    \item \textbf{Algorithmique d'exécution :} Boucles imbriquées naïves vs transformation \textbf{\texttt{im2col} / \texttt{col2im}} ramenant la convolution à un produit matriciel dense (GEMM).
+    \item \textbf{Profilage analytique d'un CNN :}
+    \begin{itemize}
+        \item Calcul exact du nombre de paramètres et du nombre de MACs/FLOPs par couche.
+        \item Asymétrie fondamentale : les couches convolutives concentrent $\sim 90\,\%$ des calculs (FLOPs) et de la mémoire d'activation, tandis que les couches denses finales concentrent la majorité des paramètres (poids à transmettre sur le réseau).
+    \end{itemize}
+    \item \textbf{Évolution des architectures CNN :} LeNet-5, AlexNet, VGG, ResNet (connexions résiduelles) et \textbf{architectures mobiles légères} : \textbf{MobileNetV1/V2/V3} (convolutions séparables en profondeur : \emph{Depthwise Separable Convolutions}), SqueezeNet, ShuffleNet.
+    \item \textbf{Normalisation par lots (\emph{Batch Normalization}) :} Fonctionnement et raisons de son instabilité en apprentissage fédéré Non-IID (remplacement par \emph{GroupNorm} ou réseaux sans BatchNorm).
+\end{enumerate}
+\textbf{Travaux pratiques / Livrable M5 :} Écriture intégrale d'un moteur CNN (\texttt{Conv2D}, \texttt{ReLU}, \texttt{MaxPool2D}, \texttt{Dense}, \texttt{Softmax}) en \texttt{NumPy} puis en \textbf{JavaScript pur (\texttt{cnn.js})}, avec validation bit-à-bit des gradients contre \texttt{PyTorch}.
+
+\subsection{Module M6 --- Ingénierie de l'Entraînement, Régularisation et Évaluation}
+\textbf{Objectif :} Savoir mener, diagnostiquer et documenter une campagne d'entraînement de CNN selon les standards académiques.
+\begin{enumerate}
+    \item Pré-traitement et normalisation des images (centrage-réduction par canal), augmentation de données (\emph{Data Augmentation}).
+    \item Régularisation dans les CNNs : \emph{Dropout}, \emph{Weight Decay}, \emph{Early Stopping}, \emph{Label Smoothing}.
+    \item Apprentissage par transfert (\emph{Transfer Learning}) et ajustement fin (\emph{Fine-Tuning} : gel de l'extracteur convolutif vs entraînement complet de bout en bout).
+    \item Diagnostic des courbes d'apprentissage (perte et exactitude en fonction des époques et du temps réel \emph{wall-clock time}).
+    \item Protocole de reproductibilité scientifique (graines aléatoires, moyenne et écart-type sur plusieurs exécutions).
+\end{enumerate}
+\textbf{Travaux pratiques / Livrable M6 :} Entraînement complet et profilage mémoire/temps d'un CNN sur MNIST et CIFAR-10 avec rapport expérimental LaTeX.
+
+\subsection{Module M7 --- Calcul Parallèle, Systèmes Distribués et Calcul Volontaire}
+\textbf{Objectif :} Relier les acquis de Licence en systèmes/réseaux aux problématiques spécifiques des clusters hétérogènes et volatils.
+\begin{enumerate}
+    \item \textbf{Lois de performance parallèle :} Loi d'Amdahl, Loi de Gustafson, accélération (\emph{Speedup} $S_p = T_1 / T_p$), efficacité $E_p = S_p / p$, scalabilité forte et faible.
+    \item \textbf{Modèle de coût de communication réseau :} Modèle de Hockney $T_{\text{comm}}(m) = \alpha + \beta \cdot m$ (latence $\alpha$ / RTT vs temps de transfert par octet $\beta = 1/\text{Bande Passante}$), asymétrie des liens sans fil (\emph{uplink} $\ll$ \emph{downlink}).
+    \item \textbf{Opérations collectives :} \emph{Broadcast}, \emph{Scatter}, \emph{Gather}, \emph{Reduce}, \emph{All-Reduce} (algorithme de \emph{Ring All-Reduce} vs étoile centralisée).
+    \item \textbf{Synchronisation et Tolérance aux Pannes :}
+    \begin{itemize}
+        \item Barrières synchrones et problème des \textbf{nœuds retardataires (\emph{stragglers})}.
+        \item Taux d'attrition (\textbf{\emph{Churn Rate}}) : connexions et déconnexions dynamiques des nœuds.
+        \item Détection de défaillance par \textbf{battement de cœur (\emph{Heartbeat})}, gestion des \emph{Timeouts} et réattribution des fragments de calcul.
+    \end{itemize}
+    \item \textbf{Paradigme du Calcul Volontaire (\emph{Volunteer Computing}) :}
+    \begin{itemize}
+        \item Architecture historique de \textbf{BOINC} (Anderson) et du système local \textbf{VolunSys-UY1}.
+        \item Différence entre ressource matérielle déclarée et capacité effective disponible (modèle de \textbf{Salem}).
+    \end{itemize}
+\end{enumerate}
+\textbf{Travaux pratiques / Livrable M7 :} Développement d'un mini-coordinateur maître--travailleurs en Python (\texttt{FastAPI}) gérant l'enregistrement de nœuds, un protocole de \emph{Heartbeat} et la reprise sur panne lors de la déconnexion brutale d'un travailleur.
+
+\subsection{Module M8 --- Apprentissage Profond Distribué}
+\textbf{Objectif :} Comprendre comment paralléliser l'entraînement d'un CNN sur plusieurs machines et pourquoi le parallélisme de données s'impose sur réseau mobile.
+\begin{enumerate}
+    \item \textbf{Taxonomie du parallélisme en Deep Learning (Ben-Nun \& Hoefler) :}
+    \begin{itemize}
+        \item \textbf{Parallélisme de Modèle (\emph{Model / Tensor Parallelism}) :} Découpage des couches ou des filtres entre plusieurs nœuds ; coût prohibitif des synchronisations d'activations à chaque couche sur réseau à forte latence.
+        \item \textbf{Parallélisme de Pipeline (\emph{Pipeline Parallelism}, ex. GPipe) :} Découpage séquentiel par groupes de couches ; vulnérabilité critique à la moindre défaillance d'un nœud.
+        \item \textbf{Parallélisme de Données (\emph{Data Parallelism}) :} Réplication complète du modèle $w_t$ sur chaque nœud, partitionnement du jeu de données $\mathcal{D} = \bigcup_{k=1}^K \mathcal{D}_k$ et agrégation périodique.
+    \end{itemize}
+    \item \textbf{Architectures d'agrégation :} Serveur de Paramètres (\emph{Parameter Server}) centralisé vs topologie décentralisée (Gossip / All-Reduce).
+    \item \textbf{SGD Distribué Synchrone vs Asynchrone :}
+    \begin{itemize}
+        \item Synchrone (\emph{Sync-SGD}) : équivalence mathématique avec un grand mini-lot $B_{\text{global}} = K \cdot B$, mais blocage par le nœud le plus lent.
+        \item Asynchrone (\emph{Async-SGD}) : absence d'attente mais problème des \textbf{gradients périmés (\emph{Stale Gradients})} dégradant la convergence.
+    \end{itemize}
+    \item \textbf{Du SGD distribué au Local-SGD :} Effectuer $\tau > 1$ pas de gradient locaux avant d'envoyer la mise à jour au serveur afin d'amortir le coût réseau.
+\end{enumerate}
+\textbf{Travaux pratiques / Livrable M8 :} Simulation multi-processus de l'entraînement distribué d'un CNN comparant Sync-SGD (communication à chaque lot) et Local-SGD (communication toutes les $E$ époques).
+
+\subsection{Module M9 --- Apprentissage Fédéré et Données Non-IID}
+\textbf{Objectif :} Maîtriser les algorithmes de consensus fédéré et les théorèmes liés à l'hétérogénéité statistique et matérielle.
+\begin{enumerate}
+    \item \textbf{Formulation de l'Apprentissage Fédéré (McMahan et al.) :}
+    \[
+    \min_{w \in \mathbb{R}^d} f(w) = \sum_{k=1}^K \frac{n_k}{n} F_k(w) \quad \text{où} \quad F_k(w) = \frac{1}{n_k} \sum_{i \in \mathcal{D}_k} \ell(w; x_i, y_i)
+    \]
+    \item \textbf{Algorithme \texttt{FedAvg} (\emph{Federated Averaging}) :} Sélection d'une fraction $C$ de clients par round, exécution de $E$ époques locales, moyenne pondérée par $n_k / n$.
+    \item \textbf{Le verrou des données Non-IID (Zhao et al., Kairouz et al.) :}
+    \begin{itemize}
+        \item Taxonomie : biais d'étiquettes (\emph{Label Skew} $P_i(y) \ne P_j(y)$), biais de caractéristiques (\emph{Feature Skew} $P_i(x|y) \ne P_j(x|y)$), biais de quantité ($n_i \ne n_j$).
+        \item Protocole standard de création de partitions Non-IID par \textbf{distribution de Dirichlet $\text{Dir}_K(\alpha)$} ($\alpha \to 0$ : chaque téléphone n'a qu'une seule classe ; $\alpha \to \infty$ : distribution IID).
+        \item Explication géométrique et mathématique de la \textbf{dérive des modèles locaux (\emph{Client Drift})} : divergence entre les optima locaux $w_k^*$ et l'optimum global $w^*$.
+    \end{itemize}
+    \item \textbf{Algorithmes de correction de l'hétérogénéité :}
+    \begin{itemize}
+        \item \textbf{\texttt{FedProx} (Li et al.) :} Ajout du terme proximal $\frac{\mu}{2}\|w - w_t\|_2^2$ dans la perte locale et intégration des solutions $\gamma$-inexactes fournies par les smartphones lents.
+        \item \textbf{\texttt{SCAFFOLD} (Karimireddy et al.) :} Variables de contrôle $(c, c_k)$ corrigeant la dérive locale, et analyse de son surcoût réseau ($\times 2$).
+        \item \textbf{\texttt{FedNova} (Wang et al.) :} Normalisation des mises à jour lorsque les smartphones effectuent un nombre différent d'itérations locales.
+    \end{itemize}
+    \item \textbf{Ingénierie système à l'échelle (Bonawitz et al.) :} Cycle d'un round (sélection, configuration, rapport), sur-allocation de clients (ex. sélectionner 130\,\% de la cible pour absorber les abandons).
+\end{enumerate}
+\textbf{Travaux pratiques / Livrable M9 :} Implémentation et comparaison de \texttt{FedAvg} et \texttt{FedProx} sur un CNN avec partitionnement de Dirichlet ($\alpha \in \{0.1, 0.5, 100\}$) et simulation de smartphones retardataires.
+
+\subsection{\texorpdfstring{Module M10 --- Compression de Communication (Sparsification Top-$k$ et Error Feedback)}{Module M10 --- Compression de Communication (Sparsification Top-k et Error Feedback)}}
+\textbf{Objectif :} Maîtriser les techniques de réduction de bande passante permettant d'entraîner un CNN sur des liaisons mobiles limitées.
+\begin{enumerate}
+    \item \textbf{Analyse du goulot d'étranglement réseau :} Calcul du volume d'octets échangés par round en \texttt{Float32} ($4 \times d$ octets par sens et par client).
+    \item \textbf{Deux grandes familles de compression :}
+    \begin{itemize}
+        \item \textbf{Quantification (\emph{Quantization}) :} Réduction du nombre de bits par poids (\texttt{FP32} $\to$ \texttt{FP16} / \texttt{INT8}, \emph{QSGD}, \emph{1-bit SGD} / \emph{SignSGD}).
+        \item \textbf{Sparsification (\emph{Sparsification}) :} Ne transmettre qu'une fraction $k/d$ des coordonnées de la mise à jour $\Delta w_t^k = w_{t+1}^k - w_t$.
+    \end{itemize}
+    \item \textbf{L'opérateur \textbf{Top-$k$} (Aji \& Heafield, Lin et al., Stich et al.) :}
+    \begin{itemize}
+        \item Sélection des $k$ coordonnées de plus grande valeur absolue $|\Delta w_i| \ge \tau_k$.
+        \item Format de sérialisation creux (\emph{Sparse Encoding}) : transmission des couples $(\text{indices}, \text{valeurs})$ et calcul du gain net en mégaoctets.
+    \end{itemize}
+    \item \textbf{Mécanisme de Retour d'Erreur (\emph{Error Feedback / Memory}, Karimireddy et al.) :}
+    \begin{itemize}
+        \item Pourquoi la sparsification naïve ou \emph{SignSGD} sans mémoire peut diverger.
+        \item Équation de l'accumulateur de résidus local :
+        \[
+        u_t^k = e_t^k + \Delta w_t^k, \qquad g_t^k = \text{Top}_k(u_t^k), \qquad e_{t+1}^k = u_t^k - g_t^k
+        \]
+    \end{itemize}
+\end{enumerate}
+\textbf{Travaux pratiques / Livrable M10 :} Implémentation de l'opérateur Top-$k$ avec \emph{Error Feedback} en Python et en JavaScript ; mesure du taux de compression réseau (-63\,\% à -90\,\%) et vérification de la préservation de l'exactitude du CNN.
+
+\subsection{Module M11 --- Le Smartphone comme Nœud de Calcul}
+\textbf{Objectif :} Comprendre l'architecture matérielle et logicielle d'un smartphone moderne et ses contraintes physiques lors d'un calcul intensif.
+\begin{enumerate}
+    \item \textbf{Architecture matérielle d'un SoC mobile :}
+    \begin{itemize}
+        \item Processeurs ARM 64-bits à architecture hétérogène \textbf{big.LITTLE / DynamIQ} (cœurs de performance Cortex-X/A7xx vs cœurs d'efficacité énergétique Cortex-A5xx), instructions vectorielles SIMD (ARM NEON).
+        \item Processeurs graphiques mobiles (GPU Mali, Adreno) et accélérateurs neuronaux (NPU / DSP Hexagon) ; architecture à mémoire unifiée (LPDDR) partagée entre CPU et GPU.
+    \end{itemize}
+    \item \textbf{Contraintes physiques et énergétiques :}
+    \begin{itemize}
+        \item Modèle de consommation de la batterie Li-ion (coût énergétique du CPU vs coût énergétique de l'antenne radio Wi-Fi / 4G LTE).
+        \item Absence de refroidissement actif et \textbf{limitation thermique (\emph{Thermal Throttling} / DVFS)} : chute de la fréquence d'horloge après quelques minutes de convolutions continues.
+        \item Plafonds d'allocation mémoire par processus sur Android et iOS (\emph{Out-Of-Memory Killer}).
+    \end{itemize}
+    \item \textbf{Environnement d'exécution : Application Native vs Bac à Sable Navigateur Web :}
+    \begin{itemize}
+        \item Approche native (\texttt{TFLite}, \texttt{PyTorch Mobile}, \texttt{MNN}, \texttt{ONNX Runtime}) : avantages matériels mais friction d'installation élevée (APK), incompatibilité iOS/Android et rejet par les volontaires.
+        \item Approche Web Zéro-Installation (PWA / Moteur JS \texttt{V8} \& \texttt{JavaScriptCore} / \texttt{WebAssembly} / \texttt{WebGPU}) : universalité immédiate par URL ou QR Code et confinement de sécurité strict.
+        \item APIs Standards du W3C essentielles au calcul volontaire mobile : \textbf{Screen Wake Lock API} (maintien de l'écran actif), \textbf{Battery Status API} (lecture du niveau de charge et du branchement secteur), \textbf{Web Workers} (exécution hors du thread d'interface graphique).
+    \end{itemize}
+\end{enumerate}
+\textbf{Travaux pratiques / Livrable M11 :} Intégration des APIs \emph{Wake Lock} et \emph{Battery Status} autour du moteur \texttt{cnn.js} et profilage sur smartphones réels.
+
+\subsection{Module M12 --- Méthodologie de Recherche et Lecture Critique d'Articles}
+\textbf{Objectif :} Savoir lire efficacement un article scientifique, le synthétiser et positionner sa propre contribution.
+\begin{enumerate}
+    \item \textbf{La méthode des 3 passes (S. Keshav) :}
+    \begin{itemize}
+        \item \emph{Passe 1 (5--10 min)} : Titre, résumé (\emph{abstract}), introduction, titres des sections, conclusions et figures clés.
+        \item \emph{Passe 2 (1 heure)} : Lecture complète en notant la formulation du problème, l'architecture proposée et les graphiques expérimentaux.
+        \item \emph{Passe 3 (approfondie)} : Re-dérivation des équations et identification précise des hypothèses limitantes de l'article.
+    \end{itemize}
+    \item \textbf{Construction de la Matrice Comparative de l'État de l'Art :} Évaluer chaque article selon des critères objectifs (Support CNN 2D, Zéro installation, Tolérance au Churn, Gestion Non-IID, Compression réseau, Conscience Batterie/Thermique) pour faire ressortir le verrou scientifique ouvert.
+\end{enumerate}
+
+% =====================================================================
+% TABLE DE DÉVERROUILLAGE DES ARTICLES
+% =====================================================================
+\section{\texorpdfstring{Table de Correspondance : Modules Acquis $\rightarrow$ Articles Déverrouillés}{Table de Correspondance : Modules Acquis vers Articles Déverrouillés}}
+
+Le Tableau~\ref{tab:deverrouillage} indique à quel moment précis du syllabus vous disposez de 100\,\% des prérequis pour lire chacun des 30 articles téléchargés dans \texttt{Articles\_Bibliographie/}.
+
+\begin{table}[ht!]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{p{2.3cm}p{5.0cm}p{8.0cm}}
+\toprule
+\textbf{Modules validés} & \textbf{Compétences débloquées} & \textbf{Articles de \texttt{Articles\_Bibliographie/} accessibles} \\
+\midrule
+\textbf{M0 à M6} & Mathématiques ML, SGD, Rétropropagation, CNNs, Complexité FLOPs/RAM & Ignatov et al. 2018 (\emph{AI Benchmark}) ; LeCun et al. 1998 ; Krizhevsky et al. 2012 ; Guebou Bouyim 2023. \\
+\textbf{M7 + M8} & Calcul distribué, Parallélisme de données vs modèle, Calcul volontaire & Ben-Nun \& Hoefler 2019 ; Threadgill et al. 2024 (\emph{Survey}) ; Anderson 2019 (\emph{BOINC}) ; Lavoie et al. 2018 ; Atre et al. 2021 ; Diskin et al. 2021 (\emph{DeDLOC}) ; Ryabinin et al. 2023 (\emph{SWARM}) ; Salem 2023. \\
+\textbf{M9} & Apprentissage fédéré, Non-IID, Dérive locale, Stragglers, Régularisation & McMahan et al. 2017 (\emph{FedAvg}) ; Bonawitz et al. 2019 ; Zhao et al. 2018 (\emph{Non-IID}) ; Li et al. 2020 (\emph{FedProx}) ; Karimireddy et al. 2020 (\emph{SCAFFOLD}) ; Kairouz et al. 2021 ; Mathur et al. 2021 (\emph{Flower}). \\
+\textbf{M10} & Sparsification de gradients, Opérateur Top-$k$, Error Feedback & Aji \& Heafield 2017 ; Lin et al. 2018 (\emph{Deep Gradient Compression}) ; Stich et al. 2018 (\emph{Sparsified SGD}) ; Karimireddy et al. 2019 (\emph{Error Feedback}). \\
+\textbf{M11} & SoC Smartphone, Mur de la mémoire, Énergie/Thermique, Navigateur Web & \textbf{Rama et al. 2024} (\emph{Distributed CNN on Mobile}) ; Na et al. 2021 ; Li et al. 2023 (\emph{Memory Wall}) ; Zhang et al. 2025 (\emph{THOR}) ; Das et al. 2022 ; Zhu et al. 2022 ; Yang et al. 2023 ; Lin et al. 2022 ; Lian et al. 2021 (\emph{WebFed}) ; \textbf{Maurer et al. 2025} (\emph{InFL-UX}) ; Alemari et al. 2026 (\emph{AdFL}). \\
+\bottomrule
+\end{tabular}
+\caption{Progression du déverrouillage des 30 articles scientifiques au fil des modules.}
+\label{tab:deverrouillage}
+\end{table}
+
+% =====================================================================
+% VALIDATION FINALE DU CURSUS
+% =====================================================================
+\section{Validation Finale de la Formation (Avant Rédaction Définitive)}
+
+À l'issue des modules M0 à M12, l'étudiant valide sa maîtrise complète du domaine par deux épreuves :
+\begin{enumerate}
+    \item \textbf{Validation théorique orale (type questions de jury) :}
+    \begin{itemize}
+        \item Écrire au tableau la passe avant et la passe arrière d'une couche convolutive 2D et justifier pourquoi elle sature la RAM d'un smartphone.
+        \item Expliquer pourquoi le parallélisme de données est préféré au parallélisme de modèle sur un réseau Wi-Fi/4G de smartphones.
+        \item Démontrer comment les données Non-IID provoquent le \emph{Client Drift} dans \texttt{FedAvg} et comment le terme proximal de \texttt{FedProx} le corrige.
+        \item Écrire l'équation de l'accumulateur de résidus (\emph{Error Feedback}) de la compression Top-$k$ et expliquer son rôle.
+    \end{itemize}
+    \item \textbf{Validation pratique (Prototype de recherche opérationnel) :}
+    Déploiement du serveur coordinateur Python et connexion de plusieurs smartphones via navigateur Web exécutant \texttt{cnn.js}, avec mesure de la convergence, du volume réseau économisé par Top-$k$ et de la tolérance à la déconnexion d'un téléphone en cours de round.
+\end{enumerate}
+
+\end{document}
