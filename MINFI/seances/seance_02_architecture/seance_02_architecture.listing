@@ -1,0 +1,5 @@
+python3 -c "print(bin(45), hex(200), int('11001000', 2), int('C8', 16))"
+# Résultat attendu : 0b101101 0xc8 200 200
+
+printf "é" | od -An -tx1   # octets UTF-8 du caractère é  ->  c3 a9
+printf "A" | od -An -tx1   # code ASCII de A              ->  41

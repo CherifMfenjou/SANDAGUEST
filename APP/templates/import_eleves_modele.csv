@@ -1,0 +1,39 @@
+#=====================================================================
+# NSANDA-GEST - GABARIT DE REPRISE DES ELEVES (migration initiale L0)
+# COLLEGE POLYVALENT BILINGUE NSANDAMOUN - Excellence - Discipline - Reussite
+#---------------------------------------------------------------------
+# USAGE     : reprise de l'existant (registres papier, anciens classeurs Excel)
+#             et inscriptions en masse en debut d'annee.
+# ENCODAGE  : UTF-8 avec BOM        SEPARATEUR : point-virgule ( ; )
+# DATES     : JJ/MM/AAAA            MONTANTS : entiers en FCFA, sans espace
+#---------------------------------------------------------------------
+# REGLES DE CONTROLE APPLIQUEES A L'IMPORT
+#  - NOM, PRENOMS, SEXE, DATE_NAISSANCE, NIVEAU sont OBLIGATOIRES.
+#  - SEXE : M ou F uniquement.
+#  - NIVEAU : 6EME, 5EME, 4EME ou 3EME.
+#  - SECTION : GENERAL ou BILINGUE.
+#  - STATUT : NOUVEAU ou REDOUBLANT ou ANCIEN.
+#  - MATRICULE : laissez VIDE pour une attribution automatique
+#    (format CPBN-AA-NNNN). Ne renseignez ce champ que pour conserver
+#    un matricule historique deja imprime sur des documents officiels.
+#  - TELEPHONE_TUTEUR1 : format 6XXXXXXXX (9 chiffres, prefixe 237 optionnel).
+#    Au moins un numero de tuteur joignable est exige : c'est ce numero qui
+#    recevra les SMS de recu, d'absence et de disponibilite du bulletin.
+#  - MONTANT_DEJA_VERSE : cumul deja encaisse AVANT la mise en service du
+#    logiciel. Ce montant genere une ecriture de reprise "A-NOUVEAU" tracee,
+#    non imprimable en recu. Laissez 0 si l'eleve n'a rien verse.
+#  - DOTATION_UNIFORME : OUI seulement si l'uniforme a deja ete remis.
+#
+# TRAITEMENT DES DOUBLONS : deux eleves de meme NOM + PRENOMS + DATE_NAISSANCE
+# sont signales comme doublon probable et presentes pour arbitrage manuel.
+# Aucune ligne n'est importee tant que le rapport de controle n'est pas valide :
+# l'import est atomique (tout ou rien).
+#=====================================================================
+MATRICULE;NOM;PRENOMS;SEXE;DATE_NAISSANCE;LIEU_NAISSANCE;NIVEAU;SECTION;CLASSE;STATUT;ETABLISSEMENT_ORIGINE;NOM_TUTEUR1;LIEN_TUTEUR1;TELEPHONE_TUTEUR1;PROFESSION_TUTEUR1;NOM_TUTEUR2;TELEPHONE_TUTEUR2;QUARTIER;MONTANT_DEJA_VERSE;DOTATION_UNIFORME;OBSERVATION
+;NJIKAM;Oumarou;M;14/03/2012;Foumban;3EME;GENERAL;3eme A;ANCIEN;CPB NSANDAMOUN;NJIKAM Souleymanou;Pere;677889900;Commercant;MAMA Habiba;695112233;Njikpara;45000;OUI;Reinscription reglee le 05/09
+;TCHOUPO;Ange Michelle;F;02/09/2013;Magba;4EME;BILINGUE;4eme A;NOUVEAU;EP MAGBA GROUPE II;TCHOUPO Bernard;Pere;699001122;Enseignant;;;Magba centre;25000;OUI;
+CPBN-24-0058;DJOUMESSI;Serge Landry;M;27/11/2011;Bafoussam;3EME;GENERAL;3eme A;REDOUBLANT;CPB NSANDAMOUN;KENFACK Marie;Mere;678223344;Cultivatrice;;;Nsandamoun;0;NON;Matricule historique a conserver
+;MBOUOMBOUO;Fadimatou;F;19/06/2014;Nsandamoun;6EME;BILINGUE;6eme A;NOUVEAU;EP NSANDAMOUN;MBOUOMBOUO Aliou;Pere;691445566;Eleveur;NANA Salamatou;676998877;Nsandamoun;30000;OUI;Fratrie : voir CPBN-25-0117
+#=====================================================================
+# FIN DU GABARIT - supprimez ces 4 lignes d'exemple avant votre import reel.
+#=====================================================================

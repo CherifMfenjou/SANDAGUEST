@@ -1,0 +1,23 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v8.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v8.0": {
+      "NsandaGest.Core/1.0.0": {
+        "runtime": {
+          "NsandaGest.Core.dll": {}
+        }
+      }
+    }
+  },
+  "libraries": {
+    "NsandaGest.Core/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}

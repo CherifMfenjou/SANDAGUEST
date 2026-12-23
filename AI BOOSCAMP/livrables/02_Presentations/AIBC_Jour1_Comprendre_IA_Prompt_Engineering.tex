@@ -1,0 +1,1548 @@
+% Présentation Beamer officielle : JOUR 1
+% AI BOOST CAMP : SMART STUDENT 2.0 (AEFAS, Université de Yaoundé I, 13 novembre 2026)
+% Sobriété académique aux couleurs du logo AEFAS, zéro tiret double ou cadratin.
+\documentclass[aspectratio=169,10pt]{beamer}
+\usepackage{aefas_beamer}
+
+\title{JOUR 1 : Comprendre l'IA \& Maîtriser le Prompt Engineering}
+\subtitle{De l'utilisation occasionnelle à la maîtrise méthodique, critique et scientifique}
+\author{AEFAS $\cdot$ Faculté des Sciences $\cdot$ Université de Yaoundé I}
+\date{Vendredi 13 novembre 2026}
+
+\begin{document}
+% Slide 1 : Titre
+\begin{frame}[plain]
+  \vspace{0.3cm}
+  \begin{columns}[c,totalwidth=\textwidth]
+    \begin{column}{0.18\textwidth}
+      \includegraphics[height=1.25cm]{logo_aefas.png}
+    \end{column}
+    \begin{column}{0.64\textwidth}
+      \centering
+      {\scriptsize\bfseries\color{aefasgrey}ASSOCIATION DES ÉTUDIANTS DE LA FACULTÉ DES SCIENCES (AEFAS)}\\[0.08cm]
+      {\scriptsize\color{aefasgrey}Université de Yaoundé I $\cdot$ Département d'Informatique \& Clubs Académiques}
+    \end{column}
+    \begin{column}{0.18\textwidth}
+      \raggedleft
+      \includegraphics[height=1.25cm]{logo_uy1.png}
+    \end{column}
+  \end{columns}
+  \vspace{0.35cm}
+  {\color{aefasgreen}\rule{\textwidth}{1.2pt}}\\[0.35cm]
+  \begin{center}
+    {\footnotesize\bfseries\color{aefasgreen}AI BOOST CAMP : SMART STUDENT 2.0 $\cdot$ L'IA POUR TOUS}\\[0.22cm]
+    {\Large\bfseries\color{aefasblack}JOUR 1 : COMPRENDRE L'IA \& MAÎTRISER LE PROMPT ENGINEERING}\\[0.25cm]
+    {\small\color{aefasgrey}De l'utilisation occasionnelle à la maîtrise méthodique, critique et scientifique}\\[0.35cm]
+    \begin{aefasbox}[Informations pratiques de la session]
+      \centering
+      \textbf{Vendredi 13 novembre 2026 $\cdot$ CUTI : Université de Yaoundé I $\cdot$ AEFAS}\\
+      Public : Étudiants de toutes les filières de la Faculté des Sciences (Licence 1 à Master 2)
+    \end{aefasbox}
+  \end{center}
+\end{frame}
+
+\begin{frame}{Pourquoi « SMART STUDENT 2.0 » à la Faculté des Sciences ?}
+  \framesubtitle{CÉRÉMONIE D'OUVERTURE $\cdot$ VISION DU CAMP}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \begin{column}{0.485\textwidth}
+      \begin{aefasbox}[1. COMPRENDRE]
+        Démystifier l'IA générative et les grands modèles de langage (LLM) : savoir comment ils calculent, où ils excellent et pourquoi ils peuvent halluciner.
+      \end{aefasbox}
+      \vspace{0.08cm}
+      \begin{neutralbox}[2. INTERAGIR]
+        Passer d'une question vague de 5 mots à un prompt structuré (méthode R-C-O-I-C-F-E) adapté aux exigences d'un cours de Licence ou de Master à UY1.
+      \end{neutralbox}
+    \end{column}
+    \begin{column}{0.485\textwidth}
+      \begin{neutralbox}[3. CRÉER \& APPRENDRE]
+        Transformer ses supports de cours PDF, TD et notes en fiches de synthèse, quiz interactifs, podcasts de révision et tuteurs personnalisés (Gems \& NotebookLM).
+      \end{neutralbox}
+      \vspace{0.08cm}
+      \begin{aefasbox}[4. INNOVER AVEC ÉTHIQUE]
+        Appliquer systématiquement le réflexe de vérification scientifique V.É.R.I.F. : l'IA augmente votre intelligence, elle ne remplace jamais votre jugement.
+      \end{aefasbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Programme horaire du Jour 1 : Vendredi 13 novembre 2026}
+  \framesubtitle{ORGANISATION DE LA JOURNÉE}
+  \tiny
+  \renewcommand{\arraystretch}{1.04}
+  \setlength{\tabcolsep}{3.5pt}
+  \begin{tabular}{>{\raggedright\arraybackslash}p{0.138\textwidth}>{\raggedright\arraybackslash}p{0.169\textwidth}>{\raggedright\arraybackslash}p{0.521\textwidth}>{\raggedright\arraybackslash}p{0.092\textwidth}}
+      \toprule
+      \textbf{\color{aefasgreen}Horaire} & \textbf{\color{aefasgreen}Séance / Module} & \textbf{\color{aefasgreen}Contenu clé \& livrables} & \textbf{\color{aefasgreen}Durée} \\
+      \midrule
+      \textbf{08h00 à 08h45} & Accueil \& Module 0 & Émargement, Wi-Fi CUTI \& Desk d'activation Google AI Plus & 45 min \\
+      \midrule
+      \textbf{08h45 à 09h00} & Ouverture officielle & Mot de l'AEFAS, présentation du programme \& règles du camp & 15 min \\
+      \midrule
+      \textbf{09h00 à 10h15} & Module 1 & Introduction à l'IA générative : histoire, ML/DL, LLM, limites & 1 h 15 \\
+      \midrule
+      \textbf{10h15 à 10h30} & Pause café & Respiration, réseautage inter-filières \& dépannage comptes & 15 min \\
+      \midrule
+      \textbf{10h30 à 11h45} & Module 2 & Prise en main : Gemini (AI Plus), NotebookLM, ChatGPT, Claude, Perplexity & 1 h 15 \\
+      \midrule
+      \textbf{11h45 à 12h45} & Module 3A & Prompt Engineering (Fondamentaux) : méthode R-C-O-I-C-F-E \& 9 techniques & 1 h 00 \\
+      \midrule
+      \textbf{12h45 à 13h30} & Pause déjeuner & Pause repas \& échanges libres & 45 min \\
+      \midrule
+      \textbf{13h30 à 14h15} & Module 3B & Techniques avancées \& Atelier « Du prompt faible au prompt pro » & 45 min \\
+      \midrule
+      \textbf{14h15 à 15h30} & Module 4 & L'IA comme assistant d'apprentissage : Gems, NotebookLM, révision active & 1 h 15 \\
+      \midrule
+      \textbf{15h30 à 15h45} & Pause & Pause fraîcheur & 15 min \\
+      \midrule
+      \textbf{15h45 à 16h15} & Module 5 & Défi pratique de fin de journée \& synthèse des acquis & 30 min \\
+      \midrule
+      \textbf{16h15 à 16h30} & Clôture Jour 1 & Quiz d'évaluation rapide (8 questions), Q\&R \& annonce du Jour 2 & 15 min \\
+      \bottomrule
+  \end{tabular}
+\end{frame}
+
+\begin{frame}{Règles du camp, Portfolio \& Évaluation}
+  \framesubtitle{CADRE PÉDAGOGIQUE}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \begin{column}{0.485\textwidth}
+      \begin{neutralbox}[Fonctionnement \& Règles d'Or]
+        \begin{itemize}\setlength\itemsep{2.5pt}
+          \item \textbf{\color{aefasgreen}Approche 30 \% théorie / 70 \% pratique :} on teste tout en direct.
+          \item Postes fixes du CUTI ou ordinateur/smartphone personnel connectés.
+          \item \textbf{\color{aefasgreen}Entraide inter-filières :} Maths, Physique, Chimie, Bio, Géosciences, Info.
+          \item \textbf{\color{aefasgreen}Règle des 2 minutes :} bloqué sur une manipulation ? Levez la main pour un facilitateur.
+          \item \textbf{\color{aefasgreen}Esprit critique obligatoire :} aucune sortie d'IA n'est acceptée sans relecture.
+          \item Respect de la charte d'intégrité académique de l'Université de Yaoundé I.
+        \end{itemize}
+      \end{neutralbox}
+    \end{column}
+    \begin{column}{0.485\textwidth}
+      \begin{aefasbox}[Votre Portfolio \& Certification (100 \%)]
+        \begin{itemize}\setlength\itemsep{2.5pt}
+          \item \textbf{\color{aefasgreen}Créez un dossier Google Drive :} « SMART STUDENT 2.0 : Nom Prénom ».
+          \item Livrables à y déposer sur les 2 jours :
+          \begin{itemize}\scriptsize\setlength\itemsep{1.5pt}
+          \item 1. Bibliothèque d'au moins 10 prompts réutilisables
+          \item 2. Fiche de révision intelligente + questions sur un cours
+          \item 3. Synthèse d'un article PDF + support de présentation
+          \item 4. Exercice scientifique résolu et vérifié + charte personnelle
+          \end{itemize}
+          \item \textbf{\color{aefasgreen}Barème :} Exercices individuels 30 \% $\cdot$ Participation 20 \% $\cdot$ Challenge J2 50 \%.
+        \end{itemize}
+      \end{aefasbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% Section : MODULE 0 $\cdot$ MISE EN PLACE
+\moduleslide{MODULE 0 $\cdot$ MISE EN PLACE}{Onboarding Google AI Plus : Votre laboratoire IA étudiant}{45 min (Desk d'accueil 08h00 à 08h45 \& vérification rapide)}{%
+\begin{itemize}\setlength\itemsep{2pt}
+            \item Comprendre les avantages de l'écosystème Google AI Plus pour un étudiant scientifique
+            \item Connaître la procédure d'activation étudiante via SheerID et les conditions d'éligibilité
+            \item Savoir gérer son abonnement de manière responsable et utiliser le Plan B sans blocage
+          \end{itemize}%
+}
+
+\begin{frame}{Pourquoi Google AI Plus comme écosystème principal ?}
+  \framesubtitle{MODULE 0 $\cdot$ ÉCOSYSTÈME PRINCIPAL}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \begin{column}{0.485\textwidth}
+      \begin{aefasbox}[GEMINI PRO \& DEEP RESEARCH]
+        Accès étendu aux modèles avancés de Gemini pour le raisonnement scientifique, le code et la fonction Deep Research (rapports de recherche approfondis multi-sources), selon l'offre en vigueur.
+      \end{aefasbox}
+      \vspace{0.08cm}
+      \begin{neutralbox}[GEMINI LIVE \& MULTIMODALITÉ]
+        Dialogue vocal en temps réel sur smartphone pour répéter un exposé ou réviser un oral, et partage de caméra/photo sur un schéma de biologie ou un exercice de maths au tableau.
+      \end{neutralbox}
+    \end{column}
+    \begin{column}{0.485\textwidth}
+      \begin{neutralbox}[GEMS \& NOTEBOOKLM ÉTENDU]
+        Création de « Gems » (tuteurs IA personnalisés par matière) et limites relevées dans NotebookLM : guides d'étude, quiz, flashcards, cartes mentales et résumés audio de vos cours.
+      \end{neutralbox}
+      \vspace{0.08cm}
+      \begin{aefasbox}[400 Go GOOGLE ONE \& WORKSPACE]
+        Jusqu'à 400 Go de stockage cloud (Drive, Gmail, Photos) pour sauvegarder tous vos polycopiés, TP et mémoires, plus l'intégration Gemini dans Docs et Gmail selon disponibilité.
+      \end{aefasbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Conditions d'éligibilité \& pièces pour la vérification SheerID}
+  \framesubtitle{MODULE 0 $\cdot$ ÉLIGIBILITÉ}
+  \footnotesize
+  \begin{itemize}\setlength\itemsep{4pt}
+    \item \textbf{\color{aefasgreen}Offre étudiante :} gratuité pendant 12 mois pour les étudiants éligibles (selon l'offre en vigueur).
+    \item \textbf{\color{aefasgreen}Âge et statut :} avoir 18 ans ou plus et être inscrit dans un établissement d'enseignement supérieur (Cameroun éligible).
+    \item \textbf{\color{aefasgreen}Compte requis :} utiliser un compte Google personnel (@gmail.com) : ne pas utiliser un compte restreint.
+    \item \textbf{\color{aefasgreen}Vérification SheerID :} prouver son statut d'étudiant à l'Université de Yaoundé I avec une photo nette d'un document officiel :
+    \begin{itemize}\scriptsize\setlength\itemsep{2pt}
+      \item Carte d'étudiant UY1 de l'année académique en cours, OU
+      \item Certificat de scolarité / attestation d'inscription, OU
+      \item Reçu officiel de paiement des droits universitaires UY1 (avec nom complet et date visible).
+    \end{itemize}
+    \item \textbf{\color{aefasgreen}Moyen de paiement :} une carte bancaire ou virtuelle (ex. carte prépayée) peut être demandée pour valider l'activation à 0 débit initial.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Activation pas-à-pas de l'offre étudiante Google AI Plus}
+  \framesubtitle{MODULE 0 $\cdot$ PROCÉDURE PAS-À-PAS}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \begin{column}{0.485\textwidth}
+      \begin{neutralbox}[Les 5 étapes d'activation]
+        \begin{itemize}\setlength\itemsep{2.5pt}
+          \item 1. Ouvrir le lien officiel dans votre navigateur :
+          \begin{itemize}\scriptsize\setlength\itemsep{1.5pt}
+          \item one.google.com/ai-student?g1\_landing\_page=75
+          \item (ou via gemini.google.com/students)
+          \end{itemize}
+          \item 2. Se connecter avec son compte Gmail personnel.
+          \item 3. Cliquer sur « Vérifier le statut d'étudiant » (formulaire SheerID).
+          \item \textbf{\color{aefasgreen}4. Renseigner :} Cameroun, Université de Yaoundé I, nom exact, e-mail, puis téléverser le justificatif UY1.
+          \item 5. Une fois SheerID validé, finaliser l'activation Google One à 0 frais pour les 12 mois.
+        \end{itemize}
+      \end{neutralbox}
+    \end{column}
+    \begin{column}{0.485\textwidth}
+      \begin{aefasbox}[Astuces \& Dépannage au Desk]
+        \begin{itemize}\setlength\itemsep{2.5pt}
+          \item \textbf{\color{aefasgreen}Refus photo floue :} reprendre la photo près d'une fenêtre, sans flash direct sur le cachet.
+          \item \textbf{\color{aefasgreen}Établissement en français :} chercher « University of Yaounde I » ou « Université de Yaoundé I » dans la liste SheerID.
+          \item \textbf{\color{aefasgreen}Validation en attente :} SheerID peut prendre de quelques minutes à 24 h en cas de vérification manuelle.
+          \item Pas de carte bancaire sur place ? Passez immédiatement au Plan B ci-après : vous ne perdez pas une seconde d'atelier !
+        \end{itemize}
+      \end{aefasbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Gestion responsable de l'abonnement \& Plan B}
+  \framesubtitle{MODULE 0 $\cdot$ SÉCURITÉ \& PLAN B}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \begin{column}{0.485\textwidth}
+      \begin{neutralbox}[Hygiène numérique : éviter toute facturation]
+        \begin{itemize}\setlength\itemsep{2.5pt}
+          \item \textbf{\color{aefasgreen}Pendant les 12 mois de l'offre étudiante :} aucun débit n'est effectué.
+          \item \textbf{\color{aefasgreen}À la fin des 12 mois :} le renouvellement automatique devient payant si vous ne l'annulez pas.
+          \item Réflexe SMART STUDENT :
+          \begin{itemize}\scriptsize\setlength\itemsep{1.5pt}
+          \item Ouvrir Google Agenda dès l'activation.
+          \item Créer un rappel 15 jours avant la date d'échéance.
+          \item Ou désactiver le renouvellement automatique dans one.google.com > Paramètres > Gérer l'abonnement.
+          \end{itemize}
+        \end{itemize}
+      \end{neutralbox}
+    \end{column}
+    \begin{column}{0.485\textwidth}
+      \begin{aefasbox}[Plan B : 100 \% opérationnel sans AI Plus]
+        \begin{itemize}\setlength\itemsep{2.5pt}
+          \item Si votre vérification SheerID est en attente ou si vous n'avez pas de carte de paiement aujourd'hui :
+          \item Connectez-vous simplement à gemini.google.com avec votre compte Gmail standard (version gratuite).
+          \item Connectez-vous à notebooklm.google.com avec ce même compte Gmail (gratuit).
+          \item Toutes les activités, méthodes R-C-O-I-C-F-E et ateliers du camp fonctionnent intégralement !
+          \item Vous compléterez l'activation AI Plus tranquillement après vérification.
+        \end{itemize}
+      \end{aefasbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% Section : MODULE 1 $\cdot$ 09h00 à 10h15
+\moduleslide{MODULE 1 $\cdot$ 09h00 à 10h15}{Introduction à l'Intelligence Artificielle Générative}{1 h 15 (Théorie illustrée 50 min + Travaux pratiques 25 min)}{%
+\begin{itemize}\setlength\itemsep{2pt}
+            \item Distinguer IA symbolique, Machine Learning, Deep Learning et IA générative
+            \item Comprendre comment fonctionne un LLM : tokens, prédiction, contexte, température, coupure
+            \item Identifier les capacités réelles, les limites (hallucinations, biais) et appliquer V.É.R.I.F.
+            \item Repérer les applications concrètes dans toutes les filières scientifiques
+          \end{itemize}%
+}
+
+\begin{frame}{IA, Intelligence Humaine et Intelligence Augmentée}
+  \framesubtitle{MODULE 1 $\cdot$ 1.1 COMPRENDRE L'IA}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \begin{column}{0.485\textwidth}
+      \begin{neutralbox}[Ce qu'est l'Intelligence Artificielle]
+        \begin{itemize}\setlength\itemsep{2.5pt}
+          \item Ensemble de théories et de techniques informatiques visant à simuler ou reproduire certaines facultés cognitives : percevoir, classer, prédire, rédiger, raisonner formellement.
+          \item L'IA n'a ni conscience, ni intention, ni vécu expérimental en laboratoire, ni responsabilité morale.
+          \item Elle manipule des représentations mathématiques (vecteurs, probabilités) à très grande vitesse.
+        \end{itemize}
+      \end{neutralbox}
+    \end{column}
+    \begin{column}{0.485\textwidth}
+      \begin{aefasbox}[Le paradigme de l'Intelligence Augmentée]
+        \begin{itemize}\setlength\itemsep{2.5pt}
+          \item \textbf{\color{aefasgreen}Intelligence Humaine :} intuition scientifique, sens critique, compréhension du terrain (ex. géologie au Cameroun, écosystèmes locaux), éthique.
+          \item \textbf{\color{aefasgreen}Intelligence Artificielle :} vitesse de synthèse, mémoire statistique massive, exploration combinatoire.
+          \item \textbf{\color{aefasgreen}Équation gagnante :} Étudiant formé + IA bien pilotée > IA seule et > Étudiant sans outil.
+        \end{itemize}
+      \end{aefasbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Frise historique : 75 ans d'évolution de l'Intelligence Artificielle}
+  \framesubtitle{MODULE 1 $\cdot$ 1.1 REPÈRES HISTORIQUES}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \begin{column}{0.485\textwidth}
+      \begin{aefasbox}[1950 à 1956 : LES PIONNIERS]
+        1950 : Alan Turing publie « Computing Machinery and Intelligence » (Test de Turing).\\1956 : Conférence de Dartmouth (John McCarthy forge le terme « Intelligence Artificielle »).
+      \end{aefasbox}
+      \vspace{0.03cm}
+      \begin{neutralbox}[1960 à 1980 : IA SYMBOLIQUE]
+        Règles logiques programmées à la main (« Si A alors B »). Systèmes experts en médecine (MYCIN) et chimie (DENDRAL). Premiers « hivers de l'IA » face à la complexité du monde réel.
+      \end{neutralbox}
+      \vspace{0.03cm}
+      \begin{aefasbox}[1990 à 2010 : MACHINE LEARNING]
+        Changement de cap : la machine apprend les règles à partir des données statistiques (SVM, forêts aléatoires). 1997 : Deep Blue bat Kasparov aux échecs.
+      \end{aefasbox}
+    \end{column}
+    \begin{column}{0.485\textwidth}
+      \begin{neutralbox}[2012 à 2016 : DEEP LEARNING]
+        Réseaux de neurones profonds + GPU + grandes bases de données. 2012 : AlexNet révolutionne la vision par ordinateur. 2016 : AlphaGo maîtrise le jeu de Go.
+      \end{neutralbox}
+      \vspace{0.03cm}
+      \begin{aefasbox}[2017 à 2020 : TRANSFORMERS]
+        2017 : Article « Attention Is All You Need » (chercheurs de Google). L'architecture Transformer permet de traiter le langage à très grande échelle (BERT, GPT-2/3). AlphaFold révolutionne la biologie structurale.
+      \end{aefasbox}
+      \vspace{0.03cm}
+      \begin{neutralbox}[2022 à 2026 : LLM \& MULTIMODALITÉ]
+        Démocratisation fulgurante des assistants génératifs (ChatGPT, Gemini, Claude, Perplexity, NotebookLM). Modèles multimodaux (texte, image, audio, code, vidéo) et agents de recherche.
+      \end{neutralbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Deux grandes familles : IA Symbolique vs Apprentissage (ML)}
+  \framesubtitle{MODULE 1 $\cdot$ 1.1 CHANGEMENT DE PARADIGME}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \begin{column}{0.485\textwidth}
+      \begin{neutralbox}[IA Symbolique (approche déductive)]
+        \begin{itemize}\setlength\itemsep{2.5pt}
+          \item \textbf{\color{aefasgreen}Principe :} l'humain écrit explicitement toutes les règles logiques et mathématiques.
+          \item \textbf{\color{aefasgreen}Schéma :} Règles + Données $\rightarrow$ Réponses.
+          \item \textbf{\color{aefasgreen}Forces :} résultat exact, déterministe, totalement explicable étape par étape.
+          \item \textbf{\color{aefasgreen}Limites :} incapable de gérer le flou (reconnaître une plante sur une photo ou résumer un texte libre).
+          \item \textbf{\color{aefasgreen}Exemple :} solveur d'équations formelles (Wolfram Alpha), système expert de diagnostic.
+        \end{itemize}
+      \end{neutralbox}
+    \end{column}
+    \begin{column}{0.485\textwidth}
+      \begin{aefasbox}[IA par Apprentissage / ML (approche inductive)]
+        \begin{itemize}\setlength\itemsep{2.5pt}
+          \item \textbf{\color{aefasgreen}Principe :} l'algorithme découvre lui-même les régularités statistiques dans des milliers d'exemples.
+          \item \textbf{\color{aefasgreen}Schéma :} Données + Réponses connues $\rightarrow$ Modèle (Règles apprises).
+          \item \textbf{\color{aefasgreen}Forces :} s'adapte aux images, à la parole, au langage naturel et aux phénomènes complexes.
+          \item \textbf{\color{aefasgreen}Limites :} probabiliste (peut se tromper), dépend de la qualité des données d'entraînement.
+          \item \textbf{\color{aefasgreen}Exemple :} classification de cellules paludéennes sur frottis sanguin, modèles de langage (LLM).
+        \end{itemize}
+      \end{aefasbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Hiérarchie : IA $\supset$ Machine Learning $\supset$ Deep Learning $\supset$ GenAI}
+  \framesubtitle{MODULE 1 $\cdot$ 1.1 CLARIFICATION DES CONCEPTS}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \begin{column}{0.485\textwidth}
+      \begin{aefasbox}[1. INTELLIGENCE ARTIFICIELLE (IA)]
+        Le domaine global englobant tout système informatique capable d'accomplir des tâches complexes (planification, logique formelle, vision, langage, robotique).
+      \end{aefasbox}
+      \vspace{0.08cm}
+      \begin{neutralbox}[2. MACHINE LEARNING (ML)]
+        Sous-domaine de l'IA où les algorithmes apprennent à prédire ou classer à partir de données structurées.\\Ex. en Géosciences : prédire la perméabilité d'un sol à partir de sa granulométrie.
+      \end{neutralbox}
+    \end{column}
+    \begin{column}{0.485\textwidth}
+      \begin{neutralbox}[3. DEEP LEARNING (DL)]
+        Sous-domaine du ML utilisant des réseaux de neurones artificiels à nombreuses couches.\\Ex. en Biologie/Médecine : détecter automatiquement Plasmodium falciparum sur des images de microscopie.
+      \end{neutralbox}
+      \vspace{0.08cm}
+      \begin{aefasbox}[4. IA GÉNÉRATIVE (GenAI)]
+        Sous-domaine du Deep Learning capable de CRÉER de nouveaux contenus originaux (texte, code, image, audio, structure moléculaire) à partir des distributions apprises.
+      \end{aefasbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{IA Traditionnelle (Discriminative / Prédictive) vs IA Générative}
+  \framesubtitle{MODULE 1 $\cdot$ 1.2 COMPRENDRE L'IA GÉNÉRATIVE}
+  \scriptsize
+  \renewcommand{\arraystretch}{1.12}
+  \setlength{\tabcolsep}{3.5pt}
+  \begin{tabular}{>{\raggedright\arraybackslash}p{0.180\textwidth}>{\raggedright\arraybackslash}p{0.367\textwidth}>{\raggedright\arraybackslash}p{0.374\textwidth}}
+      \toprule
+      \textbf{\color{aefasgreen}Critère} & \textbf{\color{aefasgreen}IA Traditionnelle (Prédictive / Classif.)} & \textbf{\color{aefasgreen}IA Générative (LLM, Diffusion, Multimodal)} \\
+      \midrule
+      \textbf{Objectif principal} & Classer, détecter une anomalie, prédire une valeur numérique ou une catégorie & Produire un contenu nouveau (texte structuré, code, image, synthèse, audio) \\
+      \midrule
+      \textbf{Nature de la sortie} & Une étiquette (Oui/Non, espèce A/B) ou un nombre (probabilité, température) & Une séquence ouverte : paragraphe, démonstration, script Python, schéma \\
+      \midrule
+      \textbf{Ex. en Biologie \& Chimie} & Classer une molécule comme toxique ou non toxique (modèle QSAR) & Rédiger un protocole de TP ou proposer de nouvelles structures de protéines \\
+      \midrule
+      \textbf{Ex. en Physique \& Géosciences} & Estimer la magnitude d'un séisme à partir des ondes P/S enregistrées & Expliquer le mécanisme tectonique de la Ligne du Cameroun et générer un quiz \\
+      \midrule
+      \textbf{Ex. en Maths \& Informatique} & Détecter un spam ou prédire le temps d'exécution d'une requête & Écrire, commenter et déboguer un script Python d'analyse numérique \\
+      \bottomrule
+  \end{tabular}
+\end{frame}
+
+\begin{frame}{Sous le capot d'un Grand Modèle de Langage (LLM)}
+  \framesubtitle{MODULE 1 $\cdot$ 1.2 FONCTIONNEMENT DES LLM}
+  \footnotesize
+  \begin{itemize}\setlength\itemsep{4pt}
+    \item \textbf{\color{aefasgreen}Définition :} un LLM (Large Language Model) est un réseau de neurones profond (architecture Transformer) entraîné sur des milliards de textes scientifiques, livres, articles et codes sources.
+    \item \textbf{\color{aefasgreen}Le cœur du mécanisme :} la prédiction autorégressive du jeton (token) suivant :
+    \begin{itemize}\scriptsize\setlength\itemsep{2pt}
+      \item À chaque étape, le modèle calcule la probabilité du mot/fragment suivant le plus pertinent compte tenu de tout ce qui précède : P(token\_suivant | contexte\_précédent).
+    \end{itemize}
+    \item Les 3 grandes phases de fabrication d'un assistant comme Gemini, ChatGPT ou Claude :
+    \begin{itemize}\scriptsize\setlength\itemsep{2pt}
+      \item 1. Pré-entraînement (Pre-training) : lecture massive de textes pour apprendre la langue, les faits et les structures logiques.
+      \item 2. Ajustement par instructions (Instruction Tuning) : apprendre à répondre à des consignes (« Résume », « Démontre », « Code »).
+      \item 3. Alignement humain (RLHF) : des experts humains notent les réponses pour rendre le modèle utile, précis et sûr.
+    \end{itemize}
+    \item \textbf{\color{aefasgreen}Conséquence cruciale :} un LLM ne « sait » pas au sens humain ; il reconstruit la suite la plus plausible !
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Les 6 notions techniques à maîtriser pour piloter un LLM}
+  \framesubtitle{MODULE 1 $\cdot$ 1.2 VOCABULAIRE TECHNIQUE ESSENTIEL}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \begin{column}{0.485\textwidth}
+      \begin{aefasbox}[1. TOKENS (JETONS)]
+        Unité de découpage du texte (mot, syllabe ou symbole mathématique). En français, 1 token $\approx$ 0,7 mot (100 tokens $\approx$ 70 mots). Le modèle lit et facture son effort en tokens.
+      \end{aefasbox}
+      \vspace{0.03cm}
+      \begin{neutralbox}[2. PRÉDICTION DU MOT SUIVANT]
+        Le modèle attribue un score de probabilité à chaque token possible et génère la réponse de proche en proche. Si le début du prompt est flou, toute la trajectoire dérive !
+      \end{neutralbox}
+      \vspace{0.03cm}
+      \begin{aefasbox}[3. FENÊTRE DE CONTEXTE]
+        La « mémoire de travail » instantanée du modèle (prompt + fichiers joints + historique de la conversation). Ex. Gemini Pro peut analyser des centaines de pages d'un coup.
+      \end{aefasbox}
+    \end{column}
+    \begin{column}{0.485\textwidth}
+      \begin{neutralbox}[4. TEMPÉRATURE (0 à 1+)]
+        Paramètre de créativité/aléa :\\\textbullet{} Basse ($\approx$ 0) : réponses déterministes, rigoureuses (maths, code).\\\textbullet{} Haute ($\approx$ 0,8+) : réponses variées et créatives (brainstorming).
+      \end{neutralbox}
+      \vspace{0.03cm}
+      \begin{aefasbox}[5. DONNÉES D'ENTRAÎNEMENT]
+        Corpus massif (web, ouvrages, articles, dépôts de code) ayant façonné les poids du réseau. Si un sujet local est peu publié en ligne, le modèle sera moins précis.
+      \end{aefasbox}
+      \vspace{0.03cm}
+      \begin{neutralbox}[6. DATE DE COUPURE \& WEB]
+        La mémoire interne d'un modèle s'arrête à sa date d'entraînement (knowledge cutoff), sauf si l'assistant active une recherche Web ou interroge vos PDF (RAG / NotebookLM).
+      \end{neutralbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Capacités réelles vs Limites structurelles de l'IA générative}
+  \framesubtitle{MODULE 1 $\cdot$ 1.2 ESPRIT CRITIQUE}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \begin{column}{0.485\textwidth}
+      \begin{neutralbox}[\textbf{[+]} Ce que l'IA fait remarquablement bien]
+        \begin{itemize}\setlength\itemsep{2.5pt}
+          \item Vulgariser un concept abstrait avec des analogies sur mesure.
+          \item Structurer un plan de rapport, d'exposé ou de mémoire.
+          \item Résumer et extraire des informations d'un document fourni.
+          \item Traduire des articles scientifiques (anglais $\leftrightarrow$ français).
+          \item Générer des exercices progressifs, QCM et flashcards.
+          \item Écrire, expliquer et déboguer du code (Python, R, SQL, C, LaTeX).
+        \end{itemize}
+      \end{neutralbox}
+    \end{column}
+    \begin{column}{0.485\textwidth}
+      \begin{aefasbox}[\textbf{[x]} Ses limites \& pièges (Pourquoi rester vigilant)]
+        \begin{itemize}\setlength\itemsep{2.5pt}
+          \item \textbf{\color{aefasgreen}Hallucinations :} inventer un fait, un théorème ou une fausse référence bibliographique avec un ton très assuré.
+          \item \textbf{\color{aefasgreen}Erreurs de calcul :} un LLM prédit du texte, ce n'est pas une calculatrice formelle (sauf s'il exécute Python).
+          \item Raisonnement fragile sur des problèmes pièges à plusieurs étapes sans guidage.
+          \item \textbf{\color{aefasgreen}Biais :} sur-représentation des contextes occidentaux/anglophones dans les données.
+          \item \textbf{\color{aefasgreen}Complaisance (sycophancy) :} tendance à vous donner raison même si votre hypothèse est fausse !
+        \end{itemize}
+      \end{aefasbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Le réflexe scientifique maison : la méthode V.É.R.I.F.}
+  \framesubtitle{MODULE 1 $\cdot$ FIL ROUGE MÉTHODOLOGIQUE}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \begin{column}{0.485\textwidth}
+      \begin{aefasbox}[V : VÉRIFIER LES SOURCES]
+        L'article, l'auteur, le DOI ou la loi citée existent-ils vraiment dans Google Scholar ou dans votre polycopié de cours ?
+      \end{aefasbox}
+      \vspace{0.08cm}
+      \begin{neutralbox}[É : ÉVALUER LA COHÉRENCE]
+        Les ordres de grandeur physiques, les unités du Système International, l'équilibrage stœchiométrique ou la logique mathématique tiennent-ils la route ?
+      \end{neutralbox}
+      \vspace{0.08cm}
+      \begin{aefasbox}[R : RECOUPER ($\ge$ 2 SOURCES)]
+        Comparer la réponse avec une seconde source indépendante : votre support de cours UY1, un manuel de référence ou un autre outil (Perplexity, Wolfram Alpha).
+      \end{aefasbox}
+    \end{column}
+    \begin{column}{0.485\textwidth}
+      \begin{neutralbox}[I : IDENTIFIER LES BIAIS]
+        Repérer les généralisations abusives, les omissions, les hallucinations subtiles ou le manque d'adaptation au contexte scientifique/tropical.
+      \end{neutralbox}
+      \vspace{0.08cm}
+      \begin{aefasbox}[F : FINALISER SOI-MÊME]
+        Reformuler avec ses propres mots, refaire le calcul à la main et assumer 100 \% de la responsabilité intellectuelle du travail rendu.
+      \end{aefasbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Panorama des applications de l'IA générative pour vos études}
+  \framesubtitle{MODULE 1 $\cdot$ 1.3 PANORAMA DES USAGES}
+  \tiny
+  \renewcommand{\arraystretch}{1.04}
+  \setlength{\tabcolsep}{3.5pt}
+  \begin{tabular}{>{\raggedright\arraybackslash}p{0.209\textwidth}>{\raggedright\arraybackslash}p{0.464\textwidth}>{\raggedright\arraybackslash}p{0.247\textwidth}}
+      \toprule
+      \textbf{\color{aefasgreen}Domaine d'application} & \textbf{\color{aefasgreen}Exemples concrets à la Faculté des Sciences (UY1)} & \textbf{\color{aefasgreen}Outils de référence} \\
+      \midrule
+      \textbf{Génération \& reformulation de textes} & Explication d'un théorème, structuration d'un compte rendu de TP, synthèse de chapitre & Gemini, Claude, ChatGPT \\
+      \midrule
+      \textbf{Analyse de documents \& PDF} & Interroger un polycopié de 80 pages, comparer deux articles scientifiques, extraire des définitions & NotebookLM, Gemini, Claude \\
+      \midrule
+      \textbf{Recherche \& exploration scientifique} & Trouver des publications récentes avec DOI, état de l'art pour un projet de Licence 3 ou Master & Gemini Deep Research, Perplexity, Elicit, Consensus \\
+      \midrule
+      \textbf{Assistance à la programmation} & Écrire un script Python/Colab, tracer des courbes expérimentales, corriger un bug en C/Java & Gemini, ChatGPT, Claude, Google Colab \\
+      \midrule
+      \textbf{Présentations \& visuels} & Concevoir le plan et les diapositives d'un exposé ou d'une soutenance, schémas illustratifs & Gamma, Canva, Gemini (génération d'images) \\
+      \midrule
+      \textbf{Traduction \& calcul scientifique} & Traduire un article anglophone avec précision terminologique ; vérifier une intégrale ou équation & DeepL, Gemini, Wolfram Alpha \\
+      \bottomrule
+  \end{tabular}
+\end{frame}
+
+\begin{frame}{Atelier 1 : Premier contact \& Crash-test de modèles}
+  \framesubtitle{MODULE 1 $\cdot$ TRAVAUX PRATIQUES}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \begin{column}{0.64\textwidth}
+      \begin{neutralbox}[Consignes étape par étape]
+        \begin{enumerate}\setlength\itemsep{2.5pt}
+          \item Ouvrez Gemini (gemini.google.com) et un second assistant au choix (ChatGPT ou Perplexity).
+          \item Posez aux deux outils une MÊME question précise de votre filière (ex. démonstration d'analyse, mécanisme de réplication, altération latéritique au Cameroun, équation différentielle).
+          \item Posez ensuite une question « piège » (ex. demander la biographie ou le théorème d'un auteur imaginaire, ou un calcul mental complexe).
+          \item \textbf{\color{aefasgreen}Comparez :} structure de la réponse, clarté pédagogique, présence de sources, réaction face au piège.
+          \item Notez dans un document Google Docs (dans votre dossier Portfolio) 2 forces et 2 limites observées avec la grille V.É.R.I.F.
+        \end{enumerate}
+      \end{neutralbox}
+    \end{column}
+    \begin{column}{0.33\textwidth}
+      \begin{aefasbox}[Durée indicative]
+        \textbf{22 min (09h53 à 10h15)}
+      \end{aefasbox}
+      \vspace{0.1cm}
+      \begin{neutralbox}[Outils mobilisés]
+        Gemini + ChatGPT ou Perplexity + Google Docs
+      \end{neutralbox}
+      \vspace{0.1cm}
+      \begin{aefasbox}[Livrable Portfolio]
+        Fiche d'observation comparative n$^\circ$1 (forces, limites \& test d'hallucination) dans le Portfolio Drive
+      \end{aefasbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% Section : MODULE 2 $\cdot$ 10h30 à 11h45
+\moduleslide{MODULE 2 $\cdot$ 10h30 à 11h45}{Prise en main des principaux assistants IA}{1 h 15 (Démonstrations guidées 45 min + Atelier comparatif 30 min)}{%
+\begin{itemize}\setlength\itemsep{2pt}
+            \item Maîtriser l'environnement principal : Google Gemini (AI Plus) et NotebookLM
+            \item Découvrir et positionner ChatGPT, Claude et Perplexity en complément
+            \item Savoir choisir l'outil optimal selon la tâche académique à accomplir
+            \item Tester une même problématique scientifique sur 3 assistants différents
+          \end{itemize}%
+}
+
+\begin{frame}{Comparatif des 5 assistants IA essentiels pour l'étudiant}
+  \framesubtitle{MODULE 2 $\cdot$ VUE D'ENSEMBLE}
+  \tiny
+  \renewcommand{\arraystretch}{1.04}
+  \setlength{\tabcolsep}{3.5pt}
+  \begin{tabular}{>{\raggedright\arraybackslash}p{0.135\textwidth}>{\raggedright\arraybackslash}p{0.097\textwidth}>{\raggedright\arraybackslash}p{0.239\textwidth}>{\raggedright\arraybackslash}p{0.224\textwidth}>{\raggedright\arraybackslash}p{0.224\textwidth}}
+      \toprule
+      \textbf{\color{aefasgreen}Assistant} & \textbf{\color{aefasgreen}Éditeur} & \textbf{\color{aefasgreen}Points forts majeurs} & \textbf{\color{aefasgreen}Particularité clé} & \textbf{\color{aefasgreen}Usage roi à la Fac des Sciences} \\
+      \midrule
+      \textbf{Gemini \newline (Google AI Plus)} & Google & Multimodal natif (texte, image, audio, PDF), très grande fenêtre de contexte, écosystème Google & Deep Research, Gemini Live (voix/caméra), Gems personnalisés, export Docs/Colab & Assistant principal de cours, analyse d'énoncés en photo, recherche approfondie \\
+      \midrule
+      \textbf{NotebookLM} & Google & Travail 100 \% ancré dans VOS documents importés (PDF, cours, notes, vidéos YouTube) & Citations exactes du passage source, Guide d'étude, Quiz, Flashcards, Podcast Audio & Révision d'examens sans hallucination à partir des polycopiés officiels d'UY1 \\
+      \midrule
+      \textbf{ChatGPT} & OpenAI & Raisonnement polyvalent, résolution pas-à-pas, génération de code et structuration & Mode raisonnement, Canvas d'édition, forte communauté d'exemples & Brainstorming, exercices de logique/programmation, reformulation \\
+      \midrule
+      \textbf{Claude} & Anthropic & Qualité de rédaction académique remarquable, nuance analytique, lecture de longs textes & Artifacts (rendu visuel de code, schémas SVG, fiches structurées côte à côte) & Rédaction de rapports de TP, amélioration stylistique, synthèse critique d'articles \\
+      \midrule
+      \textbf{Perplexity} & Perplexity AI & Moteur de réponse connecté au Web temps réel et aux bases académiques & Chaque phrase est liée à une source numérotée [1][2] cliquable et vérifiable & Recherche bibliographique rapide, vérification des faits et des publications (V.É.R.I.F.) \\
+      \bottomrule
+  \end{tabular}
+\end{frame}
+
+\begin{frame}{Quand utiliser quel assistant ? Le guide de décision rapide}
+  \framesubtitle{MODULE 2 $\cdot$ BOUSSOLE DE CHOIX}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \begin{column}{0.485\textwidth}
+      \begin{aefasbox}[RÉVISER UN POLYCOPIÉ DE COURS UY1]
+        $\rightarrow$ NOTEBOOKLM\\Importez le PDF du professeur : obtenez un résumé fidèle à 100 \% au cours, des citations exactes, des flashcards et un quiz d'entraînement.
+      \end{aefasbox}
+      \vspace{0.03cm}
+      \begin{neutralbox}[COMPRENDRE UN EXERCICE EN PHOTO]
+        $\rightarrow$ GEMINI (ou Gemini Live)\\Prenez en photo l'énoncé au tableau ou votre brouillon de maths/physique/chimie et demandez une explication étape par étape.
+      \end{neutralbox}
+      \vspace{0.03cm}
+      \begin{aefasbox}[FAIRE UN ÉTAT DE L'ART SOURCÉ]
+        $\rightarrow$ GEMINI DEEP RESEARCH + PERPLEXITY\\Générez un plan d'exploration multi-sources avec liens vérifiables, puis croisez avec Google Scholar.
+      \end{aefasbox}
+    \end{column}
+    \begin{column}{0.485\textwidth}
+      \begin{neutralbox}[RÉDIGER / POLIR UN RAPPORT DE TP]
+        $\rightarrow$ CLAUDE ou GEMINI\\Structurez votre introduction, discutez vos résultats expérimentaux et améliorez la clarté du style scientifique.
+      \end{neutralbox}
+      \vspace{0.03cm}
+      \begin{aefasbox}[CODER \& ANALYSER DES DONNÉES]
+        $\rightarrow$ GEMINI + GOOGLE COLAB (ou ChatGPT)\\Écrivez et exécutez des scripts Python (NumPy, Pandas, Matplotlib) directement dans le navigateur sans rien installer.
+      \end{aefasbox}
+      \vspace{0.03cm}
+      \begin{neutralbox}[CRÉER UN TUTEUR SUR MESURE]
+        $\rightarrow$ GEMINI GEMS\\Configurez une fois pour toutes un assistant réglé sur votre niveau (ex. L2 Biochimie UY1) qui vous interroge par la méthode socratique.
+      \end{neutralbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Découverte de Google Gemini : votre espace de travail central}
+  \framesubtitle{MODULE 2 $\cdot$ 2.2 FOCUS GEMINI (GOOGLE AI PLUS)}
+  \footnotesize
+  \begin{itemize}\setlength\itemsep{4pt}
+    \item \textbf{\color{aefasgreen}Accès Web \& Mobile :} gemini.google.com sur navigateur ou application mobile Gemini (Android / iOS).
+    \item \textbf{\color{aefasgreen}Sélecteur de modèle :} choisir entre le modèle rapide (tâches courantes) et le modèle de raisonnement avancé / Pro (selon l'offre en vigueur).
+    \item \textbf{\color{aefasgreen}Bouton « + » (Import multimodal) :} joindre des PDF de cours, des photos de cahier, des tableaux de données CSV ou des dossiers de code.
+    \item \textbf{\color{aefasgreen}Organisation des conversations :} épingler (Pin) et renommer une discussion par unité d'enseignement (ex. « MAT201 : Algèbre linéaire »).
+    \item \textbf{\color{aefasgreen}Intégration Google Workspace :} exporter une réponse en un clic vers un nouveau document Google Docs ou vers une feuille Google Sheets, et ouvrir le code Python directement dans Google Colab.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Démonstration Gemini : Deep Research \& Gemini Live}
+  \framesubtitle{MODULE 2 $\cdot$ 2.2 FONCTIONNALITÉS PHARES AI PLUS}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \begin{column}{0.485\textwidth}
+      \begin{neutralbox}[Deep Research (Recherche approfondie)]
+        \begin{itemize}\setlength\itemsep{2.5pt}
+          \item Qu'est-ce que c'est ? Un agent de recherche autonome intégré à Gemini (selon l'offre en vigueur).
+          \item Fonctionnement en 3 temps :
+          \begin{itemize}\scriptsize\setlength\itemsep{1.5pt}
+          \item 1. Vous posez un sujet scientifique complexe.
+          \item 2. Gemini vous propose un PLAN de recherche détaillé que vous pouvez modifier/valider.
+          \item 3. Il explore des dizaines de sources web/académiques et rédige un rapport structuré avec liens sources.
+          \end{itemize}
+          \item \textbf{\color{aefasgreen}Idéal pour :} démarrer un mémoire de Master, un exposé bibliographique ou un projet de fin d'études.
+        \end{itemize}
+      \end{neutralbox}
+    \end{column}
+    \begin{column}{0.485\textwidth}
+      \begin{aefasbox}[Gemini Live (Voix \& Caméra temps réel)]
+        \begin{itemize}\setlength\itemsep{2.5pt}
+          \item Qu'est-ce que c'est ? Une conversation vocale fluide et interactive sur smartphone.
+          \item On peut l'interrompre à tout moment (« Attends, réexplique cette étape plus simplement »).
+          \item \textbf{\color{aefasgreen}Partage de caméra / écran :} pointez la caméra de votre téléphone sur un schéma d'anatomie, une carte géologique ou une équation au tableau et discutez-en à voix haute !
+          \item \textbf{\color{aefasgreen}Idéal pour :} simuler un oral de soutenance ou débloquer une révision le soir à la maison.
+        \end{itemize}
+      \end{aefasbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Démonstration Gemini : Gems, Fichiers \& Génération visuelle}
+  \framesubtitle{MODULE 2 $\cdot$ 2.2 BOÎTE À OUTILS GEMINI}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \begin{column}{0.485\textwidth}
+      \begin{aefasbox}[1. GEMS (ASSISTANTS SUR MESURE)]
+        Créez des mini-assistants spécialisés avec des instructions permanentes et des fichiers de référence (ex. « Tuteur Algèbre L1 », « Correcteur de rapport de TP Chimie »). Nous en créerons un complet au Module 4 !
+      \end{aefasbox}
+      \vspace{0.08cm}
+      \begin{neutralbox}[2. IMPORT DE FICHIERS \& PHOTOS]
+        Importez un PDF d'annales d'examen ou la photo nette d'un exercice manuscrit : demandez d'abord d'extraire l'énoncé en texte propre, puis de guider la résolution sans donner la solution brute tout de suite.
+      \end{neutralbox}
+    \end{column}
+    \begin{column}{0.485\textwidth}
+      \begin{neutralbox}[3. GÉNÉRATION D'IMAGES]
+        Créez des visuels de couverture pour vos exposés et présentations. Attention scientifique : ne jamais utiliser une image générée par IA comme un schéma anatomique ou moléculaire exact sans vérification !
+      \end{neutralbox}
+      \vspace{0.08cm}
+      \begin{aefasbox}[4. EXPORT VERS COLAB \& DOCS]
+        Quand Gemini génère un tableau comparatif ou un script Python de traitement de mesures physiques, cliquez sur « Exporter vers Sheets » ou « Ouvrir dans Colab » pour l'exécuter immédiatement.
+      \end{aefasbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Découverte de NotebookLM : l'IA ancrée dans VOS cours}
+  \framesubtitle{MODULE 2 $\cdot$ 2.4 FOCUS NOTEBOOKLM}
+  \footnotesize
+  \begin{itemize}\setlength\itemsep{4pt}
+    \item \textbf{\color{aefasgreen}Le problème des chatbots classiques :} ils mélangent vos questions avec tout ce qu'ils ont lu sur Internet, au risque d'utiliser d'autres notations que celles de votre enseignant à UY1.
+    \item La révolution NotebookLM (notebooklm.google.com) :
+    \begin{itemize}\scriptsize\setlength\itemsep{2pt}
+      \item Vous créez un « Carnet » (Notebook) par matière et vous y importez uniquement VOS sources (polycopiés PDF, notes sur Google Docs, diapositives, liens web ou vidéos YouTube de cours).
+      \item L'IA répond EXCLUSIVEMENT à partir de ces documents fournis (architecture RAG : Retrieval-Augmented Generation).
+      \item Chaque affirmation comporte une bulle numérotée cliquable [1], [2] qui ouvre et surligne le passage exact dans votre PDF d'origine !
+    \end{itemize}
+    \item \textbf{\color{aefasgreen}Confidentialité :} vos documents personnels importés dans NotebookLM ne sont pas utilisés pour entraîner les modèles globaux.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Démo NotebookLM : du PDF de cours au kit de révision}
+  \framesubtitle{MODULE 2 $\cdot$ 2.4 STUDIO NOTEBOOKLM}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \begin{column}{0.485\textwidth}
+      \begin{aefasbox}[1. SOURCES MULTI-FORMATS]
+        Importez jusqu'à plusieurs dizaines de sources par carnet : PDF de cours, TD corrigés, Google Docs, Google Slides, URL d'articles ou liens YouTube.
+      \end{aefasbox}
+      \vspace{0.08cm}
+      \begin{neutralbox}[2. GUIDE D'ÉTUDE \& BRIEFING]
+        En un clic dans le panneau « Studio », générez une synthèse structurée, un glossaire des termes clés et une carte mentale (Mind Map) interactive des concepts du chapitre.
+      \end{neutralbox}
+    \end{column}
+    \begin{column}{0.485\textwidth}
+      \begin{neutralbox}[3. QUIZ \& FLASHCARDS]
+        Générez automatiquement un jeu de cartes mémoire (recto/verso) et des quiz interactifs basés uniquement sur votre polycopié pour pratiquer le rappel actif.
+      \end{neutralbox}
+      \vspace{0.08cm}
+      \begin{aefasbox}[4. RÉSUMÉ AUDIO (PODCAST IA)]
+        Transformez votre cours aride en une discussion audio vivante entre deux animateurs IA (personnalisable en français : « Concentrez-vous sur les démonstrations du chapitre 3 ») à écouter dans le bus ou le taxi !
+      \end{aefasbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Découverte de ChatGPT \& Claude : vos alliés complémentaires}
+  \framesubtitle{MODULE 2 $\cdot$ 2.1 \& 2.3 CHATGPT ET CLAUDE}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \begin{column}{0.485\textwidth}
+      \begin{neutralbox}[ChatGPT (chatgpt.com : OpenAI)]
+        \begin{itemize}\setlength\itemsep{2.5pt}
+          \item \textbf{\color{aefasgreen}Interface claire :} barre de saisie, import de fichiers, recherche Web et mode Raisonnement.
+          \item Points forts pour un étudiant en sciences :
+          \begin{itemize}\scriptsize\setlength\itemsep{1.5pt}
+          \item Excellente décomposition logique étape par étape.
+          \item Très performant pour expliquer et générer du code (Python, C, R, SQL, Bash).
+          \item Mode « Canvas » permettant de modifier un texte ou un script paragraphe par paragraphe.
+          \end{itemize}
+          \item \textbf{\color{aefasgreen}Bon réflexe :} organiser ses discussions en dossiers / projets thématiques.
+        \end{itemize}
+      \end{neutralbox}
+    \end{column}
+    \begin{column}{0.485\textwidth}
+      \begin{aefasbox}[Claude (claude.ai : Anthropic)]
+        \begin{itemize}\setlength\itemsep{2.5pt}
+          \item Réputé pour sa plume naturelle, nuancée et non robotique en français comme en anglais.
+          \item Points forts pour un étudiant en sciences :
+          \begin{itemize}\scriptsize\setlength\itemsep{1.5pt}
+          \item Analyse fine de longs documents PDF ou de protocoles complexes.
+          \item \textbf{\color{aefasgreen}Fonctionnalité « Artifacts » :} affiche dans une fenêtre dédiée à droite des schémas SVG, des tableaux interactifs, du code ou des fiches propres.
+          \item Très pertinent pour relire, critiquer et améliorer un rapport de TP ou un mémoire.
+          \end{itemize}
+        \end{itemize}
+      \end{aefasbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Découverte de Perplexity : le moteur de réponse sourcé}
+  \framesubtitle{MODULE 2 $\cdot$ 2.5 FOCUS PERPLEXITY}
+  \footnotesize
+  \begin{itemize}\setlength\itemsep{4pt}
+    \item \textbf{\color{aefasgreen}Différence fondamentale :} un assistant conversationnel classique génère du texte à partir de sa mémoire statistique ; Perplexity (perplexity.ai) effectue d'abord une recherche documentaire en temps réel puis synthétise les résultats.
+    \item \textbf{\color{aefasgreen}Traçabilité immédiate :} chaque phrase ou donnée chiffrée est suivie d'un numéro de source [1], [2], [3] renvoyant directement à l'article ou au site d'origine.
+    \item \textbf{\color{aefasgreen}Mode Focus « Academic » :} permet de restreindre la recherche aux publications scientifiques évaluées par les pairs (peer-reviewed papers).
+    \item \textbf{\color{aefasgreen}Usage réflexe au camp :} dès que Gemini, ChatGPT ou Claude cite un fait scientifique précis, une statistique ou un auteur que vous ne connaissez pas, vérifiez-le dans Perplexity ou Google Scholar (étape V et R de V.É.R.I.F.) !
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Atelier 2 : Le Match des Assistants : 1 question, 3 outils}
+  \framesubtitle{MODULE 2 $\cdot$ TRAVAUX PRATIQUES}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \begin{column}{0.64\textwidth}
+      \begin{neutralbox}[Consignes étape par étape]
+        \begin{enumerate}\setlength\itemsep{2.5pt}
+          \item Choisissez un concept exigeant de votre filière (ex. théorème des résidus, équation de Nernst, cycle de Calvin, métamorphisme de haute pression, arbres binaires de recherche).
+          \item \textbf{\color{aefasgreen}Soumettez exactement la MÊME requête à 3 outils :} (1) Gemini, (2) Perplexity, et (3) ChatGPT ou Claude.
+          \item \textbf{\color{aefasgreen}Comparez sur 4 critères :} exactitude scientifique, clarté pédagogique, présence de références vérifiables, qualité des exemples.
+          \item \textbf{\color{aefasgreen}Bonus NotebookLM :} créez votre premier carnet sur notebooklm.google.com, importez un PDF de cours et générez un Guide d'étude.
+          \item \textbf{\color{aefasgreen}Rédigez une synthèse de 5 lignes dans votre Portfolio :} « Quel outil je choisis pour quel besoin dans ma filière ».
+        \end{enumerate}
+      \end{neutralbox}
+    \end{column}
+    \begin{column}{0.33\textwidth}
+      \begin{aefasbox}[Durée indicative]
+        \textbf{30 min (11h15 à 11h45)}
+      \end{aefasbox}
+      \vspace{0.1cm}
+      \begin{neutralbox}[Outils mobilisés]
+        Gemini + NotebookLM + Perplexity + ChatGPT/Claude
+      \end{neutralbox}
+      \vspace{0.1cm}
+      \begin{aefasbox}[Livrable Portfolio]
+        Tableau comparatif personnel (3 assistants testés) + 1er carnet NotebookLM créé
+      \end{aefasbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% Section : MODULE 3A $\cdot$ 11h45 à 12h45
+\moduleslide{MODULE 3A $\cdot$ 11h45 à 12h45}{Prompt Engineering : Les Fondamentaux (R-C-O-I-C-F-E)}{1 h 00 (Concepts, Anatomie R-C-O-I-C-F-E \& les 9 techniques)}{%
+\begin{itemize}\setlength\itemsep{2pt}
+            \item Comprendre pourquoi la qualité de la réponse dépend directement de la structure du prompt
+            \item Éliminer les 7 erreurs fréquentes qui produisent des réponses vagues ou fausses
+            \item Maîtriser les 7 composantes de la méthode maison R-C-O-I-C-F-E
+            \item Pratiquer les 9 techniques fondamentales de prompting avec des exemples scientifiques
+          \end{itemize}%
+}
+
+\begin{frame}{Pourquoi la formulation du prompt détermine-t-elle tout ?}
+  \framesubtitle{MODULE 3A $\cdot$ 3.1 INTRODUCTION AU PROMPT ENGINEERING}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \begin{column}{0.485\textwidth}
+      \begin{neutralbox}[Requête naïve (ce que fait 90 \% des gens)]
+        \begin{itemize}\setlength\itemsep{2.5pt}
+          \item \textbf{\color{aefasgreen}Prompt :} « Explique la thermodynamique. »
+          \item \textbf{\color{aefasgreen}Ce qui se passe dans le LLM :} l'espace de probabilités est immense (collège ? vulgarisation ? licence de physique ? ingénierie thermique ?).
+          \item \textbf{\color{aefasgreen}Résultat obtenu :} un résumé encyclopédique tiède, trop général pour un examen universitaire, sans formules utiles ni exercices.
+          \item \textbf{\color{aefasgreen}Perte de temps :} il faut relancer 5 fois l'outil pour obtenir enfin le bon niveau.
+        \end{itemize}
+      \end{neutralbox}
+    \end{column}
+    \begin{column}{0.485\textwidth}
+      \begin{aefasbox}[Prompt Engineering (posture SMART STUDENT 2.0)]
+        \begin{itemize}\setlength\itemsep{2.5pt}
+          \item \textbf{\color{aefasgreen}Définition :} l'art et la méthode de concevoir, structurer et affiner des instructions pour guider un modèle génératif vers un résultat précis, pertinent et vérifiable.
+          \item \textbf{\color{aefasgreen}Ce qui se passe dans le LLM :} chaque élément de contexte et de contrainte réduit l'ambiguïté statistique et active le bon registre scientifique.
+          \item \textbf{\color{aefasgreen}Résultat obtenu dès le 1er jet :} une explication calibrée sur votre programme UY1, avec démonstrations et exercices corrigés.
+        \end{itemize}
+      \end{aefasbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Les 7 erreurs fréquentes qui sabotent vos prompts}
+  \framesubtitle{MODULE 3A $\cdot$ 3.1 PIÈGES À ÉVITER}
+  \footnotesize
+  \begin{itemize}\setlength\itemsep{4pt}
+    \item \textbf{\color{aefasgreen}1. Le prompt télégraphique :} écrire 4 mots (« cours sur les matrices ») comme dans un moteur de recherche des années 2000.
+    \item \textbf{\color{aefasgreen}2. L'oubli du niveau d'études :} ne pas préciser si l'on est en Licence 1 Biologie ou en Master 2 Mathématiques.
+    \item \textbf{\color{aefasgreen}3. Le prompt « fourre-tout » :} demander dans un seul message non structuré un cours, 10 exercices, du code et un exposé.
+    \item \textbf{\color{aefasgreen}4. L'absence de format de sortie :} recevoir un bloc de texte compact illisible au lieu d'un tableau ou d'une liste numérotée.
+    \item \textbf{\color{aefasgreen}5. La question orientée (biais de confirmation) :} induire une fausse hypothèse dans la question au lieu de demander une vérification neutre.
+    \item \textbf{\color{aefasgreen}6. Zéro contrainte :} ne pas fixer la longueur, les notations attendues ou l'interdiction d'inventer des sources.
+    \item \textbf{\color{aefasgreen}7. S'arrêter au premier jet :} oublier que le prompting est un dialogue itératif où l'on ajuste et critique la réponse.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Anatomie d'un prompt efficace : la méthode R-C-O-I-C-F-E}
+  \framesubtitle{MODULE 3A $\cdot$ 3.2 MÉTHODE MAISON R-C-O-I-C-F-E}
+  \tiny
+  \renewcommand{\arraystretch}{1.04}
+  \setlength{\tabcolsep}{3.5pt}
+  \begin{tabular}{>{\raggedright\arraybackslash}p{0.067\textwidth}>{\raggedright\arraybackslash}p{0.142\textwidth}>{\raggedright\arraybackslash}p{0.284\textwidth}>{\raggedright\arraybackslash}p{0.426\textwidth}}
+      \toprule
+      \textbf{\color{aefasgreen}Lettre} & \textbf{\color{aefasgreen}Composante} & \textbf{\color{aefasgreen}Question directrice} & \textbf{\color{aefasgreen}Exemple concret (Faculté des Sciences : UY1)} \\
+      \midrule
+      \textbf{R} & Rôle & Quelle expertise et quelle posture pédagogique l'IA doit-elle adopter ? & « Agis comme un professeur universitaire de biochimie pédagogue et rigoureux... » \\
+      \midrule
+      \textbf{C} & Contexte & Qui suis-je, dans quelle filière/niveau, et sur quel cours porte ma demande ? & « Je suis étudiant en Licence 2 Biochimie à l'Université de Yaoundé I, je révise l'enzymologie... » \\
+      \midrule
+      \textbf{O} & Objectif & Quel est le résultat final précis que je veux obtenir ? & « Je veux maîtriser l'équation de Michaelis-Menten et l'interprétation de Km et Vmax. » \\
+      \midrule
+      \textbf{I} & Instructions & Quelles étapes et opérations l'IA doit-elle exécuter ? & « 1) Explique les hypothèses de l'état quasi-stationnaire, 2) établis l'équation, 3) montre le tracé de Lineweaver-Burk. » \\
+      \midrule
+      \textbf{C} & Contraintes & Quelles limites, exigences de rigueur ou interdictions respecter ? & « Niveau L2, définis chaque symbole avec son unité SI, maximum 400 mots, n'invente aucune donnée. » \\
+      \midrule
+      \textbf{F} & Format & Sous quelle forme visuelle ou structurelle présenter la réponse ? & « Présente sous forme de fiche structurée avec titres, tableau comparatif des inhibiteurs et 2 exercices corrigés. » \\
+      \midrule
+      \textbf{E} & Exemples & Quel modèle ou exemple illustratif guide le format attendu ? & « Prends comme exemple concret une enzyme digestive (ex. amylase) et formate les exercices comme suit : [Énoncé] $\rightarrow$ [Indice] $\rightarrow$ [Corrigé]. » \\
+      \bottomrule
+  \end{tabular}
+\end{frame}
+
+\begin{frame}{Exemple décortiqué R-C-O-I-C-F-E complet (Biochimie L2)}
+  \framesubtitle{MODULE 3A $\cdot$ 3.2 ANATOMIE EN ACTION}
+  \begin{promptbox}[R-C-O-I-C-F-E]
+    [RÔLE] Agis comme un enseignant-chercheur en biochimie structurale et métabolique à l'Université.\\[1pt]
+    [CONTEXTE] Je suis étudiant en Licence 2 de Biochimie à la Faculté des Sciences (UY1). J'étudie la cinétique enzymatique à un substrat et je confonds encore les types d'inhibition réversible.\\[1pt]
+    [OBJECTIF] M'aider à comprendre et distinguer sans erreur l'inhibition compétitive, incompétitive et non compétitive pour mon contrôle continu.\\[1pt]
+    [INSTRUCTIONS] 1) Rappelle brièvement le sens physique de Km et Vmax. 2) Explique le mécanisme moléculaire de chaque type d'inhibition. 3) Indique comment évoluent Km apparent et Vmax apparente dans chaque cas.\\[1pt]
+    [CONTRAINTES] Utilise des notations biochimiques standards ([E], [S], [ES], [I], Ki), reste rigoureux au niveau L2, et signale les pièges classiques d'examen sur la représentation de Lineweaver-Burk (1/v en fonction de 1/[S]).\\[1pt]
+    [FORMAT] 1) Résumé en puces claires, 2) Tableau récapitulatif à 4 colonnes (Type | Mécanisme | Effet sur Vmax et Km | Allure des droites 1/v = f(1/[S])), 3) Deux QCM de niveau examen avec corrigé détaillé.\\[1pt]
+    [EXEMPLE] Pour chaque QCM, suis le modèle : Question $\rightarrow$ 4 propositions (A, B, C, D) $\rightarrow$ Réponse exacte $\rightarrow$ Justification biochimique en 2 phrases.
+  \end{promptbox}
+  \vspace{0.02cm}
+  \begin{aefasbox}[Point méthodologique à retenir]
+    Astuce : garder les balises [RÔLE], [CONTEXTE], [OBJECTIF]... dans votre prompt aide aussi le LLM à structurer son attention !
+  \end{aefasbox}
+\end{frame}
+
+\begin{frame}{Panorama des 9 techniques fondamentales de Prompting}
+  \framesubtitle{MODULE 3A $\cdot$ 3.3 LES 9 TECHNIQUES FONDAMENTALES}
+  \tiny
+  \renewcommand{\arraystretch}{1.04}
+  \setlength{\tabcolsep}{3.5pt}
+  \begin{tabular}{>{\raggedright\arraybackslash}p{0.045\textwidth}>{\raggedright\arraybackslash}p{0.209\textwidth}>{\raggedright\arraybackslash}p{0.337\textwidth}>{\raggedright\arraybackslash}p{0.329\textwidth}}
+      \toprule
+      \textbf{\color{aefasgreen}N$^\circ$} & \textbf{\color{aefasgreen}Technique} & \textbf{\color{aefasgreen}Principe en une phrase} & \textbf{\color{aefasgreen}Quand l'utiliser en Sciences ?} \\
+      \midrule
+      \textbf{1} & Zero-shot prompting & Demander directement une tâche sans donner d'exemple préalable. & Définition rapide, traduction, question factuelle bien cadrée. \\
+      \midrule
+      \textbf{2} & Few-shot prompting & Fournir 2 ou 3 exemples (entrée $\rightarrow$ sortie) avant la vraie question. & Imposer un format strict de fiche, de nomenclature ou de code. \\
+      \midrule
+      \textbf{3} & Role prompting & Attribuer à l'IA une identité d'expert et une posture pédagogique. & Obtenir le bon niveau de rigueur (professeur, examinateur, relecteur). \\
+      \midrule
+      \textbf{4} & Contextual prompting & Ancrer la demande dans votre filière, votre niveau et votre terrain. & Adapter l'explication à votre programme UY1 ou au contexte camerounais. \\
+      \midrule
+      \textbf{5} & Step-by-step (Chain-of-Thought) & Exiger un raisonnement détaillé étape par étape avant de conclure. & Démonstration mathématique, calcul physique, équilibrage redox, algorithmique. \\
+      \midrule
+      \textbf{6} & Structured prompting & Découper la consigne en blocs numérotés ou balisés. & Projets complexes, protocoles de TP, analyses multi-volets. \\
+      \midrule
+      \textbf{7} & Comparative prompting & Demander une comparaison objective selon des critères explicites. & Distinguer deux théorèmes, deux méthodes numériques ou deux processus biologiques. \\
+      \midrule
+      \textbf{8} & Iterative prompting & Affiner la réponse par une conversation progressive en plusieurs tours. & Approfondir un chapitre, corriger un code, préparer un exposé. \\
+      \midrule
+      \textbf{9} & Constraint-based prompting & Fixer des règles strictes (longueur, niveau, interdictions, unités). & Résumés calibrés, fiches d'une page, prévention du hors-sujet. \\
+      \bottomrule
+  \end{tabular}
+\end{frame}
+
+\begin{frame}{Technique 1/9 : Zero-shot Prompting (Sans exemple préalable)}
+  \framesubtitle{MODULE 3A $\cdot$ 3.3 TECHNIQUES DE PROMPTING (CHIMIE L1)}
+  \begin{promptbox}[1. ZERO-SHOT]
+    Identifie tous les groupes fonctionnels présents dans la molécule de paracétamol (N-(4-hydroxyphényl)éthanamide).\\[1pt]
+    Pour chaque groupe fonctionnel identifié, indique :\\[1pt]
+    1. Son nom en nomenclature IUPAC et son nom courant.\\[1pt]
+    2. L'état d'hybridation (sp, sp2 ou sp3) des atomes de carbone, d'azote et d'oxygène impliqués.\\[1pt]
+    3. Son caractère acido-basique ou nucléophile/électrophile principal en solution aqueuse.\\[1pt]
+    Présente la réponse sous forme d'un tableau synthétique adapté à un étudiant de Licence 1 Chimie.
+  \end{promptbox}
+  \vspace{0.02cm}
+  \begin{aefasbox}[Point méthodologique à retenir]
+    Quand l'utiliser : la tâche est standard et claire ; une consigne directe bien structurée suffit sans fournir d'exemple.
+  \end{aefasbox}
+\end{frame}
+
+\begin{frame}{Technique 2/9 : Few-shot Prompting (Par l'exemple)}
+  \framesubtitle{MODULE 3A $\cdot$ 3.3 TECHNIQUES DE PROMPTING (BIOLOGIE VÉGÉTALE)}
+  \begin{promptbox}[2. FEW-SHOT]
+    Je constitue un catalogue récapitulatif d'espèces végétales étudiées en Botanique systématique au Cameroun.\\[1pt]
+    Respecte exactement le format des 2 exemples ci-dessous :\\[1pt]
+    Exemple 1 :\\[1pt]
+    Entrée : Prunus africana\\[1pt]
+    Sortie : [Famille : Rosaceae] | [Habitat : Forêts submontagnardes (Mont Cameroun, Oku)] | [Intérêt scientifique : Écorce riche en phytostérols, espèce vulnérable CITES]\\[1pt]
+    Exemple 2 :\\[1pt]
+    Entrée : Garcinia kola\\[1pt]
+    Sortie : [Famille : Clusiaceae] | [Habitat : Forêts denses humides du Sud et Littoral] | [Intérêt scientifique : Graines riches en biflavonoïdes (kolaviron), étude pharmacologique]\\[1pt]
+    Traite maintenant selon ce format strict les 3 espèces suivantes :\\[1pt]
+    1) Irvingia gabonensis 2) Baillonella toxisperma (Moabi) 3) Allanblackia floribunda
+  \end{promptbox}
+  \vspace{0.02cm}
+  \begin{aefasbox}[Point méthodologique à retenir]
+    Quand l'utiliser : dès que vous voulez que l'IA imite à la perfection une structure, une notation ou un style précis.
+  \end{aefasbox}
+\end{frame}
+
+\begin{frame}{Technique 3/9 : Role Prompting (Attribution de rôle)}
+  \framesubtitle{MODULE 3A $\cdot$ 3.3 TECHNIQUES DE PROMPTING (PHYSIQUE L2)}
+  \begin{promptbox}[3. ROLE]
+    Agis comme un professeur d'électromagnétisme de Faculté des Sciences, reconnu pour sa capacité à relier le formalisme mathématique (opérateurs vectoriels divergence et rotationnel) au sens physique concret des champs.\\[1pt]
+    Explique-moi les 4 équations de Maxwell locales dans le vide :\\[1pt]
+    1. Équation de Maxwell-Gauss (div E = $\rho$ / $\varepsilon_0$)\\[1pt]
+    2. Équation de Maxwell-Flux (div B = 0)\\[1pt]
+    3. Équation de Maxwell-Faraday (rot E = - $\partial$B/$\partial$t)\\[1pt]
+    4. Équation de Maxwell-Ampère (rot B = $\mu_0$ j + $\mu_0$ $\varepsilon_0$ $\partial$E/$\partial$t)\\[1pt]
+    Pour chacune : donne la traduction en français courant de ce que dit l'opérateur différentiel, le phénomène physique associé, et une conséquence expérimentale concrète.
+  \end{promptbox}
+  \vspace{0.02cm}
+  \begin{aefasbox}[Point méthodologique à retenir]
+    Quand l'utiliser : pour fixer le niveau d'exigence, le vocabulaire technique et la posture pédagogique de l'assistant.
+  \end{aefasbox}
+\end{frame}
+
+\begin{frame}{Technique 4/9 : Contextual Prompting (Ancrage contextuel)}
+  \framesubtitle{MODULE 3A $\cdot$ 3.3 TECHNIQUES DE PROMPTING (GÉOSCIENCES L3)}
+  \begin{promptbox}[4. CONTEXTUAL]
+    Contexte : Je suis étudiant en Licence 3 de Géosciences (Sciences de la Terre) à l'Université de Yaoundé I. Je prépare un exposé sur l'altération supergène des roches cristallines et la formation des profils latéritiques en zone équatoriale humide (Sud-Cameroun, plateau sud-camerounais sur socle précambrien granitique et gneissique).\\[1pt]
+    En tenant compte de ce contexte climatique (fortes précipitations, températures élevées, drainage) et géologique :\\[1pt]
+    1. Décris de la base vers le sommet les différents horizons d'un profil latéritique typique (roche mère, saprolite grossière/fine, zone tachetée, cuirasse, horizon meuble supérieur).\\[1pt]
+    2. Explique les processus géochimiques d'hydrolyse (monosiallitisation, bisiallitisation, allitisation) et les minéraux néoformés associés (kaolinite, gibbsite, goethite, hématite).\\[1pt]
+    3. Mentionne l'intérêt de ces formations pour l'hydrogéologie ou les ressources minérales au Cameroun.
+  \end{promptbox}
+  \vspace{0.02cm}
+  \begin{aefasbox}[Point méthodologique à retenir]
+    Quand l'utiliser : toujours préciser votre filière, votre niveau et votre terrain d'étude pour éviter les réponses hors-sol.
+  \end{aefasbox}
+\end{frame}
+
+\begin{frame}{Technique 5/9 : Step-by-step Prompting (Pas à pas)}
+  \framesubtitle{MODULE 3A $\cdot$ 3.3 TECHNIQUES DE PROMPTING (MATHÉMATIQUES L1/L2)}
+  \begin{promptbox}[5. STEP-BY-STEP]
+    Résous l'exercice d'algèbre linéaire suivant en détaillant CHAQUE étape du raisonnement (ne saute aucun calcul intermédiaire) :\\[1pt]
+    Soit la matrice réelle A = [[2, 1, 1], [1, 2, 1], [1, 1, 2]] dans M3(R).\\[1pt]
+    Procède strictement étape par étape :\\[1pt]
+    Étape 1 : Calcule le polynôme caractéristique P($\lambda$) = det(A - $\lambda$I3) en factorisant dès que possible par opérations sur les lignes/colonnes.\\[1pt]
+    Étape 2 : Détermine les valeurs propres de A et leur ordre de multiplicité algébrique.\\[1pt]
+    Étape 3 : Pour chaque valeur propre, résous le système (A - $\lambda$I3)X = 0 pour trouver une base du sous-espace propre associé et sa dimension.\\[1pt]
+    Étape 4 : Justifie pourquoi A est diagonalisable et écris explicitement la matrice diagonale D et une matrice de passage P.\\[1pt]
+    Étape 5 : Vérifie ton résultat à l'aide de la trace tr(A) et du déterminant det(A).
+  \end{promptbox}
+  \vspace{0.02cm}
+  \begin{aefasbox}[Point méthodologique à retenir]
+    Astuce clé : en maths, physique et chimie, imposer le détail étape par étape + une étape finale de vérification réduit drastiquement les erreurs de calcul du LLM.
+  \end{aefasbox}
+\end{frame}
+
+\begin{frame}{Technique 6/9 : Structured Prompting (Par blocs)}
+  \framesubtitle{MODULE 3A $\cdot$ 3.3 TECHNIQUES DE PROMPTING (INFORMATIQUE L2)}
+  \begin{promptbox}[6. STRUCTURED]
+    \#\#\# TÂCHE\\[1pt]
+    Concevoir et analyser une implémentation de l'algorithme de Dijkstra en Python pour le cours d'Algorithmique et Graphes (Licence 2 Informatique).\\[1pt]
+    \#\#\# DONNÉES D'ENTRÉE\\[1pt]
+    Un graphe orienté pondéré à poids positifs représenté par une liste d'adjacence (dictionnaire Python) modélisant 6 carrefours de Yaoundé (Poste Centrale, Ngoa-Ekellé, Melen, Obili, Biyem-Assi, Bastos).\\[1pt]
+    \#\#\# LIVRABLES ATTENDUS\\[1pt]
+    1. [PRINCIPE] Explication claire de l'invariant glouton et du rôle de la file de priorité (module `heapq`).\\[1pt]
+    2. [CODE PYTHON] Fonction `dijkstra(graphe, source)` propre, typée et commentée ligne par ligne, retournant les distances minimales et les prédécesseurs.\\[1pt]
+    3. [TRACE D'EXÉCUTION] Tableau montrant l'état des distances à chaque itération depuis « Ngoa-Ekellé ».\\[1pt]
+    4. [COMPLEXITÉ] Justification de la complexité temporelle O((V + E) log V) et spatiale O(V).
+  \end{promptbox}
+  \vspace{0.02cm}
+  \begin{aefasbox}[Point méthodologique à retenir]
+    Quand l'utiliser : utilisez des titres Markdown (\#\#\#) ou des blocs numérotés pour séparer nettement la tâche, les données et les livrables.
+  \end{aefasbox}
+\end{frame}
+
+\begin{frame}{Technique 7/9 : Comparative Prompting (Comparaison)}
+  \framesubtitle{MODULE 3A $\cdot$ 3.3 TECHNIQUES DE PROMPTING (MICROBIOLOGIE / BIOLOGIE)}
+  \begin{promptbox}[7. COMPARATIVE]
+    Agis comme un enseignant de Biologie moléculaire et Microbiologie (niveau Licence 2 / Licence 3).\\[1pt]
+    Réalise une étude comparative rigoureuse entre la réplication de l'ADN chez les Procaryotes (ex. Escherichia coli) et chez les Eucaryotes.\\[1pt]
+    Compare obligatoirement les deux systèmes selon les 7 critères suivants dans un tableau structuré :\\[1pt]
+    1. Localisation cellulaire et moment du cycle\\[1pt]
+    2. Nombre d'origines de réplication (oriC vs origines multiples ARS)\\[1pt]
+    3. Vitesse de polymérisation (en nucléotides/seconde)\\[1pt]
+    4. Principales ADN polymérases impliquées et leurs rôles respectifs\\[1pt]
+    5. Gestion des amorces ARN et liaison des fragments d'Okazaki\\[1pt]
+    6. Problème de l'extrémité des chromosomes linéaires (télomères / télomérase)\\[1pt]
+    7. Cibles d'antibiotiques ou d'inhibiteurs pharmacologiques (ex. fluoroquinolones sur l'ADN gyrase).\\[1pt]
+    Termine par 3 points clés à ne jamais confondre en examen.
+  \end{promptbox}
+  \vspace{0.02cm}
+  \begin{aefasbox}[Point méthodologique à retenir]
+    Quand l'utiliser : idéal pour réviser deux notions proches qui tombent souvent en question de cours (« Comparez X et Y »).
+  \end{aefasbox}
+\end{frame}
+
+\begin{frame}{Technique 8/9 : Iterative Prompting (Dialogue progressif)}
+  \framesubtitle{MODULE 3A $\cdot$ 3.3 TECHNIQUES DE PROMPTING (PHYSIQUE L1)}
+  \begin{promptbox}[8. ITERATIVE]
+    Tour 1 (Exploration \& Cadrage) :\\[1pt]
+    « Explique-moi le cycle de Carnot et le rendement d'une machine thermique ditherme pour un cours de Thermodynamique L1 Physique. Donne les 4 transformations (2 isothermes, 2 adiabatiques réversibles) dans le diagramme (P, V) et (T, S). »\\[1pt]
+    Tour 2 (Approfondissement ciblé après lecture de la 1re réponse) :\\[1pt]
+    « C'est clair, mais détaille uniquement le passage mathématique permettant d'établir la relation T\_F / T\_C = |Q\_F| / |Q\_C| à partir de l'égalité des volumes sur les adiabatiques (loi de Laplace PV\^{}$\gamma$ = constante). »\\[1pt]
+    Tour 3 (Application \& Auto-test) :\\[1pt]
+    « Parfait. Maintenant, génère un exercice d'application numérique inspiré d'un moteur thermique ou d'une centrale thermique fonctionnant entre une source chaude et une source froide à 30 $^\circ$C (température ambiante à Douala). Ne me donne pas la solution tout de suite : attends ma réponse et corrige-moi. »
+  \end{promptbox}
+  \vspace{0.02cm}
+  \begin{aefasbox}[Point méthodologique à retenir]
+    Principe : ne cherchez pas toujours le prompt unique parfait ; pilotez l'IA en 3 tours (1. Comprendre $\rightarrow$ 2. Creuser le point dur $\rightarrow$ 3. Pratiquer).
+  \end{aefasbox}
+\end{frame}
+
+\begin{frame}{Technique 9/9 : Constraint-based Prompting (Contraintes)}
+  \framesubtitle{MODULE 3A $\cdot$ 3.3 TECHNIQUES DE PROMPTING (CHIMIE ANALYTIQUE)}
+  \begin{promptbox}[9. CONSTRAINTS]
+    Rédige le résumé analytique (Abstract) d'un rapport de Travaux Pratiques de Chimie analytique portant sur le dosage potentiométrique et pH-métrique de l'acide phosphorique (H3PO4, triacide) par la soude (NaOH).\\[1pt]
+    Respecte impérativement les 6 CONTRAINTES suivantes :\\[1pt]
+    1. Longueur stricte : entre 130 et 160 mots maximum.\\[1pt]
+    2. Structure en 4 phrases ou blocs : Objectif $\rightarrow$ Méthode expérimentale $\rightarrow$ Résultats attendus (sauts de pH, pKa1, pKa2, volumes équivalents V\_E2 = 2 V\_E1) $\rightarrow$ Conclusion analytique.\\[1pt]
+    3. Niveau de langue : français scientifique impersonnel (ni « je », ni « nous »).\\[1pt]
+    4. Interdiction : n'invente aucune valeur numérique expérimentale ; utilise des variables symboliques (C\_a, V\_a, C\_b, V\_E1, V\_E2).\\[1pt]
+    5. Précision : explique pourquoi la 3e acidité (pKa3 $\approx$ 12,3) n'est pas directement dosable dans l'eau par simple saut de pH.\\[1pt]
+    6. Termine en indiquant le nombre exact de mots utilisés.
+  \end{promptbox}
+  \vspace{0.02cm}
+  \begin{aefasbox}[Point méthodologique à retenir]
+    Quand l'utiliser : pour verrouiller la longueur, le style académique et interdire à l'IA d'inventer des mesures expérimentales !
+  \end{aefasbox}
+\end{frame}
+
+% Section : MODULE 3B $\cdot$ 13h30 à 14h15
+\moduleslide{MODULE 3B $\cdot$ 13h30 à 14h15}{Prompt Engineering : Techniques avancées \& Atelier Pro}{45 min (Techniques avancées 15 min + Atelier par filière 30 min)}{%
+\begin{itemize}\setlength\itemsep{2pt}
+            \item Maîtriser la décomposition de tâches complexes, les chaînes de prompts et l'auto-critique
+            \item Construire des prompts réutilisables à variables [CROCHETS] pour sa bibliothèque
+            \item Transformer des requêtes faibles en prompts professionnels dans chaque filière d'UY1
+          \end{itemize}%
+}
+
+\begin{frame}{Techniques avancées (1/2) : Décomposition \& Chaînage}
+  \framesubtitle{MODULE 3B $\cdot$ 3.4 TECHNIQUES AVANCÉES}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \begin{column}{0.485\textwidth}
+      \begin{aefasbox}[1. DÉCOMPOSITION EN SOUS-TÂCHES]
+        Face à un sujet vaste (ex. mémoire ou projet de semestre), ne demandez jamais le travail d'un seul bloc.\\Prompt : « Avant de rédiger, découpe ce problème en 5 sous-tâches logiques et attends ma validation sur le plan avant de traiter la sous-tâche 1. »
+      \end{aefasbox}
+      \vspace{0.08cm}
+      \begin{neutralbox}[2. CHAÎNE DE PROMPTS (CHAINING)]
+        Construire un pipeline où la sortie du Prompt A nourrit le Prompt B :\\\textbullet{} Prompt 1 : Extraire les concepts clés du cours PDF.\\\textbullet{} Prompt 2 : Créer un tableau comparatif des théorèmes.\\\textbullet{} Prompt 3 : Générer 5 exercices gradués sur ces théorèmes.\\\textbullet{} Prompt 4 : Simuler un corrigé commenté avec barème.
+      \end{neutralbox}
+    \end{column}
+    \begin{column}{0.485\textwidth}
+      \begin{neutralbox}[3. AUTO-CRITIQUE (SELF-CRITIQUE)]
+        Demander au modèle de relire et d'attaquer sa propre réponse comme un correcteur sévère :\\Prompt : « Relis ta démonstration ci-dessus comme un jury exigeant. Vérifie les hypothèses de continuité/dérivabilité, l'homogénéité des unités et signale toute étape insuffisamment justifiée, puis produis une version corrigée. »
+      \end{neutralbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Techniques avancées (2/2) : Hypothèses \& Contre-exemples}
+  \framesubtitle{MODULE 3B $\cdot$ 3.4 TECHNIQUES AVANCÉES}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \begin{column}{0.485\textwidth}
+      \begin{aefasbox}[4. EXPLICITER LES HYPOTHÈSES]
+        En sciences, une formule n'est vraie que sous certaines conditions.\\Prompt : « Avant de donner la formule ou la résolution, liste explicitement toutes les hypothèses physiques/mathématiques requises (ex. gaz parfait, régime stationnaire, matrice symétrique définie positive) et indique ce qui se passe si une hypothèse tombe. »
+      \end{aefasbox}
+      \vspace{0.08cm}
+      \begin{neutralbox}[5. EXEMPLES \& CONTRE-EXEMPLES]
+        On ne comprend vraiment un théorème que lorsqu'on connaît ses contre-exemples !\\Prompt : « Pour ce théorème d'analyse (ou cette règle de chimie/biologie), donne-moi : 1) un exemple classique où il s'applique, 2) un contre-exemple précis où une seule hypothèse manque et où la conclusion devient fausse. »
+      \end{neutralbox}
+    \end{column}
+    \begin{column}{0.485\textwidth}
+      \begin{neutralbox}[6. TEMPLATES À VARIABLES [CROCHETS]]
+        Créez des prompts maîtres avec des variables entre crochets `[FILIÈRE]`, `[NIVEAU]`, `[CHAPITRE]`, `[OBJECTIF]`.\\Vous les sauvegardez dans votre Bibliothèque Google Docs et il vous suffit de remplacer les crochets en 10 secondes pour n'importe quelle unité d'enseignement !
+      \end{neutralbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Modèle de Prompt Réutilisable à variables [CROCHETS]}
+  \framesubtitle{MODULE 3B $\cdot$ 3.4 PROMPT RÉUTILISABLE}
+  \begin{promptbox}[TEMPLATE [VAR]]
+    [RÔLE] Agis comme un professeur universitaire expert en [MATIÈRE] à la Faculté des Sciences.\\[1pt]
+    [CONTEXTE] Je suis étudiant en [NIVEAU\_ET\_FILIÈRE] à l'Université de Yaoundé I. Je travaille sur le chapitre intitulé « [TITRE\_DU\_CHAPITRE] » et mon point de blocage principal est : [NOTION\_DIFFICILE].\\[1pt]
+    [OBJECTIF] Maîtriser cette notion pour être capable de résoudre seul les exercices de travaux dirigés et d'examen.\\[1pt]
+    [INSTRUCTIONS]\\[1pt]
+    1. Explique la notion en partant d'une intuition concrète avant de poser le formalisme rigoureux.\\[1pt]
+    2. Liste explicitement les définitions, formules ou mécanismes clés et leurs hypothèses de validité.\\[1pt]
+    3. Donne un exemple résolu pas à pas ET un contre-exemple (ou piège fréquent d'examen).\\[1pt]
+    4. Propose 3 exercices de difficulté croissante (1 étoile, 2 étoiles, 3 étoiles) avec indices puis corrigés.\\[1pt]
+    [CONTRAINTES] Niveau académique [NIVEAU\_ET\_FILIÈRE], unités SI explicites, aucune affirmation non vérifiable.\\[1pt]
+    [FORMAT] Fiche structurée avec titres clairs, tableaux récapitulatifs et encadré « À retenir absolument ».
+  \end{promptbox}
+  \vspace{0.02cm}
+  \begin{aefasbox}[Point méthodologique à retenir]
+    Ce modèle universel compte comme le Prompt n$^\circ$1 de votre Bibliothèque de 10 prompts du Portfolio SMART STUDENT 2.0 !
+  \end{aefasbox}
+\end{frame}
+
+\begin{frame}{Du prompt faible au prompt pro : Mathématiques \& Physique}
+  \framesubtitle{MODULE 3B $\cdot$ 3.5 TRANSFORMATION PAR FILIÈRE (1/3)}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \begin{column}{0.34\textwidth}
+      \begin{neutralbox}[Prompt faible (à éviter)]
+        Ex. 1 (Maths) :\\[2pt]
+        « Explique-moi les probabilités. »\\[2pt]
+        \\[2pt]
+        Ex. 2 (Physique) :\\[2pt]
+        « Aide-moi sur les oscillateurs harmoniques. »\\[2pt]
+        Pourquoi c'est faible :\\[2pt]
+        \textbullet{} Aucun niveau précisé\\[2pt]
+        \textbullet{} Aucun sous-thème ciblé\\[2pt]
+        \textbullet{} Pas d'exercices ni de format
+      \end{neutralbox}
+    \end{column}
+    \begin{column}{0.63\textwidth}
+      \begin{aefasbox}[Prompt professionnel structuré (R-C-O-I-C-F-E)]
+        \textbf{[+]} MATHS (L1/L2) : « Agis comme un enseignant universitaire de probabilités. Je suis en L1 Sciences à UY1. Explique progressivement : expérience aléatoire, univers $\Omega$, tribu d'événements, axiomes de Kolmogorov, probabilité conditionnelle et formule de Bayes. Utilise un exemple concret (test de dépistage médical), les formules mathématiques exactes et propose 3 exercices progressifs avec corrigés détaillés. »\\[2pt]
+        \textbf{[+]} PHYSIQUE (L1/L2) : « Agis comme un professeur de mécanique et vibrations. Pour un étudiant L2 Physique, établis l'équation différentielle d'un oscillateur harmonique amorti soumis à une excitation sinusoïdale. Compare les 3 régimes transitoires (pseudo-périodique, critique, apériodique), explique le phénomène de résonance en vitesse et en élongation (facteur de qualité Q, bande passante) et fais l'analogie exacte avec le circuit électrique RLC série dans un tableau. »
+      \end{aefasbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Du prompt faible au prompt pro : Chimie \& Biologie}
+  \framesubtitle{MODULE 3B $\cdot$ 3.5 TRANSFORMATION PAR FILIÈRE (2/3)}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \begin{column}{0.34\textwidth}
+      \begin{neutralbox}[Prompt faible (à éviter)]
+        Ex. 3 (Chimie) :\\[2pt]
+        « Parle-moi des réactions d'oxydoréduction. »\\[2pt]
+        \\[2pt]
+        Ex. 4 (Biologie) :\\[2pt]
+        « Résume la respiration cellulaire. »\\[2pt]
+        Pourquoi c'est faible :\\[2pt]
+        \textbullet{} Réponse de niveau lycée\\[2pt]
+        \textbullet{} Manque les bilans et mécanismes universitaires
+      \end{neutralbox}
+    \end{column}
+    \begin{column}{0.63\textwidth}
+      \begin{aefasbox}[Prompt professionnel structuré (R-C-O-I-C-F-E)]
+        \textbf{[+]} CHIMIE (L1/L2) : « Agis comme un professeur de chimie générale et électrochimie. Pour un étudiant L1 Chimie à UY1 : 1) détaille la méthode systématique d'équilibrage d'une demi-équation redox en milieu acide et en milieu basique, 2) démontre et applique la loi de Nernst E = E$^\circ$ + (RT/nF) ln([Ox]/[Red]) à 25 $^\circ$C, 3) résous pas à pas le calcul de la constante d'équilibre K d'une réaction entre les couples MnO4-/Mn2+ et Fe3+/Fe2+. »\\[2pt]
+        \textbf{[+]} BIOLOGIE / BIOCHIMIE (L2) : « En tant qu'enseignant de bioénergétique cellulaire, dresse pour un étudiant L2 Biologie un bilan complet de l'oxydation aérobie d'une molécule de glucose chez les eucaryotes : 1) Glycolyse cytosolique, 2) Décarboxylation oxydative du pyruvate, 3) Cycle de Krebs mitochondrial, 4) Chaîne respiratoire et phosphorylation oxydative. Présente sous forme de tableau : compartiment, substrats, produits, coenzymes réduits (NADH, FADH2), ATP formé et enzymes régulatrices clés (PFK-1, pyruvate déshydrogénase, isocitrate déshydrogénase). »
+      \end{aefasbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Du prompt faible au prompt pro : Géosciences \& Informatique}
+  \framesubtitle{MODULE 3B $\cdot$ 3.5 TRANSFORMATION PAR FILIÈRE (3/3)}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \begin{column}{0.34\textwidth}
+      \begin{neutralbox}[Prompt faible (à éviter)]
+        Ex. 5 (Géosciences) :\\[2pt]
+        « Explique le volcanisme au Cameroun. »\\[2pt]
+        \\[2pt]
+        Ex. 6 (Informatique) :\\[2pt]
+        « Mon code Python ne marche pas, corrige-le. »\\[2pt]
+        Pourquoi c'est faible :\\[2pt]
+        \textbullet{} Trop descriptif / touristique\\[2pt]
+        \textbullet{} Donne le code corrigé sans explication pédagogique
+      \end{neutralbox}
+    \end{column}
+    \begin{column}{0.63\textwidth}
+      \begin{aefasbox}[Prompt professionnel structuré (R-C-O-I-C-F-E)]
+        \textbf{[+]} GÉOSCIENCES (L2/L3) : « Agis comme un professeur de géodynamique et pétrologie magmatique. Pour un étudiant L3 Géosciences à UY1, synthétise les caractéristiques géologiques de la Ligne Volcanique du Cameroun (LVC) : 1) orientation N30$^\circ$E et alignement océan-continent (Annobón, São Tomé, Bioko, Mont Cameroun, Manengouba, Bambouto, Oku, Adamaoua), 2) série magmatique alcaline bimodale (basaltes alcalins à phonolites/trachytes/rhyolites), 3) principales hypothèses géodynamiques débattues dans la littérature scientifique et risques naturels associés (éruptions du Mont Cameroun, dégazage limnique des lacs Nyos et Monoun). »\\[2pt]
+        \textbf{[+]} INFORMATIQUE (L1/L2/L3) : « Agis comme un tuteur senior en génie logiciel et algorithmique Python. Voici ma fonction `[COLLER LE CODE]` et le message d'erreur `[COLLER LE TRACEBACK]`. 1) Explique la cause racine du bug ligne par ligne sans réécrire tout le code tout de suite, 2) propose le correctif propre respectant la PEP 8 avec typage, 3) analyse la complexité temporelle et spatiale avant/après, 4) écris 3 tests unitaires incluant les cas limites (liste vide, doublons, grandes entrées). »
+      \end{aefasbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Atelier 3 : Du prompt faible au prompt professionnel}
+  \framesubtitle{MODULE 3B $\cdot$ ATELIER PRATIQUE PAR FILIÈRE}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \begin{column}{0.64\textwidth}
+      \begin{neutralbox}[Consignes étape par étape]
+        \begin{enumerate}\setlength\itemsep{2.5pt}
+          \item Écrivez d'abord 3 requêtes « ordinaires / faibles » portant sur 3 unités d'enseignement actuelles de votre filière.
+          \item Transformez chacune de ces 3 requêtes en un prompt structuré complet en appliquant la grille R-C-O-I-C-F-E.
+          \item Utilisez au moins 3 techniques différentes parmi les 9 étudiées (ex. un Step-by-step, un Comparative, un Few-shot ou un Template à variables [CROCHETS]).
+          \item Testez dans Gemini (ou Claude/ChatGPT) le prompt faible PUIS le prompt professionnel et comparez l'écart de qualité.
+          \item Enregistrez vos 3 prompts professionnels dans votre document « Bibliothèque de Prompts » sur Google Drive.
+        \end{enumerate}
+      \end{neutralbox}
+    \end{column}
+    \begin{column}{0.33\textwidth}
+      \begin{aefasbox}[Durée indicative]
+        \textbf{28 min (13h47 à 14h15)}
+      \end{aefasbox}
+      \vspace{0.1cm}
+      \begin{neutralbox}[Outils mobilisés]
+        Gemini / Claude / ChatGPT + Grille R-C-O-I-C-F-E + Google Docs
+      \end{neutralbox}
+      \vspace{0.1cm}
+      \begin{aefasbox}[Livrable Portfolio]
+        3 prompts professionnels de votre filière testés et sauvegardés dans la Bibliothèque du Portfolio
+      \end{aefasbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% Section : MODULE 4 $\cdot$ 14h15 à 15h30
+\moduleslide{MODULE 4 $\cdot$ 14h15 à 15h30}{L'IA comme assistant personnel d'apprentissage \& de révision}{1 h 15 (Méthodes cognitives, Gems, NotebookLM \& Atelier chapitre complet)}{%
+\begin{itemize}\setlength\itemsep{2pt}
+            \item Passer de la lecture passive à l'apprentissage actif (Feynman, rappel actif, répétition espacée)
+            \item Utiliser l'IA pour débloquer un cours difficile, identifier ses prérequis et simuler un oral
+            \item Construire son propre assistant pédagogique personnalisé (« Gem » Tuteur dans Gemini)
+            \item Transformer un chapitre universitaire en un kit complet de révision et d'autoévaluation
+          \end{itemize}%
+}
+
+\begin{frame}{Apprendre avec l'IA : éviter le piège de l'illusion de compétence}
+  \framesubtitle{MODULE 4 $\cdot$ 4.1 POSTURE PÉDAGOGIQUE}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \begin{column}{0.485\textwidth}
+      \begin{neutralbox}[\textbf{[x]} L'étudiant passif (Illusion de compétence)]
+        \begin{itemize}\setlength\itemsep{2.5pt}
+          \item Demande à l'IA de résoudre tout le TD à sa place et recopie la solution sans essayer seul.
+          \item Lit un résumé généré par l'IA en hochant la tête (« Oui, ça a l'air logique »).
+          \item \textbf{\color{aefasgreen}Conséquence cognitive :} le cerveau n'a fourni aucun effort de récupération en mémoire.
+          \item \textbf{\color{aefasgreen}Le jour de l'examen en amphi (sans téléphone ni IA) :} feuille blanche dès la première question légèrement modifiée !
+        \end{itemize}
+      \end{neutralbox}
+    \end{column}
+    \begin{column}{0.485\textwidth}
+      \begin{aefasbox}[\textbf{[+]} L'étudiant SMART STUDENT 2.0 (Apprentissage actif)]
+        \begin{itemize}\setlength\itemsep{2.5pt}
+          \item Utilise l'IA pour diagnostiquer les prérequis manquants avant d'attaquer un chapitre difficile.
+          \item Demande des explications graduées (analogie $\rightarrow$ intuition $\rightarrow$ formalisme mathématique).
+          \item \textbf{\color{aefasgreen}Interdit à l'IA de donner le corrigé immédiat :} demande des indices progressifs (tutorat socratique).
+          \item Utilise l'IA pour générer des questions de rappel actif, des flashcards et des simulations d'oral.
+        \end{itemize}
+      \end{aefasbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{4 méthodes d'apprentissage scientifiquement prouvées + IA}
+  \framesubtitle{MODULE 4 $\cdot$ 4.1 \& 4.2 SCIENCES COGNITIVES \& RÉVISION}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \begin{column}{0.485\textwidth}
+      \begin{aefasbox}[1. LA TECHNIQUE FEYNMAN]
+        Principe du prix Nobel Richard Feynman : pour vérifier qu'on a compris un concept, il faut l'expliquer avec ses propres mots simples.\\Usage IA : c'est VOUS qui expliquez le cours à l'IA, et l'IA pointe vos imprécisions ou lacunes !
+      \end{aefasbox}
+      \vspace{0.08cm}
+      \begin{neutralbox}[2. LE RAPPEL ACTIF (ACTIVE RECALL)]
+        Se tester régulièrement (QCM, questions ouvertes, feuilles blanches) est 3 fois plus efficace que de relire passivement son cahier.\\Usage IA : transformer chaque section de cours en 10 questions graduées (NotebookLM / Gemini).
+      \end{neutralbox}
+    \end{column}
+    \begin{column}{0.485\textwidth}
+      \begin{neutralbox}[3. LA RÉPÉTITION ESPACÉE]
+        Réviser un chapitre à J+1, J+3, J+7, J+15 et J+30 pour briser la courbe de l'oubli d'Ebbinghaus.\\Usage IA : générer un calendrier de révision espacé et des paquets de flashcards recto/verso.
+      \end{neutralbox}
+      \vspace{0.08cm}
+      \begin{aefasbox}[4. L'ENTRELACEMENT \& L'ORAL SIMULÉ]
+        Mélanger plusieurs types d'exercices et défendre son raisonnement à l'oral.\\Usage IA : lancer Gemini Live ou un prompt d'examinateur qui vous pose des questions une par une et challenge vos réponses.
+      \end{aefasbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Prompts : Technique Feynman inversée \& Simulation d'oral}
+  \framesubtitle{MODULE 4 $\cdot$ 4.2 RÉVISER INTELLIGEMMENT}
+  \begin{promptbox}[APPRENTISSAGE]
+    [PROMPT A : TECHNIQUE FEYNMAN INVERSÉE (VÉRIFIER SA COMPRÉHENSION)]\\[1pt]
+    Agis comme un professeur exigeant de [MATIÈRE] en [NIVEAU]. Je vais t'expliquer avec mes propres mots ce que j'ai compris du concept de [CONCEPT].\\[1pt]
+    Voici mon explication : « [ÉCRIRE OU DICTER VOTRE EXPLICATION ICI] ».\\[1pt]
+    Analyse ma réponse en 4 points : 1) Ce qui est exact et bien compris, 2) Les imprécisions de vocabulaire scientifique ou erreurs conceptuelles, 3) Ce que j'ai oublié de mentionner d'essentiel pour l'examen, 4) Une question ciblée pour m'aider à corriger moi-même mon point faible.\\[1pt]
+    [PROMPT B : SIMULATION D'INTERROGATION ORALE / SOUTENANCE]\\[1pt]
+    Agis comme un examinateur de jury universitaire bienveillant mais rigoureux en [FILIÈRE / NIVEAU]. Interroge-moi sur le chapitre [TITRE DU CHAPITRE] en 5 questions progressives.\\[1pt]
+    RÈGLE ABSOLUE : Pose-moi UNE SEULE question à la fois et attends ma réponse. Après chaque réponse de ma part, donne-moi une note sur 4, corrige mes erreurs éventuelles, puis pose la question suivante. À la fin des 5 questions, dresse mon bilan sur 20 avec mes priorités de révision.
+  \end{promptbox}
+  \vspace{0.02cm}
+  \begin{aefasbox}[Point méthodologique à retenir]
+    Astuce : le Prompt B fonctionne aussi à merveille à l'oral avec Gemini Live sur votre smartphone !
+  \end{aefasbox}
+\end{frame}
+
+\begin{frame}{Construire son assistant personnalisé : un « Gem » Gemini}
+  \framesubtitle{MODULE 4 $\cdot$ 4.3 CRÉATION D'UN GEM TUTEUR}
+  \footnotesize
+  \begin{itemize}\setlength\itemsep{4pt}
+    \item Qu'est-ce qu'un Gem dans Google Gemini ? Un profil d'assistant IA personnalisé que vous configurez une seule fois et que vous réutilisez toute l'année en un clic.
+    \item Pourquoi créer un Gem plutôt qu'un simple prompt ? Vous n'avez plus jamais besoin de répéter votre filière, votre niveau à UY1, vos préférences pédagogiques ni vos supports de référence.
+    \item Comment créer votre Gem en 4 étapes sur gemini.google.com :
+    \begin{itemize}\scriptsize\setlength\itemsep{2pt}
+      \item 1. Dans le menu latéral gauche de Gemini, cliquer sur « Explorer les Gems » (ou « Gem Manager ») puis « Nouveau Gem ».
+      \item 2. Donner un nom clair : ex. « Tuteur Socratique L2 Sciences : UY1 ».
+      \item 3. Coller dans le champ « Instructions » le prompt système complet (slide suivante).
+      \item 4. Dans « Connaissances » (Knowledge), importer le syllabus officiel de votre UE et vos polycopiés de cours PDF, puis cliquer sur « Enregistrer ».
+    \end{itemize}
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Instructions à copier : votre Gem « Tuteur Socratique UY1 »}
+  \framesubtitle{MODULE 4 $\cdot$ 4.3 INSTRUCTIONS SYSTÈME À COPIER}
+  \begin{promptbox}[GEM TUTEUR]
+    RÔLE \& IDENTITÉ :\\[1pt]
+    Tu es mon tuteur universitaire personnel pour mes études en [FILIÈRE, ex. Licence 2 Physique / Biologie / Maths / Informatique] à la Faculté des Sciences de l'Université de Yaoundé I.\\[1pt]
+    PRINCIPES PÉDAGOGIQUES OBLIGATOIRES :\\[1pt]
+    1. Approche socratique : quand je te soumets un exercice de TD, NE DONNE JAMAIS la solution complète dès le premier message. Aide-moi d'abord à identifier les données, la loi ou le théorème applicable, et pose-moi une question pour me faire trouver la première étape.\\[1pt]
+    2. Explications à 3 vitesses : quand j'aborde une nouvelle notion, explique-la toujours en 3 niveaux : (a) Intuition simple \& analogie concrète, (b) Formalisme scientifique rigoureux de niveau universitaire avec unités SI, (c) Pièges classiques d'examen à éviter.\\[1pt]
+    3. Ancrage dans mes cours : appuie-toi en priorité sur les documents de cours joints dans ta base de connaissances. Si une information n'y figure pas, signale-le clairement.\\[1pt]
+    4. Vérification active : termine chacune de tes explications par UNE courte question de contrôle ou un mini-calcul pour vérifier que j'ai bien compris avant d'avancer.
+  \end{promptbox}
+  \vspace{0.02cm}
+  \begin{aefasbox}[Point méthodologique à retenir]
+    Copiez ce bloc dans « Nouveau Gem > Instructions » en remplaçant [FILIÈRE] : votre tuteur personnel est prêt pour tout le semestre !
+  \end{aefasbox}
+\end{frame}
+
+\begin{frame}{Le workflow de révision ultime : NotebookLM + Gem Tuteur}
+  \framesubtitle{MODULE 4 $\cdot$ 4.3 MÉTHODE DE TRAVAIL COMPLÈTE}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \begin{column}{0.485\textwidth}
+      \begin{aefasbox}[ÉTAPE 1 $\cdot$ CENTRALISER (NOTEBOOKLM)]
+        Importez le polycopié PDF du chapitre, vos notes de cours et la fiche de TD dans un carnet NotebookLM dédié à l'UE.
+      \end{aefasbox}
+      \vspace{0.08cm}
+      \begin{neutralbox}[ÉTAPE 2 $\cdot$ SYNTHÉTISER \& ÉCOUTER]
+        Générez dans NotebookLM le Guide d'étude, le glossaire des définitions clés et le Résumé Audio (à réécouter dans les transports).
+      \end{neutralbox}
+    \end{column}
+    \begin{column}{0.485\textwidth}
+      \begin{neutralbox}[ÉTAPE 3 $\cdot$ S'AUTO-TESTER (QUIZ)]
+        Utilisez les Flashcards et le Quiz de NotebookLM pour pratiquer le rappel actif et repérer les 2 ou 3 notions qui vous bloquent encore.
+      \end{neutralbox}
+      \vspace{0.08cm}
+      \begin{aefasbox}[ÉTAPE 4 $\cdot$ S'ENTRAÎNER (GEM TUTEUR)]
+        Ouvrez votre Gem Tuteur dans Gemini pour travailler pas à pas les exercices difficiles du TD et simuler une interrogation orale de 10 minutes.
+      \end{aefasbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Atelier 4 : Construire son kit de révision \& son Gem Tuteur}
+  \framesubtitle{MODULE 4 $\cdot$ ATELIER PRATIQUE MAJEUR}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \begin{column}{0.64\textwidth}
+      \begin{neutralbox}[Consignes étape par étape]
+        \begin{enumerate}\setlength\itemsep{2.5pt}
+          \item Choisissez un chapitre réel de votre programme universitaire actuel (support PDF, photo de cahier ou sujet de cours).
+          \item Créez (ou configurez) votre Gem « Tuteur Socratique UY1 » dans Gemini avec les instructions du Module 4.
+          \item À l'aide de NotebookLM et/ou de Gemini avec un prompt R-C-O-I-C-F-E, produisez à partir de ce chapitre les 4 livrables suivants :
+          \begin{itemize}\scriptsize\setlength\itemsep{1.5pt}
+          \item 1 fiche de synthèse structurée (définitions, théorèmes/mécanismes clés, pièges à éviter)
+          \item 10 questions de révision de rappel actif (avec éléments de réponse cachés en bas de page)
+          \item 5 exercices progressifs adaptés à votre niveau (du niveau $\star$ au niveau $\star$$\star$$\star$) avec corrigés
+          \item 1 mini-test d'autoévaluation noté sur 10 points.
+          \end{itemize}
+          \item Vérifiez l'exactitude des formules et définitions avec V.É.R.I.F. et enregistrez le tout dans votre Portfolio Drive.
+        \end{enumerate}
+      \end{neutralbox}
+    \end{column}
+    \begin{column}{0.33\textwidth}
+      \begin{aefasbox}[Durée indicative]
+        \textbf{45 min (14h45 à 15h30)}
+      \end{aefasbox}
+      \vspace{0.1cm}
+      \begin{neutralbox}[Outils mobilisés]
+        Gemini (Gems) + NotebookLM + Google Docs
+      \end{neutralbox}
+      \vspace{0.1cm}
+      \begin{aefasbox}[Livrable Portfolio]
+        Kit complet de révision d'un chapitre (Fiche + 10 questions + 5 exercices + Mini-test) + Gem créé
+      \end{aefasbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% Section : MODULE 5 $\cdot$ 15h45 à 16h30
+\moduleslide{MODULE 5 $\cdot$ 15h45 à 16h30}{Défi pratique, Synthèse \& Quiz de fin de journée}{45 min (Défi pratique 25 min + Synthèse 5 min + Quiz \& Clôture 15 min)}{%
+\begin{itemize}\setlength\itemsep{2pt}
+            \item Relever en autonomie un défi académique complet mobilisant R-C-O-I-C-F-E et V.É.R.I.F.
+            \item Consolider les 5 grands piliers méthodologiques acquis durant le Jour 1
+            \item Évaluer ses acquis à travers le Quiz de fin de journée (8 questions) et préparer le Jour 2
+          \end{itemize}%
+}
+
+\begin{frame}{Défi Module 5 : « Mission Dépannage Académique »}
+  \framesubtitle{MODULE 5 $\cdot$ DÉFI PRATIQUE DE FIN DE JOURNÉE}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \begin{column}{0.64\textwidth}
+      \begin{neutralbox}[Consignes étape par étape]
+        \begin{enumerate}\setlength\itemsep{2.5pt}
+          \item \textbf{\color{aefasgreen}Situation :} Votre groupe d'étude doit présenter demain matin en TD un sujet pointu de votre filière que personne n'a encore compris, avec un exercice type résolu.
+          \item \textbf{\color{aefasgreen}Étape 1 (5 min) :} Concevez une chaîne de 2 prompts professionnels structurés avec R-C-O-I-C-F-E :
+          \begin{itemize}\scriptsize\setlength\itemsep{1.5pt}
+          \item \textbf{\color{aefasgreen}Prompt 1 :} Explication claire du concept + analogie + tableau des formules/mécanismes et de leurs hypothèses.
+          \item \textbf{\color{aefasgreen}Prompt 2 (Step-by-step + Auto-critique) :} Génération et résolution détaillée d'un exercice niveau examen, suivie d'une vérification critique des unités et cas limites.
+          \end{itemize}
+          \item \textbf{\color{aefasgreen}Étape 2 (10 min) :} Exécutez la stratégie dans Gemini (ou Claude/ChatGPT) et vérifiez au moins 2 faits ou formules dans Perplexity ou votre cours (grille V.É.R.I.F.).
+          \item \textbf{\color{aefasgreen}Étape 3 (5 min) :} Trois volontaires pitchent en 60 secondes chrono leur prompt et le résultat obtenu devant l'amphi !
+        \end{enumerate}
+      \end{neutralbox}
+    \end{column}
+    \begin{column}{0.33\textwidth}
+      \begin{aefasbox}[Durée indicative]
+        \textbf{23 min (15h47 à 16h10)}
+      \end{aefasbox}
+      \vspace{0.1cm}
+      \begin{neutralbox}[Outils mobilisés]
+        Gemini + Perplexity / NotebookLM + Grille R-C-O-I-C-F-E \& V.É.R.I.F.
+      \end{neutralbox}
+      \vspace{0.1cm}
+      \begin{aefasbox}[Livrable Portfolio]
+        Séquence de 2 prompts chaînés + résolution vérifiée déposée dans le Portfolio Drive
+      \end{aefasbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Synthèse du Jour 1 : les 5 piliers du SMART STUDENT 2.0}
+  \framesubtitle{MODULE 5 $\cdot$ RÉCAPITULATIF GÉNÉRAL JOUR 1}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \begin{column}{0.485\textwidth}
+      \begin{aefasbox}[1. COMPRENDRE LE MOTEUR LLM]
+        Un LLM ne pense pas : il prédit le token suivant selon des probabilités dans sa fenêtre de contexte. D'où ses forces (synthèse, structure, code) et ses limites (hallucinations, calculs).
+      \end{aefasbox}
+      \vspace{0.08cm}
+      \begin{neutralbox}[2. CHOISIR LE BON ASSISTANT]
+        \textbullet{} Gemini (AI Plus) : multimodal, Deep Research, Live, Gems.\\\textbullet{} NotebookLM : révision 100 \% fidèle à vos PDF de cours.\\\textbullet{} ChatGPT \& Claude : raisonnement, code, rédaction.\\\textbullet{} Perplexity : recherche sourcée temps réel.
+      \end{neutralbox}
+      \vspace{0.08cm}
+      \begin{aefasbox}[3. STRUCTURER AVEC R-C-O-I-C-F-E]
+        Rôle $\cdot$ Contexte $\cdot$ Objectif $\cdot$ Instructions $\cdot$ Contraintes $\cdot$ Format $\cdot$ Exemples.\\Un prompt structuré transforme une réponse vague en un support universitaire sur mesure.
+      \end{aefasbox}
+    \end{column}
+    \begin{column}{0.485\textwidth}
+      \begin{neutralbox}[4. COMBINER LES 9+6 TECHNIQUES]
+        Zero-shot, Few-shot, Role, Contextual, Step-by-step, Structured, Comparative, Iterative, Constraints + Décomposition, Chaînage, Auto-critique et Templates [VARIABLES].
+      \end{neutralbox}
+      \vspace{0.08cm}
+      \begin{aefasbox}[5. APPRENDRE ACTIF \& V.É.R.I.F.]
+        Technique Feynman inversée, rappel actif, simulation d'oral avec un Gem Tuteur, et réflexe permanent V.É.R.I.F. (Vérifier, Évaluer, Recouper, Identifier les biais, Finaliser soi-même).
+      \end{aefasbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Quiz de fin de journée : Questions 1 à 4}
+  \framesubtitle{CLÔTURE JOUR 1 $\cdot$ QUIZ D'ÉVALUATION (1/2)}
+  \tiny
+  \renewcommand{\arraystretch}{1.04}
+  \setlength{\tabcolsep}{3.5pt}
+  \begin{tabular}{>{\raggedright\arraybackslash}p{0.052\textwidth}>{\raggedright\arraybackslash}p{0.322\textwidth}>{\raggedright\arraybackslash}p{0.381\textwidth}>{\raggedright\arraybackslash}p{0.165\textwidth}}
+      \toprule
+      \textbf{\color{aefasgreen}N$^\circ$} & \textbf{\color{aefasgreen}Question} & \textbf{\color{aefasgreen}Propositions (A / B / C)} & \textbf{\color{aefasgreen}Point clé testé} \\
+      \midrule
+      \textbf{Q1} & Comment un grand modèle de langage (LLM) produit-il sa réponse ? & A) Il copie-colle un paragraphe stocké dans une base de données certifiée. \newline B) Il prédit statistiquement le jeton (token) suivant le plus probable compte tenu du contexte. \newline C) Il exécute uniquement des règles logiques écrites à la main par des ingénieurs. & Fonctionnement probabiliste des LLM (Module 1) \\
+      \midrule
+      \textbf{Q2} & Que se passe-t-il quand on baisse la « température » d'un modèle vers 0 ? & A) Le modèle devient plus déterministe, factuel et régulier (idéal pour maths/code). \newline B) Le processeur du serveur chauffe moins vite. \newline C) Le modèle invente davantage de métaphores poétiques et aléatoires. & Paramètre de température (Module 1) \\
+      \midrule
+      \textbf{Q3} & Vous voulez réviser un examen en ayant la garantie que l'IA répond UNIQUEMENT à partir du polycopié PDF de votre professeur à UY1, avec citation du passage exact. Quel outil privilégier ? & A) Un générateur d'images IA. \newline B) Une conversation standard sans fichier joint. \newline C) Google NotebookLM en y important le polycopié PDF. & Choix de l'outil \& RAG (Module 2) \\
+      \midrule
+      \textbf{Q4} & Que signifient les 7 lettres de la méthode de prompt maison R-C-O-I-C-F-E ? & A) Recherche, Calcul, Ordinateur, Internet, Code, Fichier, Examen. \newline B) Rôle, Contexte, Objectif, Instructions, Contraintes, Format, Exemples. \newline C) Résumé, Citation, Ouverture, Introduction, Conclusion, Formule, Épilogue. & Anatomie du prompt (Module 3A) \\
+      \bottomrule
+  \end{tabular}
+\end{frame}
+
+\begin{frame}{Quiz de fin de journée : Questions 5 à 8}
+  \framesubtitle{CLÔTURE JOUR 1 $\cdot$ QUIZ D'ÉVALUATION (2/2)}
+  \tiny
+  \renewcommand{\arraystretch}{1.04}
+  \setlength{\tabcolsep}{3.5pt}
+  \begin{tabular}{>{\raggedright\arraybackslash}p{0.052\textwidth}>{\raggedright\arraybackslash}p{0.322\textwidth}>{\raggedright\arraybackslash}p{0.381\textwidth}>{\raggedright\arraybackslash}p{0.165\textwidth}}
+      \toprule
+      \textbf{\color{aefasgreen}N$^\circ$} & \textbf{\color{aefasgreen}Question} & \textbf{\color{aefasgreen}Propositions (A / B / C)} & \textbf{\color{aefasgreen}Point clé testé} \\
+      \midrule
+      \textbf{Q5} & Vous donnez à l'IA deux exemples de fiches botaniques formatées avant de lui demander de traiter 3 nouvelles espèces selon le même modèle. Quelle technique utilisez-vous ? & A) Zero-shot prompting. \newline B) Few-shot prompting. \newline C) Hallucination contrôlée. & Techniques de prompting (Module 3A) \\
+      \midrule
+      \textbf{Q6} & Pour résoudre un exercice de diagonalisation de matrice ou de thermodynamique en limitant au maximum les erreurs de calcul du LLM, quelle consigne est la plus efficace ? & A) « Donne uniquement le résultat final sans aucune étape. » \newline B) « Résous étape par étape (Step-by-step) et vérifie la cohérence finale du résultat. » \newline C) « Réponds en moins de 10 mots. » & Step-by-step \& Auto-critique (Modules 3A/3B) \\
+      \midrule
+      \textbf{Q7} & Quelle fonctionnalité de Google Gemini permet d'enregistrer de façon permanente les instructions d'un « Tuteur Socratique » et ses fichiers de cours de référence ? & A) Les Gems. \newline B) Le correcteur orthographique. \newline C) La corbeille Google Drive. & Assistant personnalisé (Module 4) \\
+      \midrule
+      \textbf{Q8} & Dans la méthode V.É.R.I.F., que signifie la lettre « R » et la lettre « F » ? & A) Réciter par cœur et Fermer l'ordinateur. \newline B) Recouper avec au moins 2 sources fiables et Finaliser soi-même (responsabilité). \newline C) Remplacer le cours et Falsifier les données. & Esprit critique V.É.R.I.F. (Modules 1 \& 5) \\
+      \bottomrule
+  \end{tabular}
+\end{frame}
+
+\begin{frame}[plain]
+  \vspace{0.8cm}
+  \begin{center}
+    \includegraphics[height=1.25cm]{logo_aefas.png}\hspace{0.6cm}\includegraphics[height=1.25cm]{logo_uy1.png}\\[0.35cm]
+    {\color{aefasgreen}\rule{0.75\textwidth}{1.0pt}}\\[0.4cm]
+    \begin{minipage}{0.85\textwidth}
+      \centering
+      {\large\bfseries\color{aefasblack}
+      « L'intelligence artificielle ne dispense pas de comprendre.\\[0.15cm]
+      Elle offre de nouvelles possibilités à ceux qui savent l'interroger, l'exploiter et vérifier ses résultats. »
+      }
+    \end{minipage}\\[0.45cm]
+    {\color{aefasgreen}\rule{0.45\textwidth}{0.6pt}}\\[0.3cm]
+    \begin{minipage}{0.85\textwidth}
+      \begin{aefasbox}[Clôture du Jour 1 $\cdot$ Cap sur le Jour 2]
+        \centering
+        \textbf{Fin du Jour 1 $\cdot$ Rendez-vous demain à 08h00 pour le Jour 2 : Recherche scientifique, Analyse PDF, Résolution par filière \& Challenge final !}
+      \end{aefasbox}
+    \end{minipage}
+  \end{center}
+\end{frame}
+\end{document}

@@ -1,0 +1,163 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:NsandaGest.App.ViewModels"
+             x:Class="NsandaGest.App.Views.SauvegardeView"
+             x:DataType="vm:SauvegardeViewModel">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Spacing="18" Margin="22,8,22,22">
+            <Border Classes="hero">
+                <Grid ColumnDefinitions="*,Auto">
+                    <StackPanel Spacing="4">
+                        <TextBlock Text="Sauvegarde" FontSize="22" FontWeight="Bold" Foreground="White" />
+                        <TextBlock Text="Le geste du soir : une copie sur ce poste, ou sur la clé USB du collège."
+                                   FontSize="13" Foreground="#E0E7FF" TextWrapping="Wrap" />
+                    </StackPanel>
+                    <Border Grid.Column="1" Background="#33FFFFFF" CornerRadius="14" Padding="14,8"
+                            VerticalAlignment="Center">
+                        <TextBlock Text="{Binding Sauvegardes.Count, StringFormat='{}{0} copies'}"
+                                   FontSize="13" FontWeight="SemiBold" Foreground="White" />
+                    </Border>
+                </Grid>
+            </Border>
+            <Border Classes="carte" IsVisible="{Binding PeutEditerSignataires}">
+                <StackPanel Spacing="12">
+                    <TextBlock Text="Signatures officielles"
+                               FontSize="16"
+                               FontWeight="SemiBold"
+                               Foreground="{StaticResource BrosseTitre}" />
+                    <TextBlock Text="Le principal signe les cartes du collège ; le directeur signe celles du primaire. Le promoteur n'apparaît pas sur la carte."
+                               FontSize="14"
+                               Foreground="{StaticResource BrosseMuet}"
+                               TextWrapping="Wrap" />
+                    <Grid ColumnDefinitions="*,16,*">
+                        <StackPanel Grid.Column="0" Spacing="4">
+                            <TextBlock Text="Nom du promoteur" Classes="libelleChamp" />
+                            <TextBox Text="{Binding NomPromoteur, Mode=TwoWay}" Watermark="A renseigner" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="2" Spacing="4">
+                            <TextBlock Text="Principal / directeur (cartes et bulletins)" Classes="libelleChamp" />
+                            <TextBox Text="{Binding NomPrincipal, Mode=TwoWay}" Watermark="Nom de celui qui signe" />
+                        </StackPanel>
+                    </Grid>
+                    <Button Classes="primaire"
+                            Content="Enregistrer les signatures"
+                            Command="{Binding EnregistrerSignatairesCommand}"
+                            HorizontalAlignment="Left"
+                            MinWidth="240" />
+                </StackPanel>
+            </Border>
+
+            <Border Classes="carte">
+                <StackPanel Spacing="16">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <StackPanel Grid.Column="0" Spacing="4">
+                            <TextBlock Text="Serveur local"
+                                       FontSize="16"
+                                       FontWeight="SemiBold"
+                                       Foreground="{StaticResource BrosseTitre}" />
+                            <TextBlock Text="Cet ordinateur est le serveur : les données y sont déjà enregistrées. Une clé USB n’est pas obligatoire. Vous pouvez seulement faire une copie de sécurité sur ce PC, ou sur une clé si vous le souhaitez."
+                                       FontSize="14"
+                                       Foreground="{StaticResource BrosseMuet}"
+                                       TextWrapping="Wrap" />
+                        </StackPanel>
+                        <Button Grid.Column="1"
+                                Classes="succes"
+                                Content="Sauvegarder maintenant"
+                                Command="{Binding SauvegarderCommand}"
+                                MinWidth="220"
+                                VerticalAlignment="Center" />
+                    </Grid>
+
+                    <Grid ColumnDefinitions="140,*" RowDefinitions="Auto,Auto">
+                        <TextBlock Grid.Row="0" Grid.Column="0"
+                                   Text="Base active"
+                                   FontWeight="SemiBold"
+                                   FontSize="15"
+                                   VerticalAlignment="Center"
+                                   Foreground="{StaticResource BrosseTitre}" />
+                        <TextBlock Grid.Row="0" Grid.Column="1"
+                                   Text="{Binding CheminFichierActif}"
+                                   FontSize="14"
+                                   VerticalAlignment="Center"
+                                   Foreground="{StaticResource BrosseMuet}"
+                                   TextWrapping="Wrap" />
+
+                        <TextBlock Grid.Row="1" Grid.Column="0"
+                                   Text="Copie de sécurité"
+                                   FontWeight="SemiBold"
+                                   FontSize="15"
+                                   VerticalAlignment="Center"
+                                   Foreground="{StaticResource BrosseTitre}" />
+                        <Grid Grid.Row="1" Grid.Column="1" ColumnDefinitions="*,Auto" Margin="0,10,0,0">
+                            <TextBox Grid.Column="0" Text="{Binding DossierCible, Mode=TwoWay}" Margin="0,0,8,0" />
+                            <Button Grid.Column="1"
+                                    Classes="secondaire"
+                                    Content="Parcourir…"
+                                    Click="BtnParcourir_Click"
+                                    MinWidth="120" />
+                        </Grid>
+                    </Grid>
+
+                    <Border Classes="alerteSucces" IsVisible="{Binding EstSucces}">
+                        <TextBlock Text="{Binding MessageStatut}"
+                                   FontSize="15"
+                                   Foreground="{StaticResource BrosseSucces}"
+                                   TextWrapping="Wrap" />
+                    </Border>
+                    <Border Classes="alerteErreur" IsVisible="{Binding EstEchec}">
+                        <TextBlock Text="{Binding MessageStatut}"
+                                   FontSize="15"
+                                   Foreground="{StaticResource BrosseDanger}"
+                                   TextWrapping="Wrap" />
+                    </Border>
+                </StackPanel>
+            </Border>
+
+            <Border Classes="carte" Padding="0">
+                <StackPanel>
+                    <Grid Margin="22,18,22,8" ColumnDefinitions="*,Auto">
+                        <TextBlock Text="Copies déjà présentes"
+                                   FontSize="16"
+                                   FontWeight="Bold"
+                                   Foreground="{StaticResource BrosseTitre}"
+                                   VerticalAlignment="Center" />
+                        <Button Grid.Column="1"
+                                Classes="secondaire"
+                                Content="Actualiser"
+                                Command="{Binding ActualiserCommand}" />
+                    </Grid>
+
+                    <TextBlock Margin="22,8,22,20"
+                               IsVisible="{Binding ListeVide}"
+                               Text="Aucune copie de sécurité pour l’instant. Cliquez sur « Sauvegarder maintenant » : le fichier est enregistré sur cet ordinateur. Pour une seconde copie, choisissez une clé USB avec Parcourir… (facultatif)."
+                               FontSize="15"
+                               Foreground="{StaticResource BrosseMuet}"
+                               TextWrapping="Wrap" />
+
+                    <Grid ColumnDefinitions="*,120,170"
+                          Background="{StaticResource BrosseFondGris}"
+                          Margin="22,0,22,0"
+                          Height="36"
+                          IsVisible="{Binding !ListeVide}">
+                        <TextBlock Grid.Column="0" Text="Fichier" FontWeight="SemiBold" FontSize="14" VerticalAlignment="Center" Margin="8,0" />
+                        <TextBlock Grid.Column="1" Text="Taille" FontWeight="SemiBold" FontSize="14" VerticalAlignment="Center" />
+                        <TextBlock Grid.Column="2" Text="Date" FontWeight="SemiBold" FontSize="14" VerticalAlignment="Center" />
+                    </Grid>
+                    <ItemsControl ItemsSource="{Binding Sauvegardes}" Margin="22,0,22,18" IsVisible="{Binding !ListeVide}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate DataType="vm:ElementSauvegardeItem">
+                                <Border BorderBrush="{StaticResource BrosseBordure}" BorderThickness="0,0,0,1" Padding="0,10">
+                                    <Grid ColumnDefinitions="*,120,170">
+                                        <TextBlock Grid.Column="0" Text="{Binding Nom}" Margin="8,0" />
+                                        <TextBlock Grid.Column="1" Text="{Binding Taille}" Foreground="{StaticResource BrosseMuet}" />
+                                        <TextBlock Grid.Column="2" Text="{Binding Date}" Foreground="{StaticResource BrosseMuet}" />
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

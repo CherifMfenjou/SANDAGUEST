@@ -1,0 +1,370 @@
+{
+  "format": 1,
+  "restore": {
+    "/home/cherifmfenjou/Projects/APP/src/NsandaGest.Tests/NsandaGest.Tests.csproj": {}
+  },
+  "projects": {
+    "/home/cherifmfenjou/Projects/APP/src/NsandaGest.App/NsandaGest.App.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "/home/cherifmfenjou/Projects/APP/src/NsandaGest.App/NsandaGest.App.csproj",
+        "projectName": "NsandaGest",
+        "projectPath": "/home/cherifmfenjou/Projects/APP/src/NsandaGest.App/NsandaGest.App.csproj",
+        "packagesPath": "/home/cherifmfenjou/.nuget/packages/",
+        "outputPath": "/home/cherifmfenjou/Projects/APP/src/NsandaGest.App/obj/",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "/home/cherifmfenjou/.nuget/NuGet/NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net8.0"
+        ],
+        "sources": {
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net8.0": {
+            "targetAlias": "net8.0",
+            "projectReferences": {
+              "/home/cherifmfenjou/Projects/APP/src/NsandaGest.Core/NsandaGest.Core.csproj": {
+                "projectPath": "/home/cherifmfenjou/Projects/APP/src/NsandaGest.Core/NsandaGest.Core.csproj"
+              },
+              "/home/cherifmfenjou/Projects/APP/src/NsandaGest.Data/NsandaGest.Data.csproj": {
+                "projectPath": "/home/cherifmfenjou/Projects/APP/src/NsandaGest.Data/NsandaGest.Data.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        }
+      },
+      "frameworks": {
+        "net8.0": {
+          "targetAlias": "net8.0",
+          "dependencies": {
+            "Avalonia": {
+              "target": "Package",
+              "version": "[11.1.3, )"
+            },
+            "Avalonia.Desktop": {
+              "target": "Package",
+              "version": "[11.1.3, )"
+            },
+            "Avalonia.Themes.Fluent": {
+              "target": "Package",
+              "version": "[11.1.3, )"
+            },
+            "CommunityToolkit.Mvvm": {
+              "target": "Package",
+              "version": "[8.3.2, )"
+            }
+          },
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "/home/cherifmfenjou/.dotnet/sdk/8.0.425/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "/home/cherifmfenjou/Projects/APP/src/NsandaGest.Core/NsandaGest.Core.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "/home/cherifmfenjou/Projects/APP/src/NsandaGest.Core/NsandaGest.Core.csproj",
+        "projectName": "NsandaGest.Core",
+        "projectPath": "/home/cherifmfenjou/Projects/APP/src/NsandaGest.Core/NsandaGest.Core.csproj",
+        "packagesPath": "/home/cherifmfenjou/.nuget/packages/",
+        "outputPath": "/home/cherifmfenjou/Projects/APP/src/NsandaGest.Core/obj/",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "/home/cherifmfenjou/.nuget/NuGet/NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net8.0"
+        ],
+        "sources": {
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net8.0": {
+            "targetAlias": "net8.0",
+            "projectReferences": {}
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        }
+      },
+      "frameworks": {
+        "net8.0": {
+          "targetAlias": "net8.0",
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "/home/cherifmfenjou/.dotnet/sdk/8.0.425/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "/home/cherifmfenjou/Projects/APP/src/NsandaGest.Data/NsandaGest.Data.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "/home/cherifmfenjou/Projects/APP/src/NsandaGest.Data/NsandaGest.Data.csproj",
+        "projectName": "NsandaGest.Data",
+        "projectPath": "/home/cherifmfenjou/Projects/APP/src/NsandaGest.Data/NsandaGest.Data.csproj",
+        "packagesPath": "/home/cherifmfenjou/.nuget/packages/",
+        "outputPath": "/home/cherifmfenjou/Projects/APP/src/NsandaGest.Data/obj/",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "/home/cherifmfenjou/.nuget/NuGet/NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net8.0"
+        ],
+        "sources": {
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net8.0": {
+            "targetAlias": "net8.0",
+            "projectReferences": {
+              "/home/cherifmfenjou/Projects/APP/src/NsandaGest.Core/NsandaGest.Core.csproj": {
+                "projectPath": "/home/cherifmfenjou/Projects/APP/src/NsandaGest.Core/NsandaGest.Core.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        }
+      },
+      "frameworks": {
+        "net8.0": {
+          "targetAlias": "net8.0",
+          "dependencies": {
+            "Microsoft.Data.Sqlite": {
+              "target": "Package",
+              "version": "[8.0.11, )"
+            }
+          },
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "/home/cherifmfenjou/.dotnet/sdk/8.0.425/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "/home/cherifmfenjou/Projects/APP/src/NsandaGest.Portail/NsandaGest.Portail.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "/home/cherifmfenjou/Projects/APP/src/NsandaGest.Portail/NsandaGest.Portail.csproj",
+        "projectName": "NsandaGest.Portail",
+        "projectPath": "/home/cherifmfenjou/Projects/APP/src/NsandaGest.Portail/NsandaGest.Portail.csproj",
+        "packagesPath": "/home/cherifmfenjou/.nuget/packages/",
+        "outputPath": "/home/cherifmfenjou/Projects/APP/src/NsandaGest.Portail/obj/",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "/home/cherifmfenjou/.nuget/NuGet/NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net8.0"
+        ],
+        "sources": {
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net8.0": {
+            "targetAlias": "net8.0",
+            "projectReferences": {
+              "/home/cherifmfenjou/Projects/APP/src/NsandaGest.Core/NsandaGest.Core.csproj": {
+                "projectPath": "/home/cherifmfenjou/Projects/APP/src/NsandaGest.Core/NsandaGest.Core.csproj"
+              },
+              "/home/cherifmfenjou/Projects/APP/src/NsandaGest.Data/NsandaGest.Data.csproj": {
+                "projectPath": "/home/cherifmfenjou/Projects/APP/src/NsandaGest.Data/NsandaGest.Data.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        }
+      },
+      "frameworks": {
+        "net8.0": {
+          "targetAlias": "net8.0",
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.AspNetCore.App": {
+              "privateAssets": "none"
+            },
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "/home/cherifmfenjou/.dotnet/sdk/8.0.425/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "/home/cherifmfenjou/Projects/APP/src/NsandaGest.Tests/NsandaGest.Tests.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "/home/cherifmfenjou/Projects/APP/src/NsandaGest.Tests/NsandaGest.Tests.csproj",
+        "projectName": "NsandaGest.Tests",
+        "projectPath": "/home/cherifmfenjou/Projects/APP/src/NsandaGest.Tests/NsandaGest.Tests.csproj",
+        "packagesPath": "/home/cherifmfenjou/.nuget/packages/",
+        "outputPath": "/home/cherifmfenjou/Projects/APP/src/NsandaGest.Tests/obj/",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "/home/cherifmfenjou/.nuget/NuGet/NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net8.0"
+        ],
+        "sources": {
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net8.0": {
+            "targetAlias": "net8.0",
+            "projectReferences": {
+              "/home/cherifmfenjou/Projects/APP/src/NsandaGest.App/NsandaGest.App.csproj": {
+                "projectPath": "/home/cherifmfenjou/Projects/APP/src/NsandaGest.App/NsandaGest.App.csproj"
+              },
+              "/home/cherifmfenjou/Projects/APP/src/NsandaGest.Core/NsandaGest.Core.csproj": {
+                "projectPath": "/home/cherifmfenjou/Projects/APP/src/NsandaGest.Core/NsandaGest.Core.csproj"
+              },
+              "/home/cherifmfenjou/Projects/APP/src/NsandaGest.Data/NsandaGest.Data.csproj": {
+                "projectPath": "/home/cherifmfenjou/Projects/APP/src/NsandaGest.Data/NsandaGest.Data.csproj"
+              },
+              "/home/cherifmfenjou/Projects/APP/src/NsandaGest.Portail/NsandaGest.Portail.csproj": {
+                "projectPath": "/home/cherifmfenjou/Projects/APP/src/NsandaGest.Portail/NsandaGest.Portail.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        }
+      },
+      "frameworks": {
+        "net8.0": {
+          "targetAlias": "net8.0",
+          "dependencies": {
+            "Microsoft.NET.Test.Sdk": {
+              "target": "Package",
+              "version": "[17.11.1, )"
+            },
+            "xunit": {
+              "target": "Package",
+              "version": "[2.9.2, )"
+            },
+            "xunit.runner.visualstudio": {
+              "target": "Package",
+              "version": "[2.8.2, )"
+            }
+          },
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "/home/cherifmfenjou/.dotnet/sdk/8.0.425/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    }
+  }
+}

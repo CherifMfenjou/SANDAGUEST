@@ -1,0 +1,75 @@
+is_global = true
+build_property.AvaloniaNameGeneratorIsEnabled = true
+build_property.AvaloniaNameGeneratorBehavior = InitializeComponent
+build_property.AvaloniaNameGeneratorDefaultFieldModifier = internal
+build_property.AvaloniaNameGeneratorFilterByPath = *
+build_property.AvaloniaNameGeneratorFilterByNamespace = *
+build_property.AvaloniaNameGeneratorViewFileNamingStrategy = NamespaceAndClassName
+build_property.AvaloniaNameGeneratorAttachDevTools = true
+build_property.MvvmToolkitEnableINotifyPropertyChangingSupport = true
+build_property.TargetFramework = net8.0
+build_property.TargetPlatformMinVersion = 
+build_property.UsingMicrosoftNETSdkWeb = 
+build_property.ProjectTypeGuids = 
+build_property.InvariantGlobalization = 
+build_property.PlatformNeutralAssembly = 
+build_property.EnforceExtendedAnalyzerRules = 
+build_property._SupportedPlatformList = Linux,macOS,Windows
+build_property.RootNamespace = NsandaGest.App
+build_property.ProjectDir = /home/cherifmfenjou/Projects/APP/src/NsandaGest.App/
+build_property.EnableComHosting = 
+build_property.EnableGeneratedComInterfaceComImportInterop = 
+
+[/home/cherifmfenjou/Projects/APP/src/NsandaGest.App/App.axaml]
+build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml
+
+[/home/cherifmfenjou/Projects/APP/src/NsandaGest.App/MainWindow.axaml]
+build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml
+
+[/home/cherifmfenjou/Projects/APP/src/NsandaGest.App/Views/CaisseView.axaml]
+build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml
+
+[/home/cherifmfenjou/Projects/APP/src/NsandaGest.App/Views/CartesIdentiteView.axaml]
+build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml
+
+[/home/cherifmfenjou/Projects/APP/src/NsandaGest.App/Views/ChangerMotDePasseView.axaml]
+build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml
+
+[/home/cherifmfenjou/Projects/APP/src/NsandaGest.App/Views/ChoixEtablissementView.axaml]
+build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml
+
+[/home/cherifmfenjou/Projects/APP/src/NsandaGest.App/Views/ConnexionView.axaml]
+build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml
+
+[/home/cherifmfenjou/Projects/APP/src/NsandaGest.App/Views/EmploiDuTempsView.axaml]
+build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml
+
+[/home/cherifmfenjou/Projects/APP/src/NsandaGest.App/Views/NotesView.axaml]
+build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml
+
+[/home/cherifmfenjou/Projects/APP/src/NsandaGest.App/Views/PaieView.axaml]
+build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml
+
+[/home/cherifmfenjou/Projects/APP/src/NsandaGest.App/Views/ParametrageView.axaml]
+build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml
+
+[/home/cherifmfenjou/Projects/APP/src/NsandaGest.App/Views/SauvegardeView.axaml]
+build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml
+
+[/home/cherifmfenjou/Projects/APP/src/NsandaGest.App/Views/ScolariteView.axaml]
+build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml
+
+[/home/cherifmfenjou/Projects/APP/src/NsandaGest.App/Views/ShellView.axaml]
+build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml
+
+[/home/cherifmfenjou/Projects/APP/src/NsandaGest.App/Views/TableauDeBordView.axaml]
+build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml
+
+[/home/cherifmfenjou/Projects/APP/src/NsandaGest.App/Views/TransportView.axaml]
+build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml
+
+[/home/cherifmfenjou/Projects/APP/src/NsandaGest.App/Views/UtilisateursView.axaml]
+build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml
+
+[/home/cherifmfenjou/Projects/APP/src/NsandaGest.App/Views/VieScolaireView.axaml]
+build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml

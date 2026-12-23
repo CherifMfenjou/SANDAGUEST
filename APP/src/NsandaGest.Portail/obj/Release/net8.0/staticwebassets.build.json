@@ -1,0 +1,58 @@
+{
+  "Version": 1,
+  "Hash": "SdxlPTRi7MZmML/PBDUxYyL9yukEG81I+E8V5a+ldKo=",
+  "Source": "NsandaGest.Portail",
+  "BasePath": "_content/NsandaGest.Portail",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [
+    {
+      "Name": "NsandaGest.Portail/wwwroot",
+      "Source": "NsandaGest.Portail",
+      "ContentRoot": "/home/cherifmfenjou/Projects/APP/src/NsandaGest.Portail/wwwroot/",
+      "BasePath": "_content/NsandaGest.Portail",
+      "Pattern": "**"
+    }
+  ],
+  "Assets": [
+    {
+      "Identity": "/home/cherifmfenjou/Projects/APP/src/NsandaGest.Portail/wwwroot/favicon.ico",
+      "SourceId": "NsandaGest.Portail",
+      "SourceType": "Discovered",
+      "ContentRoot": "/home/cherifmfenjou/Projects/APP/src/NsandaGest.Portail/wwwroot/",
+      "BasePath": "_content/NsandaGest.Portail",
+      "RelativePath": "favicon.ico",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "PreferTarget",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot/favicon.ico"
+    },
+    {
+      "Identity": "/home/cherifmfenjou/Projects/APP/src/NsandaGest.Portail/wwwroot/logo.png",
+      "SourceId": "NsandaGest.Portail",
+      "SourceType": "Discovered",
+      "ContentRoot": "/home/cherifmfenjou/Projects/APP/src/NsandaGest.Portail/wwwroot/",
+      "BasePath": "_content/NsandaGest.Portail",
+      "RelativePath": "logo.png",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "PreferTarget",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot/logo.png"
+    }
+  ]
+}

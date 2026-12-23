@@ -1,0 +1,37 @@
+Identifiants de connexion : voir identifiants.txt
+
+NSANDA-GEST — Fichiers d'essai (15 lignes maximum)
+
+Formats acceptés à l'import : CSV, TXT, TSV, Excel (.xlsx), Calc (.ods), PDF texte.
+Séparateur recommandé : point-virgule (;)    Dates : JJ/MM/AAAA    Encodage : UTF-8
+L'ancien Excel .xls n'est pas lu : enregistrez-le en .xlsx.
+Un PDF scanné (image) ne peut pas être lu : exportez-le en Excel ou CSV.
+
+1. Élèves (Inscriptions → Importer un fichier)
+   - eleves_6eme_A.csv   (12)
+   - eleves_5eme_A.csv   (10)
+   - eleves_4eme_A.csv   (8)
+   - eleves_3eme_A.csv   (12)
+
+2. Notes (Notes et bulletins → Feuilles)
+   L'export de la feuille est un PDF.
+   Pour importer (après les élèves) :
+   - notes_6eme_A_math_seq1.csv
+   - notes_3eme_A_francais_seq1.csv
+
+3. Heures et paie (compte Principal ou Censeur)
+   Importer dans cet ordre, bouton « Importer un fichier » de chaque onglet :
+   a. Personnel     → personnel.csv              (6 enseignants)
+   b. Affectations  → affectations.csv           (8 cours)
+   c. Séances       → seances_novembre_2026.csv  (12 séances de novembre 2026)
+
+   Ensuite :
+   - Onglet Séances : viser chaque séance tenue (Censeur ou Principal).
+   - Onglet Paie : période 2026-11, retenues 0, Calculer (Économe ou Principal).
+   - Un autre compte (Promoteur ou Principal différent) valide la paie.
+
+   Vacataire : net = heures visées × taux horaire.
+   Titulaire : net = salaire mensuel (les heures ne changent pas le brut).
+
+Matières : MMA Mathématiques, MFR Français, MAN Anglais, MSV SVT, MEP EPS, MHG Histoire-Géographie.
+Classes : CLS6A 6eme A, CLS6B 6eme B, CLS5A 5eme A, CLS4A 4eme A, CLS3A 3eme A.

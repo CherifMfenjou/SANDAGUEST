@@ -1,0 +1,29 @@
+{
+  "Files": [
+    {
+      "Id": "/home/cherifmfenjou/Projects/APP/src/NsandaGest.Portail/wwwroot/favicon.ico",
+      "PackagePath": "staticwebassets/favicon.ico"
+    },
+    {
+      "Id": "/home/cherifmfenjou/Projects/APP/src/NsandaGest.Portail/wwwroot/logo.png",
+      "PackagePath": "staticwebassets/logo.png"
+    },
+    {
+      "Id": "obj/Release/net8.0/staticwebassets/msbuild.NsandaGest.Portail.Microsoft.AspNetCore.StaticWebAssets.props",
+      "PackagePath": "build\\Microsoft.AspNetCore.StaticWebAssets.props"
+    },
+    {
+      "Id": "obj/Release/net8.0/staticwebassets/msbuild.build.NsandaGest.Portail.props",
+      "PackagePath": "build\\NsandaGest.Portail.props"
+    },
+    {
+      "Id": "obj/Release/net8.0/staticwebassets/msbuild.buildMultiTargeting.NsandaGest.Portail.props",
+      "PackagePath": "buildMultiTargeting\\NsandaGest.Portail.props"
+    },
+    {
+      "Id": "obj/Release/net8.0/staticwebassets/msbuild.buildTransitive.NsandaGest.Portail.props",
+      "PackagePath": "buildTransitive\\NsandaGest.Portail.props"
+    }
+  ],
+  "ElementsToRemove": []
+}

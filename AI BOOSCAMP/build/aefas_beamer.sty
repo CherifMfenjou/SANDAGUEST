@@ -1,0 +1,155 @@
+% Package Beamer aux couleurs du logo AEFAS (Vert #006B00, Noir #141414, Gris #5A5A5A)
+% Sobriété académique, zéro surcharge de couleurs, zéro tiret double ou cadratin.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{aefas_beamer}[2026/11/12 Theme Beamer AEFAS UY1]
+
+\RequirePackage[utf8]{inputenc}
+\RequirePackage[T1]{fontenc}
+\RequirePackage[french]{babel}
+\RequirePackage{lmodern}
+\RequirePackage{microtype}
+\RequirePackage{graphicx}
+\RequirePackage{booktabs}
+\RequirePackage{tabularx}
+\RequirePackage{array}
+\RequirePackage{colortbl}
+\RequirePackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+\RequirePackage{tikz}
+
+\setbeamertemplate{navigation symbols}{}
+\setbeamersize{text margin left=0.55cm,text margin right=0.55cm}
+
+% Palette officielle issue du logo AEFAS
+\definecolor{aefasgreen}{HTML}{006B00}
+\definecolor{aefasgreendark}{HTML}{004D00}
+\definecolor{aefasgreenlight}{HTML}{F3F8F3}
+\definecolor{aefasblack}{HTML}{141414}
+\definecolor{aefasgrey}{HTML}{5A5A5A}
+\definecolor{aefaslightgrey}{HTML}{F6F6F6}
+\definecolor{aefasborder}{HTML}{CCCCCC}
+
+\setbeamercolor{normal text}{fg=aefasblack,bg=white}
+\setbeamercolor{structure}{fg=aefasgreen}
+\setbeamercolor{frametitle}{fg=white,bg=aefasgreen}
+\setbeamercolor{framesubtitle}{fg=aefasgreenlight}
+\setbeamercolor{title}{fg=aefasgreen}
+\setbeamercolor{subtitle}{fg=aefasblack}
+\setbeamercolor{author}{fg=aefasgrey}
+\setbeamercolor{date}{fg=aefasgrey}
+\setbeamercolor{itemize item}{fg=aefasgreen}
+\setbeamercolor{itemize subitem}{fg=aefasgrey}
+\setbeamercolor{enumerate item}{fg=aefasgreen}
+\setbeamercolor{block title}{fg=white,bg=aefasgreen}
+\setbeamercolor{block body}{fg=aefasblack,bg=aefaslightgrey}
+
+\setbeamertemplate{itemize items}[square]
+\setbeamertemplate{enumerate items}[default]
+
+\setbeamerfont{frametitle}{size=\normalsize,series=\bfseries}
+\setbeamerfont{framesubtitle}{size=\scriptsize,series=\mdseries}
+\setbeamerfont{title}{size=\LARGE,series=\bfseries}
+\setbeamerfont{subtitle}{size=\normalsize,series=\mdseries}
+
+% En-tête de diapositive sobre et parfaitement aligné
+\setbeamertemplate{frametitle}{%
+  \nointerlineskip%
+  \begin{beamercolorbox}[wd=\paperwidth,ht=0.88cm,dp=0.28cm,leftskip=0pt,rightskip=0pt]{frametitle}%
+    \hbox to \paperwidth{%
+      \hspace{0.55cm}%
+      \begin{minipage}[c]{0.82\paperwidth}%
+        {\usebeamerfont{frametitle}\insertframetitle\strut}%
+        \ifx\insertframesubtitle\@empty\else%
+          \\[-1pt]{\usebeamerfont{framesubtitle}\insertframesubtitle\strut}%
+        \fi%
+      \end{minipage}%
+      \hfill%
+      \begin{minipage}[c]{0.10\paperwidth}%
+        \raggedleft%
+        \colorbox{white}{\includegraphics[height=0.58cm]{logo_aefas.png}}%
+      \end{minipage}%
+      \hspace{0.55cm}%
+    }%
+  \end{beamercolorbox}%
+  \nointerlineskip%
+  {\color{aefasgreendark}\rule{\paperwidth}{1.0pt}}%
+}
+
+% Pied de page institutionnel sobre
+\setbeamertemplate{footline}{%
+  \vbox{%
+    {\color{aefasborder}\hrule height 0.4pt}%
+    \vspace{0.08cm}%
+    \hbox to \paperwidth{%
+      \hspace{0.55cm}%
+      {\tiny\color{aefasgrey}AI BOOST CAMP $\cdot$ SMART STUDENT 2.0 $\cdot$ AEFAS, Faculté des Sciences, Université de Yaoundé I}%
+      \hfill%
+      {\tiny\textbf{\color{aefasgreen}\insertframenumber{} / \inserttotalframenumber}}%
+      \hspace{0.55cm}%
+    }%
+    \vspace{0.08cm}%
+  }%
+}
+
+% Boîte sobre pour les prompts (bordure grise, fond gris très clair)
+\newtcolorbox{promptbox}[1][Prompt]{%
+  enhanced,
+  colback=aefaslightgrey,
+  colframe=aefasgrey,
+  colbacktitle=aefasgrey,
+  coltitle=white,
+  fonttitle=\bfseries\scriptsize,
+  title=#1,
+  boxrule=0.5pt,
+  arc=1.5pt,
+  left=5pt,right=5pt,top=3pt,bottom=3pt,
+  fontupper=\ttfamily\scriptsize\color{aefasblack}
+}
+
+% Boîte sobre d'encadré pédagogique (filet vert AEFAS discret)
+\newtcolorbox{aefasbox}[1][]{%
+  enhanced,
+  colback=aefasgreenlight,
+  colframe=aefasgreen,
+  colbacktitle=aefasgreen,
+  coltitle=white,
+  fonttitle=\bfseries\scriptsize,
+  title=#1,
+  boxrule=0.5pt,
+  arc=1.5pt,
+  left=5pt,right=5pt,top=3pt,bottom=3pt,
+  fontupper=\scriptsize\color{aefasblack}
+}
+
+\newtcolorbox{neutralbox}[1][]{%
+  enhanced,
+  colback=aefaslightgrey,
+  colframe=aefasborder,
+  colbacktitle=aefasgrey,
+  coltitle=white,
+  fonttitle=\bfseries\scriptsize,
+  title=#1,
+  boxrule=0.5pt,
+  arc=1.5pt,
+  left=5pt,right=5pt,top=3pt,bottom=3pt,
+  fontupper=\scriptsize\color{aefasblack}
+}
+
+% Diapositive d'ouverture de module
+\newcommand{\moduleslide}[4]{%
+  \begin{frame}[plain]
+    \vspace{0.8cm}
+    \begin{center}
+      \includegraphics[height=1.2cm]{logo_aefas.png}\\[0.25cm]
+      {\footnotesize\bfseries\color{aefasgrey}#1}\\[0.15cm]
+      {\color{aefasgreen}\rule{0.75\textwidth}{1.0pt}}\\[0.25cm]
+      {\Large\bfseries\color{aefasgreen}#2}\\[0.2cm]
+      {\footnotesize\color{aefasgrey}Durée indicative : \textbf{#3}}\\[0.3cm]
+      \begin{minipage}{0.82\textwidth}
+        \begin{aefasbox}[Objectifs opérationnels du module]
+          #4
+        \end{aefasbox}
+      \end{minipage}
+    \end{center}
+  \end{frame}
+}

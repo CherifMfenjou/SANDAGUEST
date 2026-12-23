@@ -1,0 +1,367 @@
+// ============================================================================
+// BIBLIOTHÈQUE DE MESURES DAX — DNCM (MINFI CAMEROUN)
+// Table dédiée recommandée : _Mesures
+// Compatible Power BI Desktop & Tabular Editor 2
+// ============================================================================
+
+// ----------------------------------------------------------------------------
+// DOSSIER : 01 - Couverture & Missions Brigade
+// ----------------------------------------------------------------------------
+
+Total Postes Contrôlés =
+COUNTROWS( Fact_Postes_Controles_Brigade )
+
+Postes Pourvus =
+CALCULATE(
+    COUNTROWS( Fact_Postes_Controles_Brigade ),
+    Fact_Postes_Controles_Brigade[Est_Poste_Vacant] = FALSE()
+)
+
+Postes Vacants =
+CALCULATE(
+    COUNTROWS( Fact_Postes_Controles_Brigade ),
+    Fact_Postes_Controles_Brigade[Est_Poste_Vacant] = TRUE()
+)
+
+% Postes Vacants =
+DIVIDE( [Postes Vacants], [Total Postes Contrôlés], 0 )
+
+Nb Comptables-Matières Uniques =
+CALCULATE(
+    DISTINCTCOUNT( Fact_Postes_Controles_Brigade[id_cm] ),
+    Fact_Postes_Controles_Brigade[id_cm] > 0
+)
+
+Nb Ordonnateurs Uniques =
+CALCULATE(
+    DISTINCTCOUNT( Fact_Postes_Controles_Brigade[id_ordonnateur] ),
+    Fact_Postes_Controles_Brigade[id_ordonnateur] > 0
+)
+
+Nb Ministères / Structures Couverts =
+CALCULATE(
+    DISTINCTCOUNT( Dim_Structure[Sigle_Structure] ),
+    CROSSFILTER( Fact_Postes_Controles_Brigade[id_structure], Dim_Structure[id_structure], Both ),
+    Dim_Structure[Sigle_Structure] <> "Non renseigné"
+)
+
+Nb Départements Couverts =
+CALCULATE(
+    DISTINCTCOUNT( Dim_Localisation[Departement] ),
+    CROSSFILTER( Fact_Postes_Controles_Brigade[id_localisation], Dim_Localisation[id_localisation], Both ),
+    Dim_Localisation[Departement] <> "Non renseigné"
+)
+
+Nb Arrondissements Couverts =
+CALCULATE(
+    DISTINCTCOUNT( Dim_Localisation[Arrondissement] ),
+    CROSSFILTER( Fact_Postes_Controles_Brigade[id_localisation], Dim_Localisation[id_localisation], Both ),
+    Dim_Localisation[Arrondissement] <> "Non renseigné"
+)
+
+Part Nationale (%) =
+DIVIDE(
+    [Total Postes Contrôlés],
+    CALCULATE( [Total Postes Contrôlés], ALL( Dim_Localisation ), ALL( Dim_Structure ) ),
+    0
+)
+
+// ----------------------------------------------------------------------------
+// DOSSIER : 02 - Cumul de Postes & Surcharge
+// ----------------------------------------------------------------------------
+
+Ratio Postes / CM =
+DIVIDE( [Postes Pourvus], [Nb Comptables-Matières Uniques], 0 )
+
+Max Postes par CM =
+VAR _Agents =
+    FILTER(
+        VALUES( Fact_Postes_Controles_Brigade[id_cm] ),
+        Fact_Postes_Controles_Brigade[id_cm] > 0
+    )
+RETURN
+MAXX(
+    _Agents,
+    CALCULATE( COUNTROWS( Fact_Postes_Controles_Brigade ) )
+)
+
+Nb CM en Cumul (>= 2) =
+CALCULATE(
+    DISTINCTCOUNT( Fact_Postes_Controles_Brigade[id_cm] ),
+    Fact_Postes_Controles_Brigade[id_cm] > 0,
+    Dim_ComptableMatieres[Nb_Postes_Controles_Reels] >= 2
+)
+
+% CM en Cumul =
+DIVIDE( [Nb CM en Cumul (>= 2)], [Nb Comptables-Matières Uniques], 0 )
+
+Nb CM en Surcharge (>= 5) =
+CALCULATE(
+    DISTINCTCOUNT( Fact_Postes_Controles_Brigade[id_cm] ),
+    Fact_Postes_Controles_Brigade[id_cm] > 0,
+    Dim_ComptableMatieres[Nb_Postes_Controles_Reels] >= 5
+)
+
+Nb CM en Hyper-Cumul (>= 10) =
+CALCULATE(
+    DISTINCTCOUNT( Fact_Postes_Controles_Brigade[id_cm] ),
+    Fact_Postes_Controles_Brigade[id_cm] > 0,
+    Dim_ComptableMatieres[Nb_Postes_Controles_Reels] >= 10
+)
+
+% Postes détenus par CM en Surcharge =
+VAR _PostesSurcharge =
+    CALCULATE(
+        COUNTROWS( Fact_Postes_Controles_Brigade ),
+        Fact_Postes_Controles_Brigade[id_cm] > 0,
+        Dim_ComptableMatieres[Nb_Postes_Controles_Reels] >= 5
+    )
+RETURN
+DIVIDE( _PostesSurcharge, [Postes Pourvus], 0 )
+
+Nb CM Multi-Départements =
+CALCULATE(
+    DISTINCTCOUNT( Fact_Postes_Controles_Brigade[id_cm] ),
+    Fact_Postes_Controles_Brigade[id_cm] > 0,
+    Dim_ComptableMatieres[Nb_Departements_Intervention] >= 2
+)
+
+Nb CM Multi-Structures =
+CALCULATE(
+    DISTINCTCOUNT( Fact_Postes_Controles_Brigade[id_cm] ),
+    Fact_Postes_Controles_Brigade[id_cm] > 0,
+    Dim_ComptableMatieres[Nb_Structures_Intervention] >= 2
+)
+
+// ----------------------------------------------------------------------------
+// DOSSIER : 03 - Normalisation & Conformité Réglementaire
+// ----------------------------------------------------------------------------
+
+Nb Postes avec Acte de Nomination =
+CALCULATE(
+    COUNTROWS( Fact_Postes_Controles_Brigade ),
+    Fact_Postes_Controles_Brigade[A_Acte_Nomination] = TRUE()
+)
+
+% Acte de Nomination =
+DIVIDE( [Nb Postes avec Acte de Nomination], [Total Postes Contrôlés], 0 )
+
+Nb Postes Accrédités =
+CALCULATE(
+    COUNTROWS( Fact_Postes_Controles_Brigade ),
+    Fact_Postes_Controles_Brigade[A_Fiche_Accreditation] = TRUE()
+)
+
+% Fiche d'Accréditation =
+DIVIDE( [Nb Postes Accrédités], [Total Postes Contrôlés], 0 )
+
+Nb Postes Désignation Seule =
+CALCULATE(
+    COUNTROWS( Fact_Postes_Controles_Brigade ),
+    Fact_Postes_Controles_Brigade[Statut_Conformite_DNCM] = "Désignation simple"
+)
+
+Nb Postes avec PV de Passation =
+CALCULATE(
+    COUNTROWS( Fact_Postes_Controles_Brigade ),
+    Fact_Postes_Controles_Brigade[A_PV_Passation] = TRUE()
+)
+
+Nb Postes Sans Acte =
+CALCULATE(
+    COUNTROWS( Fact_Postes_Controles_Brigade ),
+    Fact_Postes_Controles_Brigade[Statut_Conformite_DNCM] = "Irrégulier / Sans acte"
+)
+
+Indice Global de Conformité DNCM (%) =
+// Pondération réglementaire :
+// Conforme complet (Nomination + Accréditation) = 100 %
+// Partiellement conforme (Nomination ou Accréditation ou PV) = 60 %
+// Désignation simple = 30 %
+// Irrégulier / Sans acte = 0 %
+VAR _Score =
+    SUMX(
+        Fact_Postes_Controles_Brigade,
+        SWITCH(
+            Fact_Postes_Controles_Brigade[Statut_Conformite_DNCM],
+            "Conforme complet", 1.0,
+            "Partiellement conforme", 0.6,
+            "Désignation simple", 0.3,
+            0.0
+        )
+    )
+RETURN
+DIVIDE( _Score, [Total Postes Contrôlés], 0 )
+
+// ----------------------------------------------------------------------------
+// DOSSIER : 04 - Qualification & Besoins Formation (CFCM / ENAM)
+// ----------------------------------------------------------------------------
+
+Nb Postes gérés par CM Formé =
+CALCULATE(
+    COUNTROWS( Fact_Postes_Controles_Brigade ),
+    Fact_Postes_Controles_Brigade[Est_Forme_Row] = TRUE()
+)
+
+% Postes gérés par CM Formé =
+DIVIDE( [Nb Postes gérés par CM Formé], [Total Postes Contrôlés], 0 )
+
+% CM Uniques CFCM =
+VAR _CFCM =
+    CALCULATE(
+        DISTINCTCOUNT( Fact_Postes_Controles_Brigade[id_cm] ),
+        Fact_Postes_Controles_Brigade[id_cm] > 0,
+        Dim_ComptableMatieres[Diplome_Consolide] = "CFCM"
+    )
+RETURN
+DIVIDE( _CFCM, [Nb Comptables-Matières Uniques], 0 )
+
+% CM Uniques ENAM =
+VAR _ENAM =
+    CALCULATE(
+        DISTINCTCOUNT( Fact_Postes_Controles_Brigade[id_cm] ),
+        Fact_Postes_Controles_Brigade[id_cm] > 0,
+        Dim_ComptableMatieres[Diplome_Consolide] = "ENAM"
+    )
+RETURN
+DIVIDE( _ENAM, [Nb Comptables-Matières Uniques], 0 )
+
+% CM Uniques Non Formés =
+VAR _NonFormes =
+    CALCULATE(
+        DISTINCTCOUNT( Fact_Postes_Controles_Brigade[id_cm] ),
+        Fact_Postes_Controles_Brigade[id_cm] > 0,
+        Dim_ComptableMatieres[Est_Forme] = FALSE()
+    )
+RETURN
+DIVIDE( _NonFormes, [Nb Comptables-Matières Uniques], 0 )
+
+Nb Anomalies Diplôme vs École =
+CALCULATE(
+    COUNTROWS( Fact_Postes_Controles_Brigade ),
+    Fact_Postes_Controles_Brigade[Alerte_Incoherence_Formation] = TRUE()
+)
+
+// ----------------------------------------------------------------------------
+// DOSSIER : 05 - Profil RH & Comparatif Recensement
+// ----------------------------------------------------------------------------
+
+Nb CM Recensés (Historique) =
+DISTINCTCOUNT( Fact_Recensement_Historique_CM[id_cm] )
+
+Total Postes Éclatés (Historique) =
+COUNTROWS( Fact_Postes_Recensement_Eclates )
+
+% Femmes (CM) =
+VAR _Femmes =
+    CALCULATE(
+        DISTINCTCOUNT( Fact_Recensement_Historique_CM[id_cm] ),
+        Fact_Recensement_Historique_CM[Sexe] = "Féminin"
+    )
+RETURN
+DIVIDE( _Femmes, [Nb CM Recensés (Historique)], 0 )
+
+% Anglophones (CM) =
+VAR _Anglo =
+    CALCULATE(
+        DISTINCTCOUNT( Fact_Recensement_Historique_CM[id_cm] ),
+        Fact_Recensement_Historique_CM[Langue] = "Anglais"
+    )
+RETURN
+DIVIDE( _Anglo, [Nb CM Recensés (Historique)], 0 )
+
+Nb Retraités Recensés =
+CALCULATE(
+    DISTINCTCOUNT( Fact_Recensement_Historique_CM[id_cm] ),
+    Fact_Recensement_Historique_CM[Position_RH] = "Retraité"
+)
+
+% Retraités =
+DIVIDE( [Nb Retraités Recensés], [Nb CM Recensés (Historique)], 0 )
+
+Ancienneté Moyenne (Ans) =
+AVERAGE( Fact_Recensement_Historique_CM[Anciennete_Annees] )
+
+Taux de Recouvrement Brigade vs Recensement =
+VAR _Communs =
+    CALCULATE(
+        DISTINCTCOUNT( Dim_ComptableMatieres[id_cm] ),
+        Dim_ComptableMatieres[Source_Presence] = "Commun aux deux bases"
+    )
+VAR _Recenses = [Nb CM Recensés (Historique)]
+RETURN
+DIVIDE( _Communs, _Recenses, 0 )
+
+// ----------------------------------------------------------------------------
+// DOSSIER : 06 - Qualité de Données & Dynamique UI
+// ----------------------------------------------------------------------------
+
+Score de Complétude (%) =
+// Moyenne de complétude sur 5 champs clés de contrôle terrain
+VAR _Total = [Total Postes Contrôlés]
+VAR _StructureOK =
+    CALCULATE(
+        COUNTROWS( Fact_Postes_Controles_Brigade ),
+        Dim_Structure[Sigle_Structure] <> "Non renseigné"
+    )
+VAR _ArrondOK =
+    CALCULATE(
+        COUNTROWS( Fact_Postes_Controles_Brigade ),
+        Dim_Localisation[Arrondissement] <> "Non renseigné"
+    )
+VAR _OrdOK =
+    CALCULATE(
+        COUNTROWS( Fact_Postes_Controles_Brigade ),
+        Fact_Postes_Controles_Brigade[id_ordonnateur] > 0
+    )
+VAR _CMOK = [Postes Pourvus]
+VAR _ActeOK = _Total - [Nb Postes Sans Acte]
+RETURN
+DIVIDE( _StructureOK + _ArrondOK + _OrdOK + _CMOK + _ActeOK, _Total * 5, 0 )
+
+Titre Dynamique Filtre =
+VAR _Reg =
+    IF(
+        ISFILTERED( Dim_Localisation[Region] ),
+        CONCATENATEX( VALUES( Dim_Localisation[Region] ), Dim_Localisation[Region], ", " ),
+        "Toutes les 10 Régions"
+    )
+VAR _Str =
+    IF(
+        ISFILTERED( Dim_Structure[Sigle_Structure] ),
+        CONCATENATEX( VALUES( Dim_Structure[Sigle_Structure] ), Dim_Structure[Sigle_Structure], ", " ),
+        "Toutes Structures"
+    )
+RETURN
+"Périmètre actif : " & _Reg & " | " & _Str
+
+Couleur Alerte Surcharge =
+VAR _MaxCumul = [Max Postes par CM]
+RETURN
+SWITCH(
+    TRUE(),
+    _MaxCumul >= 10, "#B03A2E",   // Rouge critique
+    _MaxCumul >= 5,  "#C99700",   // Or / Ambre alerte
+    _MaxCumul >= 2,  "#2E86C1",   // Bleu modéré
+    "#0B5345"                     // Vert institutionnel normal
+)
+
+// ----------------------------------------------------------------------------
+// DOSSIER : 07 - Module Inventaire 2026 (Prêt pour JotForm)
+// ----------------------------------------------------------------------------
+
+Total Biens Inventoriés (2026) =
+COALESCE( SUM( Fact_Inventaire_Biens_2026[Quantite] ), 0 )
+
+Valeur Patrimoine Estimée FCFA (2026) =
+COALESCE( SUM( Fact_Inventaire_Biens_2026[Valeur_Estimee_FCFA] ), 0 )
+
+% Biens Hors Service ou À Réformer (2026) =
+VAR _HS =
+    CALCULATE(
+        SUM( Fact_Inventaire_Biens_2026[Quantite] ),
+        Fact_Inventaire_Biens_2026[Etat_Bien] IN { "Hors service", "À réformer" }
+    )
+RETURN
+DIVIDE( _HS, [Total Biens Inventoriés (2026)], 0 )
+

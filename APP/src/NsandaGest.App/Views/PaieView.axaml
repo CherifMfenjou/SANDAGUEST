@@ -1,0 +1,792 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:NsandaGest.App.ViewModels"
+             xmlns:domain="clr-namespace:NsandaGest.Core.Domain;assembly=NsandaGest.Core"
+             x:Class="NsandaGest.App.Views.PaieView"
+             x:DataType="vm:PaieViewModel">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Spacing="16" Margin="22,8,22,22">
+            <Border Classes="hero">
+                <Grid ColumnDefinitions="*,Auto">
+                    <StackPanel Spacing="4">
+                        <TextBlock Text="Heures et paie" FontSize="22" FontWeight="Bold" Foreground="White" />
+                        <TextBlock Text="Affectations, séances visées, calcul puis validation par une autre personne."
+                                   FontSize="13" Foreground="#E0E7FF" TextWrapping="Wrap" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                        <Border Background="#33FFFFFF" CornerRadius="12" Padding="12,8">
+                            <StackPanel>
+                                <TextBlock Text="Agents" FontSize="11" Foreground="#C7D2FE" />
+                                <TextBlock Text="{Binding Agents.Count}" FontSize="13" FontWeight="Bold" Foreground="White" />
+                            </StackPanel>
+                        </Border>
+                        <Border Background="#33FFFFFF" CornerRadius="12" Padding="12,8">
+                            <StackPanel>
+                                <TextBlock Text="Net période" FontSize="11" Foreground="#C7D2FE" />
+                                <TextBlock Text="{Binding TotalNet}" FontSize="13" FontWeight="Bold" Foreground="White" />
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </Grid>
+            </Border>
+            <Border Classes="onglets">
+                <StackPanel Orientation="Horizontal" Spacing="2">
+                    <Button Classes="onglet"
+                            Classes.actif="{Binding EstOngletPersonnel}"
+                            Content="Personnel"
+                            Command="{Binding AfficherOngletPersonnelCommand}"
+                            IsVisible="{Binding PeutGererPersonnel}" />
+                    <Button Classes="onglet"
+                            Classes.actif="{Binding EstOngletAffectations}"
+                            Content="Affectations"
+                            Command="{Binding AfficherOngletAffectationsCommand}"
+                            IsVisible="{Binding PeutGererAffectations}" />
+                    <Button Classes="onglet"
+                            Classes.actif="{Binding EstOngletSeances}"
+                            Content="Séances"
+                            Command="{Binding AfficherOngletSeancesCommand}" />
+                    <Button Classes="onglet"
+                            Classes.actif="{Binding EstOngletPaie}"
+                            Content="Paie"
+                            Command="{Binding AfficherOngletPaieCommand}" />
+                </StackPanel>
+            </Border>
+
+            <!-- Notifications globales -->
+            <Border Classes="alerteSucces" IsVisible="{Binding EstSucces}">
+                <TextBlock Text="{Binding MessageStatut}"
+                           FontSize="15"
+                           Foreground="{StaticResource BrosseSucces}"
+                           TextWrapping="Wrap" />
+            </Border>
+
+            <Border Classes="alerteErreur" IsVisible="{Binding EstEchec}">
+                <TextBlock Text="{Binding MessageStatut}"
+                           FontSize="15"
+                           Foreground="{StaticResource BrosseDanger}"
+                           TextWrapping="Wrap" />
+            </Border>
+
+            <!-- ============================================================ -->
+            <!-- ONGLET 1 : PERSONNEL ENSEIGNANT                              -->
+            <!-- ============================================================ -->
+            <Grid ColumnDefinitions="2*,16,*" IsVisible="{Binding EstOngletPersonnel}">
+                <!-- Liste des agents -->
+                <Border Grid.Column="0" Classes="carte" Padding="0">
+                    <StackPanel>
+                        <Grid Margin="18,14" ColumnDefinitions="*,Auto">
+                            <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                                <TextBlock Text="Personnel enseignant"
+                                           FontSize="16"
+                                           FontWeight="Bold"
+                                           Foreground="{StaticResource BrosseTitre}" />
+                                <Button Classes="secondaire"
+                                        Content="Importer un fichier"
+                                        Padding="10,4"
+                                        MinHeight="30"
+                                        Command="{Binding ImporterPersonnelCsvCommand}"
+                                        IsVisible="{Binding PeutGererPersonnel}" />
+                                <Border Classes="badge">
+                                    <TextBlock Text="{Binding Agents.Count, StringFormat='{}{0} enseignant(s)'}"
+                                               FontSize="12"
+                                               FontWeight="SemiBold"
+                                               Foreground="{StaticResource BrossePrimaire}" />
+                                </Border>
+                            </StackPanel>
+                        </Grid>
+
+                        <!-- En-tête des colonnes -->
+                        <Border Background="{StaticResource BrosseFondGris}"
+                                BorderBrush="{StaticResource BrosseBordure}"
+                                BorderThickness="0,1,0,1"
+                                Padding="16,8">
+                            <Grid ColumnDefinitions="*,110,120,130">
+                                <TextBlock Grid.Column="0" Text="Nom et Prénoms" FontWeight="SemiBold" FontSize="14" Foreground="{StaticResource BrosseTitre}" />
+                                <TextBlock Grid.Column="1" Text="Contrat" FontWeight="SemiBold" FontSize="14" Foreground="{StaticResource BrosseTitre}" />
+                                <TextBlock Grid.Column="2" Text="Téléphone" FontWeight="SemiBold" FontSize="14" Foreground="{StaticResource BrosseTitre}" />
+                                <TextBlock Grid.Column="3" Text="Rémunération" FontWeight="SemiBold" FontSize="14" Foreground="{StaticResource BrosseTitre}" TextAlignment="Right" />
+                            </Grid>
+                        </Border>
+
+                        <!-- Liste sélectionnable -->
+                        <ListBox ItemsSource="{Binding Agents}"
+                                 SelectedItem="{Binding AgentSelectionne, Mode=TwoWay}"
+                                 Background="Transparent"
+                                 MaxHeight="450">
+                            <ListBox.ItemTemplate>
+                                <DataTemplate DataType="domain:AgentInfo">
+                                    <Grid ColumnDefinitions="*,110,120,130" Margin="0,4">
+                                        <TextBlock Grid.Column="0" Text="{Binding NomComplet}" FontWeight="SemiBold" VerticalAlignment="Center" />
+                                        <TextBlock Grid.Column="1" Text="{Binding TypeContrat}" FontSize="14" VerticalAlignment="Center" />
+                                        <TextBlock Grid.Column="2" Text="{Binding Telephone}" FontSize="14" VerticalAlignment="Center" />
+                                        <TextBlock Grid.Column="3" Text="{Binding RemunerationTexte}" VerticalAlignment="Center" TextAlignment="Right" />
+                                    </Grid>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+                    </StackPanel>
+                </Border>
+
+                <!-- Fiche / Formulaire agent -->
+                <Border Grid.Column="2" Classes="carte">
+                    <StackPanel Spacing="14">
+                        <TextBlock Text="Fiche de l'enseignant"
+                                   FontSize="18"
+                                   FontWeight="SemiBold"
+                                   Foreground="{StaticResource BrosseTitre}" />
+
+                        <StackPanel Spacing="4">
+                            <TextBlock Text="Nom" Classes="libelleChamp" />
+                            <TextBox Text="{Binding AgentNom, Mode=TwoWay}" />
+                        </StackPanel>
+
+                        <StackPanel Spacing="4">
+                            <TextBlock Text="Prénoms" Classes="libelleChamp" />
+                            <TextBox Text="{Binding AgentPrenoms, Mode=TwoWay}" />
+                        </StackPanel>
+
+                        <StackPanel Spacing="4">
+                            <TextBlock Text="Téléphone" Classes="libelleChamp" />
+                            <TextBox Text="{Binding AgentTelephone, Mode=TwoWay}" />
+                        </StackPanel>
+
+                        <StackPanel Spacing="4">
+                            <TextBlock Text="Contrat" Classes="libelleChamp" />
+                            <ComboBox HorizontalAlignment="Stretch" SelectedValue="{Binding AgentTypeContrat, Mode=TwoWay}" SelectedValueBinding="{Binding Content}">
+                                <ComboBoxItem Content="VACATAIRE" />
+                                <ComboBoxItem Content="TITULAIRE" />
+                            </ComboBox>
+                        </StackPanel>
+
+                        <StackPanel Spacing="4">
+                            <TextBlock Text="{Binding LibelleSalaireOuTaux}" Classes="libelleChamp" />
+                            <TextBox Text="{Binding AgentSalaireOuTaux, Mode=TwoWay}"
+                                     TextChanged="SurSalaireChangee" />
+                        </StackPanel>
+
+                        <Grid ColumnDefinitions="*,10,*" Margin="0,8,0,0">
+                            <Button Grid.Column="0"
+                                    Classes="secondaire"
+                                    Content="Nouveau"
+                                    Command="{Binding NouveauAgentCommand}" />
+                            <Button Grid.Column="2"
+                                    Classes="primaire"
+                                    Content="Enregistrer"
+                                    Command="{Binding EnregistrerAgentCommand}" />
+                        </Grid>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <!-- ============================================================ -->
+            <!-- ONGLET 2 : AFFECTATIONS DES COURS                            -->
+            <!-- ============================================================ -->
+            <StackPanel Spacing="16" IsVisible="{Binding EstOngletAffectations}">
+                <!-- Formulaire d'affectation -->
+                <Border Classes="carte">
+                    <StackPanel Spacing="12">
+                        <TextBlock Text="Attribuer un cours à un enseignant"
+                                   FontSize="18"
+                                   FontWeight="SemiBold"
+                                   Foreground="{StaticResource BrosseTitre}" />
+
+                        <Grid ColumnDefinitions="*,12,*,12,*,12,Auto" VerticalAlignment="Bottom">
+                            <StackPanel Grid.Column="0" Spacing="4">
+                                <TextBlock Text="Enseignant *" FontWeight="SemiBold" FontSize="14" />
+                                <ComboBox HorizontalAlignment="Stretch"
+                                          ItemsSource="{Binding Agents}"
+                                          SelectedItem="{Binding AffectationAgentChoisi, Mode=TwoWay}">
+                                    <ComboBox.ItemTemplate>
+                                        <DataTemplate DataType="domain:AgentInfo">
+                                            <TextBlock Text="{Binding NomComplet}" />
+                                        </DataTemplate>
+                                    </ComboBox.ItemTemplate>
+                                </ComboBox>
+                            </StackPanel>
+
+                            <StackPanel Grid.Column="2" Spacing="4">
+                                <TextBlock Text="Matière *" FontWeight="SemiBold" FontSize="14" />
+                                <ComboBox HorizontalAlignment="Stretch"
+                                          ItemsSource="{Binding MatieresDisponibles}"
+                                          SelectedItem="{Binding AffectationMatiereChoisie, Mode=TwoWay}">
+                                    <ComboBox.ItemTemplate>
+                                        <DataTemplate DataType="domain:MatiereInfo">
+                                            <TextBlock Text="{Binding Libelle}" />
+                                        </DataTemplate>
+                                    </ComboBox.ItemTemplate>
+                                </ComboBox>
+                            </StackPanel>
+
+                            <StackPanel Grid.Column="4" Spacing="4">
+                                <TextBlock Text="Classe *" FontWeight="SemiBold" FontSize="14" />
+                                <ComboBox HorizontalAlignment="Stretch"
+                                          ItemsSource="{Binding ClassesDisponibles}"
+                                          SelectedItem="{Binding AffectationClasseChoisie, Mode=TwoWay}">
+                                    <ComboBox.ItemTemplate>
+                                        <DataTemplate DataType="domain:ClasseInfo">
+                                            <TextBlock Text="{Binding Libelle}" />
+                                        </DataTemplate>
+                                    </ComboBox.ItemTemplate>
+                                </ComboBox>
+                            </StackPanel>
+
+                            <Button Grid.Column="6"
+                                    Classes="primaire"
+                                    Content="Affecter"
+                                    Command="{Binding AffecterCommand}"
+                                    VerticalAlignment="Bottom" />
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <!-- Liste des affectations -->
+                <Border Classes="carte" Padding="0">
+                    <StackPanel>
+                        <Grid Margin="18,14" ColumnDefinitions="*,Auto,Auto">
+                            <TextBlock Grid.Column="0"
+                                       Text="Affectations de l'année scolaire en cours"
+                                       FontSize="16"
+                                       FontWeight="Bold"
+                                       Foreground="{StaticResource BrosseTitre}" />
+                            <Button Grid.Column="1"
+                                    Classes="secondaire"
+                                    Content="Importer un fichier"
+                                    Margin="0,0,12,0"
+                                    Padding="10,4"
+                                    MinHeight="30"
+                                    Command="{Binding ImporterAffectationsCsvCommand}"
+                                    IsVisible="{Binding PeutGererAffectations}" />
+                            <TextBlock Grid.Column="2"
+                                       Text="{Binding Affectations.Count, StringFormat='{}{0} affectation(s)'}"
+                                       FontSize="14"
+                                       Foreground="{StaticResource BrosseMuet}"
+                                       VerticalAlignment="Center" />
+                        </Grid>
+
+                        <Border Background="{StaticResource BrosseFondGris}"
+                                BorderBrush="{StaticResource BrosseBordure}"
+                                BorderThickness="0,1,0,1"
+                                Padding="16,8">
+                            <Grid ColumnDefinitions="140,240,*,100">
+                                <TextBlock Grid.Column="0" Text="Classe" FontWeight="SemiBold" FontSize="14" Foreground="{StaticResource BrosseTitre}" />
+                                <TextBlock Grid.Column="1" Text="Matière" FontWeight="SemiBold" FontSize="14" Foreground="{StaticResource BrosseTitre}" />
+                                <TextBlock Grid.Column="2" Text="Enseignant" FontWeight="SemiBold" FontSize="14" Foreground="{StaticResource BrosseTitre}" />
+                                <TextBlock Grid.Column="3" Text="Action" FontWeight="SemiBold" FontSize="14" Foreground="{StaticResource BrosseTitre}" TextAlignment="Center" />
+                            </Grid>
+                        </Border>
+
+                        <ItemsControl ItemsSource="{Binding Affectations}" MaxHeight="450">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate DataType="domain:AffectationInfo">
+                                    <Border BorderBrush="{StaticResource BrosseBordure}"
+                                            BorderThickness="0,0,0,1"
+                                            Padding="16,8">
+                                        <Grid ColumnDefinitions="140,240,*,100">
+                                            <TextBlock Grid.Column="0" Text="{Binding ClasseLibelle}" FontWeight="SemiBold" VerticalAlignment="Center" />
+                                            <TextBlock Grid.Column="1" Text="{Binding MatiereLibelle}" VerticalAlignment="Center" />
+                                            <TextBlock Grid.Column="2" Text="{Binding AgentNomComplet}" FontWeight="Medium" VerticalAlignment="Center" />
+                                            <Button Grid.Column="3"
+                                                    Classes="danger"
+                                                    Content="Retirer"
+                                                    Command="{Binding ((vm:PaieViewModel)DataContext).RetirerAffectationCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                    CommandParameter="{Binding Id}"
+                                                    Padding="10,4"
+                                                    MinHeight="30"
+                                                    HorizontalAlignment="Center" />
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+
+            <!-- ============================================================ -->
+            <!-- ONGLET 3 : CAHIER DE TEXTES & SÉANCES                        -->
+            <!-- ============================================================ -->
+            <StackPanel Spacing="16" IsVisible="{Binding EstOngletSeances}">
+                <!-- Saisie et filtres -->
+                <Grid ColumnDefinitions="2*,16,*">
+                    <!-- Saisie de séance -->
+                    <Border Grid.Column="0" Classes="carte" IsVisible="{Binding PeutSaisirSeances}">
+                        <StackPanel Spacing="12">
+                            <TextBlock Text="Enregistrer une séance au cahier de textes"
+                                       FontSize="18"
+                                       FontWeight="SemiBold"
+                                       Foreground="{StaticResource BrosseTitre}" />
+
+                            <Grid ColumnDefinitions="*,10,130,10,90,10,Auto">
+                                <StackPanel Grid.Column="0" Spacing="4">
+                                    <TextBlock Text="Cours" Classes="libelleChamp" />
+                                    <ComboBox HorizontalAlignment="Stretch"
+                                              ItemsSource="{Binding Affectations}"
+                                              SelectedItem="{Binding SeanceAffectationChoisie, Mode=TwoWay}">
+                                        <ComboBox.ItemTemplate>
+                                            <DataTemplate DataType="domain:AffectationInfo">
+                                                <TextBlock Text="{Binding DescriptionComplete}" />
+                                            </DataTemplate>
+                                        </ComboBox.ItemTemplate>
+                                    </ComboBox>
+                                </StackPanel>
+
+                                <StackPanel Grid.Column="2" Spacing="4">
+                                    <TextBlock Text="Date" Classes="libelleChamp" />
+                                    <CalendarDatePicker SelectedDate="{Binding SeanceDateIso, Mode=TwoWay, Converter={StaticResource DateTexteConverter}, ConverterParameter=yyyy-MM-dd}" />
+                                </StackPanel>
+
+                                <StackPanel Grid.Column="4" Spacing="4">
+                                    <TextBlock Text="Heures" Classes="libelleChamp" />
+                                    <TextBox Text="{Binding SeanceDureeHeures, Mode=TwoWay}"
+                                             TextChanged="SurDureeChangee" />
+                                </StackPanel>
+
+                                <StackPanel Grid.Column="6" VerticalAlignment="Center" Margin="0,18,0,0">
+                                    <CheckBox IsChecked="{Binding SeanceFaite, Mode=TwoWay}" Content="Séance tenue" />
+                                </StackPanel>
+                            </Grid>
+
+                            <StackPanel Spacing="4">
+                                <TextBlock Text="Contenu de la leçon" Classes="libelleChamp" />
+                                <TextBox Text="{Binding SeanceContenuLecon, Mode=TwoWay}"
+                                         AcceptsReturn="True"
+                                         Height="56" />
+                            </StackPanel>
+
+                            <Button Classes="primaire"
+                                    Content="Enregistrer la séance"
+                                    HorizontalAlignment="Right"
+                                    Command="{Binding EnregistrerSeanceCommand}" />
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Filtres -->
+                    <Border Grid.Column="2" Classes="carte">
+                        <StackPanel Spacing="10">
+                            <TextBlock Text="Filtrer les séances"
+                                       FontSize="16"
+                                       FontWeight="SemiBold"
+                                       Foreground="{StaticResource BrosseTitre}" />
+
+                            <StackPanel Spacing="3">
+                                <TextBlock Text="Mois" Classes="libelleChamp" />
+                                <CalendarDatePicker SelectedDate="{Binding FiltreSeanceMois, Mode=TwoWay, Converter={StaticResource DateTexteConverter}, ConverterParameter=yyyy-MM}" />
+                            </StackPanel>
+
+                            <StackPanel Spacing="3">
+                                <TextBlock Text="Classe" FontSize="14" />
+                                <ComboBox HorizontalAlignment="Stretch"
+                                          ItemsSource="{Binding ClassesDisponibles}"
+                                          SelectedItem="{Binding FiltreSeanceClasse, Mode=TwoWay}">
+                                    <ComboBox.ItemTemplate>
+                                        <DataTemplate DataType="domain:ClasseInfo">
+                                            <TextBlock Text="{Binding Libelle}" />
+                                        </DataTemplate>
+                                    </ComboBox.ItemTemplate>
+                                </ComboBox>
+                            </StackPanel>
+
+                            <Button Classes="secondaire"
+                                    Content="Appliquer les filtres"
+                                    HorizontalAlignment="Stretch"
+                                    Command="{Binding FiltrerSeancesCommand}"
+                                    Margin="0,6,0,0" />
+                        </StackPanel>
+                    </Border>
+                </Grid>
+
+                <!-- Liste des séances avec Visa -->
+                <Border Classes="carte" Padding="0">
+                    <StackPanel>
+                        <Grid Margin="18,14" ColumnDefinitions="*,Auto,Auto">
+                            <TextBlock Grid.Column="0"
+                                       Text="Historique des séances et visas du censeur"
+                                       FontSize="16"
+                                       FontWeight="Bold"
+                                       Foreground="{StaticResource BrosseTitre}" />
+                            <Button Grid.Column="1"
+                                    Classes="secondaire"
+                                    Content="Importer un fichier"
+                                    Margin="0,0,12,0"
+                                    Padding="10,4"
+                                    MinHeight="30"
+                                    Command="{Binding ImporterSeancesCsvCommand}"
+                                    IsVisible="{Binding PeutSaisirSeances}" />
+                            <TextBlock Grid.Column="2"
+                                       Text="{Binding Seances.Count, StringFormat='{}{0} séance(s)'}"
+                                       FontSize="14"
+                                       Foreground="{StaticResource BrosseMuet}"
+                                       VerticalAlignment="Center" />
+                        </Grid>
+
+                        <Border Background="{StaticResource BrosseFondGris}"
+                                BorderBrush="{StaticResource BrosseBordure}"
+                                BorderThickness="0,1,0,1"
+                                Padding="16,8">
+                            <Grid ColumnDefinitions="100,80,140,160,70,*,150,90">
+                                <TextBlock Grid.Column="0" Text="Date" FontWeight="SemiBold" FontSize="14" Foreground="{StaticResource BrosseTitre}" />
+                                <TextBlock Grid.Column="1" Text="Classe" FontWeight="SemiBold" FontSize="14" Foreground="{StaticResource BrosseTitre}" />
+                                <TextBlock Grid.Column="2" Text="Matière" FontWeight="SemiBold" FontSize="14" Foreground="{StaticResource BrosseTitre}" />
+                                <TextBlock Grid.Column="3" Text="Enseignant" FontWeight="SemiBold" FontSize="14" Foreground="{StaticResource BrosseTitre}" />
+                                <TextBlock Grid.Column="4" Text="Durée" FontWeight="SemiBold" FontSize="14" Foreground="{StaticResource BrosseTitre}" />
+                                <TextBlock Grid.Column="5" Text="Contenu leçon" FontWeight="SemiBold" FontSize="14" Foreground="{StaticResource BrosseTitre}" />
+                                <TextBlock Grid.Column="6" Text="Statut" FontWeight="SemiBold" FontSize="14" Foreground="{StaticResource BrosseTitre}" />
+                                <TextBlock Grid.Column="7" Text="Visa" FontWeight="SemiBold" FontSize="14" Foreground="{StaticResource BrosseTitre}" TextAlignment="Center" />
+                            </Grid>
+                        </Border>
+
+                        <ItemsControl ItemsSource="{Binding Seances}" MaxHeight="450">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate DataType="vm:SeanceItemViewModel">
+                                    <Border BorderBrush="{StaticResource BrosseBordure}"
+                                            BorderThickness="0,0,0,1"
+                                            Padding="16,8">
+                                        <Grid ColumnDefinitions="100,80,140,160,70,*,150,90">
+                                            <TextBlock Grid.Column="0" Text="{Binding DateSeance}" VerticalAlignment="Center" />
+                                            <TextBlock Grid.Column="1" Text="{Binding ClasseLibelle}" VerticalAlignment="Center" />
+                                            <TextBlock Grid.Column="2" Text="{Binding MatiereLibelle}" VerticalAlignment="Center" />
+                                            <TextBlock Grid.Column="3" Text="{Binding AgentNomComplet}" FontWeight="Medium" VerticalAlignment="Center" />
+                                            <TextBlock Grid.Column="4" Text="{Binding DureeTexte}" VerticalAlignment="Center" />
+                                            <TextBlock Grid.Column="5" Text="{Binding ContenuLecon}" VerticalAlignment="Center" TextWrapping="Wrap" />
+                                            <TextBlock Grid.Column="6" Text="{Binding StatutTexte}" VerticalAlignment="Center" FontSize="14" />
+                                            <Button Grid.Column="7"
+                                                    Classes="succes"
+                                                    Content="Viser"
+                                                    Command="{Binding ((vm:PaieViewModel)DataContext).ViserSeanceCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                    CommandParameter="{Binding Id}"
+                                                    IsVisible="{Binding PeutEtreVisee}"
+                                                    IsEnabled="{Binding ((vm:PaieViewModel)DataContext).PeutViserSeance, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                    Padding="10,4"
+                                                    MinHeight="30"
+                                                    HorizontalAlignment="Center" />
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+
+            <!-- ============================================================ -->
+            <!-- ONGLET 4 : PAIE DU MOIS                                      -->
+            <!-- ============================================================ -->
+            <StackPanel Spacing="16" IsVisible="{Binding EstOngletPaie}">
+                <!-- Barre de calcul et statut -->
+                <Border Classes="carte">
+                    <Grid ColumnDefinitions="Auto,14,Auto,14,Auto,14,*,14,Auto" VerticalAlignment="Center">
+                        <!-- Sélecteur de période -->
+                        <StackPanel Grid.Column="0" Spacing="4">
+                            <TextBlock Text="Période" Classes="libelleChamp" />
+                            <CalendarDatePicker SelectedDate="{Binding PeriodePaie, Mode=TwoWay, Converter={StaticResource DateTexteConverter}, ConverterParameter=yyyy-MM}"
+                                               Width="160" />
+                        </StackPanel>
+
+                        <!-- Retenues forfaitaires -->
+                        <StackPanel Grid.Column="2" Spacing="4">
+                            <TextBlock Text="Retenues fixes (FCFA)" FontWeight="SemiBold" FontSize="14" />
+                            <TextBox Text="{Binding RetenuesFixes, Mode=TwoWay}" Width="150"
+                                     TextChanged="SurRetenuesChangee" />
+                        </StackPanel>
+
+                        <!-- Bouton Calculer -->
+                        <Button Grid.Column="4"
+                                Classes="primaire"
+                                Content="Calculer les fiches"
+                                Command="{Binding CalculerPaieCommand}"
+                                IsVisible="{Binding PeutCalculerPaie}"
+                                IsEnabled="{Binding !PeriodeEstValidee}"
+                                VerticalAlignment="Bottom" />
+
+                        <!-- État de la période -->
+                        <StackPanel Grid.Column="6" VerticalAlignment="Center" Margin="16,0">
+                            <TextBlock Text="État de la paie :" FontSize="14" Foreground="{StaticResource BrosseMuet}" />
+                            <TextBlock Text="{Binding EtatPeriode}"
+                                       FontSize="16"
+                                       FontWeight="Bold"
+                                       Foreground="{StaticResource BrosseTitre}" />
+                        </StackPanel>
+
+                        <!-- Bouton Valider le mois -->
+                        <Button Grid.Column="8"
+                                Classes="primaire"
+                                Content="Valider le mois"
+                                Command="{Binding DemanderValidationPaieCommand}"
+                                IsEnabled="{Binding !PeriodeEstValidee}"
+                                VerticalAlignment="Bottom" />
+                    </Grid>
+                </Border>
+
+                <!-- Indicateurs financiers du mois -->
+                <Grid ColumnDefinitions="*,14,*,14,*,14,*">
+                    <Border Grid.Column="0" Classes="carte">
+                        <StackPanel Spacing="4">
+                            <TextBlock Text="Heures visées (Vacataires)" FontSize="14" Foreground="{StaticResource BrosseMuet}" />
+                            <TextBlock Text="{Binding TotalHeuresVisees}" FontSize="22" FontWeight="Bold" Foreground="{StaticResource BrosseTitre}" />
+                        </StackPanel>
+                    </Border>
+
+                    <Border Grid.Column="2" Classes="carte">
+                        <StackPanel Spacing="4">
+                            <TextBlock Text="Net du mois" FontSize="14" Foreground="{StaticResource BrosseMuet}" />
+                            <TextBlock Text="{Binding TotalNet}" FontSize="22" FontWeight="Bold" Foreground="{StaticResource BrosseTitre}" />
+                        </StackPanel>
+                    </Border>
+
+                    <Border Grid.Column="4" Classes="carte">
+                        <StackPanel Spacing="4">
+                            <TextBlock Text="Déjà versé" FontSize="14" Foreground="{StaticResource BrosseMuet}" />
+                            <TextBlock Text="{Binding TotalVerse}" FontSize="22" FontWeight="Bold" Foreground="{StaticResource BrossePrimaire}" />
+                        </StackPanel>
+                    </Border>
+
+                    <Border Grid.Column="6" Classes="carte">
+                        <StackPanel Spacing="4">
+                            <TextBlock Text="Reste à verser" FontSize="14" Foreground="{StaticResource BrosseMuet}" />
+                            <TextBlock Text="{Binding TotalReste}" FontSize="22" FontWeight="Bold" Foreground="{StaticResource BrosseTitre}" />
+                        </StackPanel>
+                    </Border>
+                </Grid>
+
+                <Border Classes="carte"
+                        BorderBrush="{StaticResource BrossePrimaire}"
+                        IsVisible="{Binding EstFormulaireVersementVisible}">
+                    <StackPanel Spacing="12">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <StackPanel Grid.Column="0" Spacing="4">
+                                <TextBlock Text="{Binding LibelleVersement}"
+                                           FontSize="16"
+                                           FontWeight="SemiBold"
+                                           Foreground="{StaticResource BrosseTitre}" />
+                                <TextBlock Text="{Binding DetailVersement}"
+                                           FontSize="14"
+                                           Foreground="{StaticResource BrosseMuet}" />
+                            </StackPanel>
+                            <Button Grid.Column="1"
+                                    Classes="secondaire"
+                                    Content="Annuler"
+                                    Command="{Binding FermerVersementCommand}" />
+                        </Grid>
+                        <Grid ColumnDefinitions="220,12,*" VerticalAlignment="Bottom">
+                            <StackPanel Grid.Column="0" Spacing="4">
+                                <TextBlock Text="Montant de ce versement (FCFA)" Classes="libelleChamp" />
+                                <TextBox Text="{Binding MontantVersement, Mode=TwoWay}"
+                                         TextChanged="SurVersementChangee" />
+                            </StackPanel>
+                            <Button Grid.Column="2"
+                                    Classes="primaire"
+                                    Content="Enregistrer le versement"
+                                    Command="{Binding EnregistrerVersementCommand}"
+                                    VerticalAlignment="Bottom"
+                                    HorizontalAlignment="Left" />
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <!-- Fiches de paie : une carte par enseignant -->
+                <Border Classes="carte" Padding="0">
+                    <StackPanel>
+                        <Grid Margin="18,16,18,8" ColumnDefinitions="*,Auto">
+                            <StackPanel Grid.Column="0" Spacing="2">
+                                <TextBlock Text="Fiches de paie du mois"
+                                           FontSize="18"
+                                           FontWeight="Bold"
+                                           Foreground="{StaticResource BrosseTitre}" />
+                                <TextBlock Text="Net, versements et reste à payer, enseignant par enseignant"
+                                           FontSize="14"
+                                           Foreground="{StaticResource BrosseMuet}" />
+                            </StackPanel>
+                            <Border Grid.Column="1"
+                                    Background="{StaticResource BrosseFondGris}"
+                                    BorderBrush="{StaticResource BrosseBordure}"
+                                    BorderThickness="1"
+                                    CornerRadius="10"
+                                    Padding="10,4"
+                                    VerticalAlignment="Center">
+                                <TextBlock Text="{Binding Bulletins.Count, StringFormat='{}{0} fiche(s)'}"
+                                           FontSize="14"
+                                           FontWeight="SemiBold"
+                                           Foreground="{StaticResource BrosseMuet}" />
+                            </Border>
+                        </Grid>
+
+                        <ItemsControl ItemsSource="{Binding Bulletins}" Margin="12,4,12,16">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate DataType="vm:BulletinItemViewModel">
+                                    <Border Classes="carte" Margin="0,0,0,10" Padding="0">
+                                        <Grid ColumnDefinitions="*,Auto">
+                                            <StackPanel Grid.Column="0" Margin="16,14,12,14" Spacing="10">
+                                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                                    <TextBlock Text="{Binding AgentNomComplet}"
+                                                               FontSize="17"
+                                                               FontWeight="Bold"
+                                                               Foreground="{StaticResource BrosseTitre}"
+                                                               VerticalAlignment="Center" />
+                                                    <Border Background="{StaticResource BrosseOrPale}"
+                                                            CornerRadius="10"
+                                                            Padding="8,3"
+                                                            VerticalAlignment="Center">
+                                                        <TextBlock Text="{Binding ContratTexte}"
+                                                                   FontSize="13"
+                                                                   FontWeight="SemiBold"
+                                                                   Foreground="{StaticResource BrossePrimaire}" />
+                                                    </Border>
+                                                    <TextBlock Text="{Binding HeuresTexte}"
+                                                               FontSize="13"
+                                                               Foreground="{StaticResource BrosseMuet}"
+                                                               VerticalAlignment="Center" />
+                                                </StackPanel>
+                                                <Grid ColumnDefinitions="*,*,*">
+                                                    <StackPanel Grid.Column="0" Spacing="2" Margin="0,0,12,0">
+                                                        <TextBlock Text="Net du mois" FontSize="13" Foreground="{StaticResource BrosseMuet}" />
+                                                        <TextBlock Text="{Binding NetTexte}" FontSize="18" FontWeight="Bold"
+                                                                   Foreground="{StaticResource BrosseTitre}" />
+                                                    </StackPanel>
+                                                    <StackPanel Grid.Column="1" Spacing="2" Margin="0,0,12,0">
+                                                        <TextBlock Text="Déjà versé" FontSize="13" Foreground="{StaticResource BrosseMuet}" />
+                                                        <TextBlock Text="{Binding VerseTexte}" FontSize="18" FontWeight="Bold"
+                                                                   Foreground="{StaticResource BrossePrimaire}" />
+                                                    </StackPanel>
+                                                    <StackPanel Grid.Column="2" Spacing="2">
+                                                        <TextBlock Text="Reste à verser" FontSize="13" Foreground="{StaticResource BrosseMuet}" />
+                                                        <TextBlock Text="{Binding ResteTexte}" FontSize="18" FontWeight="Bold"
+                                                                   Foreground="{StaticResource BrosseTitre}" />
+                                                    </StackPanel>
+                                                </Grid>
+                                            </StackPanel>
+
+                                            <StackPanel Grid.Column="1"
+                                                        Margin="0,14,16,14"
+                                                        Spacing="10"
+                                                        VerticalAlignment="Center"
+                                                        MinWidth="160">
+                                                <Border Background="{StaticResource BrosseFondSucces}"
+                                                        CornerRadius="10"
+                                                        Padding="10,4"
+                                                        HorizontalAlignment="Right"
+                                                        IsVisible="{Binding EstSolde}">
+                                                    <TextBlock Text="{Binding StatutTexte}"
+                                                               FontSize="13"
+                                                               FontWeight="SemiBold"
+                                                               Foreground="{StaticResource BrosseSucces}"
+                                                               TextAlignment="Center" />
+                                                </Border>
+                                                <Border Background="{StaticResource BrosseFondAlerte}"
+                                                        CornerRadius="10"
+                                                        Padding="10,4"
+                                                        HorizontalAlignment="Right"
+                                                        IsVisible="{Binding EstAvance}">
+                                                    <TextBlock Text="{Binding StatutTexte}"
+                                                               FontSize="13"
+                                                               FontWeight="SemiBold"
+                                                               Foreground="{StaticResource BrosseAvertissement}"
+                                                               TextAlignment="Center" />
+                                                </Border>
+                                                <Border Background="{StaticResource BrosseOrPale}"
+                                                        CornerRadius="10"
+                                                        Padding="10,4"
+                                                        HorizontalAlignment="Right"
+                                                        IsVisible="{Binding EstAPayer}">
+                                                    <TextBlock Text="{Binding StatutTexte}"
+                                                               FontSize="13"
+                                                               FontWeight="SemiBold"
+                                                               Foreground="{StaticResource BrossePrimaire}"
+                                                               TextAlignment="Center" />
+                                                </Border>
+                                                <Border Background="{StaticResource BrosseFondGris}"
+                                                        CornerRadius="10"
+                                                        Padding="10,4"
+                                                        HorizontalAlignment="Right"
+                                                        IsVisible="{Binding EstRienAVerser}">
+                                                    <TextBlock Text="{Binding StatutTexte}"
+                                                               FontSize="13"
+                                                               FontWeight="SemiBold"
+                                                               Foreground="{StaticResource BrosseMuet}"
+                                                               TextAlignment="Center" />
+                                                </Border>
+                                                <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right">
+                                                    <Button Classes="primaire"
+                                                            Content="Verser"
+                                                            Command="{Binding ((vm:PaieViewModel)DataContext).OuvrirVersementCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                            CommandParameter="{Binding}"
+                                                            IsVisible="{Binding PeutRecevoirVersement}"
+                                                            IsEnabled="{Binding ((vm:PaieViewModel)DataContext).PeutVerserPaie, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                            Padding="12,6"
+                                                            MinHeight="36" />
+                                                    <Button Classes="secondaire"
+                                                            Content="Fiche"
+                                                            Command="{Binding ((vm:PaieViewModel)DataContext).ImprimerFichePaieCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                            CommandParameter="{Binding}"
+                                                            Padding="12,6"
+                                                            MinHeight="36" />
+                                                </StackPanel>
+                                            </StackPanel>
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+
+                <!-- Volet / Modale de validation par second compte (Règle I8) -->
+                <Border Classes="carte"
+                        Background="{StaticResource BrosseFondGris}"
+                        BorderBrush="{StaticResource BrossePrimaire}"
+                        BorderThickness="1"
+                        IsVisible="{Binding EstModaleValidationVisible}">
+                    <StackPanel Spacing="14">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <StackPanel Grid.Column="0" Spacing="2">
+                                <TextBlock Text="Validation de la paie par un tiers"
+                                           FontSize="18"
+                                           FontWeight="Bold"
+                                           Foreground="{StaticResource BrosseTitre}" />
+                                <TextBlock Text="Celui qui calcule la paie ne peut pas la valider lui-même."
+                                           FontSize="15"
+                                           FontWeight="SemiBold" />
+                            </StackPanel>
+                            <Button Grid.Column="1"
+                                    Classes="secondaire"
+                                    Content="Annuler"
+                                    Height="32"
+                                    Command="{Binding FermerValidationSecondCompteCommand}" />
+                        </Grid>
+
+                        <TextBlock Text="Veuillez renseigner les identifiants d'un compte habilité distinct (Promoteur ou Principal) pour approuver officiellement la paie du mois."
+                                   FontSize="14"
+                                   Foreground="{StaticResource BrosseMuet}" />
+
+                        <Border Classes="alerteErreur" IsVisible="{Binding MessageErreurModale, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+                            <TextBlock Text="{Binding MessageErreurModale}"
+                                       Foreground="{StaticResource BrosseDanger}"
+                                       FontSize="14" />
+                        </Border>
+
+                        <Grid ColumnDefinitions="*,10,*,10,Auto">
+                            <StackPanel Grid.Column="0" Spacing="4">
+                                <TextBlock Text="Identifiant du validateur *" FontWeight="SemiBold" FontSize="14" />
+                                <TextBox Text="{Binding IdentifiantSecondCompte, Mode=TwoWay}"
+                                         Watermark="Identifiant" />
+                            </StackPanel>
+
+                            <StackPanel Grid.Column="2" Spacing="4">
+                                <TextBlock Text="Mot de passe du validateur *" FontWeight="SemiBold" FontSize="14" />
+                                <TextBox Text="{Binding MotDePasseSecondCompte, Mode=TwoWay}"
+                                         PasswordChar="●"
+                                         Watermark="Mot de passe..." />
+                            </StackPanel>
+
+                            <Button Grid.Column="4"
+                                    Classes="primaire"
+                                    Content="Confirmer la validation"
+                                    Height="40"
+                                    VerticalAlignment="Bottom"
+                                    Command="{Binding ConfirmerValidationSecondCompteCommand}" />
+                        </Grid>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

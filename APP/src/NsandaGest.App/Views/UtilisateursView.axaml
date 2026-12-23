@@ -1,0 +1,248 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:NsandaGest.App.ViewModels"
+             xmlns:domain="clr-namespace:NsandaGest.Core.Domain;assembly=NsandaGest.Core"
+             x:Class="NsandaGest.App.Views.UtilisateursView"
+             x:DataType="vm:UtilisateursViewModel">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Spacing="18" Margin="22,8,22,22">
+            <Border Classes="hero">
+                <Grid ColumnDefinitions="*,Auto">
+                    <StackPanel Spacing="4">
+                        <TextBlock Text="Comptes utilisateurs" FontSize="22" FontWeight="Bold" Foreground="White" />
+                        <TextBlock Text="Un compte par agent. Le parent ne voit que ses enfants."
+                                   FontSize="13" Foreground="#E0E7FF" TextWrapping="Wrap" />
+                    </StackPanel>
+                    <Border Grid.Column="1" Background="#33FFFFFF" CornerRadius="14" Padding="14,8"
+                            VerticalAlignment="Center">
+                        <TextBlock Text="{Binding Utilisateurs.Count, StringFormat='{}{0} comptes'}"
+                                   FontSize="13" FontWeight="SemiBold" Foreground="White" />
+                    </Border>
+                </Grid>
+            </Border>
+            <Border Classes="carte">
+                <StackPanel Spacing="14">
+                    <TextBlock Text="Nouveau compte"
+                               FontSize="16"
+                               FontWeight="Bold"
+                               Foreground="{StaticResource BrosseTitre}" />
+
+                    <Border Classes="alerteSucces" IsVisible="{Binding EstSucces}">
+                        <TextBlock Text="{Binding MessageStatut}" FontSize="15" Foreground="{StaticResource BrosseSucces}" TextWrapping="Wrap" />
+                    </Border>
+                    <Border Classes="alerteErreur" IsVisible="{Binding EstEchec}">
+                        <TextBlock Text="{Binding MessageStatut}" FontSize="15" Foreground="{StaticResource BrosseDanger}" TextWrapping="Wrap" />
+                    </Border>
+
+                    <Grid ColumnDefinitions="*,*,*" RowDefinitions="Auto,Auto">
+                        <StackPanel Grid.Row="0" Grid.Column="0" Spacing="4" Margin="0,0,8,10">
+                            <TextBlock Text="Identifiant" Classes="libelleChamp" />
+                            <TextBox Text="{Binding NouvelIdentifiant, Mode=TwoWay}" />
+                        </StackPanel>
+                        <StackPanel Grid.Row="0" Grid.Column="1" Spacing="4" Margin="8,0,8,10">
+                            <TextBlock Text="Nom" Classes="libelleChamp" />
+                            <TextBox Text="{Binding NouveauNomComplet, Mode=TwoWay}" />
+                        </StackPanel>
+                        <StackPanel Grid.Row="0" Grid.Column="2" Spacing="4" Margin="8,0,0,10">
+                            <TextBlock Text="Fonction" Classes="libelleChamp" />
+                            <ComboBox ItemsSource="{Binding RolesDisponibles}"
+                                      SelectedItem="{Binding RoleSelectionne, Mode=TwoWay}"
+                                      HorizontalAlignment="Stretch" />
+                        </StackPanel>
+                        <StackPanel Grid.Row="1" Grid.Column="0" Spacing="4" Margin="0,0,8,0">
+                            <TextBlock Text="Mot de passe" Classes="libelleChamp" />
+                            <TextBox Text="{Binding NouveauMotDePasse, Mode=TwoWay}"
+                                     PasswordChar="●" />
+                        </StackPanel>
+                        <CheckBox Grid.Row="1" Grid.Column="1"
+                                  IsChecked="{Binding ForcerChangementMdp, Mode=TwoWay}"
+                                  Content="Changer le mot de passe à la première connexion"
+                                  VerticalAlignment="Bottom"
+                                  Margin="8,0,8,8" />
+                        <Button Grid.Row="1" Grid.Column="2"
+                                Classes="primaire"
+                                Content="Enregistrer le compte"
+                                Command="{Binding CreerCommand}"
+                                VerticalAlignment="Bottom"
+                                HorizontalAlignment="Stretch"
+                                Margin="8,0,0,0" />
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <!-- Fiche de gestion du compte sélectionné (tous les rôles) -->
+            <Border Classes="carte"
+                    IsVisible="{Binding FicheOuverte}">
+                <StackPanel Spacing="14">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <StackPanel Grid.Column="0" Spacing="2">
+                            <TextBlock Text="Compte sélectionné"
+                                       FontSize="16"
+                                       FontWeight="Bold"
+                                       Foreground="{StaticResource BrosseTitre}" />
+                            <TextBlock Text="{Binding UtilisateurSelectionne.NomComplet}"
+                                       FontSize="16"
+                                       FontWeight="SemiBold"
+                                       Foreground="{StaticResource BrosseCorps}" />
+                        </StackPanel>
+                        <Button Grid.Column="1"
+                                Classes="secondaire"
+                                Content="Fermer"
+                                Height="32"
+                                Command="{Binding FermerFicheCommand}" />
+                    </Grid>
+
+                    <Grid ColumnDefinitions="*,*,*,*">
+                        <StackPanel Spacing="2" Margin="0,0,12,0">
+                            <TextBlock Text="Identifiant" Classes="libelleChamp" />
+                            <TextBlock Text="{Binding UtilisateurSelectionne.Identifiant}" FontWeight="SemiBold" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="1" Spacing="2" Margin="0,0,12,0">
+                            <TextBlock Text="Fonction" Classes="libelleChamp" />
+                            <TextBlock Text="{Binding UtilisateurSelectionne.RoleLibelle}" FontWeight="SemiBold" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="2" Spacing="2" Margin="0,0,12,0">
+                            <TextBlock Text="État" Classes="libelleChamp" />
+                            <TextBlock Text="{Binding UtilisateurSelectionne.StatutTexte}" FontWeight="SemiBold" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="3" Spacing="2">
+                            <TextBlock Text="Mot de passe" Classes="libelleChamp" />
+                            <TextBlock Text="{Binding UtilisateurSelectionne.NoteSecurite}" FontWeight="SemiBold" />
+                        </StackPanel>
+                    </Grid>
+
+                    <StackPanel Spacing="14"
+                                IsVisible="{Binding UtilisateurSelectionne.EstParent, FallbackValue=False}">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <StackPanel Grid.Column="0" Spacing="2">
+                            <TextBlock Text="Enfants rattachés au parent"
+                                       FontSize="16"
+                                       FontWeight="Bold"
+                                       Foreground="{StaticResource BrosseTitre}" />
+                            <TextBlock Text="Ces élèves apparaissent sur le portail du parent."
+                                       FontSize="15"
+                                       Foreground="{StaticResource BrosseMuet}" />
+                        </StackPanel>
+                    </Grid>
+
+                    <!-- Liste des enfants déjà rattachés -->
+                    <StackPanel Spacing="6">
+                        <TextBlock Text="Enfants associés (consultables sur son portail) :" FontWeight="SemiBold" FontSize="15" />
+                        <ItemsControl ItemsSource="{Binding EnfantsLies}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate DataType="domain:EleveInscrit">
+                                    <Border Background="{StaticResource BrosseSurface}"
+                                            BorderBrush="{StaticResource BrosseBordure}"
+                                            BorderThickness="1"
+                                            CornerRadius="16"
+                                            Padding="12,8"
+                                            Margin="0,0,0,6">
+                                        <Grid ColumnDefinitions="140,*,140,Auto">
+                                            <TextBlock Grid.Column="0" Text="{Binding Matricule}" FontWeight="SemiBold" VerticalAlignment="Center" />
+                                            <TextBlock Grid.Column="1" Text="{Binding NomComplet}" VerticalAlignment="Center" />
+                                            <TextBlock Grid.Column="2" Text="{Binding ClasseLibelle}" VerticalAlignment="Center" Foreground="{StaticResource BrosseMuet}" />
+                                            <Button Grid.Column="3"
+                                                    Classes="danger"
+                                                    Content="Retirer le lien"
+                                                    Height="32"
+                                                    Command="{Binding ((vm:UtilisateursViewModel)DataContext).DelierEleveCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                    CommandParameter="{Binding}" />
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                        <TextBlock Text="Aucun enfant n'est encore associé à ce compte."
+                                   FontStyle="Italic"
+                                   Foreground="{StaticResource BrosseMuet}"
+                                   IsVisible="{Binding !EnfantsLies.Count}" />
+                    </StackPanel>
+
+                    <!-- Recherche pour associer un nouvel enfant -->
+                    <StackPanel Spacing="6">
+                        <TextBlock Text="Associer un autre enfant à ce parent :" FontWeight="SemiBold" FontSize="15" />
+                        <TextBox Text="{Binding RechercheEleveLien, Mode=TwoWay}"
+                                 Watermark="Nom ou matricule"
+                                 Height="36"
+                                 TextChanged="SurRechercheChangee" />
+
+                        <ItemsControl ItemsSource="{Binding ResultatsRechercheEleve}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate DataType="domain:EleveInscrit">
+                                    <Border Background="White"
+                                            BorderBrush="{StaticResource BrosseBordure}"
+                                            BorderThickness="0,0,0,1"
+                                            Padding="8,6">
+                                        <Grid ColumnDefinitions="140,*,140,Auto">
+                                            <TextBlock Grid.Column="0" Text="{Binding Matricule}" VerticalAlignment="Center" />
+                                            <TextBlock Grid.Column="1" Text="{Binding NomComplet}" VerticalAlignment="Center" />
+                                            <TextBlock Grid.Column="2" Text="{Binding ClasseLibelle}" VerticalAlignment="Center" Foreground="{StaticResource BrosseMuet}" />
+                                            <Button Grid.Column="3"
+                                                    Classes="succes"
+                                                    Content="+ Associer"
+                                                    Height="30"
+                                                    Command="{Binding ((vm:UtilisateursViewModel)DataContext).LierEleveCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                    CommandParameter="{Binding}" />
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- Tableau des comptes ouverts -->
+            <Border Classes="carte" Padding="0">
+                <Grid RowDefinitions="Auto,Auto,*">
+                    <Grid Grid.Row="0" Margin="22,18,22,8" ColumnDefinitions="*,Auto">
+                        <TextBlock Text="Comptes ouverts"
+                                   FontSize="16"
+                                   FontWeight="Bold"
+                                   Foreground="{StaticResource BrosseTitre}"
+                                   VerticalAlignment="Center" />
+                        <Button Grid.Column="1"
+                                Classes="secondaire"
+                                Content="Actualiser"
+                                Command="{Binding ActualiserCommand}" />
+                    </Grid>
+                    <Grid Grid.Row="1"
+                          ColumnDefinitions="1.2*,2*,1.4*,0.9*,1.8*,Auto"
+                          Background="{StaticResource BrosseFondGris}"
+                          Margin="22,0,22,0"
+                          Height="36">
+                        <TextBlock Grid.Column="0" Text="Identifiant" FontWeight="SemiBold" FontSize="14" VerticalAlignment="Center" Margin="8,0" />
+                        <TextBlock Grid.Column="1" Text="Nom" FontWeight="SemiBold" FontSize="14" VerticalAlignment="Center" Margin="8,0" />
+                        <TextBlock Grid.Column="2" Text="Fonction" FontWeight="SemiBold" FontSize="14" VerticalAlignment="Center" Margin="8,0" />
+                        <TextBlock Grid.Column="3" Text="État" FontWeight="SemiBold" FontSize="14" VerticalAlignment="Center" Margin="8,0" />
+                        <TextBlock Grid.Column="4" Text="Mot de passe" FontWeight="SemiBold" FontSize="14" VerticalAlignment="Center" Margin="8,0" />
+                        <TextBlock Grid.Column="5" Text="Action" FontWeight="SemiBold" FontSize="14" VerticalAlignment="Center" Margin="8,0,16,0" />
+                    </Grid>
+                    <ItemsControl Grid.Row="2" ItemsSource="{Binding Utilisateurs}" Margin="22,0,22,18">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate DataType="vm:UtilisateurItem">
+                                <Border BorderBrush="{StaticResource BrosseBordure}" BorderThickness="0,0,0,1" Padding="0,10">
+                                    <Grid ColumnDefinitions="1.2*,2*,1.4*,0.9*,1.8*,Auto">
+                                        <TextBlock Grid.Column="0" Text="{Binding Identifiant}" FontWeight="SemiBold" Margin="8,0" VerticalAlignment="Center" />
+                                        <TextBlock Grid.Column="1" Text="{Binding NomComplet}" Margin="8,0" VerticalAlignment="Center" />
+                                        <TextBlock Grid.Column="2" Text="{Binding RoleLibelle}" Margin="8,0" VerticalAlignment="Center" />
+                                        <TextBlock Grid.Column="3" Text="{Binding StatutTexte}" Foreground="{StaticResource BrosseSucces}" Margin="8,0" VerticalAlignment="Center" />
+                                        <TextBlock Grid.Column="4" Text="{Binding NoteSecurite}" Foreground="{StaticResource BrosseMuet}" FontSize="14" Margin="8,0" VerticalAlignment="Center" />
+                                        <Button Grid.Column="5"
+                                                Classes="secondaire"
+                                                Content="Gérer"
+                                                Height="30"
+                                                Margin="0,0,10,0"
+                                                Command="{Binding ((vm:UtilisateursViewModel)DataContext).SelectionnerUtilisateurCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                CommandParameter="{Binding}" />
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </Grid>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

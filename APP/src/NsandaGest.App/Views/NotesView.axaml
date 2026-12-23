@@ -1,0 +1,552 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:NsandaGest.App.ViewModels"
+             xmlns:domain="clr-namespace:NsandaGest.Core.Domain;assembly=NsandaGest.Core"
+             x:Class="NsandaGest.App.Views.NotesView"
+             x:DataType="vm:NotesViewModel">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Spacing="16" Margin="22,8,22,22">
+            <Border Classes="hero">
+                <Grid ColumnDefinitions="*,Auto">
+                    <StackPanel Spacing="4">
+                        <TextBlock Text="{Binding THero}" FontSize="22" FontWeight="Bold" Foreground="White" />
+                        <TextBlock Text="{Binding TLead}"
+                                   FontSize="13" Foreground="#E0E7FF" TextWrapping="Wrap" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                        <Border Background="#33FFFFFF" CornerRadius="12" Padding="12,8">
+                            <StackPanel>
+                                <TextBlock Text="{Binding TBadge}" FontSize="11" Foreground="#C7D2FE" />
+                                <TextBlock Text="{Binding TEleves}"
+                                           FontSize="13" FontWeight="Bold" Foreground="White" />
+                            </StackPanel>
+                        </Border>
+                        <Border Background="#40DC2626" CornerRadius="12" Padding="12,8"
+                                IsVisible="{Binding EstVerrouillee}">
+                            <TextBlock Text="{Binding TVerrouillee}" FontSize="13" FontWeight="Bold" Foreground="White" />
+                        </Border>
+                        <Border Background="#3316A34A" CornerRadius="12" Padding="12,8"
+                                IsVisible="{Binding !EstVerrouillee}">
+                            <TextBlock Text="{Binding TOuverte}" FontSize="13" FontWeight="Bold" Foreground="White" />
+                        </Border>
+                    </StackPanel>
+                </Grid>
+            </Border>
+            <Border Classes="onglets">
+                <StackPanel Orientation="Horizontal" Spacing="2">
+                    <Button Classes="onglet"
+                            Classes.actif="{Binding EstOngletGrille}"
+                            Content="{Binding TTabGrille}"
+                            Command="{Binding AfficherGrilleCommand}" />
+                    <Button Classes="onglet"
+                            Classes.actif="{Binding EstOngletBulletins}"
+                            Content="{Binding TTabBulletins}"
+                            Command="{Binding AfficherBulletinsCommand}"
+                            IsVisible="{Binding PeutVoirOngletsDirection}" />
+                    <Button Classes="onglet"
+                            Classes.actif="{Binding EstOngletModeA}"
+                            Content="{Binding TTabFeuilles}"
+                            Command="{Binding AfficherModeACommand}"
+                            IsVisible="{Binding PeutVoirOngletsDirection}" />
+                    <Button Classes="onglet"
+                            Classes.actif="{Binding EstOngletJournal}"
+                            Content="{Binding TTabJournal}"
+                            Command="{Binding AfficherJournalCommand}"
+                            IsVisible="{Binding PeutVoirOngletsDirection}" />
+                </StackPanel>
+            </Border>
+
+            <!-- Notifications de statut -->
+            <Border Classes="alerteSucces" IsVisible="{Binding EstSucces}">
+                <TextBlock Text="{Binding MessageStatut}"
+                           FontSize="15"
+                           Foreground="{StaticResource BrosseSucces}"
+                           TextWrapping="Wrap" />
+            </Border>
+
+            <Border Classes="alerteErreur" IsVisible="{Binding EstEchec}">
+                <TextBlock Text="{Binding MessageStatut}"
+                           FontSize="15"
+                           Foreground="{StaticResource BrosseDanger}"
+                           TextWrapping="Wrap" />
+            </Border>
+
+            <Border Classes="alerteInfo"
+                    IsVisible="{Binding MessagePortee, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+                <TextBlock Text="{Binding MessagePortee}"
+                           FontSize="15"
+                           TextWrapping="Wrap"
+                           Foreground="{StaticResource BrosseTitre}" />
+            </Border>
+
+            <!-- Barre de sélection : Séquence / Classe / Matière + Actions de verrouillage -->
+            <Border Classes="carte" Padding="14">
+                <Grid ColumnDefinitions="Auto,*,Auto,*,Auto,*,Auto">
+                    <TextBlock Grid.Column="0" Text="{Binding TSequence}" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,8,0" />
+                    <ComboBox Grid.Column="1"
+                              ItemsSource="{Binding Sequences}"
+                              SelectedItem="{Binding SequenceSelectionnee}"
+                              HorizontalAlignment="Stretch">
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate DataType="domain:SequenceInfo">
+                                <TextBlock Text="{Binding LibelleCourant}" />
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                    </ComboBox>
+
+                    <TextBlock Grid.Column="2" Text="{Binding TClasse}" FontWeight="SemiBold" VerticalAlignment="Center" Margin="16,0,8,0" />
+                    <ComboBox Grid.Column="3"
+                              ItemsSource="{Binding Classes}"
+                              SelectedItem="{Binding ClasseSelectionnee}"
+                              HorizontalAlignment="Stretch">
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate DataType="domain:ClasseInfo">
+                                <TextBlock Text="{Binding Libelle}" />
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                    </ComboBox>
+
+                    <TextBlock Grid.Column="4" Text="{Binding TMatiere}" FontWeight="SemiBold" VerticalAlignment="Center" Margin="16,0,8,0" />
+                    <ComboBox Grid.Column="5"
+                              ItemsSource="{Binding Matieres}"
+                              SelectedItem="{Binding MatiereSelectionnee}"
+                              HorizontalAlignment="Stretch">
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate DataType="domain:MatiereInfo">
+                                <TextBlock Text="{Binding LibelleCourant}" />
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                    </ComboBox>
+
+                </Grid>
+            </Border>
+
+            <!-- ========================================================================= -->
+            <!-- ONGLET 0 : GRILLE DE SAISIE DES NOTES                                     -->
+            <!-- ========================================================================= -->
+            <StackPanel Spacing="12" IsVisible="{Binding EstOngletGrille}">
+                <Border Classes="carte" Padding="0">
+                    <StackPanel>
+                        <!-- Barre d'outils de la grille -->
+                        <Grid ColumnDefinitions="*,Auto" Margin="16,14">
+                            <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+                                <TextBlock Text="{Binding TEchelle}"
+                                           FontWeight="SemiBold"
+                                           FontSize="15"
+                                           Foreground="{StaticResource BrosseTitre}"
+                                           VerticalAlignment="Center" />
+                            </StackPanel>
+
+                            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8">
+                                <Button Classes="secondaire"
+                                        Content="{Binding TActualiser}"
+                                        Command="{Binding RechargerGrilleCommand}" />
+                                <Button Classes="primaire"
+                                        Content="{Binding TEnregistrer}"
+                                        Height="40"
+                                        Padding="16,8"
+                                        Command="{Binding EnregistrerGrilleCommand}"
+                                        IsEnabled="{Binding !EstVerrouillee}" />
+                            </StackPanel>
+                        </Grid>
+
+                        <!-- En-tête des colonnes de la grille -->
+                        <Border Background="{StaticResource BrosseFondGris}"
+                                BorderBrush="{StaticResource BrosseBordure}"
+                                BorderThickness="0,1,0,1"
+                                Padding="16,8">
+                            <Panel>
+                            <Grid ColumnDefinitions="140,*,160,160,160" IsVisible="{Binding EstFrancophone}">
+                                <TextBlock Grid.Column="0" Text="{Binding TMatricule}" FontWeight="Bold" FontSize="14" Foreground="{StaticResource BrosseTitre}" />
+                                <TextBlock Grid.Column="1" Text="{Binding TNom}" FontWeight="Bold" FontSize="14" Foreground="{StaticResource BrosseTitre}" />
+                                <TextBlock Grid.Column="2" Text="{Binding TInt}" FontWeight="Bold" FontSize="14" TextAlignment="Center" Foreground="{StaticResource BrosseTitre}" />
+                                <TextBlock Grid.Column="3" Text="{Binding TDev}" FontWeight="Bold" FontSize="14" TextAlignment="Center" Foreground="{StaticResource BrosseTitre}" />
+                                <TextBlock Grid.Column="4" Text="{Binding TSeq}" FontWeight="Bold" FontSize="14" TextAlignment="Center" Foreground="{StaticResource BrosseTitre}" />
+                            </Grid>
+                            <Grid ColumnDefinitions="140,*,180,180" IsVisible="{Binding EstAnglophone}">
+                                <TextBlock Grid.Column="0" Text="{Binding TMatricule}" FontWeight="Bold" FontSize="14" Foreground="{StaticResource BrosseTitre}" />
+                                <TextBlock Grid.Column="1" Text="{Binding TNom}" FontWeight="Bold" FontSize="14" Foreground="{StaticResource BrosseTitre}" />
+                                <TextBlock Grid.Column="2" Text="CA (30%)" FontWeight="Bold" FontSize="14" TextAlignment="Center" Foreground="{StaticResource BrosseTitre}" />
+                                <TextBlock Grid.Column="3" Text="Exam (70%)" FontWeight="Bold" FontSize="14" TextAlignment="Center" Foreground="{StaticResource BrosseTitre}" />
+                            </Grid>
+                            </Panel>
+                        </Border>
+
+                        <!-- Lignes élèves -->
+                        <ItemsControl ItemsSource="{Binding LignesGrille}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate DataType="vm:LigneGrilleNoteItem">
+                                    <Border BorderBrush="{StaticResource BrosseBordure}"
+                                            BorderThickness="0,0,0,1"
+                                            Padding="16,6">
+                                        <Panel>
+                                        <Grid ColumnDefinitions="140,*,160,160,160"
+                                              IsVisible="{Binding $parent[UserControl].((vm:NotesViewModel)DataContext).EstFrancophone}">
+                                            <TextBlock Grid.Column="0" Text="{Binding Matricule}" FontWeight="SemiBold" VerticalAlignment="Center" />
+                                            <TextBlock Grid.Column="1" Text="{Binding NomComplet}" FontWeight="Bold" VerticalAlignment="Center" />
+                                            <TextBox Grid.Column="2"
+                                                     Text="{Binding NoteInt, Mode=TwoWay}"
+                                                     Tag="Int"
+                                                     TextChanged="SurNoteChangee"
+                                                     HorizontalContentAlignment="Center"
+                                                     FontWeight="SemiBold"
+                                                     Width="90"
+                                                     Height="32"
+                                                     IsEnabled="{Binding !EstLectureSeule}" />
+                                            <TextBox Grid.Column="3"
+                                                     Text="{Binding NoteDev, Mode=TwoWay}"
+                                                     Tag="Dev"
+                                                     TextChanged="SurNoteChangee"
+                                                     HorizontalContentAlignment="Center"
+                                                     FontWeight="SemiBold"
+                                                     Width="90"
+                                                     Height="32"
+                                                     IsEnabled="{Binding !EstLectureSeule}" />
+                                            <TextBox Grid.Column="4"
+                                                     Text="{Binding NoteSeq, Mode=TwoWay}"
+                                                     Tag="Seq"
+                                                     TextChanged="SurNoteChangee"
+                                                     HorizontalContentAlignment="Center"
+                                                     FontWeight="SemiBold"
+                                                     Width="90"
+                                                     Height="32"
+                                                     IsEnabled="{Binding !EstLectureSeule}" />
+                                        </Grid>
+                                        <Grid ColumnDefinitions="140,*,180,180"
+                                              IsVisible="{Binding $parent[UserControl].((vm:NotesViewModel)DataContext).EstAnglophone}">
+                                            <TextBlock Grid.Column="0" Text="{Binding Matricule}" FontWeight="SemiBold" VerticalAlignment="Center" />
+                                            <TextBlock Grid.Column="1" Text="{Binding NomComplet}" FontWeight="Bold" VerticalAlignment="Center" />
+                                            <TextBox Grid.Column="2"
+                                                     Text="{Binding NoteInt, Mode=TwoWay}"
+                                                     Tag="Ca"
+                                                     TextChanged="SurNoteChangee"
+                                                     HorizontalContentAlignment="Center"
+                                                     FontWeight="SemiBold"
+                                                     Width="90"
+                                                     Height="32"
+                                                     IsEnabled="{Binding !EstLectureSeule}" />
+                                            <TextBox Grid.Column="3"
+                                                     Text="{Binding NoteSeq, Mode=TwoWay}"
+                                                     Tag="Exam"
+                                                     TextChanged="SurNoteChangee"
+                                                     HorizontalContentAlignment="Center"
+                                                     FontWeight="SemiBold"
+                                                     Width="90"
+                                                     Height="32"
+                                                     IsEnabled="{Binding !EstLectureSeule}" />
+                                        </Grid>
+                                        </Panel>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+
+                        <!-- Pied de grille avec bouton Enregistrer -->
+                        <Border Padding="16,12" Background="{StaticResource BrosseSurface}">
+                            <Grid ColumnDefinitions="*,Auto">
+                                <TextBlock Grid.Column="0"
+                                           Text="{Binding TTotal}"
+                                           FontSize="14"
+                                           Foreground="{StaticResource BrosseMuet}"
+                                           VerticalAlignment="Center" />
+                                <Button Grid.Column="1"
+                                        Classes="primaire"
+                                        Content="{Binding TEnregistrer}"
+                                        Height="42"
+                                        Padding="20,8"
+                                        Command="{Binding EnregistrerGrilleCommand}"
+                                        IsEnabled="{Binding !EstVerrouillee}" />
+                            </Grid>
+                        </Border>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+
+            <!-- ========================================================================= -->
+            <!-- ONGLET 1 : BULLETINS & CLASSEMENT                                         -->
+            <!-- ========================================================================= -->
+            <StackPanel Spacing="14" IsVisible="{Binding EstOngletBulletins}">
+                <Border Classes="carte" Padding="16">
+                    <StackPanel Spacing="10">
+                        <TextBlock Text="{Binding TCalculTitre}"
+                                   FontWeight="SemiBold"
+                                   FontSize="15"
+                                   Foreground="{StaticResource BrosseTitre}" />
+                        <TextBlock TextWrapping="Wrap" FontSize="14" Foreground="{StaticResource BrosseMuet}"
+                                   Text="{Binding TCalculMatiere}" />
+                        <TextBlock TextWrapping="Wrap" FontSize="14" Foreground="{StaticResource BrosseMuet}"
+                                   Text="{Binding TCalculMoy}" />
+                        <TextBlock TextWrapping="Wrap" FontSize="14" Foreground="{StaticResource BrosseMuet}"
+                                   Text="{Binding TCalculMentions}" />
+                    </StackPanel>
+                </Border>
+
+                <!-- Information spécifique au cycle pour l'évaluation et les carnets officiels -->
+                <Border Classes="carte" Padding="14,12" Background="#F0FDF4" BorderBrush="#86EFAC" IsVisible="{Binding EstMaternelle}">
+                    <StackPanel Spacing="4">
+                        <TextBlock Text="🎨 Maternelle · Format officiel Curriculum 2018 MINEDUB"
+                                   FontWeight="SemiBold"
+                                   FontSize="14"
+                                   Foreground="#166534" />
+                        <TextBlock Text="{Binding TFormatMaternelleAide}"
+                                   FontSize="13"
+                                   Foreground="#15803D"
+                                   TextWrapping="Wrap" />
+                    </StackPanel>
+                </Border>
+
+                <Border Classes="carte" Padding="14,12" Background="#EFF6FF" BorderBrush="#93C5FD" IsVisible="{Binding EstSecondaire}">
+                    <StackPanel Spacing="4">
+                        <TextBlock Text="📘 Secondaire · Carnet officiel de correspondance et de notes CSPBN"
+                                   FontWeight="SemiBold"
+                                   FontSize="14"
+                                   Foreground="#1E40AF" />
+                        <TextBlock Text="{Binding TFormatSecondaireAide}"
+                                   FontSize="13"
+                                   Foreground="#1D4ED8"
+                                   TextWrapping="Wrap" />
+                    </StackPanel>
+                </Border>
+
+                <Border Classes="carte" Padding="16">
+                    <StackPanel Spacing="12">
+                        <Grid ColumnDefinitions="*,Auto,Auto">
+                            <StackPanel Grid.Column="0" Spacing="2">
+                                <TextBlock Text="{Binding TClassement}"
+                                           FontWeight="SemiBold"
+                                           FontSize="15"
+                                           Foreground="{StaticResource BrosseTitre}" />
+                                <TextBlock Text="{Binding ResumeFiltreClassement}"
+                                           FontSize="14"
+                                           Foreground="{StaticResource BrosseMuet}"
+                                           IsVisible="{Binding ResumeFiltreClassement, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                            </StackPanel>
+
+                            <Button Grid.Column="1"
+                                    Classes="secondaire"
+                                    Content="{Binding TCalculer}"
+                                    Margin="0,0,10,0"
+                                    Command="{Binding CalculerClasseCommand}" />
+
+                            <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="8">
+                                <Button Classes="secondaire"
+                                        Content="{Binding TTelechargerTous}"
+                                        Command="{Binding TelechargerTousLesBulletinsCommand}" />
+                                <Button Classes="primaire"
+                                        Content="{Binding TEditerTous}"
+                                        Command="{Binding ImprimerTousLesBulletinsCommand}" />
+                                <Button Classes="secondaire"
+                                        Content="{Binding TCarnetsTous}"
+                                        ToolTip.Tip="{Binding TCarnetsTousAide}"
+                                        Command="{Binding ImprimerTousLesCarnetsCommand}" />
+                            </StackPanel>
+                        </Grid>
+
+                        <Grid ColumnDefinitions="*,12,220">
+                            <StackPanel Grid.Column="0" Spacing="4">
+                                <TextBlock Text="{Binding TRechercher}" Classes="libelleChamp" />
+                                <TextBox Text="{Binding FiltreClassement, Mode=TwoWay}"
+                                         TextChanged="SurFiltreClassementChangee"
+                                         Watermark="Ex. CPBN-26-1001 ou NANA" />
+                            </StackPanel>
+                            <StackPanel Grid.Column="2" Spacing="4">
+                                <TextBlock Text="{Binding TMention}" Classes="libelleChamp" />
+                                <ComboBox HorizontalAlignment="Stretch"
+                                          ItemsSource="{Binding MentionsFiltre}"
+                                          SelectedItem="{Binding FiltreMention, Mode=TwoWay}" />
+                            </StackPanel>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <!-- Tableau du classement calculé -->
+                <Border Classes="carte" Padding="0" IsVisible="{Binding BulletinsClasse.Count}">
+                    <StackPanel>
+                        <Border Background="{StaticResource BrosseFondGris}"
+                                BorderBrush="{StaticResource BrosseBordure}"
+                                BorderThickness="0,0,0,1"
+                                Padding="16,10">
+                            <Grid ColumnDefinitions="56,120,*,100,110,Auto">
+                                <TextBlock Grid.Column="0" Text="{Binding TRang}" FontWeight="Bold" FontSize="14" Foreground="{StaticResource BrosseTitre}" />
+                                <TextBlock Grid.Column="1" Text="{Binding TMatricule}" FontWeight="Bold" FontSize="14" Foreground="{StaticResource BrosseTitre}" />
+                                <TextBlock Grid.Column="2" Text="{Binding TNom}" FontWeight="Bold" FontSize="14" Foreground="{StaticResource BrosseTitre}" />
+                                <TextBlock Grid.Column="3" Text="{Binding TMoyenne}" FontWeight="Bold" FontSize="14" TextAlignment="Center" Foreground="{StaticResource BrosseTitre}" />
+                                <TextBlock Grid.Column="4" Text="{Binding TMention}" FontWeight="Bold" FontSize="14" TextAlignment="Center" Foreground="{StaticResource BrosseTitre}" />
+                                <TextBlock Grid.Column="5" Text="{Binding TAction}" FontWeight="Bold" FontSize="14" Foreground="{StaticResource BrosseTitre}" />
+                            </Grid>
+                        </Border>
+
+                        <ItemsControl ItemsSource="{Binding BulletinsClasse}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate DataType="domain:BulletinSynthese">
+                                    <Border BorderBrush="{StaticResource BrosseBordure}"
+                                            BorderThickness="0,0,0,1"
+                                            Padding="16,8">
+                                        <Grid ColumnDefinitions="56,120,*,100,110,Auto">
+                                            <TextBlock Grid.Column="0"
+                                                       Text="{Binding Rang, TargetNullValue='NC'}"
+                                                       FontWeight="Bold"
+                                                       VerticalAlignment="Center" />
+
+                                            <TextBlock Grid.Column="1"
+                                                       Text="{Binding Matricule}"
+                                                       FontWeight="SemiBold"
+                                                       VerticalAlignment="Center" />
+
+                                            <TextBlock Grid.Column="2"
+                                                       Text="{Binding NomComplet}"
+                                                       FontWeight="Bold"
+                                                       VerticalAlignment="Center" />
+
+                                            <TextBlock Grid.Column="3"
+                                                       Text="{Binding MoyenneGenerale, TargetNullValue='-', StringFormat='{}{0:0.00} / 20'}"
+                                                       FontWeight="Bold"
+                                                       TextAlignment="Center"
+                                                       VerticalAlignment="Center" />
+
+                                            <TextBlock Grid.Column="4"
+                                                       Text="{Binding Mention}"
+                                                       TextAlignment="Center"
+                                                       VerticalAlignment="Center" />
+
+                                            <StackPanel Grid.Column="5" Orientation="Horizontal" Spacing="6">
+                                                <Button Classes="secondaire"
+                                                        Padding="10,6"
+                                                        MinHeight="34"
+                                                        Content="{Binding $parent[UserControl].((vm:NotesViewModel)DataContext).TTelecharger}"
+                                                        Command="{Binding $parent[UserControl].((vm:NotesViewModel)DataContext).TelechargerBulletinEleveCommand}"
+                                                        CommandParameter="{Binding}" />
+                                                <Button Classes="primaire"
+                                                        Padding="10,6"
+                                                        MinHeight="34"
+                                                        Content="{Binding $parent[UserControl].((vm:NotesViewModel)DataContext).TEditer}"
+                                                        Command="{Binding $parent[UserControl].((vm:NotesViewModel)DataContext).ImprimerBulletinEleveCommand}"
+                                                        CommandParameter="{Binding}" />
+                                                <Button Classes="secondaire"
+                                                        Padding="10,6"
+                                                        MinHeight="34"
+                                                        Content="{Binding $parent[UserControl].((vm:NotesViewModel)DataContext).TCarnet}"
+                                                        ToolTip.Tip="{Binding $parent[UserControl].((vm:NotesViewModel)DataContext).TCarnetAide}"
+                                                        Command="{Binding $parent[UserControl].((vm:NotesViewModel)DataContext).ImprimerCarnetEleveCommand}"
+                                                        CommandParameter="{Binding}" />
+                                            </StackPanel>
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+
+            <!-- ========================================================================= -->
+            <!-- ONGLET 2 : MODE A (IMPORT / EXPORT CSV) & HOTSPOT (MODE B)               -->
+            <!-- ========================================================================= -->
+            <StackPanel Spacing="14" IsVisible="{Binding EstOngletModeA}">
+                <!-- Carte d'instructions Mode A -->
+                <Border Classes="carte" Padding="20">
+                    <StackPanel Spacing="10">
+                        <TextBlock Text="{Binding TFeuille}"
+                                   FontWeight="SemiBold"
+                                   FontSize="16"
+                                   Foreground="{StaticResource BrosseTitre}" />
+                        <TextBlock Text="{Binding TFeuilleAide}"
+                                   FontSize="14"
+                                   Foreground="{StaticResource BrosseMuet}"
+                                   TextWrapping="Wrap" />
+
+                        <StackPanel Orientation="Horizontal" Spacing="12" Margin="0,10,0,0">
+                            <Button Classes="primaire"
+                                    Content="{Binding TExporter}"
+                                    Height="40"
+                                    Command="{Binding ExporterFeuilleCsvCommand}" />
+                            <Button Classes="secondaire"
+                                    Content="{Binding TImporter}"
+                                    Height="40"
+                                    Command="{Binding ImporterFeuilleCsvCommand}"
+                                    IsEnabled="{Binding !EstVerrouillee}" />
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <!-- Rapport d'erreurs en cas de rejet atomique -->
+                <Border Classes="alerteErreur" IsVisible="{Binding ARapportErreurs}">
+                    <StackPanel Spacing="8">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <TextBlock Grid.Column="0"
+                                       Text="{Binding TAnomalies}"
+                                       FontWeight="Bold"
+                                       Foreground="{StaticResource BrosseDanger}" />
+                            <Button Grid.Column="1"
+                                    Classes="secondaire"
+                                    Content="{Binding TFermer}"
+                                    Command="{Binding FermerRapportErreursCommand}" />
+                        </Grid>
+                        <ItemsControl ItemsSource="{Binding RapportErreursImport}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding}" Foreground="{StaticResource BrosseDanger}" Margin="0,2" />
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+
+                <!-- Carte Mode B (Hotspot Wi-Fi du poste) -->
+                <Border Classes="carte" Padding="20">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <StackPanel Grid.Column="0" Spacing="4">
+                            <TextBlock Text="{Binding THotspot}"
+                                       FontWeight="SemiBold"
+                                       FontSize="16"
+                                       Foreground="{StaticResource BrosseTitre}" />
+                            <TextBlock Text="{Binding THotspotAide}"
+                                       FontSize="14"
+                                       Foreground="{StaticResource BrosseMuet}" />
+                        </StackPanel>
+                        <Button Grid.Column="1"
+                                Classes="secondaire"
+                                Content="{Binding THotspotOuvrir}"
+                                Command="{Binding OuvrirSaisieEnseignantsHotspotCommand}" />
+                    </Grid>
+                </Border>
+            </StackPanel>
+
+            <Border Classes="carte" Padding="0" IsVisible="{Binding EstOngletJournal}">
+                <StackPanel>
+                    <Grid Margin="16,14" ColumnDefinitions="*,Auto">
+                        <TextBlock Grid.Column="0" Text="{Binding TJournal}"
+                                   FontSize="16" FontWeight="Bold"
+                                   Foreground="{StaticResource BrosseTitre}" />
+                        <TextBlock Grid.Column="1"
+                                   Text="{Binding JournalAudit.Count, StringFormat='{}{0} opération(s)'}"
+                                   FontSize="14" Foreground="{StaticResource BrosseMuet}" />
+                    </Grid>
+                    <Border Background="{StaticResource BrosseFondGris}" Padding="16,8"
+                            BorderBrush="{StaticResource BrosseBordure}" BorderThickness="0,1,0,1">
+                        <Grid ColumnDefinitions="140,100,90,*">
+                            <TextBlock Grid.Column="0" Text="{Binding TQuand}" FontWeight="SemiBold" FontSize="14" />
+                            <TextBlock Grid.Column="1" Text="{Binding TQui}" FontWeight="SemiBold" FontSize="14" />
+                            <TextBlock Grid.Column="2" Text="{Binding TAction}" FontWeight="SemiBold" FontSize="14" />
+                            <TextBlock Grid.Column="3" Text="{Binding TDetail}" FontWeight="SemiBold" FontSize="14" />
+                        </Grid>
+                    </Border>
+                    <ItemsControl ItemsSource="{Binding JournalAudit}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate DataType="domain:AuditNoteInfo">
+                                <Border BorderBrush="{StaticResource BrosseBordure}" BorderThickness="0,0,0,1" Padding="16,8">
+                                    <Grid ColumnDefinitions="140,100,90,*">
+                                        <TextBlock Grid.Column="0" Text="{Binding DateHeure}" FontSize="14" />
+                                        <TextBlock Grid.Column="1" Text="{Binding Utilisateur}" FontWeight="SemiBold" />
+                                        <TextBlock Grid.Column="2" Text="{Binding Action}" FontSize="14" />
+                                        <TextBlock Grid.Column="3" Text="{Binding Detail}" TextWrapping="Wrap" />
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

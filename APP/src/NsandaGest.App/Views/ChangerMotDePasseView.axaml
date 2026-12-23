@@ -1,0 +1,67 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:NsandaGest.App.ViewModels"
+             x:Class="NsandaGest.App.Views.ChangerMotDePasseView"
+             x:DataType="vm:ChangerMotDePasseViewModel">
+    <Grid Background="{StaticResource BrosseFondPage}">
+        <Ellipse Width="360" Height="360" Fill="#33E65A1F" Opacity="0.22"
+                 HorizontalAlignment="Left" VerticalAlignment="Top" Margin="-120,-100,0,0" />
+        <Border Width="440" Padding="8" HorizontalAlignment="Center" VerticalAlignment="Center">
+            <Border Background="White" CornerRadius="24" Padding="32,30"
+                    BoxShadow="0 22 56 0 #220B0B18">
+                <StackPanel Spacing="16">
+                    <Border Width="48" Height="48" CornerRadius="16" Background="{StaticResource BrossePrimaire}" HorizontalAlignment="Left">
+                        <TextBlock Text="N" FontSize="22" FontWeight="Bold" Foreground="White"
+                                   HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                    <StackPanel Spacing="4">
+                        <TextBlock Text="Sécurité du compte" FontSize="13" FontWeight="SemiBold"
+                                   Foreground="{StaticResource BrossePrimaire}" />
+                        <TextBlock Text="Nouveau mot de passe" FontSize="26" FontWeight="Bold"
+                                   Foreground="{StaticResource BrosseTitre}" />
+                        <TextBlock Text="Le mot de passe temporaire ne peut plus servir."
+                                   FontSize="13" Foreground="{StaticResource BrosseMuet}" TextWrapping="Wrap" />
+                    </StackPanel>
+
+                    <Border Classes="alerteErreur" IsVisible="{Binding AErreur}">
+                        <TextBlock Text="{Binding MessageErreur}"
+                                   Foreground="{StaticResource BrosseDanger}"
+                                   FontSize="13" TextWrapping="Wrap" />
+                    </Border>
+
+                    <StackPanel>
+                        <TextBlock Text="Mot de passe actuel" Classes="libelleChamp" />
+                        <TextBox x:Name="TxtAncienMdp"
+                                 Text="{Binding AncienMotDePasse, Mode=TwoWay}"
+                                 PasswordChar="{Binding CaractereMasqueMotDePasse}"
+                                 TabIndex="1" />
+                    </StackPanel>
+                    <StackPanel>
+                        <TextBlock Text="Nouveau mot de passe" Classes="libelleChamp" />
+                        <TextBox Text="{Binding NouveauMotDePasse, Mode=TwoWay}"
+                                 PasswordChar="{Binding CaractereMasqueMotDePasse}"
+                                 TabIndex="2" />
+                    </StackPanel>
+                    <StackPanel>
+                        <TextBlock Text="Confirmation" Classes="libelleChamp" />
+                        <TextBox Text="{Binding ConfirmationMotDePasse, Mode=TwoWay}"
+                                 PasswordChar="{Binding CaractereMasqueMotDePasse}"
+                                 TabIndex="3" />
+                    </StackPanel>
+
+                    <Button Classes="secondaire"
+                            Content="{Binding LibelleVisibiliteMotDePasse}"
+                            Command="{Binding BasculerVisibiliteMotDePasseCommand}"
+                            HorizontalAlignment="Left" />
+                    <Button Classes="primaire"
+                            Content="Enregistrer et continuer"
+                            Command="{Binding ValiderCommand}"
+                            HotKey="Enter"
+                            TabIndex="4"
+                            Height="46"
+                            HorizontalAlignment="Stretch" />
+                </StackPanel>
+            </Border>
+        </Border>
+    </Grid>
+</UserControl>

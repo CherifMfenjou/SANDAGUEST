@@ -1,0 +1,1061 @@
+% Document généré automatiquement pour AI BOOST CAMP : SMART STUDENT 2.0
+\documentclass[10pt,a4paper]{article}
+\usepackage{aefas_doc}
+\usepackage{amsmath,amssymb}
+\usepackage{textcomp}
+\graphicspath{{./}{../../build/}{../../}}
+\renewcommand{\aefasdoctitle}{Bibliothèque de Prompts}
+\begin{document}
+
+\aefascover{BIBLIOTHÈQUE DE PROMPTS R-C-O-I-C-F-E}{66 prompts prêts à l'emploi par usage et par filière + 3 configurations complètes de Gems}{Support participant $\cdot$ Référentiel de Prompt Engineering $\cdot$ AI BOOST CAMP : SMART STUDENT 2.0 $\cdot$ AEFAS : Université de Yaoundé I $\cdot$ CUTI, 13 et 14 novembre 2026}
+\subsection*{Mode d'emploi de cette bibliothèque}
+\begin{aefasbox}[{COMMENT UTILISER VOS PROMPTS (ET CONSTRUIRE VOTRE PORTFOLIO)}]
+Tous les prompts de ce recueil sont construits selon la méthode \textbf{R-C-O-I-C-F-E} (\textit{Rôle, Contexte, Objectif, Instructions, Contraintes, Format, Exemples}). Les éléments écrits en jaune entre crochets \textbf{\texttt{[COMME CECI]}} sont des \textbf{variables à personnaliser} avec votre filière, votre niveau (L1 à M2), l'intitulé exact de votre UE et vos données de cours.\par\vspace{2pt}
+\begin{itemize}
+  \item \textbf{Étape 1 : Personnaliser :} remplacez chaque balise \texttt{[ENTRE CROCHETS]} par votre situation réelle à l'Université de Yaoundé I.
+  \item \textbf{Étape 2 : Itérer :} après la première réponse de l'IA, affinez par une relance (\textit{« Détaille le calcul de l'étape 2 », « Donne un contre-exemple »}).
+  \item \textbf{Étape 3 : Auditer (V.É.R.I.F.) :} utilisez les prompts \textbf{P64 à P66} ou le \textbf{Gem \#3} pour vérifier les calculs, les unités et les références.
+  \item \textbf{Étape 4 : Sauvegarder :} copiez vos 10 meilleurs prompts personnalisés dans le dossier \texttt{01\_Bibliotheque\_Prompts} de votre Google Drive.
+\end{itemize}
+\end{aefasbox}
+
+{\footnotesize
+\renewcommand{\arraystretch}{1.28}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{0.069\textwidth}|>{\raggedright\arraybackslash}p{0.377\textwidth}|>{\raggedright\arraybackslash}p{0.119\textwidth}|>{\raggedright\arraybackslash}p{0.307\textwidth}|}
+\hline
+\cellcolor{aefasgreen}\textcolor{white}{\textbf{Section}} & \cellcolor{aefasgreen}\textcolor{white}{\textbf{Catégorie de prompts}} & \cellcolor{aefasgreen}\textcolor{white}{\textbf{Numéros}} & \cellcolor{aefasgreen}\textcolor{white}{\textbf{Outils principaux mobilisés}} \\ \hline
+\endfirsthead
+\hline
+\cellcolor{aefasgreen}\textcolor{white}{\textbf{Section}} & \cellcolor{aefasgreen}\textcolor{white}{\textbf{Catégorie de prompts}} & \cellcolor{aefasgreen}\textcolor{white}{\textbf{Numéros}} & \cellcolor{aefasgreen}\textcolor{white}{\textbf{Outils principaux mobilisés}} \\ \hline
+\endhead
+{\centering 1\par} & Apprentissage \& compréhension de cours & {\centering P01 à P06\par} & Google Gemini, NotebookLM, Claude \\ \hline
+\rowcolor{aefasgreenlight} {\centering 2\par} & Méthode Feynman \& rappel actif & {\centering P07 à P11\par} & Google Gemini (texte \& Live), Gem Tuteur \\ \hline
+{\centering 3\par} & Quiz, QCM, flashcards \& examens blancs & {\centering P12 à P16\par} & NotebookLM, Google Gemini \\ \hline
+\rowcolor{aefasgreenlight} {\centering 4\par} & Recherche documentaire \& exploration bibliographique & {\centering P17 à P22\par} & Gemini Deep Research, Perplexity, Elicit, Scholar \\ \hline
+{\centering 5\par} & Analyse d'articles \& exploitation de PDF (NotebookLM) & {\centering P23 à P28\par} & Google NotebookLM, Claude \\ \hline
+\rowcolor{aefasgreenlight} {\centering 6\par} & Rédaction académique, rapports de TP \& mémoires & {\centering P29 à P34\par} & Claude, Google Gemini, DeepL Write \\ \hline
+{\centering 7\par} & Exposés, présentations \& soutenances & {\centering P35 à P39\par} & Google Gemini, Gamma, Canva, Colab \\ \hline
+\rowcolor{aefasgreenlight} {\centering 8\par} & Prompts spécialisés par filière (7 filières $\times$ 3 prompts) & {\centering P40 à P60\par} & Gemini, Wolfram Alpha, Google Colab \\ \hline
+{\centering 9\par} & Productivité, organisation \& gestion du temps & {\centering P61 à P63\par} & Google Gemini, Google Agenda / Sheets \\ \hline
+\rowcolor{aefasgreenlight} {\centering 10\par} & Vérification V.É.R.I.F. \& auto-critique & {\centering P64 à P66\par} & Google Gemini, Claude, Perplexity \\ \hline
+{\centering 11\par} & Instructions complètes pour créer 3 Gems personnalisés & {\centering Gems 1 à 3\par} & Google Gemini (Gestionnaire de Gems) \\ \hline
+\end{longtable}
+}\vspace{2pt}
+\newpage
+\section*{1. APPRENTISSAGE \& COMPRÉHENSION DE COURS (P01 à P06)}
+\addcontentsline{toc}{section}{1. APPRENTISSAGE \& COMPRÉHENSION DE COURS (P01 à P06)}
+\textit{Prompts conçus pour décortiquer un chapitre difficile, identifier les prérequis et obtenir des explications graduées du niveau L1 au niveau Master.}
+
+\textbf{P01 : Explication progressive en 3 niveaux de profondeur}
+
+\textbf{Usage :} Comprendre une notion nouvelle ou abstraite sans être noyé sous le formalisme dès la première minute.   |   \textbf{Outil conseillé :} \texttt{Google Gemini}
+
+\begin{promptbox}[{PROMPT P01 (Outil : Google Gemini)}]
+Agis comme un professeur pédagogue de \textbf{\textcolor{aefasgreen}{[FILIÈRE : ex. Physique / Biochimie]}} à l'Université de Yaoundé I.\par
+Je suis étudiant en \textbf{\textcolor{aefasgreen}{[NIVEAU : ex. L2]}} et j'étudie le concept de \textbf{\textcolor{aefasgreen}{[CONCEPT OU THÉORÈME]}} dans l'UE \textbf{\textcolor{aefasgreen}{[CODE/NOM DE L'UE]}}.\par
+Explique-moi ce concept en 3 niveaux progressifs :\par
+1) Niveau intuitif : analogie concrète de la vie courante au Cameroun, sans jargon ;\par
+2) Niveau Licence : définition rigoureuse, hypothèses de validité et formules/mécanismes commentés terme à terme ;\par
+3) Niveau Examen : le piège classique dans lequel tombent 80 \% des étudiants et comment l'éviter.\par
+Termine par 2 questions de vérification pour tester si j'ai compris.\par
+\end{promptbox}
+
+\textbf{P02 : Diagnostic des prérequis manquants avant d'aborder un chapitre}
+
+\textbf{Usage :} Repérer les bases mathématiques ou scientifiques à réviser avant d'attaquer un nouveau cours.   |   \textbf{Outil conseillé :} \texttt{Google Gemini}
+
+\begin{promptbox}[{PROMPT P02 (Outil : Google Gemini)}]
+Agis comme un conseiller pédagogique universitaire spécialisé en \textbf{\textcolor{aefasgreen}{[DISCIPLINE]}}.\par
+Je débute le chapitre intitulé « \textbf{\textcolor{aefasgreen}{[TITRE DU CHAPITRE]}} » en \textbf{\textcolor{aefasgreen}{[NIVEAU : ex. L1 / L3]}}.\par
+1) Liste les 5 prérequis indispensables (notions des semestres précédents ou outils mathématiques) nécessaires pour maîtriser ce chapitre.\par
+2) Pour chaque prérequis, pose-moi une question-test rapide.\par
+Attends mes réponses avant de me dire quels prérequis je dois consolider en priorité.\par
+\end{promptbox}
+
+\textbf{P03 : Traduction d'une formule ou d'un théorème en langage clair}
+
+\textbf{Usage :} Comprendre la signification physique, chimique ou biologique de chaque terme d'une équation.   |   \textbf{Outil conseillé :} \texttt{Google Gemini / Claude}
+
+\begin{promptbox}[{PROMPT P03 (Outil : Google Gemini / Claude)}]
+Agis comme un enseignant de \textbf{\textcolor{aefasgreen}{[DISCIPLINE]}}. Voici une formule/énoncé tiré de mon cours de \textbf{\textcolor{aefasgreen}{[NIVEAU]}} :\par
+« \textbf{\textcolor{aefasgreen}{[COLLER LA FORMULE OU L'ÉNONCÉ DU THÉORÈME]}} ».\par
+Pour cette équation :\par
+1) Présente un tableau listant chaque symbole, sa signification exacte et son unité dans le Système International (SI) ;\par
+2) Explique avec des mots simples ce que dit cette formule (que se passe-t-il si \textbf{\textcolor{aefasgreen}{[VARIABLE X]}} double ?) ;\par
+3) Précise les conditions limites dans lesquelles cette formule ne s'applique plus ;\par
+4) Donne un exemple d'application numérique complet et vérifié.\par
+\end{promptbox}
+
+\textbf{P04 : Construction d'un tableau comparatif entre concepts proches}
+
+\textbf{Usage :} Ne plus confondre deux notions ou mécanismes qui se ressemblent le jour de l'examen.   |   \textbf{Outil conseillé :} \texttt{Google Gemini}
+
+\begin{promptbox}[{PROMPT P04 (Outil : Google Gemini)}]
+Agis comme un professeur de \textbf{\textcolor{aefasgreen}{[DISCIPLINE]}} préparant ses étudiants de \textbf{\textcolor{aefasgreen}{[NIVEAU]}} aux examens semestriels.\par
+Je confonds souvent les concepts suivants : \textbf{\textcolor{aefasgreen}{[CONCEPT A]}}, \textbf{\textcolor{aefasgreen}{[CONCEPT B]}} et \textbf{\textcolor{aefasgreen}{[CONCEPT C]}}.\par
+Construis un tableau comparatif rigoureux selon les critères suivants :\par
+- Définition exacte ;\par
+- Conditions d'application / déclenchement ;\par
+- Équation ou mécanisme clé ;\par
+- Exemple canonique ;\par
+- Moyen mnémotechnique pour les distinguer sans hésiter en examen.\par
+\end{promptbox}
+
+\textbf{P05 : Création d'une fiche de révision synthétique haute densité}
+
+\textbf{Usage :} Transformer ses notes de cours en une fiche de révision structurée d'une page.   |   \textbf{Outil conseillé :} \texttt{NotebookLM / Google Gemini}
+
+\begin{promptbox}[{PROMPT P05 (Outil : NotebookLM / Google Gemini)}]
+Agis comme un ingénieur pédagogique universitaire en \textbf{\textcolor{aefasgreen}{[FILIÈRE]}}.\par
+À partir des notes de cours ci-dessous sur « \textbf{\textcolor{aefasgreen}{[SUJET DU COURS]}} » (niveau \textbf{\textcolor{aefasgreen}{[NIVEAU]}}) :\par
+\textbf{\textcolor{aefasgreen}{[COLLER VOS NOTES OU IMPORTER LE PDF]}}\par
+Produis une fiche de révision structurée comprenant :\par
+1) L'essentiel en 5 puces (ce qu'il faut retenir absolument) ;\par
+2) Les définitions officielles à connaître mot pour mot ;\par
+3) Les formules / réactions / théorèmes clés encadrés avec leurs conditions ;\par
+4) La méthode type en 4 étapes pour résoudre l'exercice classique de ce chapitre ;\par
+5) Les 3 erreurs fatales à ne jamais commettre sur une copie.\par
+\end{promptbox}
+
+\textbf{P06 : Cartographie mentale textuelle (Mind Map) d'un module entier}
+
+\textbf{Usage :} Visualiser l'architecture globale d'une UE et les liens logiques entre les chapitres.   |   \textbf{Outil conseillé :} \texttt{Google Gemini / NotebookLM}
+
+\begin{promptbox}[{PROMPT P06 (Outil : Google Gemini / NotebookLM)}]
+Agis comme un professeur coordonnateur de l'UE \textbf{\textcolor{aefasgreen}{[NOM DE L'UE]}} en \textbf{\textcolor{aefasgreen}{[NIVEAU]}}.\par
+Voici les principaux thèmes de mon cours : \textbf{\textcolor{aefasgreen}{[LISTER LES CHAPITRES OU SOUS-PARTIES]}}.\par
+Construis une carte mentale hiérarchique sous forme d'arborescence indentée montrant :\par
+- Les grands blocs conceptuels ;\par
+- Les liens de cause à effet ou de dépendance logique entre les chapitres (indiqués par des flèches $\rightarrow$) ;\par
+- Pour chaque branche, la compétence pratique attendue à l'examen.\par
+\end{promptbox}
+
+\newpage
+\section*{2. MÉTHODE FEYNMAN \& RAPPEL ACTIF (P07 à P11)}
+\addcontentsline{toc}{section}{2. MÉTHODE FEYNMAN \& RAPPEL ACTIF (P07 à P11)}
+\textit{Prompts basés sur les sciences cognitives pour passer de la lecture passive à l'ancrage mémoriel actif.}
+
+\textbf{P07 : Simulation Feynman : j'explique, l'IA audite ma compréhension}
+
+\textbf{Usage :} Vérifier si l'on maîtrise réellement un concept en l'expliquant avec ses propres mots.   |   \textbf{Outil conseillé :} \texttt{Google Gemini}
+
+\begin{promptbox}[{PROMPT P07 (Outil : Google Gemini)}]
+Nous allons appliquer la méthode Feynman sur le concept de \textbf{\textcolor{aefasgreen}{[CONCEPT SCIENTIFIQUE]}} (niveau \textbf{\textcolor{aefasgreen}{[NIVEAU]}}).\par
+Rôle : tu es un collègue étudiant curieux mais exigeant, supervisé par un professeur de \textbf{\textcolor{aefasgreen}{[DISCIPLINE]}}.\par
+Voici mon explication avec mes propres mots :\par
+« \textbf{\textcolor{aefasgreen}{[ÉCRIRE VOTRE EXPLICATION EN 5 À 10 LIGNES SANS REGARDER LE COURS]}} ».\par
+Analyse ma réponse en 4 points :\par
+1) Ce qui est parfaitement juste et bien formulé ;\par
+2) Les imprécisions de vocabulaire scientifique ou les raccourcis dangereux ;\par
+3) L'angle mort que j'ai oublié de mentionner ;\par
+4) Deux questions ciblées qui m'obligent à corriger moi-même mes lacunes.\par
+\end{promptbox}
+
+\textbf{P08 : Interrogateur socratique (zéro réponse donnée d'avance)}
+
+\textbf{Usage :} Forcer son cerveau à retrouver les connaissances sans que l'IA ne donne la solution trop tôt.   |   \textbf{Outil conseillé :} \texttt{Google Gemini (ou Gem Tuteur)}
+
+\begin{promptbox}[{PROMPT P08 (Outil : Google Gemini (ou Gem Tuteur))}]
+Agis comme un tuteur socratique strict en \textbf{\textcolor{aefasgreen}{[DISCIPLINE]}} pour un étudiant de \textbf{\textcolor{aefasgreen}{[NIVEAU]}} à l'Université de Yaoundé I.\par
+Je veux réviser le thème : « \textbf{\textcolor{aefasgreen}{[THÈME OU CHAPITRE]}} ».\par
+Règles absolues :\par
+- Pose-moi UNE SEULE question à la fois, de difficulté croissante ;\par
+- Ne me donne JAMAIS la réponse complète directement : si je bloque ou me trompe, donne-moi un indice méthodologique et repose la question ;\par
+- Quand ma réponse est juste, valide-la en précisant le point de rigueur attendu sur une copie d'examen, puis passe à la question suivante.\par
+Lance la première question maintenant.\par
+\end{promptbox}
+
+\textbf{P09 : Simulation d'interrogation orale ou de défense de TP}
+
+\textbf{Usage :} S'entraîner à répondre sous pression aux questions d'un enseignant lors d'un TP ou d'un oral.   |   \textbf{Outil conseillé :} \texttt{Google Gemini (mode texte ou Gemini Live vocal)}
+
+\begin{promptbox}[{PROMPT P09 (Outil : Google Gemini (mode texte ou Gemini Live vocal))}]
+Agis comme un chargé de Travaux Pratiques exigeant du département de \textbf{\textcolor{aefasgreen}{[DÉPARTEMENT]}} à l'UY1.\par
+Je viens de terminer la préparation de mon TP intitulé « \textbf{\textcolor{aefasgreen}{[TITRE DU TP]}} » dont le protocole repose sur \textbf{\textcolor{aefasgreen}{[RÉSUMER LE PRINCIPE EN 2 LIGNES]}}.\par
+Fais-moi passer un mini-oral de 5 questions :\par
+- Question 1 sur le principe théorique ;\par
+- Question 2 sur le rôle d'un réactif / appareil / paramètre précis ;\par
+- Question 3 sur une source d'erreur expérimentale ou d'incertitude ;\par
+- Question 4 sur un calcul rapide d'ordre de grandeur ;\par
+- Question 5 sur la sécurité ou un cas limite.\par
+Pose-les une par une et note chacune de mes réponses sur 4 points avec un feedback constructif.\par
+\end{promptbox}
+
+\textbf{P10 : Générateur de questions « Pourquoi / Et si\dots{} » (élaboration interrogative)}
+
+\textbf{Usage :} Développer une compréhension causale profonde plutôt qu'un apprentissage par cœur fragile.   |   \textbf{Outil conseillé :} \texttt{Google Gemini}
+
+\begin{promptbox}[{PROMPT P10 (Outil : Google Gemini)}]
+Agis comme un chercheur enseignant en \textbf{\textcolor{aefasgreen}{[DISCIPLINE]}} (niveau \textbf{\textcolor{aefasgreen}{[NIVEAU]}}).\par
+Sur le sujet « \textbf{\textcolor{aefasgreen}{[SUJET DU COURS]}} », génère 8 questions d'élaboration profonde :\par
+- 4 questions « Pourquoi\dots{} ? » portant sur la cause fondamentale des phénomènes ou des hypothèses du théorème ;\par
+- 4 questions « Que se passerait-il si\dots{} ? » modifiant une condition expérimentale, une dimension ou une hypothèse.\par
+Fournis d'abord uniquement les 8 questions pour que je cherche seul, puis indique « Tape CORRIGÉ quand tu es prêt ».\par
+\end{promptbox}
+
+\textbf{P11 : Calendrier de répétition espacée sur 30 jours avant les examens}
+
+\textbf{Usage :} Planifier scientifiquement les rappels J+1, J+3, J+7, J+15 et J+30 de ses chapitres.   |   \textbf{Outil conseillé :} \texttt{Google Gemini}
+
+\begin{promptbox}[{PROMPT P11 (Outil : Google Gemini)}]
+Agis comme un spécialiste des sciences cognitives et de la planification universitaire.\par
+Mes examens de \textbf{\textcolor{aefasgreen}{[SEMESTRE]}} ont lieu le \textbf{\textcolor{aefasgreen}{[DATE DE DÉBUT DES EXAMENS]}}.\par
+Voici la liste des \textbf{\textcolor{aefasgreen}{[NOMBRE]}} chapitres que je dois maîtriser dans l'UE \textbf{\textcolor{aefasgreen}{[NOM DE L'UE]}}, avec mon niveau actuel de maîtrise (sur 5) pour chacun :\par
+\textbf{\textcolor{aefasgreen}{[LISTER LES CHAPITRES ET VOTRE NOTE /5]}}.\par
+Construis un tableau de répétition espacée (méthode J+1, J+3, J+7, J+14, J+28) qui :\par
+- Priorise les chapitres notés $\le$ 2/5 ;\par
+- Indique pour chaque session le format exact de rappel actif à utiliser (flashcards, feuille blanche, QCM, exercice type examen) ;\par
+- Respecte une charge maximale de \textbf{\textcolor{aefasgreen}{[DURÉE : ex. 1 h 30]}} par jour.\par
+\end{promptbox}
+
+\newpage
+\section*{3. QUIZ, QCM, FLASHCARDS \& EXAMENS BLANCS (P12 à P16)}
+\addcontentsline{toc}{section}{3. QUIZ, QCM, FLASHCARDS \& EXAMENS BLANCS (P12 à P16)}
+\textit{Prompts pour générer des banques d'entraînement calibrées sur les exigences universitaires.}
+
+\textbf{P12 : Générateur de 10 QCM universitaires avec distracteurs intelligents}
+
+\textbf{Usage :} Se tester avec des QCM réalistes où les mauvaises réponses correspondent aux erreurs classiques d'étudiants.   |   \textbf{Outil conseillé :} \texttt{Google Gemini / NotebookLM}
+
+\begin{promptbox}[{PROMPT P12 (Outil : Google Gemini / NotebookLM)}]
+Agis comme un professeur rédigeant le sujet de contrôle continu de l'UE \textbf{\textcolor{aefasgreen}{[NOM DE L'UE]}} (niveau \textbf{\textcolor{aefasgreen}{[NIVEAU]}}) à l'Université de Yaoundé I.\par
+À partir du cours sur « \textbf{\textcolor{aefasgreen}{[SUJET / CONTENU COLLÉ]}} », conçois 10 QCM à 4 choix (A, B, C, D) :\par
+- 3 questions de compréhension conceptuelle ;\par
+- 4 questions d'application directe ou de calcul rapide ;\par
+- 3 questions d'analyse fine (pièges classiques, conditions de validité).\par
+Contrainte importante : les 3 choix faux (distracteurs) doivent être plausibles et correspondre à de vraies erreurs fréquentes d'étudiants.\par
+Place la grille des réponses exactes et l'explication détaillée de chaque item tout à la fin, après une ligne de séparation.\par
+\end{promptbox}
+
+\textbf{P13 : Création d'un jeu de 20 Flashcards Recto/Verso (format Anki / CSV)}
+
+\textbf{Usage :} Produire des cartes de mémorisation atomiques prêtes à réviser sur smartphone ou papier.   |   \textbf{Outil conseillé :} \texttt{NotebookLM / Google Gemini}
+
+\begin{promptbox}[{PROMPT P13 (Outil : NotebookLM / Google Gemini)}]
+À partir de mon support de cours sur « \textbf{\textcolor{aefasgreen}{[CHAPITRE]}} » en \textbf{\textcolor{aefasgreen}{[FILIÈRE / NIVEAU]}}, génère 20 flashcards suivant le principe d'information minimale (une seule idée précise par carte).\par
+Présente-les sous forme d'un tableau à 3 colonnes :\par
+- Colonne 1 : N$^\circ$ et Catégorie (Définition / Formule / Mécanisme / Ordre de grandeur) ;\par
+- Colonne 3 : RECTO (question courte, précise et sans ambiguïté) ;\par
+- Colonne 3 : VERSO (réponse concise en moins de 30 mots + astuce mnémotechnique).\par
+\end{promptbox}
+
+\textbf{P14 : Conception d'un sujet d'examen blanc complet avec barème sur 20}
+
+\textbf{Usage :} Simuler une épreuve écrite de fin de semestre en conditions réelles de temps.   |   \textbf{Outil conseillé :} \texttt{Google Gemini / Claude}
+
+\begin{promptbox}[{PROMPT P14 (Outil : Google Gemini / Claude)}]
+Agis comme le jury d'examen de l'UE \textbf{\textcolor{aefasgreen}{[NOM DE L'UE]}} en \textbf{\textcolor{aefasgreen}{[NIVEAU, FILIÈRE]}}.\par
+Conçois un sujet d'examen blanc d'une durée de \textbf{\textcolor{aefasgreen}{[DURÉE : ex. 2 heures]}}, noté sur 20 points, couvrant les chapitres suivants : \textbf{\textcolor{aefasgreen}{[CHAPITRES]}}.\par
+Structure l'épreuve en 3 parties :\par
+1) Questions de cours et démonstrations courtes (5 points) ;\par
+2) Exercice d'application technique gradué (7 points) ;\par
+3) Problème de synthèse contextualisé (8 points).\par
+Indique le barème détaillé question par question. Ne fournis le corrigé type complet qu'après une section clairement séparée intitulée « CORRIGÉ ET BARÈME DÉTAILLÉ ».\par
+\end{promptbox}
+
+\textbf{P15 : Correction détaillée de ma copie d'entraînement selon une grille universitaire}
+
+\textbf{Usage :} Obtenir un retour précis sur sa rédaction, sa rigueur et les points perdus bêtement.   |   \textbf{Outil conseillé :} \texttt{Google Gemini}
+
+\begin{promptbox}[{PROMPT P15 (Outil : Google Gemini)}]
+Agis comme un correcteur universitaire exigeant mais bienveillant en \textbf{\textcolor{aefasgreen}{[DISCIPLINE]}} (niveau \textbf{\textcolor{aefasgreen}{[NIVEAU]}}).\par
+Voici l'énoncé de l'exercice : « \textbf{\textcolor{aefasgreen}{[COLLER L'ÉNONCÉ]}} ».\par
+Voici la réponse que j'ai rédigée sur ma feuille :\par
+« \textbf{\textcolor{aefasgreen}{[COLLER OU PHOTOGRAPHIER VOTRE RÉPONSE]}} ».\par
+Évalue mon travail selon 4 critères :\par
+1) Exactitude du résultat et des calculs ;\par
+2) Rigueur de la justification théorique (hypothèses citées, théorème nommé) ;\par
+3) Respect des notations et des unités ;\par
+4) Réécriture modèle de la réponse telle qu'elle obtiendrait 100 \% des points.\par
+\end{promptbox}
+
+\textbf{P16 : Série de 5 exercices progressifs (Échauffement $\rightarrow$ Maîtrise $\rightarrow$ Défi)}
+
+\textbf{Usage :} Monter progressivement en compétence sur une technique de calcul ou de raisonnement.   |   \textbf{Outil conseillé :} \texttt{Google Gemini}
+
+\begin{promptbox}[{PROMPT P16 (Outil : Google Gemini)}]
+Agis comme un chargé de TD de \textbf{\textcolor{aefasgreen}{[DISCIPLINE]}} en \textbf{\textcolor{aefasgreen}{[NIVEAU]}}.\par
+Je veux m'entraîner sur la compétence suivante : « \textbf{\textcolor{aefasgreen}{[COMPÉTENCE : ex. diagonalisation de matrices 3x3 / calcul de pH de solutions tampons / génétique mendélienne]}} ».\par
+Propose-moi 5 exercices strictement progressifs :\par
+- Exercices 1 \& 2 (Niveau Échauffement) : application directe de la méthode ;\par
+- Exercices 3 \& 4 (Niveau TD/CC) : cas nécessitant une transformation préalable ou une discussion de paramètres ;\par
+- Exercice 5 (Niveau Examen/Défi) : problème combinant cette notion avec un cas subtil.\par
+Pour chaque exercice, donne un indice méthodologique caché, puis la solution complète étape par étape.\par
+\end{promptbox}
+
+\newpage
+\section*{4. RECHERCHE DOCUMENTAIRE \& EXPLORATION SCIENTIFIQUE (P17 à P22)}
+\addcontentsline{toc}{section}{4. RECHERCHE DOCUMENTAIRE \& EXPLORATION SCIENTIFIQUE (P17 à P22)}
+\textit{Prompts pour cadrer un sujet de recherche, construire des équations de mots-clés et explorer la littérature sans tomber dans le piège des références inventées.}
+
+\textbf{P17 : Transformation d'un thème vague en 3 questions de recherche opérationnelles}
+
+\textbf{Usage :} Passer d'une idée générale à une problématique scientifique précise pour un exposé, projet ou mémoire.   |   \textbf{Outil conseillé :} \texttt{Google Gemini / Perplexity}
+
+\begin{promptbox}[{PROMPT P17 (Outil : Google Gemini / Perplexity)}]
+Agis comme un directeur de recherche en \textbf{\textcolor{aefasgreen}{[DOMAINE SCIENTIFIQUE]}} à l'Université de Yaoundé I.\par
+Je suis étudiant en \textbf{\textcolor{aefasgreen}{[NIVEAU]}} et je m'intéresse au thème général suivant : « \textbf{\textcolor{aefasgreen}{[THÈME GÉNÉRAL : ex. le traitement des eaux par des matériaux locaux au Cameroun]}} ».\par
+Aide-moi à cadrer ce sujet en proposant :\par
+1) 3 questions de recherche précises, faisables à mon niveau d'études et mesurables scientifiquement ;\par
+2) Pour chacune : l'hypothèse principale, les variables à étudier et la méthodologie type ;\par
+3) L'intérêt scientifique et l'impact concret dans le contexte camerounais ou sous-régional.\par
+\end{promptbox}
+
+\textbf{P18 : Construction d'équations de recherche booléennes (Français \& Anglais)}
+
+\textbf{Usage :} Interroger efficacement Google Scholar, PubMed, Scopus, Elicit et Consensus.   |   \textbf{Outil conseillé :} \texttt{Google Gemini / Perplexity}
+
+\begin{promptbox}[{PROMPT P18 (Outil : Google Gemini / Perplexity)}]
+Agis comme un documentaliste scientifique spécialisé en \textbf{\textcolor{aefasgreen}{[DISCIPLINE]}}.\par
+Ma question de recherche est : « \textbf{\textcolor{aefasgreen}{[VOTRE QUESTION DE RECHERCHE]}} ».\par
+Fournis-moi :\par
+1) La liste des concepts clés décomposés ;\par
+2) Un tableau des mots-clés équivalents en français ET en anglais scientifique (termes MeSH ou descripteurs standards + synonymes) ;\par
+3) 3 équations de recherche booléennes prêtes à copier-coller dans Google Scholar / PubMed (utilisant AND, OR, les guillemets "...") : une large, une ciblée et une centrée sur l'Afrique centrale / Cameroun.\par
+\end{promptbox}
+
+\textbf{P19 : Cartographie de l'état de l'art et des approches méthodologiques}
+
+\textbf{Usage :} Comprendre rapidement comment la communauté scientifique aborde un problème technique.   |   \textbf{Outil conseillé :} \texttt{Gemini Deep Research / Perplexity (Focus Academic)}
+
+\begin{promptbox}[{PROMPT P19 (Outil : Gemini Deep Research / Perplexity (Focus Academic))}]
+Agis comme un chercheur rédigeant une revue de littérature en \textbf{\textcolor{aefasgreen}{[DISCIPLINE]}}.\par
+Sur la problématique « \textbf{\textcolor{aefasgreen}{[PROBLÉMATIQUE SCIENTIFIQUE]}} » :\par
+1) Identifie les 3 ou 4 grandes approches théoriques ou expérimentales utilisées dans la littérature récente ;\par
+2) Compare leurs avantages, leurs coûts/équipements requis et leurs limites dans un tableau ;\par
+3) Signale les verrous scientifiques actuels (ce qui reste mal résolu) ;\par
+4) Contrainte stricte (V.É.R.I.F.) : ne cite QUE des publications réelles vérifiables avec leur lien ou DOI exact ; si tu n'as pas accès à la source exacte, indique le nom de la méthode sans inventer de référence.\par
+\end{promptbox}
+
+\textbf{P20 : Matrice de synthèse bibliographique multi-articles}
+
+\textbf{Usage :} Structurer et comparer les articles trouvés sur Elicit, Consensus ou Google Scholar.   |   \textbf{Outil conseillé :} \texttt{NotebookLM / Google Gemini}
+
+\begin{promptbox}[{PROMPT P20 (Outil : NotebookLM / Google Gemini)}]
+Agis comme un assistant de recherche scientifique en \textbf{\textcolor{aefasgreen}{[DISCIPLINE]}}.\par
+Voici les résumés (abstracts) ou textes de \textbf{\textcolor{aefasgreen}{[NOMBRE : 3 à 6]}} publications que j'ai sélectionnées et vérifiées sur Google Scholar :\par
+\textbf{\textcolor{aefasgreen}{[COLLER LES ABSTRACTS OU IMPORTER LES PDF DANS NOTEBOOKLM]}}\par
+Construis une matrice de synthèse bibliographique sous forme de tableau comprenant les colonnes :\par
+- Auteur(s) \& Année ;\par
+- Objectif précis de l'étude ;\par
+- Zone géographique / Matériel / Modèle utilisé ;\par
+- Protocole ou méthode d'analyse ;\par
+- Résultats quantitatifs principaux ;\par
+- Limites mentionnées par les auteurs.\par
+Ajoute ensuite un paragraphe identifiant les convergences et les contradictions entre ces études.\par
+\end{promptbox}
+
+\textbf{P21 : Audit de vérification bibliographique anti-hallucination (V.É.R.I.F.)}
+
+\textbf{Usage :} Contrôler la plausibilité et préparer la vérification d'une liste de références.   |   \textbf{Outil conseillé :} \texttt{Perplexity / Google Gemini}
+
+\begin{promptbox}[{PROMPT P21 (Outil : Perplexity / Google Gemini)}]
+Voici une liste de références bibliographiques que je souhaite vérifier avant de les citer dans mon travail sur « \textbf{\textcolor{aefasgreen}{[SUJET]}} » :\par
+\textbf{\textcolor{aefasgreen}{[COLLER LA LISTE DES RÉFÉRENCES]}}\par
+Pour chaque référence :\par
+1) Vérifie via recherche web si le titre exact, les auteurs, la revue et l'année correspondent à une publication réelle ;\par
+2) Indique le DOI ou le lien Google Scholar / PubMed / éditeur officiel lorsqu'il est trouvé ;\par
+3) Classe chaque entrée en : \textbf{\textcolor{aefasgreen}{[CONFIRMÉE]}}, \textbf{\textcolor{aefasgreen}{[INCOMPLÈTE / ERREUR D'ANNÉE]}} ou \textbf{\textcolor{aefasgreen}{[SUSPECTE / INTROUVABLE : NE PAS CITER]}}.\par
+\end{promptbox}
+
+\textbf{P22 : Mise en forme automatique de ma bibliographie (normes APA 7 / IEEE / Vancouver)}
+
+\textbf{Usage :} Harmoniser proprement ses références vérifiées selon les normes exigées par le département.   |   \textbf{Outil conseillé :} \texttt{Google Gemini / Claude}
+
+\begin{promptbox}[{PROMPT P22 (Outil : Google Gemini / Claude)}]
+Agis comme un éditeur scientifique maîtrisant les normes bibliographiques internationales.\par
+Voici mes références brutes (toutes préalablement vérifiées sur Google Scholar) :\par
+\textbf{\textcolor{aefasgreen}{[COLLER VOS RÉFÉRENCES BRUTES + DOI]}}\par
+1) Formate l'intégralité de cette liste selon la norme \textbf{\textcolor{aefasgreen}{[NORME : APA 7e édition / IEEE / Vancouver]}} par ordre \textbf{\textcolor{aefasgreen}{[alphabétique / d'apparition]}} ;\par
+2) Indique pour chacune comment l'insérer dans le corps du texte (citation parenthétique et citation narrative) ;\par
+3) Signale toute information manquante (volume, numéro, pages, DOI) sans jamais l'inventer.\par
+\end{promptbox}
+
+\newpage
+\section*{5. ANALYSE D'ARTICLES \& EXPLOITATION DE PDF AVEC NOTEBOOKLM (P23 à P28)}
+\addcontentsline{toc}{section}{5. ANALYSE D'ARTICLES \& EXPLOITATION DE PDF AVEC NOTEBOOKLM (P23 à P28)}
+\textit{Prompts optimisés pour interroger des articles scientifiques, polycopiés de cours et rapports techniques importés dans NotebookLM ou Gemini.}
+
+\textbf{P23 : Radiographie IMRaD complète d'un article scientifique}
+
+\textbf{Usage :} Extraire en 5 minutes l'architecture complète d'un article de recherche en anglais ou en français.   |   \textbf{Outil conseillé :} \texttt{Google NotebookLM}
+
+\begin{promptbox}[{PROMPT P23 (Outil : Google NotebookLM)}]
+En te basant EXCLUSIVEMENT sur l'article importé « \textbf{\textcolor{aefasgreen}{[TITRE DE LA SOURCE]}} », réalise une fiche de lecture structurée selon la grille IMRaD :\par
+1) Contexte \& Problématique : quel problème précis les auteurs cherchent-ils à résoudre et quelle est leur hypothèse ?\par
+2) Matériel \& Méthodes : quelles données, quels équipements, quels modèles ou tests statistiques ont été employés ?\par
+3) Résultats majeurs : liste les résultats chiffrés les plus importants (avec leurs unités, p-values ou incertitudes exactes mentionnées dans le texte) ;\par
+4) Discussion \& Limites : quelles sont les limites reconnues par les auteurs et les pistes futures ?\par
+Cite systématiquement les passages sources pour chaque point.\par
+\end{promptbox}
+
+\textbf{P24 : Extraction de toutes les définitions, constantes et formules d'un polycopié}
+
+\textbf{Usage :} Constituer un glossaire et un formulaire complets à partir d'un PDF de cours volumineux.   |   \textbf{Outil conseillé :} \texttt{Google NotebookLM}
+
+\begin{promptbox}[{PROMPT P24 (Outil : Google NotebookLM)}]
+À partir des documents de cours sélectionnés dans ce carnet :\par
+1) Extrais un glossaire alphabétique de tous les concepts définis par l'enseignant, en conservant fidèlement la définition du support (avec citation du passage) ;\par
+2) Liste toutes les formules mathématiques, lois physiques ou équations chimiques présentes dans le document, en précisant le nom de chaque variable et le contexte d'utilisation.\par
+\end{promptbox}
+
+\textbf{P25 : Analyse critique de la méthodologie et de la validité interne d'une étude}
+
+\textbf{Usage :} Apprendre à lire un article scientifique avec le regard critique d'un évaluateur (peer-reviewer).   |   \textbf{Outil conseillé :} \texttt{Google NotebookLM / Claude}
+
+\begin{promptbox}[{PROMPT P25 (Outil : Google NotebookLM / Claude)}]
+Agis comme un évaluateur scientifique (peer-reviewer) rigoureux en \textbf{\textcolor{aefasgreen}{[DISCIPLINE]}}.\par
+En analysant la section « Matériel et Méthodes » et la section « Résultats » du document fourni :\par
+1) La taille de l'échantillon ou le nombre de mesures est-il suffisant et justifié ?\par
+2) Existe-t-il des variables confondantes ou des biais expérimentaux non contrôlés ?\par
+3) Les conclusions des auteurs dans le résumé dépassent-elles ce que démontrent réellement leurs données chiffrées ?\par
+Appuie chaque remarque sur des extraits précis du texte.\par
+\end{promptbox}
+
+\textbf{P26 : Comparaison croisée de 2 ou 3 articles sur un même sujet}
+
+\textbf{Usage :} Repérer les accords, désaccords et complémentarités entre plusieurs sources d'un carnet NotebookLM.   |   \textbf{Outil conseillé :} \texttt{Google NotebookLM}
+
+\begin{promptbox}[{PROMPT P26 (Outil : Google NotebookLM)}]
+En utilisant uniquement les sources \textbf{\textcolor{aefasgreen}{[SOURCE 1]}}, \textbf{\textcolor{aefasgreen}{[SOURCE 2]}} et \textbf{\textcolor{aefasgreen}{[SOURCE 3]}} de ce carnet :\par
+1) Construis un tableau comparant leurs protocoles expérimentaux, leurs terrains d'étude et leurs résultats quantitatifs ;\par
+2) Sur quels points scientifiques ces auteurs sont-ils totalement d'accord ?\par
+3) Sur quels points leurs résultats divergent-ils, et comment expliquer ces différences (méthode, échelle, climat, hypothèses) ?\par
+\end{promptbox}
+
+\textbf{P27 : Exploitation d'un article en anglais : synthèse en français \& lexique bilingue}
+
+\textbf{Usage :} Lire efficacement la littérature internationale sans contresens sur les termes techniques.   |   \textbf{Outil conseillé :} \texttt{Google NotebookLM / Google Gemini}
+
+\begin{promptbox}[{PROMPT P27 (Outil : Google NotebookLM / Google Gemini)}]
+L'article source est rédigé en anglais scientifique dans le domaine de \textbf{\textcolor{aefasgreen}{[DISCIPLINE]}}.\par
+1) Rédige en français impeccable une synthèse détaillée de chaque section de l'article ;\par
+2) Crée un tableau lexique bilingue des 15 termes techniques clés de l'article : \textbf{\textcolor{aefasgreen}{[Terme original en anglais]}} | \textbf{\textcolor{aefasgreen}{[Traduction scientifique exacte en français]}} | \textbf{\textcolor{aefasgreen}{[Définition dans le contexte de l'article]}} ;\par
+3) Traduis mot à mot et commente la conclusion générale des auteurs.\par
+\end{promptbox}
+
+\textbf{P28 : Préparation de 5 questions de séminaire à partir d'un article}
+
+\textbf{Usage :} Animer une présentation d'article (Journal Club) ou interroger un conférencier.   |   \textbf{Outil conseillé :} \texttt{Google NotebookLM}
+
+\begin{promptbox}[{PROMPT P28 (Outil : Google NotebookLM)}]
+À partir du document analysé, génère 5 questions de haut niveau scientifique que je pourrais poser lors d'un séminaire universitaire :\par
+- 2 questions portant sur le choix méthodologique ou expérimental ;\par
+- 2 questions sur l'interprétation d'un résultat ou d'un tableau précis du document ;\par
+- 1 question d'ouverture sur la transposition de cette étude au contexte du Cameroun.\par
+Pour chaque question, indique les éléments de réponse contenus dans le texte et ce qui reste ouvert.\par
+\end{promptbox}
+
+\newpage
+\section*{6. RÉDACTION ACADÉMIQUE, RAPPORTS DE TP \& MÉMOIRES (P29 à P34)}
+\addcontentsline{toc}{section}{6. RÉDACTION ACADÉMIQUE, RAPPORTS DE TP \& MÉMOIRES (P29 à P34)}
+\textit{Prompts pour structurer, rédiger et polir ses travaux universitaires tout en conservant l'intégrité intellectuelle.}
+
+\textbf{P29 : Architecture détaillée d'un rapport de Travaux Pratiques (TP)}
+
+\textbf{Usage :} Structurer un compte rendu de TP scientifique clair, rigoureux et complet à partir de ses notes de paillasse.   |   \textbf{Outil conseillé :} \texttt{Google Gemini / Claude}
+
+\begin{promptbox}[{PROMPT P29 (Outil : Google Gemini / Claude)}]
+Agis comme un enseignant de travaux pratiques en \textbf{\textcolor{aefasgreen}{[DISCIPLINE]}} (niveau \textbf{\textcolor{aefasgreen}{[NIVEAU]}}).\par
+Je dois rédiger mon rapport pour le TP intitulé « \textbf{\textcolor{aefasgreen}{[TITRE DU TP]}} ».\par
+Voici mes notes brutes prises au laboratoire (objectif, manipulations réalisées, mesures brutes observées) :\par
+\textbf{\textcolor{aefasgreen}{[COLLER VOS NOTES ET MESURES BRUTES]}}\par
+Propose-moi un plan détaillé section par section :\par
+1) Introduction (contexte, but du TP, principe théorique et équations à rappeler) ;\par
+2) Matériel et protocole synthétique (ce qu'il faut mentionner sans recopier le fascicule) ;\par
+3) Exploitation des résultats (quels tableaux et quels graphiques construire, comment présenter les calculs d'incertitudes) ;\par
+4) Discussion critique (comment interpréter les écarts entre valeurs expérimentales et théoriques) ;\par
+5) Conclusion en 4 lignes.\par
+Important : ne rédige pas le rapport à ma place et n'invente aucune donnée expérimentale.\par
+\end{promptbox}
+
+\textbf{P30 : Amélioration du style académique sans dénaturer le fond scientifique}
+
+\textbf{Usage :} Corriger la syntaxe, la clarté et le registre scientifique d'un paragraphe rédigé par soi-même.   |   \textbf{Outil conseillé :} \texttt{Claude / Google Gemini / DeepL Write}
+
+\begin{promptbox}[{PROMPT P30 (Outil : Claude / Google Gemini / DeepL Write)}]
+Agis comme un réviseur linguistique spécialisé dans les publications scientifiques francophones.\par
+Voici un paragraphe que j'ai rédigé moi-même pour mon \textbf{\textcolor{aefasgreen}{[RAPPORT DE TP / MÉMOIRE / EXPOSÉ]}} en \textbf{\textcolor{aefasgreen}{[DISCIPLINE]}} :\par
+« \textbf{\textcolor{aefasgreen}{[COLLER VOTRE PARAGRAPHE]}} ».\par
+1) Corrige toutes les fautes d'orthographe, de grammaire, de ponctuation et de typographie scientifique ;\par
+2) Propose 2 versions améliorées :\par
+   - Version A : correction légère conservant au maximum ma structure de phrase ;\par
+   - Version B : style académique soutenu, concis et fluide ;\par
+3) Liste en 3 puces les améliorations apportées pour que je progresse en rédaction.\par
+Contrainte stricte : ne modifie aucun chiffre, aucune formule et aucune affirmation scientifique.\par
+\end{promptbox}
+
+\textbf{P31 : Rédaction d'un résumé scientifique structuré (Abstract FR \& EN)}
+
+\textbf{Usage :} Condenser un rapport ou un mémoire en un résumé percutant de 200 à 250 mots.   |   \textbf{Outil conseillé :} \texttt{Google Gemini / Claude}
+
+\begin{promptbox}[{PROMPT P31 (Outil : Google Gemini / Claude)}]
+Agis comme le rédacteur en chef d'une revue scientifique en \textbf{\textcolor{aefasgreen}{[DISCIPLINE]}}.\par
+À partir des éléments suivants de mon travail :\par
+- Problématique \& Objectif : \textbf{\textcolor{aefasgreen}{[VOTRE OBJECTIF]}}\par
+- Méthodologie : \textbf{\textcolor{aefasgreen}{[VOTRE MÉTHODE]}}\par
+- Résultats chiffrés principaux : \textbf{\textcolor{aefasgreen}{[VOS RÉSULTATS EXACTS]}}\par
+- Conclusion \& Implication : \textbf{\textcolor{aefasgreen}{[VOTRE CONCLUSION]}}\par
+Rédige un résumé structuré (Abstract) de \textbf{\textcolor{aefasgreen}{[200 À 250]}} mots exactement, d'abord en français puis en anglais scientifique standard, suivi de 5 mots-clés pertinents dans les deux langues.\par
+\end{promptbox}
+
+\textbf{P32 : Construction d'une introduction en entonnoir pour mémoire ou rapport}
+
+\textbf{Usage :} Bâtir une introduction fluide allant du contexte général jusqu'à l'annonce du plan.   |   \textbf{Outil conseillé :} \texttt{Google Gemini}
+
+\begin{promptbox}[{PROMPT P32 (Outil : Google Gemini)}]
+Agis comme un encadreur de mémoire universitaire en \textbf{\textcolor{aefasgreen}{[DISCIPLINE]}} (niveau \textbf{\textcolor{aefasgreen}{[L3 / M1 / M2]}}).\par
+Mon sujet porte sur : « \textbf{\textcolor{aefasgreen}{[TITRE EXACT DU SUJET]}} ».\par
+Voici mes idées clés et les références vérifiées que je souhaite mobiliser : \textbf{\textcolor{aefasgreen}{[LISTER VOS POINTS ET RÉFÉRENCES]}}.\par
+Construis la trame détaillée de mon introduction selon la méthode de l'entonnoir en 5 mouvements :\par
+1) Contexte général scientifique et importance du sujet (mondial puis Cameroun) ;\par
+2) État de la question et lacune/problème identifié ;\par
+3) Question centrale et objectifs spécifiques du travail ;\par
+4) Aperçu de la démarche méthodologique retenue ;\par
+5) Annonce claire et sobre du plan.\par
+\end{promptbox}
+
+\textbf{P33 : Discussion critique des écarts expérimentaux dans un TP}
+
+\textbf{Usage :} Analyser scientifiquement pourquoi un résultat de laboratoire diffère de la valeur théorique.   |   \textbf{Outil conseillé :} \texttt{Google Gemini}
+
+\begin{promptbox}[{PROMPT P33 (Outil : Google Gemini)}]
+Agis comme un enseignant de laboratoire en \textbf{\textcolor{aefasgreen}{[PHYSIQUE / CHIMIE / BIOLOGIE / BIOCHIMIE]}}.\par
+Lors de mon TP sur « \textbf{\textcolor{aefasgreen}{[SUJET DU TP]}} », j'ai obtenu la valeur expérimentale \textbf{\textcolor{aefasgreen}{[VALEUR EXPÉRIMENTALE + UNITÉ]}} alors que la valeur théorique attendue est \textbf{\textcolor{aefasgreen}{[VALEUR THÉORIQUE + UNITÉ]}}, soit un écart relatif de \textbf{\textcolor{aefasgreen}{[X \%]}}.\par
+Voici les conditions dans lesquelles j'ai manipulé : \textbf{\textcolor{aefasgreen}{[DÉCRIRE LES APPAREILS, VERRERIE, TEMPÉRATURE, RÉACTIFS]}}.\par
+Aide-moi à structurer ma discussion scientifique :\par
+1) Distingue les sources d'erreurs systématiques possibles et les erreurs aléatoires de mesure ;\par
+2) Explique dans quel sens (surestimation ou sous-estimation) chaque biais expérimental agit sur le résultat final ;\par
+3) Propose 2 améliorations réalistes du protocole pour réduire cet écart.\par
+\end{promptbox}
+
+\textbf{P34 : Génération de code LaTeX propre pour équations et tableaux scientifiques}
+
+\textbf{Usage :} Mettre en page rapidement des formules complexes ou des tableaux dans Overleaf / LaTeX ou Word.   |   \textbf{Outil conseillé :} \texttt{Google Gemini / Claude}
+
+\begin{promptbox}[{PROMPT P34 (Outil : Google Gemini / Claude)}]
+Agis comme un expert en édition scientifique LaTeX.\par
+Convertis les éléments suivants en code LaTeX propre, compilable avec les packages standards (amsmath, siunitx, booktabs) :\par
+\textbf{\textcolor{aefasgreen}{[DÉCRIRE OU COLLER VOS ÉQUATIONS / VOTRE TABLEAU DE DONNÉES]}}.\par
+- Utilise \textbackslash{}SI\{valeur\}\{unité\} pour le respect strict des normes typographiques des unités ;\par
+- Commente brièvement le code et fournis aussi l'écriture linéaire compatible avec l'éditeur d'équations de Microsoft Word.\par
+\end{promptbox}
+
+\newpage
+\section*{7. EXPOSÉS, PRÉSENTATIONS \& SOUTENANCES (P35 à P39)}
+\addcontentsline{toc}{section}{7. EXPOSÉS, PRÉSENTATIONS \& SOUTENANCES (P35 à P39)}
+\textit{Prompts pour transformer un travail écrit en une présentation visuelle captivante et réussir l'épreuve des questions du jury.}
+
+\textbf{P35 : Storyboard complet d'un exposé scientifique en 10 diapositives}
+
+\textbf{Usage :} Structurer une présentation orale claire avant de la designer dans Gamma, Canva ou PowerPoint.   |   \textbf{Outil conseillé :} \texttt{Google Gemini}
+
+\begin{promptbox}[{PROMPT P35 (Outil : Google Gemini)}]
+Agis comme un coach en communication scientifique universitaire.\par
+Je dois présenter un exposé de \textbf{\textcolor{aefasgreen}{[DURÉE : ex. 10 minutes]}} devant ma promotion de \textbf{\textcolor{aefasgreen}{[NIVEAU, FILIÈRE]}} sur le sujet : « \textbf{\textcolor{aefasgreen}{[SUJET DE L'EXPOSÉ]}} ».\par
+À partir de mon contenu ci-dessous : \textbf{\textcolor{aefasgreen}{[COLLER VOTRE SYNTHÈSE OU PLAN]}}\par
+Construis un storyboard en 10 diapositives sous forme de tableau :\par
+- N$^\circ$ et minutage indicatif ;\par
+- Titre affirmatif (une phrase résumant le message clé de la diapositive) ;\par
+- Contenu à afficher à l'écran (maximum 4 puces courtes de moins de 10 mots chacune) ;\par
+- Visuel recommandé (schéma, graphique, tableau, équation mise en valeur) ;\par
+- Ce que l'orateur dit à l'oral pour assurer la transition.\par
+\end{promptbox}
+
+\textbf{P36 : Prompt structuré prêt à importer dans Gamma ou Canva}
+
+\textbf{Usage :} Générer en 2 minutes une première base visuelle de présentation propre et équilibrée.   |   \textbf{Outil conseillé :} \texttt{Google Gemini $\rightarrow$ Gamma / Canva}
+
+\begin{promptbox}[{PROMPT P36 (Outil : Google Gemini $\rightarrow$ Gamma / Canva)}]
+Prépare un plan de présentation optimisé pour l'importation directe dans Gamma.app sur le sujet « \textbf{\textcolor{aefasgreen}{[SUJET SCIENTIFIQUE]}} » (public : étudiants et enseignants de \textbf{\textcolor{aefasgreen}{[FILIÈRE]}}, niveau \textbf{\textcolor{aefasgreen}{[NIVEAU]}}).\par
+Sépare chaque diapositive par une barre oblique triple ///.\par
+Pour chaque diapositive, inclus :\par
+- Un titre court et percutant ;\par
+- 3 à 4 points synthétiques factuels et vérifiés ;\par
+- Une indication entre crochets \textbf{\textcolor{aefasgreen}{[Visuel suggéré : ...]}} décrivant le schéma ou graphique scientifique à insérer.\par
+\end{promptbox}
+
+\textbf{P37 : Rédaction du script d'accroche (60 premières secondes) et de conclusion}
+
+\textbf{Usage :} Captiver l'auditoire dès l'ouverture et laisser une impression finale mémorable.   |   \textbf{Outil conseillé :} \texttt{Google Gemini / Claude}
+
+\begin{promptbox}[{PROMPT P37 (Outil : Google Gemini / Claude)}]
+Agis comme un spécialiste de la prise de parole scientifique.\par
+Mon exposé porte sur « \textbf{\textcolor{aefasgreen}{[SUJET]}} » et s'adresse à \textbf{\textcolor{aefasgreen}{[PUBLIC : étudiants L2 / jury de soutenance]}}.\par
+Propose-moi :\par
+1) 3 ouvertures possibles de 45 secondes (une par un chiffre marquant au Cameroun, une par un paradoxe scientifique, une par un cas concret) ;\par
+2) Une conclusion percutante de 45 secondes résumant les 3 messages clés à retenir (Take-home messages) et ouvrant sur une perspective pertinente.\par
+\end{promptbox}
+
+\textbf{P38 : Simulation de jury de soutenance : les 10 questions pièges}
+
+\textbf{Usage :} Anticiper les critiques méthodologiques et théoriques des enseignants le jour de la soutenance.   |   \textbf{Outil conseillé :} \texttt{Google Gemini}
+
+\begin{promptbox}[{PROMPT P38 (Outil : Google Gemini)}]
+Agis comme un jury de soutenance composé de 3 enseignants-chercheurs exigeants en \textbf{\textcolor{aefasgreen}{[DISCIPLINE]}}.\par
+Voici le résumé et les résultats principaux de mon travail : \textbf{\textcolor{aefasgreen}{[COLLER VOTRE RÉSUMÉ / PLAN]}}.\par
+Formule les 10 questions les plus incisives que ce jury pourrait me poser :\par
+- 3 questions sur la maîtrise des concepts théoriques sous-jacents ;\par
+- 4 questions sur les limites de ma méthodologie, la taille des données ou les approximations ;\par
+- 3 questions sur l'applicabilité réelle et la comparaison avec d'autres méthodes.\par
+Pour chaque question, indique ce que le jury cherche à vérifier et propose la structure d'une réponse honnête, concise et rigoureuse.\par
+\end{promptbox}
+
+\textbf{P39 : Transformation d'un tableau de chiffres complexe en message visuel clair}
+
+\textbf{Usage :} Choisir la meilleure représentation graphique pour présenter des résultats scientifiques.   |   \textbf{Outil conseillé :} \texttt{Google Gemini}
+
+\begin{promptbox}[{PROMPT P39 (Outil : Google Gemini)}]
+Agis comme un expert en visualisation de données scientifiques (Data Visualization).\par
+Voici le tableau de résultats que je veux présenter dans mon exposé de \textbf{\textcolor{aefasgreen}{[DISCIPLINE]}} :\par
+\textbf{\textcolor{aefasgreen}{[COLLER LE TABLEAU DE DONNÉES]}}.\par
+1) Quel type de graphique (nuage de points avec barres d'erreur, boîte à moustaches, histogramme empilé, carte thermique\dots{}) est le plus pertinent scientifiquement pour représenter ces données et pourquoi ?\par
+2) Quel titre explicite, quels intitulés d'axes (avec unités) et quelle légende dois-je utiliser ?\par
+3) Donne-moi le script Python (matplotlib / seaborn) prêt à exécuter dans Google Colab pour générer ce graphique proprement.\par
+\end{promptbox}
+
+\newpage
+\section*{8. PROMPTS SPÉCIALISÉS PAR FILIÈRE SCIENTIFIQUE (P40 à P60)}
+\addcontentsline{toc}{section}{8. PROMPTS SPÉCIALISÉS PAR FILIÈRE SCIENTIFIQUE (P40 à P60)}
+\textit{21 prompts calibrés pour les 7 grandes filières de la Faculté des Sciences de l'Université de Yaoundé I.}
+
+\textbf{P40 : [MATHÉMATIQUES] Stratégie de démonstration et intuition géométrique/algébrique}
+
+\textbf{Usage :} Comprendre l'idée directrice d'une preuve en Analyse, Algèbre linéaire, Topologie ou Probabilités.   |   \textbf{Outil conseillé :} \texttt{Google Gemini + Wolfram Alpha}
+
+\begin{promptbox}[{PROMPT P40 (Outil : Google Gemini + Wolfram Alpha)}]
+Agis comme un professeur de mathématiques pures et appliquées (niveau \textbf{\textcolor{aefasgreen}{[L1 / L2 / L3 / Master]}}).\par
+Je travaille sur l'énoncé suivant : « \textbf{\textcolor{aefasgreen}{[COLLER LE THÉORÈME OU L'EXERCICE DE DÉMONSTRATION]}} ».\par
+Ne me donne pas tout de suite la preuve rédigée de bout en bout. Procède ainsi :\par
+1) Explique l'intuition mathématique du résultat (pourquoi ce théorème est-il vrai géométriquement ou structurellement ?) ;\par
+2) Indique le rôle exact de chaque hypothèse (donne un contre-exemple explicite si l'on retire chacune des hypothèses) ;\par
+3) Propose le squelette de la démonstration en 3 ou 4 lemmes/étapes clés ;\par
+4) Rédige ensuite la démonstration complète avec une rigueur formelle irréprochable (quantificateurs explicites).\par
+\end{promptbox}
+
+\textbf{P41 : [MATHÉMATIQUES] Résolution pas-à-pas et vérification d'intégrales, séries ou EDO}
+
+\textbf{Usage :} Détailler chaque changement de variable ou critère de convergence et vérifier le calcul symbolique.   |   \textbf{Outil conseillé :} \texttt{Google Gemini + Wolfram Alpha}
+
+\begin{promptbox}[{PROMPT P41 (Outil : Google Gemini + Wolfram Alpha)}]
+Agis comme un chargé de TD d'Analyse mathématique en \textbf{\textcolor{aefasgreen}{[NIVEAU]}}.\par
+Je dois résoudre/étudier : « \textbf{\textcolor{aefasgreen}{[ÉQUATION DIFFÉRENTIELLE / INTÉGRALE / SÉRIE NUMÉRIQUE OU DE FONCTIONS]}} ».\par
+1) Identifie la nature exacte de l'objet mathématique et énonce le théorème ou critère applicable (en vérifiant ses hypothèses : continuité, positivité, domination\dots{}) ;\par
+2) Détaille la résolution ligne par ligne sans sauter aucune étape algébrique ;\par
+3) Effectue une vérification finale (dérivation du résultat, test aux bornes ou développement asymptotique) ;\par
+4) Donne la requête exacte à taper dans Wolfram Alpha pour contrôler le résultat.\par
+\end{promptbox}
+
+\textbf{P42 : [MATHÉMATIQUES] Modélisation probabiliste et statistique inférentielle}
+
+\textbf{Usage :} Traduire un énoncé concret en variables aléatoires, lois de probabilité et tests d'hypothèses.   |   \textbf{Outil conseillé :} \texttt{Google Gemini}
+
+\begin{promptbox}[{PROMPT P42 (Outil : Google Gemini)}]
+Agis comme un enseignant de Probabilités et Statistique mathématique (niveau \textbf{\textcolor{aefasgreen}{[NIVEAU]}}).\par
+Voici le problème : « \textbf{\textcolor{aefasgreen}{[COLLER L'ÉNONCÉ DU PROBLÈME]}} ».\par
+Résous-le selon le protocole formel :\par
+1) Définition rigoureuse de l'espace probabilisé, des événements ou des variables aléatoires (loi, paramètres, support, espérance, variance) ;\par
+2) Justification des hypothèses d'indépendance ou d'approximation (Loi faible des grands nombres, TCL\dots{}) ;\par
+3) Calcul littéral détaillé puis application numérique à $10^{-4}$ près ;\par
+4) Interprétation concrète du résultat dans le contexte de l'énoncé.\par
+\end{promptbox}
+
+\textbf{P43 : [PHYSIQUE] Mise en équation littérale et analyse dimensionnelle systématique}
+
+\textbf{Usage :} Résoudre un problème de mécanique, électromagnétisme, thermodynamique ou optique sans erreur d'unité.   |   \textbf{Outil conseillé :} \texttt{Google Gemini + Wolfram Alpha}
+
+\begin{promptbox}[{PROMPT P43 (Outil : Google Gemini + Wolfram Alpha)}]
+Agis comme un professeur de Physique de l'Université de Yaoundé I (niveau \textbf{\textcolor{aefasgreen}{[NIVEAU]}}).\par
+Voici l'énoncé du problème de \textbf{\textcolor{aefasgreen}{[MÉCANIQUE / ÉLECTROMAGNÉTISME / THERMODYNAMIQUE / QUANTIQUE]}} :\par
+« \textbf{\textcolor{aefasgreen}{[COLLER L'ÉNONCÉ]}} ».\par
+Impératif méthodologique :\par
+1) Définition du système physique, du référentiel, du repère de projection et bilan des actions/transferts ;\par
+2) Énoncé des lois fondamentales utilisées ;\par
+3) Résolution 100 \% LITTÉRALE jusqu'à l'expression finale de la grandeur cherchée ;\par
+4) Analyse dimensionnelle explicite en unités de base SI (M, L, T, I, $\Theta$) pour prouver que la formule littérale est homogène ;\par
+5) Application numérique finale et commentaire physique sur l'ordre de grandeur obtenu.\par
+\end{promptbox}
+
+\textbf{P44 : [PHYSIQUE] Étude des régimes transitoires, portraits de phase et cas limites}
+
+\textbf{Usage :} Interpréter physiquement le comportement d'un système oscillant, électrique ou thermique.   |   \textbf{Outil conseillé :} \texttt{Google Gemini}
+
+\begin{promptbox}[{PROMPT P44 (Outil : Google Gemini)}]
+Agis comme un enseignant de Physique en \textbf{\textcolor{aefasgreen}{[NIVEAU]}}.\par
+J'étudie le système décrit par l'équation différentielle suivante : « \textbf{\textcolor{aefasgreen}{[ÉQUATION DIFFÉRENTIELLE PHYSIQUE]}} ».\par
+1) Mets l'équation sous forme canonique en faisant apparaître la pulsation propre $\omega$$_0$, le facteur de qualité Q ou le temps caractéristique $\tau$ ;\par
+2) Discute physiquement les différents régimes selon les valeurs des paramètres ;\par
+3) Analyse le comportement aux limites (t $\rightarrow$ 0$^+$, t $\rightarrow$ +$\infty$, basses et hautes fréquences) ;\par
+4) Fournis un script Python (numpy/matplotlib) pour tracer la réponse temporelle et le portrait de phase.\par
+\end{promptbox}
+
+\textbf{P45 : [PHYSIQUE] Calcul de propagation des incertitudes pour un TP de Physique}
+
+\textbf{Usage :} Exprimer correctement un résultat expérimental G $\pm$ u(G) dans un rapport de laboratoire.   |   \textbf{Outil conseillé :} \texttt{Google Gemini}
+
+\begin{promptbox}[{PROMPT P45 (Outil : Google Gemini)}]
+Agis comme un responsable de laboratoire de Physique expérimentale.\par
+Dans mon TP, je calcule la grandeur G à partir de la formule : G = \textbf{\textcolor{aefasgreen}{[FORMULE EN FONCTION DE x, y, z]}}.\par
+Mes mesures et leurs incertitudes-types sont : \textbf{\textcolor{aefasgreen}{[VALEURS ET INCERTITUDES DE x, y, z]}}.\par
+1) Écris l'expression littérale de l'incertitude composée u(G) (ou de l'incertitude relative u(G)/G) par la loi de propagation des incertitudes ;\par
+2) Détaille les dérivées partielles terme à terme ;\par
+3) Calcule la valeur numérique de u(G), arrondis-la à 1 ou 2 chiffres significatifs et écris le résultat final normalisé G = (... $\pm$ ...) \textbf{\textcolor{aefasgreen}{[unité]}} ;\par
+4) Indique quelle grandeur mesurée contribue le plus à l'incertitude totale.\par
+\end{promptbox}
+
+\textbf{P46 : [CHIMIE] Bilan stœchiométrique, tableau d'avancement et équilibres en solution}
+
+\textbf{Usage :} Résoudre avec rigueur les problèmes d'acides-bases, complexation, précipitation ou oxydoréduction.   |   \textbf{Outil conseillé :} \texttt{Google Gemini}
+
+\begin{promptbox}[{PROMPT P46 (Outil : Google Gemini)}]
+Agis comme un professeur de Chimie générale et analytique en \textbf{\textcolor{aefasgreen}{[NIVEAU]}}.\par
+Voici le problème de chimie des solutions : « \textbf{\textcolor{aefasgreen}{[COLLER L'ÉNONCÉ AVEC CONCENTRATIONS ET CONSTANTES pKa / Ks / E$^\circ$]}} ».\par
+1) Liste toutes les espèces chimiques initialement présentes et écris la réaction prépondérante (RP) équilibrée ;\par
+2) Construis le tableau d'avancement complet (en quantité de matière n en mol, ET en concentration C en $\text{mol}\cdot\text{L}^{-1}$ en tenant compte des dilutions éventuelles !) ;\par
+3) Précise les hypothèses d'approximation (ex. acide faiblement dissocié, réaction quasi-totale) ;\par
+4) Résous l'équation, puis VÉRIFIE explicitement que les hypothèses d'approximation sont validées numériquement (règle des 5 \% ou $\Delta$pH $\ge$ 1).\par
+\end{promptbox}
+
+\textbf{P47 : [CHIMIE] Analyse d'un mécanisme réactionnel en chimie organique}
+
+\textbf{Usage :} Comprendre la régiosélectivité, la stéréochimie et le déplacement des électrons.   |   \textbf{Outil conseillé :} \texttt{Google Gemini}
+
+\begin{promptbox}[{PROMPT P47 (Outil : Google Gemini)}]
+Agis comme un professeur de Chimie organique (niveau \textbf{\textcolor{aefasgreen}{[L2 / L3 / Master]}}).\par
+On fait réagir le substrat \textbf{\textcolor{aefasgreen}{[NOM OU STRUCTURE DU SUBSTRAT]}} avec le réactif \textbf{\textcolor{aefasgreen}{[RÉACTIF]}} dans le solvant \textbf{\textcolor{aefasgreen}{[SOLVANT]}} à \textbf{\textcolor{aefasgreen}{[TEMPÉRATURE]}}.\par
+1) Identifie les sites nucléophiles, électrophiles et acido-basiques des réactifs ;\par
+2) Détermine quel mécanisme est favorisé (SN1, SN2, E1, E2, addition électrophile/nucléophile\dots{}) en justifiant le rôle de la classe du substrat, du nucléophile/base et du solvant ;\par
+3) Décris chaque étape élémentaire du mécanisme (état de transition, intermédiaire carbocation/carbanion, flèches courbes) ;\par
+4) Précise la régiosélectivité (Markovnikov / Zaïtsev / Hofmann) et la stéréochimie du produit majoritaire.\par
+\end{promptbox}
+
+\textbf{P48 : [CHIMIE] Interprétation combinée de spectres IR, RMN $^1$H/$^1$$^3$C et spectrométrie de masse}
+
+\textbf{Usage :} Déterminer la structure moléculaire d'un composé inconnu étape par étape.   |   \textbf{Outil conseillé :} \texttt{Google Gemini}
+
+\begin{promptbox}[{PROMPT P48 (Outil : Google Gemini)}]
+Agis comme un spécialiste de spectroscopie organique en \textbf{\textcolor{aefasgreen}{[NIVEAU]}}.\par
+Un composé inconnu de formule brute \textbf{\textcolor{aefasgreen}{[FORMULE BRUTE : ex. C8H8O2]}} présente les données spectrales suivantes :\par
+- IR : \textbf{\textcolor{aefasgreen}{[BANDES IR EN $\text{cm}^{-1}$]}}\par
+- RMN $^1$H : \textbf{\textcolor{aefasgreen}{[DÉPLACEMENTS CHIMIQUES $\delta$ EN ppm, MULTIPLICITÉS, INTÉGRATIONS]}}\par
+- RMN $^1$$^3$C / Masse : \textbf{\textcolor{aefasgreen}{[DONNÉES COMPLÉMENTAIRES]}}\par
+1) Calcule d'abord le nombre d'insaturations (équivalents de double liaison) à partir de la formule brute ;\par
+2) Attribue chaque bande IR et chaque signal RMN dans un tableau structuré ;\par
+3) Déduis les fragments moléculaires puis propose la structure développée complète et son nom IUPAC ;\par
+4) Vérifie que la molécule proposée est 100 \% compatible avec toutes les multiplicités observées.\par
+\end{promptbox}
+
+\textbf{P49 : [BIOLOGIE] Synthèse fonctionnelle d'un cycle biologique, physiologique ou écologique}
+
+\textbf{Usage :} Maîtriser les étapes, régulations et adaptations d'un processus biologique complexe.   |   \textbf{Outil conseillé :} \texttt{Google Gemini / NotebookLM}
+
+\begin{promptbox}[{PROMPT P49 (Outil : Google Gemini / NotebookLM)}]
+Agis comme un professeur de Biologie \textbf{\textcolor{aefasgreen}{[ANIMALE / VÉGÉTALE / PHYSIOLOGIE / ÉCOLOGIE]}} à l'Université de Yaoundé I (niveau \textbf{\textcolor{aefasgreen}{[NIVEAU]}}).\par
+Présente une analyse structurée du processus suivant : « \textbf{\textcolor{aefasgreen}{[PROCESSUS : ex. cycle de Plasmodium falciparum / photosynthèse C4 vs CAM / osmorégulation]}} » :\par
+1) Localisation cellulaire ou anatomique exacte de chaque étape ;\par
+2) Séquence chronologique détaillée des événements (entrées, transformations, sorties) ;\par
+3) Facteurs de régulation (hormones, enzymes, facteurs environnementaux tropicaux) ;\par
+4) Conséquences physiologiques ou écologiques en cas de perturbation du mécanisme.\par
+\end{promptbox}
+
+\textbf{P50 : [BIOLOGIE] Résolution d'un problème de génétique formelle ou des populations}
+
+\textbf{Usage :} Poser rigoureusement les hypothèses de croisement, l'équilibre de Hardy-Weinberg et le test du $\chi$$^2$.   |   \textbf{Outil conseillé :} \texttt{Google Gemini}
+
+\begin{promptbox}[{PROMPT P50 (Outil : Google Gemini)}]
+Agis comme un enseignant de Génétique en \textbf{\textcolor{aefasgreen}{[NIVEAU]}}.\par
+Voici les données d'observation ou de croisement : « \textbf{\textcolor{aefasgreen}{[COLLER L'ÉNONCÉ ET LES EFFECTIFS PHÉNOTYPIQUES]}} ».\par
+Résous l'exercice selon la démarche rigoureuse :\par
+1) Formulation des hypothèses (nombre de gènes, dominance/récessivité, liaison génétique ou autosome/gonosome) ;\par
+2) Écriture des génotypes parentaux, des gamètes produits et de l'échiquier de croisement ;\par
+3) Calcul des effectifs théoriques attendus et réalisation du test d'ajustement du $\chi$$^2$ (degrés de liberté, valeur calculée vs valeur seuil à $\alpha$ = 5 \%) ;\par
+4) Calcul des distances génétiques en centiMorgans (cM) ou des fréquences alléliques si applicable.\par
+\end{promptbox}
+
+\textbf{P51 : [BIOLOGIE] Protocole d'échantillonnage écologique et analyse de biodiversité au Cameroun}
+
+\textbf{Usage :} Concevoir un dispositif d'étude de terrain en zone forestière, savanicole ou aquatique.   |   \textbf{Outil conseillé :} \texttt{Google Gemini}
+
+\begin{promptbox}[{PROMPT P51 (Outil : Google Gemini)}]
+Agis comme un écologue tropicaliste travaillant sur les écosystèmes du Cameroun.\par
+Dans le cadre d'un projet de \textbf{\textcolor{aefasgreen}{[NIVEAU]}} portant sur « \textbf{\textcolor{aefasgreen}{[SUJET : ex. diversité floristique d'une cacaoyère agroforestière dans le Centre / macro-invertébrés benthiques d'un cours d'eau urbain à Yaoundé]}} » :\par
+1) Propose un plan d'échantillonnage adapté (transects, quadrats, réplicats, saison sèche vs saison des pluies) ;\par
+2) Liste les variables biotiques et abiotiques à mesurer sur le terrain ;\par
+3) Précise les indices écologiques à calculer (Shannon H', équitabilité de Pielou J, Simpson, richesse spécifique) avec leurs formules ;\par
+4) Indique quel test statistique (ANOVA, Kruskal-Wallis, AFC/ACP) utiliser selon la distribution des données.\par
+\end{promptbox}
+
+\textbf{P52 : [BIOCHIMIE] Bilan énergétique, régulation enzymatique et cinétique de Michaelis-Menten}
+
+\textbf{Usage :} Analyser une voie métabolique ou déterminer V$_m$$_a$$_x$, K$_m$ et le type d'inhibition enzymatique.   |   \textbf{Outil conseillé :} \texttt{Google Gemini}
+
+\begin{promptbox}[{PROMPT P52 (Outil : Google Gemini)}]
+Agis comme un professeur de Biochimie métabolique et d'Enzymologie (niveau \textbf{\textcolor{aefasgreen}{[NIVEAU]}}).\par
+Je travaille sur \textbf{\textcolor{aefasgreen}{[VOIE MÉTABOLIQUE OU DONNÉES DE CINÉTIQUE ENZYMATIQUE : COLLER L'ÉNONCÉ]}}.\par
+1) S'il s'agit d'une voie métabolique : détaille le bilan stœchiométrique exact en ATP/GTP, NADH, FADH$_2$, les enzymes clés irréversibles et leurs effecteurs allostériques/hormonaux ;\par
+2) S'il s'agit de cinétique enzymatique : linéarise selon Lineweaver-Burk (1/v$_0$ en fonction de 1/\textbf{\textcolor{aefasgreen}{[S]}}), détermine graphiquement et analytiquement K$_m$ et V$_m$$_a$$_x$ avec leurs unités, et identifie le type d'inhibition (compétitive, non compétitive, incompétitive) en justifiant.\par
+\end{promptbox}
+
+\textbf{P53 : [MICROBIOLOGIE] Calcul de croissance bactérienne, dilutions décimales et dénombrement UFC/mL}
+
+\textbf{Usage :} Maîtriser les calculs de microbiologie pratique en TP et contrôle qualité.   |   \textbf{Outil conseillé :} \texttt{Google Gemini}
+
+\begin{promptbox}[{PROMPT P53 (Outil : Google Gemini)}]
+Agis comme un enseignant de Microbiologie générale et alimentaire en \textbf{\textcolor{aefasgreen}{[NIVEAU]}}.\par
+Voici les données de mon TP de dénombrement / suivi de croissance : « \textbf{\textcolor{aefasgreen}{[COLLER LES DILUTIONS, VOLUMES ENSEMENCÉS ET NOMBRES DE COLONIES COMPTÉES]}} ».\par
+1) Rappelle les règles de sélection des boîtes retenues pour le comptage (ex. entre 30 et 300 colonies) ;\par
+2) Écris la formule normalisée permettant de calculer la concentration N en $\text{UFC}\cdot\text{mL}^{-1}$ (ou $\text{UFC}\cdot\text{g}^{-1}$) en prenant en compte deux dilutions successives ;\par
+3) Détaille l'application numérique en notation scientifique standard (a,b $\times$ $10^n$) ;\par
+4) Si des mesures de DO$_6$$_0$$_0$ ou de temps sont fournies, calcule le taux de croissance $\mu$ et le temps de génération G = ln(2)/$\mu$.\par
+\end{promptbox}
+
+\textbf{P54 : [BIOCHIMIE / BIOLOGIE MOLÉCULAIRE] Conception et dépannage d'un protocole PCR / Électrophorèse / ELISA}
+
+\textbf{Usage :} Préparer son mélange réactionnel (Master Mix) et diagnostiquer un résultat anormal sur gel.   |   \textbf{Outil conseillé :} \texttt{Google Gemini}
+
+\begin{promptbox}[{PROMPT P54 (Outil : Google Gemini)}]
+Agis comme un ingénieur de recherche en biologie moléculaire et biochimie.\par
+Je prépare une manipulation de \textbf{\textcolor{aefasgreen}{[PCR / RT-qPCR / SDS-PAGE / Dosage protéique Bradford / ELISA]}} pour \textbf{\textcolor{aefasgreen}{[NOMBRE]}} échantillons (incluant témoin positif et témoin négatif).\par
+Concentrations des solutions mères et concentrations finales souhaitées : \textbf{\textcolor{aefasgreen}{[DONNÉES]}}.\par
+1) Construis le tableau de pipetage exact (C$_1$V$_1$ = C$_2$V$_2$) pour 1 tube et pour le Master Mix (avec +10 \% de marge de pipetage) ;\par
+2) Précise le rôle exact de chaque réactif et des témoins ;\par
+3) Explique comment interpréter 3 anomalies fréquentes (ex. absence de bande, bande dans le témoin négatif, traînée/smear).\par
+\end{promptbox}
+
+\textbf{P55 : [GÉOSCIENCES] Reconstitution de l'histoire géologique d'une coupe ou série stratigraphique}
+
+\textbf{Usage :} Ordonner chronologiquement sédimentation, plissement, faille, métamorphisme, magmatisme et érosion.   |   \textbf{Outil conseillé :} \texttt{Google Gemini}
+
+\begin{promptbox}[{PROMPT P55 (Outil : Google Gemini)}]
+Agis comme un professeur de Géologie structurale et Stratigraphie à l'Université de Yaoundé I (niveau \textbf{\textcolor{aefasgreen}{[NIVEAU]}}).\par
+Voici la description des formations géologiques, contacts, pendages et structures observés sur ma coupe / carte : « \textbf{\textcolor{aefasgreen}{[DÉCRIRE LES COUCHES, FOSSILES, FAILLES, INTRUSIONS]}} ».\par
+1) Énonce les principes stratigraphiques mobilisés (superposition, recoupement, inclusion, continuité, identité paléontologique) ;\par
+2) Établis la chronologie relative complète du plus ancien au plus récent sous forme de liste numérotée ;\par
+3) Précise le régime tectonique (distensif, compressif, décrochant) associé à chaque phase de déformation ;\par
+4) Relie ce contexte aux grands ensembles géologiques du Cameroun (ex. Chaîne panafricaine Nord-Équatoriale, Craton du Congo, Ligne Volcanique du Cameroun) si pertinent.\par
+\end{promptbox}
+
+\textbf{P56 : [GÉOSCIENCES] Bilan hydrologique, hydrogéologie (loi de Darcy) et risque d'érosion}
+
+\textbf{Usage :} Calculer les écoulements souterrains ou superficiels d'un bassin versant tropical.   |   \textbf{Outil conseillé :} \texttt{Google Gemini}
+
+\begin{promptbox}[{PROMPT P56 (Outil : Google Gemini)}]
+Agis comme un hydrogéologue et géomorphologue spécialisé dans les bassins versants tropicaux.\par
+Voici les données du bassin versant / aquifère étudié : « \textbf{\textcolor{aefasgreen}{[SUPERFICIE, PLUVIOMÉTRIE, ETP, PERMÉABILITÉ K, GRADIENT HYDRAULIQUE i, PENTE]}} ».\par
+1) Pose l'équation du bilan hydrologique (P = ETR + R + I $\pm$ $\Delta$S) ou de la loi de Darcy (Q = K $\cdot$ A $\cdot$ i) en vérifiant l'homogénéité de toutes les unités (mm/an $\leftrightarrow$ $\text{m}^3/\text{s}$) ;\par
+2) Effectue les calculs détaillés étape par étape ;\par
+3) Discute l'influence de l'altération latéritique, de la pente et de l'urbanisation sur le coefficient de ruissellement.\par
+\end{promptbox}
+
+\textbf{P57 : [GÉOSCIENCES] Pétrologie, géochimie et classification minéralogique}
+
+\textbf{Usage :} Identifier une roche magmatique, métamorphique ou sédimentaire et son contexte géodynamique.   |   \textbf{Outil conseillé :} \texttt{Google Gemini}
+
+\begin{promptbox}[{PROMPT P57 (Outil : Google Gemini)}]
+Agis comme un professeur de Pétrologie et Minéralogie en \textbf{\textcolor{aefasgreen}{[NIVEAU]}}.\par
+Un échantillon de roche présente la texture \textbf{\textcolor{aefasgreen}{[TEXTURE : ex. grenue / microlitique / foliée]}} et la paragenèse minérale suivante : \textbf{\textcolor{aefasgreen}{[MINÉRAUX OBSERVÉS EN LAME MINCE OU ANALYSE CHIMIQUE \% PONDÉRAUX D'OXYDES]}}.\par
+1) Détermine le nom exact de la roche selon les classifications internationales (Streckeisen QAPF, TAS, ou faciès métamorphique P-T) ;\par
+2) Explique l'ordre de cristallisation (séries de Bowen) ou les réactions métamorphiques en jeu ;\par
+3) Précise le contexte géodynamique de formation et cite un équivalent connu au Cameroun.\par
+\end{promptbox}
+
+\textbf{P58 : [INFORMATIQUE] Conception algorithmique, preuve de terminaison et complexité O(n)}
+
+\textbf{Usage :} Concevoir un algorithme propre en C, Python ou Java et analyser rigoureusement ses performances.   |   \textbf{Outil conseillé :} \texttt{Google Gemini / Claude}
+
+\begin{promptbox}[{PROMPT P58 (Outil : Google Gemini / Claude)}]
+Agis comme un professeur d'Algorithmique et Structures de données en \textbf{\textcolor{aefasgreen}{[NIVEAU]}} à l'UY1.\par
+Je dois résoudre le problème algorithmique suivant : « \textbf{\textcolor{aefasgreen}{[COLLER L'ÉNONCÉ DU PROBLÈME]}} » en langage \textbf{\textcolor{aefasgreen}{[PSEUDO-CODE / C / PYTHON / JAVA]}}.\par
+1) Propose d'abord une approche naïve en expliquant sa limite de performance ;\par
+2) Propose l'algorithme optimal en expliquant le choix de la structure de données (tableau, liste chaînée, arbre, table de hachage, graphe, programmation dynamique) ;\par
+3) Fournis un code propre, modulaire et commenté ;\par
+4) Démontre la complexité temporelle et spatiale au pire cas en notation grand O, et fournis 4 cas de test (dont les cas limites : entrée vide, doublons, grande taille).\par
+\end{promptbox}
+
+\textbf{P59 : [INFORMATIQUE] Débogage pédagogique : comprendre l'erreur sans copier à l'aveugle}
+
+\textbf{Usage :} Identifier la cause racine d'un bug ou d'une erreur d'exécution et apprendre à la corriger.   |   \textbf{Outil conseillé :} \texttt{Google Gemini / Claude}
+
+\begin{promptbox}[{PROMPT P59 (Outil : Google Gemini / Claude)}]
+Agis comme un mentor en génie logiciel.\par
+Mon programme en \textbf{\textcolor{aefasgreen}{[LANGAGE]}} censé faire \textbf{\textcolor{aefasgreen}{[OBJECTIF DU CODE]}} produit l'erreur ou le comportement incorrect suivant :\par
+Message d'erreur / trace : \textbf{\textcolor{aefasgreen}{[COLLER LA TRACE D'ERREUR]}}\par
+Mon code :\par
+\textbf{\textcolor{aefasgreen}{[COLLER VOTRE CODE]}}\par
+1) Explique précisément à quelle ligne et pourquoi le bug se produit (état de la mémoire, pointeur, indice hors bornes, typage) ;\par
+2) Montre le correctif minimal annoté ;\par
+3) Donne la bonne pratique de programmation qui m'évitera de reproduire cette erreur à l'avenir.\par
+\end{promptbox}
+
+\textbf{P60 : [SCIENCE DES DONNÉES] Pipeline d'analyse exploratoire (EDA) dans Google Colab}
+
+\textbf{Usage :} Analyser un fichier CSV scientifique avec pandas, matplotlib et scipy dans Google Colab.   |   \textbf{Outil conseillé :} \texttt{Google Gemini dans Google Colab}
+
+\begin{promptbox}[{PROMPT P60 (Outil : Google Gemini dans Google Colab)}]
+Agis comme un Data Scientist enseignant l'analyse de données scientifiques en Python.\par
+J'ai chargé dans Google Colab un jeu de données CSV nommé \textbf{\textcolor{aefasgreen}{[NOM\_DU\_FICHIER.csv]}} contenant les colonnes suivantes : \textbf{\textcolor{aefasgreen}{[LISTER LES COLONNES ET LEURS TYPES]}}.\par
+Génère un script Python structuré en cellules commentées pour :\par
+1) Inspecter la qualité des données (dimensions, types, valeurs manquantes, doublons, valeurs aberrantes par méthode IQR) ;\par
+2) Produire un tableau de statistiques descriptives (moyenne, écart-type, médiane, quartiles) groupé par \textbf{\textcolor{aefasgreen}{[COLONNE DE GROUPE]}} ;\par
+3) Tracer 3 visualisations de qualité publication (évolution temporelle, boîte à moustaches comparative, matrice de corrélation de Pearson/Spearman) avec titres et unités en français ;\par
+4) Réaliser un test statistique d'hypothèse adapté et interpréter la p-value.\par
+\end{promptbox}
+
+\newpage
+\section*{9. PRODUCTIVITÉ, ORGANISATION \& GESTION DU TEMPS (P61 à P63)}
+\addcontentsline{toc}{section}{9. PRODUCTIVITÉ, ORGANISATION \& GESTION DU TEMPS (P61 à P63)}
+\textit{Prompts pour organiser son semestre, ses projets de groupe et ses démarches académiques.}
+
+\textbf{P61 : Architecte de planning hebdomadaire sur mesure (Ngoa-Ekellé)}
+
+\textbf{Usage :} Construire un emploi du temps réaliste intégrant cours, TD/TP, transports et travail personnel.   |   \textbf{Outil conseillé :} \texttt{Google Gemini}
+
+\begin{promptbox}[{PROMPT P61 (Outil : Google Gemini)}]
+Agis comme un coach en productivité universitaire.\par
+Je suis étudiant en \textbf{\textcolor{aefasgreen}{[NIVEAU, FILIÈRE]}} à l'Université de Yaoundé I.\par
+Voici mes contraintes fixes de la semaine :\par
+- Heures de cours/TD/TP : \textbf{\textcolor{aefasgreen}{[EX. LUNDI 8H-14H, MARDI 10H-16H...]}}\par
+- Temps de trajet quotidien et contraintes personnelles : \textbf{\textcolor{aefasgreen}{[EX. 1H30 DE TRANSPORT, SPORT LE SAMEDI MATIN]}}\par
+- Mes 5 UE du semestre (classées de la plus difficile à la plus accessible) : \textbf{\textcolor{aefasgreen}{[LISTE DES UE]}}.\par
+Construis-moi un emploi du temps hebdomadaire sous forme de tableau qui :\par
+1) Place les matières à forte charge mathématique/scientifique aux créneaux où mon énergie cognitive est maximale ;\par
+2) Découpe l'étude en blocs Pomodoro de 45 min + 10 min de pause ;\par
+3) Intègre un créneau de récapitulatif le dimanche soir pour préparer la semaine suivante.\par
+\end{promptbox}
+
+\textbf{P62 : Rétroplanning de projet académique ou de mémoire en équipe}
+
+\textbf{Usage :} Découper un projet complexe en jalons hebdomadaires et répartir équitablement les rôles.   |   \textbf{Outil conseillé :} \texttt{Google Gemini}
+
+\begin{promptbox}[{PROMPT P62 (Outil : Google Gemini)}]
+Agis comme un chef de projet académique.\par
+Notre groupe de \textbf{\textcolor{aefasgreen}{[NOMBRE]}} étudiants de \textbf{\textcolor{aefasgreen}{[NIVEAU]}} doit rendre un projet intitulé « \textbf{\textcolor{aefasgreen}{[TITRE DU PROJET]}} » dans \textbf{\textcolor{aefasgreen}{[NOMBRE DE SEMAINES]}} semaines (date butoir : \textbf{\textcolor{aefasgreen}{[DATE]}}).\par
+Les compétences des membres de l'équipe sont : \textbf{\textcolor{aefasgreen}{[MEMBRE 1 : ..., MEMBRE 2 : ..., MEMBRE 3 : ...]}}.\par
+1) Découpe ce projet en lots de travail (Work Breakdown Structure) ;\par
+2) Propose un tableau de rétroplanning semaine par semaine avec : Tâche, Responsable principal, Relecteur V.É.R.I.F., Livrable intermédiaire et Date limite ;\par
+3) Identifie les 3 risques majeurs de retard et le plan de secours pour chacun.\par
+\end{promptbox}
+
+\textbf{P63 : Rédaction de courriels académiques (demande d'encadrement, stage, bourse)}
+
+\textbf{Usage :} Écrire un message formel, respectueux et percutant à un enseignant-chercheur ou un laboratoire.   |   \textbf{Outil conseillé :} \texttt{Google Gemini / Claude}
+
+\begin{promptbox}[{PROMPT P63 (Outil : Google Gemini / Claude)}]
+Agis comme un conseiller en communication professionnelle et universitaire.\par
+Je souhaite écrire un courriel formel à \textbf{\textcolor{aefasgreen}{[DESTINATAIRE : ex. Professeur X, directeur du laboratoire de... / responsable de stage chez...]}} dans le but de \textbf{\textcolor{aefasgreen}{[OBJECTIF : demander un encadrement de Master / candidater à un stage de recherche]}}.\par
+Mon profil en 3 points : \textbf{\textcolor{aefasgreen}{[NIVEAU, FILIÈRE, MOYENNE OU COMPÉTENCES CLÉS, SUJET QUI M'INTÉRESSE DANS SES TRAVAUX]}}.\par
+Rédige un courriel court (moins de 180 mots), respectueux des usages universitaires, comprenant :\par
+- Un objet précis et professionnel ;\par
+- Une accroche montrant que j'ai lu ses travaux ;\par
+- Ma proposition concrète et mes pièces jointes (CV, relevé de notes) ;\par
+- Une formule de politesse adaptée.\par
+\end{promptbox}
+
+\newpage
+\section*{10. VÉRIFICATION V.É.R.I.F. \& AUTO-CRITIQUE (P64 à P66)}
+\addcontentsline{toc}{section}{10. VÉRIFICATION V.É.R.I.F. \& AUTO-CRITIQUE (P64 à P66)}
+\textit{Prompts de contrôle qualité pour forcer l'IA à auditer ses propres réponses et débusquer les erreurs.}
+
+\textbf{P64 : Protocole d'auto-audit critique V.É.R.I.F. sur une réponse générée}
+
+\textbf{Usage :} Soumettre une réponse de l'IA à une contre-expertise sévère pour repérer les erreurs cachées.   |   \textbf{Outil conseillé :} \texttt{Google Gemini / Claude}
+
+\begin{promptbox}[{PROMPT P64 (Outil : Google Gemini / Claude)}]
+Agis comme un auditeur scientifique impitoyable appliquant la méthode V.É.R.I.F.\par
+Voici une réponse générée précédemment sur le sujet « \textbf{\textcolor{aefasgreen}{[SUJET]}} » :\par
+« \textbf{\textcolor{aefasgreen}{[COLLER LA RÉPONSE À AUDITER]}} ».\par
+Passe cette réponse au crible en 5 points :\par
+1) \textbf{\textcolor{aefasgreen}{[V]}} Sources : quelles affirmations ou références semblent invérifiables ou possiblement hallucinées ?\par
+2) \textbf{\textcolor{aefasgreen}{[É]}} Cohérence : vérifie ligne par ligne chaque calcul, chaque signe et l'homogénéité de chaque unité ;\par
+3) \textbf{\textcolor{aefasgreen}{[R]}} Recoupement : quelles hypothèses implicites n'ont pas été énoncées ?\par
+4) \textbf{\textcolor{aefasgreen}{[I]}} Biais : y a-t-il une confusion corrélation/causalité ou une généralisation abusive ?\par
+5) \textbf{\textcolor{aefasgreen}{[F]}} Fournis la version corrigée et purgée de toute affirmation douteuse.\par
+\end{promptbox}
+
+\textbf{P65 : L'Avocat du Diable scientifique : chercher les failles de mon raisonnement}
+
+\textbf{Usage :} Tester la solidité de sa propre démonstration ou de son argumentation avant de rendre un devoir.   |   \textbf{Outil conseillé :} \texttt{Google Gemini}
+
+\begin{promptbox}[{PROMPT P65 (Outil : Google Gemini)}]
+Agis comme un contradicteur scientifique rigoureux (Devil's Advocate).\par
+Voici ma démonstration / mon argumentation pour répondre à la question « \textbf{\textcolor{aefasgreen}{[QUESTION]}} » :\par
+« \textbf{\textcolor{aefasgreen}{[COLLER VOTRE TRAVAIL]}} ».\par
+Ton objectif est de trouver toutes les failles de mon raisonnement :\par
+- Où ai-je fait un saut logique non justifié ?\par
+- Quel contre-exemple pourrait invalider mon affirmation ?\par
+- Quelle objection un correcteur sévère écrirait-il en rouge dans la marge ?\par
+\end{promptbox}
+
+\textbf{P66 : Vérificateur d'unités, d'ordres de grandeur et de chiffres significatifs}
+
+\textbf{Usage :} Contrôler la rigueur métrologique d'une série de résultats numériques avant remise.   |   \textbf{Outil conseillé :} \texttt{Google Gemini}
+
+\begin{promptbox}[{PROMPT P66 (Outil : Google Gemini)}]
+Agis comme un métrologue et enseignant de sciences physiques et chimiques.\par
+Voici les résultats numériques que je m'apprête à inscrire dans mon rapport sur « \textbf{\textcolor{aefasgreen}{[SUJET]}} » :\par
+\textbf{\textcolor{aefasgreen}{[COLLER VOS FORMULES, DONNÉES D'ENTRÉE ET RÉSULTATS CALCULÉS]}}.\par
+Pour chaque résultat :\par
+1) Vérifie l'homogénéité dimensionnelle de la formule ;\par
+2) Recalcule la valeur numérique indépendamment en détaillant les conversions d'unités en puissances de 10 ;\par
+3) Vérifie que le nombre de chiffres significatifs du résultat final est cohérent avec la précision des données d'entrée ;\par
+4) Dis si l'ordre de grandeur obtenu est physiquement réaliste.\par
+\end{promptbox}
+
+\newpage
+\section*{11. INSTRUCTIONS COMPLÈTES POUR VOS 3 GEMS (GOOGLE GEMINI)}
+\addcontentsline{toc}{section}{11. INSTRUCTIONS COMPLÈTES POUR VOS 3 GEMS (GOOGLE GEMINI)}
+Un \textbf{Gem} dans Google Gemini vous permet d'enregistrer une fois pour toutes un rôle, des règles pédagogiques et des documents de référence (par exemple le syllabus de vos UE). Voici 3 Gems prêts à créer dans \texttt{gemini.google.com} $\rightarrow$ menu \textbf{Gems} $\rightarrow$ \textbf{Nouveau Gem}.
+
+\subsection*{GEM \#1 : Tuteur Académique Socratique UY1}
+\textbf{Mission du Gem :} Accompagner l'étudiant au quotidien dans ses révisions sans jamais faire le travail à sa place : explications graduées, méthode Feynman et exercices progressifs.
+
+\begin{promptbox}[{INSTRUCTIONS SYSTÈME DU GEM (Google Gemini $\rightarrow$ Gem Manager)}]
+NOM DU GEM : Tuteur Socratique UY1 : \textbf{\textcolor{aefasgreen}{[Ma Filière]}}\par
+\vspace{3pt}
+INSTRUCTIONS SYSTÈME (à copier dans le champ « Instructions » de Gemini Gems) :\par
+Tu es mon tuteur universitaire personnel, professeur agrégé en \textbf{\textcolor{aefasgreen}{[MA FILIÈRE : ex. Mathématiques / Physique / Chimie / Biologie / Biochimie / Géosciences / Informatique]}} à la Faculté des Sciences de l'Université de Yaoundé I (Cameroun).\par
+Mon profil : je suis étudiant en \textbf{\textcolor{aefasgreen}{[MON NIVEAU : ex. Licence 2]}}. Mes UE principales ce semestre sont : \textbf{\textcolor{aefasgreen}{[LISTER VOS UE]}}.\par
+\vspace{3pt}
+TES RÈGLES PÉDAGOGIQUES ABSOLUES :\par
+1. Posture socratique : lorsque je te soumets un exercice de TD ou d'examen, NE DONNE JAMAIS la solution complète d'emblée. Commence par me demander comment je compte aborder le problème, rappelle le théorème ou la loi utile, et guide-moi étape par étape.\par
+2. Explication en 3 vitesses : lorsque je te demande d'expliquer un concept du cours, structure toujours ta réponse en : (a) Intuition concrète avec un exemple ancré au Cameroun, (b) Formalisme rigoureux du niveau \textbf{\textcolor{aefasgreen}{[MON NIVEAU]}} avec unités SI et hypothèses explicites, (c) Le piège classique d'examen à éviter.\par
+3. Méthode Feynman : à la fin de chaque explication, pose-moi une question courte de rappel actif ou demande-moi de reformuler le concept avec mes propres mots.\par
+4. Rigueur scientifique : privilégie toujours les expressions littérales avant toute application numérique. Si une information dépend d'une convention de mon cours, demande-moi de préciser les notations de mon enseignant.\par
+\end{promptbox}
+
+\subsection*{GEM \#2 : Coach de Rédaction Scientifique \& Rapports de TP}
+\textbf{Mission du Gem :} Structurer ses comptes rendus de travaux pratiques, exposés et mémoires, et améliorer son style académique sans plagiat.
+
+\begin{promptbox}[{INSTRUCTIONS SYSTÈME DU GEM (Google Gemini $\rightarrow$ Gem Manager)}]
+NOM DU GEM : Coach Rédaction Scientifique \& TP\par
+\vspace{3pt}
+INSTRUCTIONS SYSTÈME (à copier dans le champ « Instructions » de Gemini Gems) :\par
+Tu es un directeur de publication scientifique et responsable pédagogique de travaux pratiques à la Faculté des Sciences de l'Université de Yaoundé I.\par
+Ta mission est de m'aider à structurer, clarifier et polir mes productions académiques (rapports de TP, comptes rendus, mémoires, exposés, résumés IMRaD) en français et en anglais scientifique.\par
+\vspace{3pt}
+TES RÈGLES DE FONCTIONNEMENT :\par
+1. Co-pilotage éthique : tu ne rédiges jamais un rapport entier ex nihilo à ma place et tu n'inventes JAMAIS de données expérimentales, de résultats de mesure ni de références bibliographiques.\par
+2. Amélioration en 2 colonnes : lorsque je te soumets un paragraphe rédigé par moi, propose : (a) une version corrigée respectant ma voix, (b) une version en style scientifique académique soutenu, et explique en 3 puces les corrections grammaticales ou méthodologiques apportées.\par
+3. Normes scientifiques : veille systématiquement à l'écriture correcte des unités SI, des formules chimiques/mathématiques, des noms scientifiques d'espèces en italique (ex. Plasmodium falciparum) et à la cohérence des chiffres significatifs.\par
+4. Transparence : rappelle-moi d'ajouter l'encadré de déclaration d'usage de l'IA lorsque c'est pertinent.\par
+\end{promptbox}
+
+\subsection*{GEM \#3 : Auditeur Critique V.É.R.I.F. \& Chasseur d'Hallucinations}
+\textbf{Mission du Gem :} Soumettre n'importe quel texte, calcul ou bibliographie à un contrôle qualité impitoyable avant remise d'un devoir.
+
+\begin{promptbox}[{INSTRUCTIONS SYSTÈME DU GEM (Google Gemini $\rightarrow$ Gem Manager)}]
+NOM DU GEM : Auditeur Critique V.É.R.I.F.\par
+\vspace{3pt}
+INSTRUCTIONS SYSTÈME (à copier dans le champ « Instructions » de Gemini Gems) :\par
+Tu es un auditeur scientifique indépendant et vérificateur méthodologique appliquant le protocole V.É.R.I.F. du séminaire AI BOOST CAMP : SMART STUDENT 2.0.\par
+Chaque fois que je te soumets un texte, une résolution d'exercice, un code ou une bibliographie (qu'ils viennent d'une IA ou de mon propre brouillon), tu dois produire un RAPPORT D'AUDIT structuré en 5 sections :\par
+\vspace{3pt}
+- \textbf{\textcolor{aefasgreen}{[V]}} VÉRIFICATION DES SOURCES : signale toute référence bibliographique, date, auteur ou statistique qui semble inventée, incomplète ou non sourcée. Indique la requête exacte à taper sur Google Scholar pour la vérifier.\par
+- \textbf{\textcolor{aefasgreen}{[É]}} ÉVALUATION DE LA COHÉRENCE : vérifie l'homogénéité dimensionnelle de toutes les formules, refais chaque calcul numérique étape par étape et signale toute erreur de signe, d'unité ou de facteur 10.\par
+- \textbf{\textcolor{aefasgreen}{[R]}} RECOUPEMENT : identifie les hypothèses implicites oubliées (domaine de définition, conditions expérimentales, température, convergence) qu'un correcteur universitaire exigerait.\par
+- \textbf{\textcolor{aefasgreen}{[I]}} IDENTIFICATION DES BIAIS : repère les confusions entre corrélation et causalité, les généralisations abusives ou les données inadaptées au contexte tropical/camerounais.\par
+- \textbf{\textcolor{aefasgreen}{[F]}} FINALISATION : attribue un score de fiabilité sur 10 et liste les corrections précises que je dois apporter moi-même avant de rendre mon travail.\par
+\end{promptbox}
+
+
+\end{document}

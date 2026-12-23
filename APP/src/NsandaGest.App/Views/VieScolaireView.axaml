@@ -1,0 +1,483 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:NsandaGest.App.ViewModels"
+             xmlns:domain="clr-namespace:NsandaGest.Core.Domain;assembly=NsandaGest.Core"
+             x:Class="NsandaGest.App.Views.VieScolaireView"
+             x:DataType="vm:VieScolaireViewModel">
+    <UserControl.Styles>
+        <Style Selector="TextBlock.statutAbsent">
+            <Setter Property="Foreground" Value="{StaticResource BrosseDanger}" />
+            <Setter Property="FontWeight" Value="Bold" />
+        </Style>
+        <Style Selector="TextBlock.statutPresent">
+            <Setter Property="Foreground" Value="{StaticResource BrosseMuet}" />
+        </Style>
+    </UserControl.Styles>
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Spacing="16" Margin="22,8,22,22">
+            <Border Classes="hero">
+                <Grid ColumnDefinitions="*,Auto">
+                    <StackPanel Spacing="4">
+                        <TextBlock Text="{Binding Converter={StaticResource TexteUi}, ConverterParameter=vie.hero}" FontSize="22" FontWeight="Bold" Foreground="White" />
+                        <TextBlock Text="{Binding Converter={StaticResource TexteUi}, ConverterParameter=vie.lead}"
+                                   FontSize="13" Foreground="#E0E7FF" TextWrapping="Wrap" />
+                    </StackPanel>
+                    <Border Grid.Column="1" Background="#33FFFFFF" CornerRadius="14" Padding="14,8"
+                            VerticalAlignment="Center">
+                        <TextBlock Text="{Binding ResumeAppel}" FontSize="13" FontWeight="SemiBold" Foreground="White" />
+                    </Border>
+                </Grid>
+            </Border>
+
+            <Grid ColumnDefinitions="*,Auto">
+                <Border Grid.Column="0" Classes="onglets" VerticalAlignment="Bottom">
+                    <StackPanel Orientation="Horizontal" Spacing="2">
+                        <Button Classes="onglet"
+                                Classes.actif="{Binding EstOngletAppel}"
+                                Content="Appel"
+                                Command="{Binding AfficherAppelCommand}" />
+                        <Button Classes="onglet"
+                                Classes.actif="{Binding EstOngletAbsences}"
+                                Content="Absences"
+                                Command="{Binding AfficherAbsencesCommand}" />
+                        <Button Classes="onglet"
+                                Classes.actif="{Binding EstOngletSanctions}"
+                                Content="Sanctions"
+                                Command="{Binding AfficherSanctionsCommand}" />
+                    </StackPanel>
+                </Border>
+
+                <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="10">
+                    <StackPanel>
+                        <TextBlock Text="Classe" Classes="libelleChamp" />
+                        <ComboBox ItemsSource="{Binding Classes}"
+                                  SelectedItem="{Binding ClasseSelectionnee, Mode=TwoWay}"
+                                  Width="160">
+                            <ComboBox.ItemTemplate>
+                                <DataTemplate DataType="vm:ClasseOptionItem">
+                                    <TextBlock Text="{Binding Libelle}" VerticalAlignment="Center" />
+                                </DataTemplate>
+                            </ComboBox.ItemTemplate>
+                        </ComboBox>
+                    </StackPanel>
+                    <StackPanel>
+                        <TextBlock Text="Date" Classes="libelleChamp" />
+                        <CalendarDatePicker SelectedDate="{Binding DateAppelIso, Mode=TwoWay, Converter={StaticResource DateTexteConverter}, ConverterParameter=yyyy-MM-dd}"
+                                           Width="160" />
+                    </StackPanel>
+                </StackPanel>
+            </Grid>
+
+            <!-- Messages d'état -->
+            <Border Classes="alerteSucces" IsVisible="{Binding MessageSucces, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+                <TextBlock Text="{Binding MessageSucces}"
+                           FontWeight="SemiBold"
+                           Foreground="{StaticResource BrosseSucces}" />
+            </Border>
+
+            <Border Classes="alerteErreur" IsVisible="{Binding MessageErreur, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+                <TextBlock Text="{Binding MessageErreur}"
+                           FontWeight="SemiBold"
+                           Foreground="{StaticResource BrosseDanger}" />
+            </Border>
+
+            <Border Background="{StaticResource BrosseFondAlerte}"
+                    BorderBrush="{StaticResource BrosseAvertissement}"
+                    BorderThickness="1"
+                    CornerRadius="16"
+                    Padding="14,10"
+                    IsVisible="{Binding InformationBulletin, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+                <TextBlock Text="{Binding InformationBulletin}"
+                           FontWeight="SemiBold"
+                           Foreground="{StaticResource BrosseAvertissement}" />
+            </Border>
+
+            <!-- ============================================================= -->
+            <!-- ONGLET 0 : FAIRE L'APPEL                                     -->
+            <!-- ============================================================= -->
+            <StackPanel Spacing="14" IsVisible="{Binding EstOngletAppel}">
+                <Border Classes="carte">
+                    <StackPanel Spacing="6">
+                        <TextBlock Text="Comment faire l’appel"
+                                   FontSize="16"
+                                   FontWeight="SemiBold" />
+                        <TextBlock Text="1. Choisissez la classe et la date en haut à droite."
+                                   FontSize="15"
+                                   Foreground="{StaticResource BrosseMuet}" />
+                        <TextBlock Text="2. Cochez seulement les absents. Les autres restent présents."
+                                   FontSize="15"
+                                   Foreground="{StaticResource BrosseMuet}" />
+                        <TextBlock Text="3. Cliquez sur Enregistrer l’appel."
+                                   FontSize="15"
+                                   Foreground="{StaticResource BrosseMuet}" />
+                    </StackPanel>
+                </Border>
+
+                <Border Classes="carte">
+                    <Grid ColumnDefinitions="*,Auto,Auto">
+                        <TextBlock Text="{Binding ResumeAppel}"
+                                   FontSize="16"
+                                   FontWeight="SemiBold"
+                                   VerticalAlignment="Center" />
+                        <Button Grid.Column="1"
+                                Classes="secondaire"
+                                Content="Tous présents"
+                                Height="40"
+                                Margin="0,0,10,0"
+                                Command="{Binding MarquerTousPresentsCommand}" />
+                        <Button Grid.Column="2"
+                                Classes="succes"
+                                Content="Enregistrer l’appel"
+                                Height="40"
+                                MinWidth="180"
+                                Command="{Binding EnregistrerAppelCommand}" />
+                    </Grid>
+                </Border>
+
+                <Border Classes="carte" Padding="0" IsVisible="{Binding !AucunEleveAppel}">
+                    <StackPanel>
+                        <Grid ColumnDefinitions="40,140,*,120"
+                              Background="{StaticResource BrosseFondGris}"
+                              Height="36"
+                              Margin="16,0">
+                            <TextBlock Grid.Column="0" Text="" />
+                            <TextBlock Grid.Column="1" Text="Matricule" FontWeight="SemiBold" FontSize="14" VerticalAlignment="Center" />
+                            <TextBlock Grid.Column="2" Text="Élève" FontWeight="SemiBold" FontSize="14" VerticalAlignment="Center" />
+                            <TextBlock Grid.Column="3" Text="Absent" FontWeight="SemiBold" FontSize="14" VerticalAlignment="Center" />
+                        </Grid>
+                        <ItemsControl ItemsSource="{Binding ElevesAppel}" Margin="16,0,16,12">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate DataType="vm:EleveAppelItem">
+                                    <Border BorderBrush="{StaticResource BrosseBordure}"
+                                            BorderThickness="0,0,0,1"
+                                            Padding="0,8">
+                                        <Grid ColumnDefinitions="40,140,*,120">
+                                            <CheckBox Grid.Column="0"
+                                                      IsChecked="{Binding EstAbsent, Mode=TwoWay}"
+                                                      VerticalAlignment="Center"
+                                                      HorizontalAlignment="Center" />
+                                            <TextBlock Grid.Column="1"
+                                                       Text="{Binding Matricule}"
+                                                       VerticalAlignment="Center"
+                                                       FontWeight="SemiBold" />
+                                            <TextBlock Grid.Column="2"
+                                                       Text="{Binding NomComplet}"
+                                                       VerticalAlignment="Center" />
+                                            <TextBlock Grid.Column="3"
+                                                       Text="{Binding StatutPresenceTexte}"
+                                                       VerticalAlignment="Center"
+                                                       FontWeight="SemiBold"
+                                                       Classes.statutAbsent="{Binding EstAbsent}"
+                                                       Classes.statutPresent="{Binding !EstAbsent}" />
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+
+                <Border Classes="carte" IsVisible="{Binding AucunEleveAppel}">
+                    <StackPanel Spacing="6">
+                        <TextBlock Text="Cette classe n’a pas encore d’élèves."
+                                   FontSize="16"
+                                   FontWeight="SemiBold" />
+                        <TextBlock Text="Inscrivez d’abord les élèves dans le menu Inscriptions, puis revenez ici."
+                                   FontSize="15"
+                                   Foreground="{StaticResource BrosseMuet}"
+                                   TextWrapping="Wrap" />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+
+            <!-- ============================================================= -->
+            <!-- ONGLET 1 : HISTORIQUE DES ABSENCES ET JUSTIFICATIONS           -->
+            <!-- ============================================================= -->
+            <StackPanel Spacing="14" IsVisible="{Binding EstOngletAbsences}">
+                
+                <!-- Zone de justification si ouverte -->
+                <Border Classes="carte"
+                        Padding="18"
+                        Background="#FFF9F0"
+                        BorderBrush="{StaticResource BrosseOr}"
+                        BorderThickness="1"
+                        IsVisible="{Binding AfficherPanneauJustification}">
+                    <StackPanel Spacing="12">
+                        <TextBlock Text="Justification de l'absence"
+                                   FontWeight="Bold" FontSize="18"
+                                   Foreground="{StaticResource BrosseTitre}" />
+                        
+                        <Grid ColumnDefinitions="*,*">
+                            <StackPanel Grid.Column="0" Spacing="4">
+                                <TextBlock Text="Élève :" FontWeight="SemiBold" Foreground="{StaticResource BrosseMuet}" />
+                                <TextBlock Text="{Binding AbsenceSelectionnee.NomEleve}" FontSize="16" FontWeight="Bold" />
+                                <TextBlock Text="{Binding AbsenceSelectionnee.Matricule}" Foreground="{StaticResource BrosseMuet}" />
+                            </StackPanel>
+                            <StackPanel Grid.Column="1" Spacing="4">
+                                <TextBlock Text="Date de l'absence :" FontWeight="SemiBold" Foreground="{StaticResource BrosseMuet}" />
+                                <TextBlock Text="{Binding AbsenceSelectionnee.DateAbsence}" FontSize="16" FontWeight="Bold" />
+                            </StackPanel>
+                        </Grid>
+
+                        <StackPanel Spacing="4">
+                            <TextBlock Text="Motif justificatif (obligatoire) :" FontWeight="SemiBold" />
+                            <TextBox Text="{Binding MotifJustification, Mode=TwoWay}"
+                                     Watermark="Motif"
+                                     Height="40" />
+                        </StackPanel>
+
+                        <StackPanel Orientation="Horizontal" Spacing="12" HorizontalAlignment="Right">
+                            <Button Classes="secondaire"
+                                    Content="Annuler"
+                                    Height="38"
+                                    Command="{Binding FermerJustificationCommand}" />
+                            <Button Classes="primaire"
+                                    Content="Enregistrer la justification"
+                                    Height="38"
+                                    Command="{Binding ValiderJustificationCommand}" />
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <!-- Tableau des absences -->
+                <Border Classes="carte" Padding="16">
+                    <StackPanel Spacing="10">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <TextBlock Grid.Column="0"
+                                       Text="Absences enregistrées pour la classe"
+                                       FontWeight="Bold" FontSize="16"
+                                       Foreground="{StaticResource BrosseTitre}"
+                                       VerticalAlignment="Center" />
+                            <Button Grid.Column="1"
+                                    Classes="secondaire"
+                                    Content="Actualiser"
+                                    Height="34"
+                                    Command="{Binding ActualiserAbsencesCommand}" />
+                        </Grid>
+
+                        <Border Background="{StaticResource BrosseFondGris}"
+                                Padding="12,8"
+                                CornerRadius="14"
+                                BorderBrush="{StaticResource BrosseBordure}"
+                                BorderThickness="0,0,0,1">
+                            <Grid ColumnDefinitions="110,120,*,120,160,110">
+                                <TextBlock Grid.Column="0" Text="Date" FontWeight="Bold" Foreground="{StaticResource BrosseMuet}" />
+                                <TextBlock Grid.Column="1" Text="Matricule" FontWeight="Bold" Foreground="{StaticResource BrosseMuet}" />
+                                <TextBlock Grid.Column="2" Text="Nom de l’élève" FontWeight="Bold" Foreground="{StaticResource BrosseMuet}" />
+                                <TextBlock Grid.Column="3" Text="Statut" FontWeight="Bold" Foreground="{StaticResource BrosseMuet}" />
+                                <TextBlock Grid.Column="4" Text="Motif" FontWeight="Bold" Foreground="{StaticResource BrosseMuet}" />
+                                <TextBlock Grid.Column="5" Text="Action" FontWeight="Bold" TextAlignment="Center" Foreground="{StaticResource BrosseMuet}" />
+                            </Grid>
+                        </Border>
+
+                        <ItemsControl ItemsSource="{Binding AbsencesRecentes}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate DataType="domain:AbsenceInfo">
+                                    <Border BorderBrush="{StaticResource BrosseBordure}"
+                                            BorderThickness="0,0,0,1"
+                                            Padding="10,8">
+                                        <Grid ColumnDefinitions="110,120,*,120,160,110">
+                                            <TextBlock Grid.Column="0" Text="{Binding DateAbsence}" VerticalAlignment="Center" />
+                                            <TextBlock Grid.Column="1" Text="{Binding Matricule}" VerticalAlignment="Center" FontWeight="SemiBold" />
+                                            <TextBlock Grid.Column="2" Text="{Binding NomEleve}" VerticalAlignment="Center" />
+                                            <Border Grid.Column="3"
+                                                    Background="{Binding Justifiee, Converter={x:Static ObjectConverters.Equal}, ConverterParameter=True, FallbackValue=Transparent}"
+                                                    Padding="6,2"
+                                                    CornerRadius="14"
+                                                    HorizontalAlignment="Left"
+                                                    VerticalAlignment="Center">
+                                                <TextBlock Text="{Binding Justifiee, Converter={x:Static ObjectConverters.Equal}, ConverterParameter=True, FallbackValue='Non justifiée'}"
+                                                           FontWeight="SemiBold"
+                                                           FontSize="14" />
+                                            </Border>
+                                            <TextBlock Grid.Column="4" Text="{Binding Motif}" VerticalAlignment="Center" Foreground="{StaticResource BrosseMuet}" />
+                                            <Button Grid.Column="5"
+                                                    Classes="secondaire"
+                                                    Content="Justifier"
+                                                    Height="32"
+                                                    HorizontalAlignment="Stretch"
+                                                    Command="{Binding $parent[UserControl].((vm:VieScolaireViewModel)DataContext).OuvrirJustificationCommand}"
+                                                    CommandParameter="{Binding}" />
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+
+                        <TextBlock Text="Aucune absence répertoriée pour cette classe."
+                                   FontStyle="Italic"
+                                   Foreground="{StaticResource BrosseMuet}"
+                                   HorizontalAlignment="Center"
+                                   Margin="0,20"
+                                   IsVisible="{Binding !AbsencesRecentes.Count}" />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+
+            <!-- ============================================================= -->
+            <!-- ONGLET 2 : SANCTIONS DISCIPLINAIRES                          -->
+            <!-- ============================================================= -->
+            <StackPanel Spacing="14" IsVisible="{Binding EstOngletSanctions}">
+                
+                <!-- Formulaire d'enregistrement d'une sanction -->
+                <Border Classes="carte" Padding="18">
+                    <StackPanel Spacing="14">
+                        <TextBlock Text="Nouvelle sanction"
+                                   FontWeight="SemiBold" FontSize="16"
+                                   Foreground="{StaticResource BrosseTitre}" />
+                        <TextBlock Text="Choisissez l'élève, la nature, puis enregistrez."
+                                   FontSize="14"
+                                   Foreground="{StaticResource BrosseMuet}"
+                                   TextWrapping="Wrap" />
+
+                        <TextBox Text="{Binding FiltreEleveSanction, Mode=TwoWay}"
+                                 Watermark="Nom ou matricule"
+                                 TextChanged="SurFiltreSanctionChangee" />
+
+                        <Border Background="{StaticResource BrosseFondGris}"
+                                BorderBrush="{StaticResource BrosseBordure}"
+                                BorderThickness="1"
+                                CornerRadius="14"
+                                Padding="0">
+                            <StackPanel>
+                                <Grid ColumnDefinitions="140,*"
+                                      Background="{StaticResource BrosseFondGris}"
+                                      Height="34"
+                                      Margin="12,0">
+                                    <TextBlock Grid.Column="0" Text="Matricule" FontWeight="SemiBold" FontSize="14" VerticalAlignment="Center" />
+                                    <TextBlock Grid.Column="1" Text="Élève" FontWeight="SemiBold" FontSize="14" VerticalAlignment="Center" />
+                                </Grid>
+                                <ItemsControl ItemsSource="{Binding ElevesPourSanction}" MaxHeight="220">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate DataType="domain:EleveInscrit">
+                                            <Button HorizontalAlignment="Stretch"
+                                                    HorizontalContentAlignment="Stretch"
+                                                    Background="Transparent"
+                                                    BorderThickness="0"
+                                                    Padding="12,8"
+                                                    Command="{Binding $parent[UserControl].((vm:VieScolaireViewModel)DataContext).ChoisirElevePourSanctionCommand}"
+                                                    CommandParameter="{Binding}">
+                                                <Grid ColumnDefinitions="140,*">
+                                                    <TextBlock Grid.Column="0" Text="{Binding Matricule}" FontWeight="SemiBold" VerticalAlignment="Center" />
+                                                    <TextBlock Grid.Column="1" Text="{Binding NomComplet}" FontWeight="Bold" VerticalAlignment="Center" />
+                                                </Grid>
+                                            </Button>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Background="{StaticResource BrosseSurface}"
+                                BorderBrush="{StaticResource BrosseBordure}"
+                                BorderThickness="1"
+                                CornerRadius="16"
+                                Padding="12,8"
+                                IsVisible="{Binding EleveSanctionSelectionne, Converter={x:Static ObjectConverters.IsNotNull}}">
+                            <Grid ColumnDefinitions="Auto,*">
+                                <TextBlock Grid.Column="0" Text="Sanction à appliquer à : " FontWeight="SemiBold" Foreground="{StaticResource BrosseMuet}" />
+                                <TextBlock Grid.Column="1"
+                                           Text="{Binding EleveSanctionSelectionne.NomComplet}"
+                                           FontWeight="Bold"
+                                           Foreground="{StaticResource BrosseDanger}" />
+                            </Grid>
+                        </Border>
+
+                        <!-- Ligne Date et Nature -->
+                        <Grid ColumnDefinitions="*,16,*">
+                            <StackPanel Grid.Column="0" Spacing="4">
+                                <TextBlock Text="Nature de la sanction :" FontWeight="SemiBold" />
+                                <ComboBox ItemsSource="{Binding NaturesSanction}"
+                                          SelectedItem="{Binding NatureSanctionSelectionnee, Mode=TwoWay}"
+                                          HorizontalAlignment="Stretch"
+                                          Height="38">
+                                    <ComboBox.ItemTemplate>
+                                        <DataTemplate DataType="vm:NatureSanctionOptionItem">
+                                            <TextBlock Text="{Binding Libelle}" VerticalAlignment="Center" />
+                                        </DataTemplate>
+                                    </ComboBox.ItemTemplate>
+                                </ComboBox>
+                            </StackPanel>
+
+                            <StackPanel Grid.Column="2" Spacing="4">
+                                <TextBlock Text="Date" Classes="libelleChamp" />
+                                <CalendarDatePicker SelectedDate="{Binding DateSanctionIso, Mode=TwoWay, Converter={StaticResource DateTexteConverter}, ConverterParameter=yyyy-MM-dd}" />
+                            </StackPanel>
+                        </Grid>
+
+                        <!-- Motif obligatoire -->
+                        <StackPanel Spacing="4">
+                            <TextBlock Text="Motif" Classes="libelleChamp" />
+                            <TextBox Text="{Binding MotifSanction, Mode=TwoWay}" />
+                        </StackPanel>
+
+                        <!-- Bouton enregistrer -->
+                        <Button Classes="primaire"
+                                Content="Enregistrer la sanction"
+                                Height="42"
+                                HorizontalAlignment="Right"
+                                Command="{Binding EnregistrerSanctionCommand}" />
+                    </StackPanel>
+                </Border>
+
+                <!-- Tableau des sanctions existantes -->
+                <Border Classes="carte" Padding="16">
+                    <StackPanel Spacing="10">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <TextBlock Grid.Column="0"
+                                       Text="Sanctions enregistrées"
+                                       FontWeight="Bold" FontSize="16"
+                                       Foreground="{StaticResource BrosseTitre}"
+                                       VerticalAlignment="Center" />
+                            <Button Grid.Column="1"
+                                    Classes="secondaire"
+                                    Content="Actualiser"
+                                    Height="34"
+                                    Command="{Binding ActualiserSanctionsCommand}" />
+                        </Grid>
+
+                        <Border Background="{StaticResource BrosseFondGris}"
+                                Padding="12,8"
+                                CornerRadius="14"
+                                BorderBrush="{StaticResource BrosseBordure}"
+                                BorderThickness="0,0,0,1">
+                            <Grid ColumnDefinitions="110,120,*,180,*">
+                                <TextBlock Grid.Column="0" Text="Date" FontWeight="Bold" Foreground="{StaticResource BrosseMuet}" />
+                                <TextBlock Grid.Column="1" Text="Matricule" FontWeight="Bold" Foreground="{StaticResource BrosseMuet}" />
+                                <TextBlock Grid.Column="2" Text="Élève" FontWeight="Bold" Foreground="{StaticResource BrosseMuet}" />
+                                <TextBlock Grid.Column="3" Text="Nature" FontWeight="Bold" Foreground="{StaticResource BrosseMuet}" />
+                                <TextBlock Grid.Column="4" Text="Motif" FontWeight="Bold" Foreground="{StaticResource BrosseMuet}" />
+                            </Grid>
+                        </Border>
+
+                        <ItemsControl ItemsSource="{Binding SanctionsRecentes}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate DataType="domain:SanctionInfo">
+                                    <Border BorderBrush="{StaticResource BrosseBordure}"
+                                            BorderThickness="0,0,0,1"
+                                            Padding="10,8">
+                                        <Grid ColumnDefinitions="110,120,*,180,*">
+                                            <TextBlock Grid.Column="0" Text="{Binding DateSanction}" VerticalAlignment="Center" />
+                                            <TextBlock Grid.Column="1" Text="{Binding Matricule}" VerticalAlignment="Center" FontWeight="SemiBold" />
+                                            <TextBlock Grid.Column="2" Text="{Binding NomEleve}" VerticalAlignment="Center" />
+                                            <TextBlock Grid.Column="3" Text="{Binding NatureLibelle}" VerticalAlignment="Center" FontWeight="SemiBold" Foreground="{StaticResource BrosseDanger}" />
+                                            <TextBlock Grid.Column="4" Text="{Binding Motif}" VerticalAlignment="Center" />
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+
+                        <TextBlock Text="Aucune sanction enregistrée pour cette sélection."
+                                   FontStyle="Italic"
+                                   Foreground="{StaticResource BrosseMuet}"
+                                   HorizontalAlignment="Center"
+                                   Margin="0,20"
+                                   IsVisible="{Binding !SanctionsRecentes.Count}" />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

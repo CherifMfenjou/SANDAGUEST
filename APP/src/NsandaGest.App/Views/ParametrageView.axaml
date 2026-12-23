@@ -1,0 +1,210 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:NsandaGest.App.ViewModels"
+             xmlns:domain="clr-namespace:NsandaGest.Core.Domain;assembly=NsandaGest.Core"
+             x:Class="NsandaGest.App.Views.ParametrageView"
+             x:DataType="vm:ParametrageViewModel">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Spacing="16" Margin="22,8,22,22">
+            <Border Classes="hero">
+                <Grid ColumnDefinitions="*,Auto">
+                    <StackPanel Spacing="4">
+                        <TextBlock Text="{Binding Converter={StaticResource TexteUi}, ConverterParameter=param.hero}"
+                                   FontSize="22" FontWeight="Bold" Foreground="White" />
+                        <TextBlock Text="{Binding Converter={StaticResource TexteUi}, ConverterParameter=param.lead}"
+                                   FontSize="13" Foreground="#E0E7FF" TextWrapping="Wrap" />
+                    </StackPanel>
+                    <Border Grid.Column="1" Background="#33FFFFFF" CornerRadius="14" Padding="14,8"
+                            VerticalAlignment="Center">
+                        <TextBlock Text="{Binding ResumeContexte}" FontSize="13" FontWeight="SemiBold"
+                                   Foreground="White" />
+                    </Border>
+                </Grid>
+            </Border>
+
+            <Border Classes="alerteSucces" IsVisible="{Binding EstSucces}">
+                <TextBlock Text="{Binding MessageStatut}" FontSize="15"
+                           Foreground="{StaticResource BrosseSucces}" TextWrapping="Wrap" />
+            </Border>
+            <Border Classes="alerteErreur" IsVisible="{Binding EstEchec}">
+                <TextBlock Text="{Binding MessageStatut}" FontSize="15"
+                           Foreground="{StaticResource BrosseDanger}" TextWrapping="Wrap" />
+            </Border>
+
+            <Border Classes="carte">
+                <StackPanel Spacing="12">
+                    <TextBlock Text="{Binding Converter={StaticResource TexteUi}, ConverterParameter=param.classes}"
+                               FontSize="16" FontWeight="SemiBold"
+                               Foreground="{StaticResource BrosseTitre}" />
+                    <Grid ColumnDefinitions="2*,*,*,*" Height="36"
+                          Background="{StaticResource BrosseFondGris}">
+                        <TextBlock Grid.Column="0" Text="{Binding Converter={StaticResource TexteUi}, ConverterParameter=param.col.classe}"
+                                   FontWeight="SemiBold" FontSize="14" VerticalAlignment="Center" Margin="10,0" />
+                        <TextBlock Grid.Column="1" Text="{Binding Converter={StaticResource TexteUi}, ConverterParameter=param.col.cycle}"
+                                   FontWeight="SemiBold" FontSize="14" VerticalAlignment="Center" Margin="6,0" />
+                        <TextBlock Grid.Column="2" Text="{Binding Converter={StaticResource TexteUi}, ConverterParameter=param.col.systeme}"
+                                   FontWeight="SemiBold" FontSize="14" VerticalAlignment="Center" Margin="6,0" />
+                        <TextBlock Grid.Column="3" Text="{Binding Converter={StaticResource TexteUi}, ConverterParameter=param.col.filiere}"
+                                   FontWeight="SemiBold" FontSize="14" VerticalAlignment="Center" Margin="6,0" />
+                    </Grid>
+                    <Border Padding="12,28" HorizontalAlignment="Center" IsVisible="{Binding AucuneClasse}">
+                        <TextBlock Text="{Binding Converter={StaticResource TexteUi}, ConverterParameter=param.vide}"
+                                   FontSize="14" Foreground="{StaticResource BrosseMuet}" />
+                    </Border>
+                    <ItemsControl ItemsSource="{Binding Classes}" IsVisible="{Binding !AucuneClasse}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate DataType="domain:ClasseInfo">
+                                <Border BorderBrush="{StaticResource BrosseBordure}" BorderThickness="0,0,0,1" Padding="0,8">
+                                    <Grid ColumnDefinitions="2*,*,*,*">
+                                        <TextBlock Text="{Binding Libelle}" FontWeight="SemiBold" FontSize="14"
+                                                   Foreground="{StaticResource BrosseTitre}" Margin="10,0"
+                                                   VerticalAlignment="Center" />
+                                        <TextBlock Grid.Column="1" Text="{Binding CycleAffiche}" FontSize="14"
+                                                   Foreground="{StaticResource BrosseCorps}" Margin="6,0"
+                                                   VerticalAlignment="Center" />
+                                        <TextBlock Grid.Column="2" Text="{Binding SousSystemeAffiche}" FontSize="14"
+                                                   Foreground="{StaticResource BrosseCorps}" Margin="6,0"
+                                                   VerticalAlignment="Center" />
+                                        <TextBlock Grid.Column="3" Text="{Binding FiliereAffiche}" FontSize="14"
+                                                   Foreground="{StaticResource BrosseCorps}" Margin="6,0"
+                                                   VerticalAlignment="Center" />
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+
+            <Border Classes="carte" IsVisible="{Binding PeutClasses}">
+                <StackPanel Spacing="12">
+                    <TextBlock Text="{Binding Converter={StaticResource TexteUi}, ConverterParameter=param.nouvelle}"
+                               FontSize="16" FontWeight="SemiBold"
+                               Foreground="{StaticResource BrosseTitre}" />
+                    <Grid ColumnDefinitions="*,*,*,*,*,Auto">
+                        <StackPanel Margin="0,0,8,0">
+                            <TextBlock Text="{Binding Converter={StaticResource TexteUi}, ConverterParameter=param.niveau}" Classes="libelleChamp" />
+                            <TextBox Text="{Binding NouvelleClasseNiveau, Mode=TwoWay}" Watermark="CE1, 6EME, FORM1…" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="1" Margin="0,0,8,0">
+                            <TextBlock Text="{Binding Converter={StaticResource TexteUi}, ConverterParameter=param.libelle}" Classes="libelleChamp" />
+                            <TextBox Text="{Binding NouvelleClasseLibelle, Mode=TwoWay}" Watermark="6eme C, CE1 B…" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="2" Margin="0,0,8,0" IsVisible="{Binding AfficherChoixCycle}">
+                            <TextBlock Text="{Binding Converter={StaticResource TexteUi}, ConverterParameter=param.cycle}" Classes="libelleChamp" />
+                            <ComboBox ItemsSource="{Binding Cycles}" SelectedItem="{Binding NouveauCycle, Mode=TwoWay}" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="3" Margin="0,0,8,0" IsVisible="{Binding AfficherChoixSousSysteme}">
+                            <TextBlock Text="{Binding Converter={StaticResource TexteUi}, ConverterParameter=param.systeme}" Classes="libelleChamp" />
+                            <ComboBox ItemsSource="{Binding SousSystemes}" SelectedItem="{Binding NouveauSousSysteme, Mode=TwoWay}" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="4" Margin="0,0,8,0" IsVisible="{Binding AfficherChoixFiliere}">
+                            <TextBlock Text="{Binding Converter={StaticResource TexteUi}, ConverterParameter=param.filiere}" Classes="libelleChamp" />
+                            <ComboBox ItemsSource="{Binding Filieres}" SelectedItem="{Binding NouvelleFiliere, Mode=TwoWay}" />
+                        </StackPanel>
+                        <Button Grid.Column="5" Classes="primaire"
+                                Content="{Binding Converter={StaticResource TexteUi}, ConverterParameter=param.ajouter}"
+                                VerticalAlignment="Bottom" Height="40"
+                                Command="{Binding CreerClasseCommand}" />
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <Border Classes="carte" IsVisible="{Binding PeutTarifs}">
+                <StackPanel Spacing="12">
+                    <TextBlock Text="{Binding Converter={StaticResource TexteUi}, ConverterParameter=param.tarifs}"
+                               FontSize="16" FontWeight="SemiBold"
+                               Foreground="{StaticResource BrosseTitre}" />
+                    <ComboBox ItemsSource="{Binding Classes}"
+                              SelectedItem="{Binding ClasseTarifs, Mode=TwoWay}"
+                              HorizontalAlignment="Stretch">
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate DataType="domain:ClasseInfo">
+                                <TextBlock Text="{Binding Libelle}" />
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                    </ComboBox>
+                    <ItemsControl ItemsSource="{Binding TarifsClasse}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate DataType="vm:TarifLigneItem">
+                                <Grid ColumnDefinitions="2*,*" Margin="0,0,0,8">
+                                    <TextBlock Text="{Binding PosteLibelleAffiche}" VerticalAlignment="Center" FontWeight="SemiBold" />
+                                    <TextBox Grid.Column="1" Text="{Binding MontantTexte, Mode=TwoWay}" />
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <Button Classes="primaire"
+                            Content="{Binding Converter={StaticResource TexteUi}, ConverterParameter=param.tarifs.sauver}"
+                            Command="{Binding EnregistrerTarifsCommand}"
+                            HorizontalAlignment="Left" Height="40" />
+                </StackPanel>
+            </Border>
+
+            <Border Classes="carte" IsVisible="{Binding PeutTarifs}">
+                <StackPanel Spacing="12">
+                    <TextBlock Text="{Binding Converter={StaticResource TexteUi}, ConverterParameter=param.poste}"
+                               FontSize="16" FontWeight="SemiBold"
+                               Foreground="{StaticResource BrosseTitre}" />
+                    <Grid ColumnDefinitions="*,2*,*,Auto">
+                        <TextBox Text="{Binding NouveauPosteCode, Mode=TwoWay}" Watermark="TENUE" Margin="0,0,8,0" />
+                        <TextBox Grid.Column="1" Text="{Binding NouveauPosteLibelle, Mode=TwoWay}" Watermark="Tenue scolaire" Margin="0,0,8,0" />
+                        <TextBox Grid.Column="2" Text="{Binding NouveauPosteMontant, Mode=TwoWay}" Watermark="15000" Margin="0,0,8,0" />
+                        <Button Grid.Column="3" Classes="secondaire"
+                                Content="{Binding Converter={StaticResource TexteUi}, ConverterParameter=param.poste.ajouter}"
+                                Command="{Binding AjouterPosteCommand}" Height="40" />
+                    </Grid>
+                    <TextBlock Text="{Binding Converter={StaticResource TexteUi}, ConverterParameter=param.postes}"
+                               FontSize="13" Foreground="{StaticResource BrosseMuet}" />
+                    <ItemsControl ItemsSource="{Binding Postes}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate DataType="domain:PosteFraisInfo">
+                                <Grid ColumnDefinitions="*,Auto" Margin="0,2">
+                                    <TextBlock Text="{Binding Libelle}" />
+                                    <TextBlock Grid.Column="1" Text="{Binding Montant, StringFormat='{}{0:#,##0} F'}"
+                                               Foreground="#6B7280" />
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+
+            <Border Classes="carte" IsVisible="{Binding PeutClasses}">
+                <StackPanel Spacing="12">
+                    <TextBlock Text="{Binding Converter={StaticResource TexteUi}, ConverterParameter=param.matiere}"
+                               FontSize="16" FontWeight="SemiBold"
+                               Foreground="{StaticResource BrosseTitre}" />
+                    <Grid ColumnDefinitions="*,2*,2*,Auto,*,*,Auto">
+                        <TextBox Text="{Binding NouvelleMatiereCode, Mode=TwoWay}" Watermark="TECH" Margin="0,0,6,0" />
+                        <TextBox Grid.Column="1" Text="{Binding NouvelleMatiereLibelle, Mode=TwoWay}" Watermark="Technologie" Margin="0,0,6,0" />
+                        <TextBox Grid.Column="2" Text="{Binding NouvelleMatiereLibelleEn, Mode=TwoWay}" Watermark="Technology" Margin="0,0,6,0" />
+                        <TextBox Grid.Column="3" Text="{Binding NouvelleMatiereCoeff, Mode=TwoWay}" Watermark="2" Width="56" Margin="0,0,6,0" />
+                        <ComboBox Grid.Column="4" ItemsSource="{Binding CyclesMatiere}" SelectedItem="{Binding NouvelleMatiereCycle, Mode=TwoWay}" Margin="0,0,6,0" />
+                        <ComboBox Grid.Column="5" ItemsSource="{Binding FilieresMatiere}" SelectedItem="{Binding NouvelleMatiereFiliere, Mode=TwoWay}" Margin="0,0,6,0" />
+                        <Button Grid.Column="6" Classes="primaire"
+                                Content="{Binding Converter={StaticResource TexteUi}, ConverterParameter=param.ajouter}"
+                                Height="40"
+                                Command="{Binding AjouterMatiereCommand}" />
+                    </Grid>
+                    <ItemsControl ItemsSource="{Binding Matieres}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate DataType="domain:MatiereInfo">
+                                <Border BorderBrush="{StaticResource BrosseBordure}" BorderThickness="0,0,0,1" Padding="0,6">
+                                    <Grid ColumnDefinitions="80,2*,2*,60,*,*">
+                                        <TextBlock Text="{Binding Code}" FontWeight="SemiBold" />
+                                        <TextBlock Grid.Column="1" Text="{Binding LibelleCourant}" />
+                                        <TextBlock Grid.Column="2" Text="{Binding LibelleEn}" Foreground="#6B7280" />
+                                        <TextBlock Grid.Column="3" Text="{Binding Coefficient, StringFormat='×{0}'}" />
+                                        <TextBlock Grid.Column="4" Text="{Binding CycleAffiche}" Foreground="#6B7280" FontSize="12" />
+                                        <TextBlock Grid.Column="5" Text="{Binding FiliereAffiche}" Foreground="#6B7280" FontSize="12" />
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

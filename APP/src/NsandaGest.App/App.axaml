@@ -1,0 +1,315 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:conv="clr-namespace:NsandaGest.App.Converters"
+             x:Class="NsandaGest.App.App"
+             RequestedThemeVariant="Light">
+    <Application.Resources>
+        <SolidColorBrush x:Key="BrosseEncre">#0E1726</SolidColorBrush>
+        <SolidColorBrush x:Key="BrosseEncreClaire">#1E293B</SolidColorBrush>
+        <SolidColorBrush x:Key="BrosseEncreActive">#E65A1F</SolidColorBrush>
+        <SolidColorBrush x:Key="BrosseOr">#E65A1F</SolidColorBrush>
+        <SolidColorBrush x:Key="BrosseOrPale">#FFF1EB</SolidColorBrush>
+        <SolidColorBrush x:Key="BrossePapier">#FFFFFF</SolidColorBrush>
+        <SolidColorBrush x:Key="BrosseFondPage">#F1F5F9</SolidColorBrush>
+        <SolidColorBrush x:Key="BrosseTravail">#F8FAFC</SolidColorBrush>
+        <SolidColorBrush x:Key="BrosseSurface">#FFFFFF</SolidColorBrush>
+        <LinearGradientBrush x:Key="DegradeHero" StartPoint="0%,50%" EndPoint="100%,50%">
+            <GradientStop Color="#0B111E" Offset="0" />
+            <GradientStop Color="#162032" Offset="0.55" />
+            <GradientStop Color="#E65A1F" Offset="1" />
+        </LinearGradientBrush>
+        <LinearGradientBrush x:Key="DegradeLogin" StartPoint="0%,0%" EndPoint="100%,100%">
+            <GradientStop Color="#070A12" Offset="0" />
+            <GradientStop Color="#162032" Offset="0.48" />
+            <GradientStop Color="#E65A1F" Offset="1" />
+        </LinearGradientBrush>
+        <SolidColorBrush x:Key="BrosseTitre">#0E1726</SolidColorBrush>
+        <SolidColorBrush x:Key="BrosseCorps">#1E293B</SolidColorBrush>
+        <SolidColorBrush x:Key="BrosseMuet">#94A3B8</SolidColorBrush>
+        <SolidColorBrush x:Key="BrosseBordure">#E2E8F0</SolidColorBrush>
+        <SolidColorBrush x:Key="BrossePrimaire">#E65A1F</SolidColorBrush>
+        <SolidColorBrush x:Key="BrossePrimaireSurvol">#C94710</SolidColorBrush>
+        <SolidColorBrush x:Key="BrosseSucces">#16A34A</SolidColorBrush>
+        <SolidColorBrush x:Key="BrosseDanger">#DC2626</SolidColorBrush>
+        <SolidColorBrush x:Key="BrosseAvertissement">#B45309</SolidColorBrush>
+        <SolidColorBrush x:Key="BrosseFondSucces">#ECFDF3</SolidColorBrush>
+        <SolidColorBrush x:Key="BrosseFondErreur">#FEF2F2</SolidColorBrush>
+        <SolidColorBrush x:Key="BrosseFondAlerte">#FFFBEB</SolidColorBrush>
+        <SolidColorBrush x:Key="BrosseFondGris">#F8FAFC</SolidColorBrush>
+        <SolidColorBrush x:Key="BrosseLigne">#F1F5F9</SolidColorBrush>
+        <FontFamily x:Key="PoliceMetier">Inter, Inter Display, Ubuntu, Noto Sans, DejaVu Sans, sans-serif</FontFamily>
+        <conv:DateTexteConverter x:Key="DateTexteConverter" />
+        <conv:TexteUiConverter x:Key="TexteUi" />
+    </Application.Resources>
+
+    <Application.Styles>
+        <FluentTheme />
+
+        <Style Selector="Window">
+            <Setter Property="FontFamily" Value="{StaticResource PoliceMetier}" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="Background" Value="{StaticResource BrosseFondPage}" />
+        </Style>
+        <Style Selector="UserControl">
+            <Setter Property="FontFamily" Value="{StaticResource PoliceMetier}" />
+            <Setter Property="FontSize" Value="14" />
+        </Style>
+        <Style Selector="TextBlock">
+            <Setter Property="FontFamily" Value="{StaticResource PoliceMetier}" />
+            <Setter Property="Foreground" Value="{StaticResource BrosseCorps}" />
+        </Style>
+        <Style Selector="TextBox, ComboBox, CalendarDatePicker, CheckBox, Button, ListBox">
+            <Setter Property="FontFamily" Value="{StaticResource PoliceMetier}" />
+            <Setter Property="FontSize" Value="14" />
+        </Style>
+
+        <Style Selector="TextBlock.libelleChamp">
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Foreground" Value="#6B7280" />
+            <Setter Property="Margin" Value="0,0,0,6" />
+        </Style>
+        <Style Selector="TextBlock.titrePage">
+            <Setter Property="FontSize" Value="22" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Foreground" Value="{StaticResource BrosseTitre}" />
+        </Style>
+        <Style Selector="TextBlock.sousTitrePage">
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="Foreground" Value="{StaticResource BrosseMuet}" />
+        </Style>
+        <Style Selector="TextBlock.rubrique">
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Foreground" Value="{StaticResource BrossePrimaire}" />
+        </Style>
+
+        <Style Selector="Button.primaire">
+            <Setter Property="Background" Value="{StaticResource BrossePrimaire}" />
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="MinHeight" Value="40" />
+            <Setter Property="Padding" Value="20,8" />
+            <Setter Property="CornerRadius" Value="20" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="BorderThickness" Value="0" />
+        </Style>
+        <Style Selector="Button.primaire:pointerover /template/ ContentPresenter">
+            <Setter Property="Background" Value="{StaticResource BrossePrimaireSurvol}" />
+            <Setter Property="CornerRadius" Value="20" />
+        </Style>
+
+        <Style Selector="Button.succes">
+            <Setter Property="Background" Value="{StaticResource BrosseSucces}" />
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="MinHeight" Value="40" />
+            <Setter Property="Padding" Value="20,8" />
+            <Setter Property="CornerRadius" Value="20" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="BorderThickness" Value="0" />
+        </Style>
+
+        <Style Selector="Button.danger">
+            <Setter Property="Background" Value="{StaticResource BrosseDanger}" />
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="MinHeight" Value="38" />
+            <Setter Property="Padding" Value="16,8" />
+            <Setter Property="CornerRadius" Value="20" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+        </Style>
+
+        <Style Selector="Button.secondaire">
+            <Setter Property="Background" Value="{StaticResource BrosseFondGris}" />
+            <Setter Property="Foreground" Value="{StaticResource BrosseTitre}" />
+            <Setter Property="BorderBrush" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="MinHeight" Value="40" />
+            <Setter Property="Padding" Value="16,8" />
+            <Setter Property="CornerRadius" Value="20" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+        </Style>
+        <Style Selector="Button.secondaire:pointerover /template/ ContentPresenter">
+            <Setter Property="Background" Value="#FFF1EB" />
+            <Setter Property="CornerRadius" Value="20" />
+        </Style>
+
+        <Style Selector="Button.menu">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Foreground" Value="#D1D5DB" />
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="FontWeight" Value="Medium" />
+            <Setter Property="Padding" Value="12,9" />
+            <Setter Property="Margin" Value="12,2" />
+            <Setter Property="CornerRadius" Value="18" />
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+            <Setter Property="HorizontalContentAlignment" Value="Left" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="BorderThickness" Value="0" />
+        </Style>
+        <Style Selector="Button.menu:pointerover /template/ ContentPresenter">
+            <Setter Property="Background" Value="#1A1A1A" />
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="CornerRadius" Value="18" />
+        </Style>
+        <Style Selector="Button.menu.actif">
+            <Setter Property="Background" Value="{StaticResource BrossePrimaire}" />
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+        </Style>
+        <Style Selector="Button.menu.actif /template/ ContentPresenter">
+            <Setter Property="Background" Value="{StaticResource BrossePrimaire}" />
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="CornerRadius" Value="18" />
+        </Style>
+
+        <Style Selector="Button.onglet">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Foreground" Value="{StaticResource BrosseMuet}" />
+            <Setter Property="BorderBrush" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="FontWeight" Value="Medium" />
+            <Setter Property="MinHeight" Value="36" />
+            <Setter Property="Padding" Value="16,8" />
+            <Setter Property="CornerRadius" Value="18" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+        </Style>
+        <Style Selector="Button.onglet:pointerover /template/ ContentPresenter">
+            <Setter Property="Background" Value="#FFF1EB" />
+            <Setter Property="Foreground" Value="{StaticResource BrosseTitre}" />
+            <Setter Property="CornerRadius" Value="18" />
+        </Style>
+        <Style Selector="Button.onglet.actif">
+            <Setter Property="Background" Value="{StaticResource BrossePrimaire}" />
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+        </Style>
+        <Style Selector="Button.onglet.actif /template/ ContentPresenter">
+            <Setter Property="Background" Value="{StaticResource BrossePrimaire}" />
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="CornerRadius" Value="18" />
+        </Style>
+
+        <Style Selector="Border.carte">
+            <Setter Property="Background" Value="{StaticResource BrosseSurface}" />
+            <Setter Property="BorderBrush" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="CornerRadius" Value="18" />
+            <Setter Property="Padding" Value="20" />
+            <Setter Property="BoxShadow" Value="0 10 28 0 #140B0B18" />
+        </Style>
+        <Style Selector="Border.hero">
+            <Setter Property="Background" Value="{StaticResource DegradeHero}" />
+            <Setter Property="CornerRadius" Value="20" />
+            <Setter Property="Padding" Value="22,18" />
+            <Setter Property="BoxShadow" Value="0 12 32 0 #1AE65A1F" />
+        </Style>
+        <Style Selector="Border.kpi">
+            <Setter Property="Background" Value="White" />
+            <Setter Property="CornerRadius" Value="18" />
+            <Setter Property="Padding" Value="16,14" />
+            <Setter Property="BoxShadow" Value="0 10 28 0 #140B0B18" />
+        </Style>
+        <Style Selector="Border.kpi.bleu">
+            <Setter Property="Background" Value="#FFF1EB" />
+        </Style>
+        <Style Selector="Border.kpi.vert">
+            <Setter Property="Background" Value="#ECFDF3" />
+        </Style>
+        <Style Selector="Border.kpi.rouge">
+            <Setter Property="Background" Value="#FEF2F2" />
+        </Style>
+        <Style Selector="Border.kpi.ambre">
+            <Setter Property="Background" Value="#FFFBEB" />
+        </Style>
+
+        <Style Selector="TextBox">
+            <Setter Property="MinHeight" Value="42" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="CornerRadius" Value="21" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+            <Setter Property="Padding" Value="16,8" />
+            <Setter Property="Background" Value="#F7F7FB" />
+            <Setter Property="BorderBrush" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+        </Style>
+        <Style Selector="ComboBox">
+            <Setter Property="MinHeight" Value="42" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+            <Setter Property="Background" Value="#F7F7FB" />
+            <Setter Property="CornerRadius" Value="21" />
+        </Style>
+        <Style Selector="CalendarDatePicker">
+            <Setter Property="MinHeight" Value="42" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+            <Setter Property="Background" Value="#F7F7FB" />
+        </Style>
+
+        <Style Selector="Border.alerteSucces">
+            <Setter Property="Background" Value="{StaticResource BrosseFondSucces}" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="CornerRadius" Value="16" />
+            <Setter Property="Padding" Value="16,12" />
+        </Style>
+        <Style Selector="Border.alerteErreur">
+            <Setter Property="Background" Value="{StaticResource BrosseFondErreur}" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="CornerRadius" Value="16" />
+            <Setter Property="Padding" Value="16,12" />
+        </Style>
+        <Style Selector="Border.alerteInfo">
+            <Setter Property="Background" Value="#EEF0FF" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="CornerRadius" Value="16" />
+            <Setter Property="Padding" Value="16,12" />
+        </Style>
+        <Style Selector="Border.onglets">
+            <Setter Property="Background" Value="#F7F7FB" />
+            <Setter Property="CornerRadius" Value="22" />
+            <Setter Property="Padding" Value="4" />
+            <Setter Property="HorizontalAlignment" Value="Left" />
+        </Style>
+        <Style Selector="Border.badge">
+            <Setter Property="Background" Value="#EEF0FF" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="CornerRadius" Value="12" />
+            <Setter Property="Padding" Value="10,3" />
+        </Style>
+        <Style Selector="Border.enteteTable">
+            <Setter Property="Background" Value="#F7F7FB" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Padding" Value="16,10" />
+        </Style>
+        <Style Selector="TextBlock.enteteColonne">
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Foreground" Value="{StaticResource BrosseMuet}" />
+        </Style>
+        <Style Selector="Border.ligneTable">
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Padding" Value="16,10" />
+        </Style>
+        <Style Selector="TextBlock.titreCarte">
+            <Setter Property="FontSize" Value="16" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Foreground" Value="{StaticResource BrosseTitre}" />
+        </Style>
+    </Application.Styles>
+</Application>

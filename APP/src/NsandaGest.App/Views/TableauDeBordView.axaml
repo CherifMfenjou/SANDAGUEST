@@ -1,0 +1,357 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:NsandaGest.App.ViewModels"
+             xmlns:core="clr-namespace:NsandaGest.Core;assembly=NsandaGest.Core"
+             x:Class="NsandaGest.App.Views.TableauDeBordView"
+             x:DataType="vm:TableauDeBordViewModel">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Spacing="14" Margin="22,8,22,22">
+
+            <Border Classes="hero" Padding="22,20">
+                <Grid ColumnDefinitions="Auto,*,Auto">
+                    <Border Grid.Column="0" Width="84" Height="84" CornerRadius="22" Background="#FFFFFF"
+                            BoxShadow="0 10 24 0 #33000000" ClipToBounds="True" Margin="0,0,22,0"
+                            VerticalAlignment="Center">
+                        <Image Source="avares://NsandaGest/Assets/logo.png" Stretch="Uniform" Margin="5" />
+                    </Border>
+                    <StackPanel Grid.Column="1" Spacing="6" VerticalAlignment="Center">
+                        <TextBlock Text="{Binding DateJour}" FontSize="12" Foreground="#C7D2FE" />
+                        <TextBlock Text="{Binding BienvenueTexte}"
+                                   FontSize="26" FontWeight="Bold" Foreground="White" />
+                        <TextBlock Text="{Binding DenominationEtablissement}"
+                                   FontSize="14" Foreground="#E0E7FF" TextWrapping="Wrap" />
+                        <TextBlock Text="{Binding SyntheseTexte}"
+                                   FontSize="13" Foreground="#F8FAFF" TextWrapping="Wrap" Margin="0,4,0,0" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="2" HorizontalAlignment="Right" VerticalAlignment="Center" Spacing="4">
+                        <Border Background="#33FFFFFF" CornerRadius="14" Padding="12,8">
+                            <StackPanel>
+                                <TextBlock Text="{Binding CodeAnneeScolaire}" FontSize="16" FontWeight="Bold"
+                                           Foreground="White" HorizontalAlignment="Right" />
+                                <TextBlock Text="{Binding SequenceEnCours}" FontSize="12" Foreground="#C7D2FE"
+                                           HorizontalAlignment="Right" />
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <Grid ColumnDefinitions="*,10,*,10,*,10,*">
+                <Border Grid.Column="0" Classes="kpi bleu">
+                    <StackPanel Spacing="6">
+                        <TextBlock Text="{Binding LibelleKpiEleves}" FontSize="12" Foreground="{StaticResource BrosseMuet}" />
+                        <TextBlock Text="{Binding TotalElevesInscrits}" FontSize="26" FontWeight="Bold" />
+                        <TextBlock Text="{Binding EffectifDetailTexte}" FontSize="12" Foreground="{StaticResource BrossePrimaire}" />
+                    </StackPanel>
+                </Border>
+                <Border Grid.Column="2" Classes="kpi vert" IsVisible="{Binding PeutVoirFinances}">
+                    <StackPanel Spacing="6">
+                        <TextBlock Text="{Binding Converter={StaticResource TexteUi}, ConverterParameter=tdb.ca}" FontSize="12" Foreground="{StaticResource BrosseMuet}" />
+                        <TextBlock Text="{Binding CaEncaisseFormate}" FontSize="18" FontWeight="Bold" TextWrapping="Wrap" />
+                        <TextBlock Text="{Binding TauxRecouvrementTexte}" FontSize="12" Foreground="#16A34A" />
+                    </StackPanel>
+                </Border>
+                <Border Grid.Column="4" Classes="kpi" IsVisible="{Binding PeutVoirFinances}">
+                    <StackPanel Spacing="6">
+                        <TextBlock Text="{Binding Converter={StaticResource TexteUi}, ConverterParameter=tdb.caisse}" FontSize="12" Foreground="{StaticResource BrosseMuet}" />
+                        <TextBlock Text="{Binding CaisseJourFormate}" FontSize="18" FontWeight="Bold" TextWrapping="Wrap" />
+                        <TextBlock Text="{Binding CaisseEspecesTexte}" FontSize="12" Foreground="#16A34A" />
+                    </StackPanel>
+                </Border>
+                <Border Grid.Column="6" Classes="kpi" IsVisible="{Binding PeutVoirFinances}">
+                    <StackPanel Spacing="6">
+                        <TextBlock Text="{Binding Converter={StaticResource TexteUi}, ConverterParameter=tdb.impayes}" FontSize="12" Foreground="{StaticResource BrosseMuet}" />
+                        <TextBlock Text="{Binding ImpayesMontantFormate}" FontSize="18" FontWeight="Bold"
+                                   Foreground="{StaticResource BrosseEncre}" TextWrapping="Wrap" />
+                        <TextBlock Text="{Binding ImpayesTexte}" FontSize="12" Foreground="{StaticResource BrossePrimaire}" />
+                    </StackPanel>
+                </Border>
+                <Border Grid.Column="2" Classes="kpi bleu" IsVisible="{Binding !PeutVoirFinances}">
+                    <StackPanel Spacing="6">
+                        <TextBlock Text="{Binding LibelleKpiSequence}" FontSize="12" Foreground="{StaticResource BrosseMuet}" />
+                        <TextBlock Text="{Binding SequenceEnCours}" FontSize="16" FontWeight="Bold" TextWrapping="Wrap" />
+                        <TextBlock Text="{Binding TotalUtilisateursTexte}" FontSize="12" Foreground="{StaticResource BrossePrimaire}" />
+                    </StackPanel>
+                </Border>
+                <Border Grid.Column="4" Classes="kpi" IsVisible="{Binding !PeutVoirFinances}">
+                    <StackPanel Spacing="6">
+                        <TextBlock Text="{Binding LibelleKpiAbsences}" FontSize="12" Foreground="{StaticResource BrosseMuet}" />
+                        <TextBlock Text="{Binding AbsencesAujourdhui}" FontSize="26" FontWeight="Bold" />
+                        <TextBlock Text="{Binding Absences14JoursTexte}" FontSize="12" Foreground="{StaticResource BrossePrimaire}" />
+                    </StackPanel>
+                </Border>
+                <Border Grid.Column="6" Classes="kpi" IsVisible="{Binding !PeutVoirFinances}">
+                    <StackPanel Spacing="6">
+                        <TextBlock Text="{Binding Converter={StaticResource TexteUi}, ConverterParameter=tdb.sanctions}" FontSize="12" Foreground="{StaticResource BrosseMuet}" />
+                        <TextBlock Text="{Binding SanctionsEnregistrees}" FontSize="26" FontWeight="Bold" />
+                        <TextBlock Text="{Binding SanctionsTexte}" FontSize="12" Foreground="{StaticResource BrossePrimaire}" />
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <Grid ColumnDefinitions="1.35*,14,0.85*" IsVisible="{Binding PeutVoirFinances}">
+                <Border Grid.Column="0" Classes="carte" Padding="18,16">
+                    <StackPanel Spacing="10">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <TextBlock Text="{Binding Converter={StaticResource TexteUi}, ConverterParameter=tdb.encaissements}" Classes="titreCarte" />
+                            <TextBlock Grid.Column="1" Text="{Binding Encaissements14JoursFormate}"
+                                       FontSize="13" FontWeight="SemiBold" Foreground="{StaticResource BrossePrimaire}" />
+                        </Grid>
+                        <Viewbox Stretch="Fill" Height="168" HorizontalAlignment="Stretch">
+                            <Grid Width="520" Height="176">
+                                <Path Data="{Binding CourbeCaisseAire}" Fill="#22E65A1F" Stretch="None" />
+                                <Path Data="{Binding CourbeCaisseLigne}" Stroke="#E65A1F" StrokeThickness="2.6"
+                                      Fill="Transparent" Stretch="None" StrokeLineCap="Round" StrokeJoin="Round" />
+                            </Grid>
+                        </Viewbox>
+                        <ItemsControl ItemsSource="{Binding PointsCourbeCaisse}">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <UniformGrid Rows="1" />
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate DataType="core:MarqueurCourbe">
+                                    <TextBlock Text="{Binding Libelle}" FontSize="10"
+                                               Foreground="{StaticResource BrosseMuet}"
+                                               HorizontalAlignment="Center" />
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Column="2" Classes="carte" Padding="18,16">
+                    <StackPanel Spacing="10">
+                        <TextBlock Text="{Binding Converter={StaticResource TexteUi}, ConverterParameter=tdb.modes}" Classes="titreCarte" />
+                        <Grid ColumnDefinitions="Auto,*">
+                            <Grid Width="168" Height="168">
+                                <ItemsControl ItemsSource="{Binding PartsModes}">
+                                    <ItemsControl.ItemsPanel>
+                                        <ItemsPanelTemplate>
+                                            <Grid />
+                                        </ItemsPanelTemplate>
+                                    </ItemsControl.ItemsPanel>
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate DataType="core:PartCamembert">
+                                            <Viewbox Width="168" Height="168">
+                                                <Path Data="{Binding PathData}" Fill="{Binding Couleur}"
+                                                      Width="200" Height="200" Stretch="None" />
+                                            </Viewbox>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </Grid>
+                            <ItemsControl Grid.Column="1" ItemsSource="{Binding PartsModes}" Margin="14,8,0,0"
+                                          VerticalAlignment="Center">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate DataType="core:PartCamembert">
+                                        <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,6">
+                                            <Border Width="10" Height="10" CornerRadius="5" Background="{Binding Couleur}"
+                                                    VerticalAlignment="Center" />
+                                            <StackPanel>
+                                                <TextBlock Text="{Binding Libelle}" FontWeight="SemiBold" FontSize="13" />
+                                                <TextBlock Text="{Binding Detail}" FontSize="12"
+                                                           Foreground="{StaticResource BrosseMuet}" />
+                                            </StackPanel>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </Grid>
+                        <StackPanel Spacing="6">
+                            <TextBlock Text="{Binding Converter={StaticResource TexteUi}, ConverterParameter=tdb.recouvrement}" FontSize="12" Foreground="{StaticResource BrosseMuet}" />
+                            <Border Height="10" CornerRadius="5" Background="#EEF0FF">
+                                <Border Height="10" CornerRadius="5" Background="#16A34A"
+                                        Width="{Binding LargeurRecouvrement}" HorizontalAlignment="Left" />
+                            </Border>
+                            <TextBlock Text="{Binding TauxRecouvrementTexte}" FontSize="12" Foreground="#16A34A" />
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <Grid ColumnDefinitions="1.2*,14,0.8*">
+                <Border Grid.Column="0" Classes="carte" Padding="18,16">
+                    <StackPanel Spacing="10">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <TextBlock Text="{Binding Converter={StaticResource TexteUi}, ConverterParameter=tdb.effectifs}" Classes="titreCarte" />
+                            <TextBlock Grid.Column="1" Text="{Binding EffectifTexte}"
+                                       FontSize="13" Foreground="{StaticResource BrosseMuet}" />
+                        </Grid>
+                        <TextBlock Text="{Binding Converter={StaticResource TexteUi}, ConverterParameter=tdb.aucune.classe}"
+                                   FontSize="13" Foreground="{StaticResource BrosseMuet}"
+                                   IsVisible="{Binding AucunEffectif}" />
+                        <ItemsControl ItemsSource="{Binding BandesEffectifs}" IsVisible="{Binding !AucunEffectif}">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <UniformGrid Rows="1" />
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate DataType="core:BandeVerticale">
+                                    <StackPanel VerticalAlignment="Bottom" Margin="4,0" Spacing="4">
+                                        <TextBlock Text="{Binding ValeurTexte}" FontSize="11" FontWeight="Bold"
+                                                   HorizontalAlignment="Center" />
+                                        <Border Height="{Binding Hauteur}" CornerRadius="8,8,4,4"
+                                                Background="{Binding Couleur}" MinHeight="8" />
+                                        <TextBlock Text="{Binding Libelle}" FontSize="11"
+                                                   Foreground="{StaticResource BrosseMuet}"
+                                                   HorizontalAlignment="Center" TextWrapping="Wrap"
+                                                   TextAlignment="Center" />
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Column="2" Classes="carte" Padding="18,16">
+                    <StackPanel Spacing="10">
+                        <TextBlock Text="{Binding Converter={StaticResource TexteUi}, ConverterParameter=tdb.sexe}" Classes="titreCarte" />
+                        <Grid ColumnDefinitions="Auto,*">
+                            <Grid Width="140" Height="140">
+                                <ItemsControl ItemsSource="{Binding PartsSexe}">
+                                    <ItemsControl.ItemsPanel>
+                                        <ItemsPanelTemplate>
+                                            <Grid />
+                                        </ItemsPanelTemplate>
+                                    </ItemsControl.ItemsPanel>
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate DataType="core:PartCamembert">
+                                            <Viewbox Width="140" Height="140">
+                                                <Path Data="{Binding PathData}" Fill="{Binding Couleur}"
+                                                      Width="200" Height="200" Stretch="None" />
+                                            </Viewbox>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </Grid>
+                            <ItemsControl Grid.Column="1" ItemsSource="{Binding PartsSexe}" Margin="12,0,0,0"
+                                          VerticalAlignment="Center">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate DataType="core:PartCamembert">
+                                        <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,6">
+                                            <Border Width="10" Height="10" CornerRadius="5" Background="{Binding Couleur}" />
+                                            <StackPanel>
+                                                <TextBlock Text="{Binding Libelle}" FontWeight="SemiBold" FontSize="13" />
+                                                <TextBlock Text="{Binding Detail}" FontSize="12"
+                                                           Foreground="{StaticResource BrosseMuet}" />
+                                            </StackPanel>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <Grid ColumnDefinitions="1.2*,14,0.8*">
+                <Border Grid.Column="0" Classes="carte" Padding="18,16">
+                    <StackPanel Spacing="10">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <TextBlock Text="{Binding Converter={StaticResource TexteUi}, ConverterParameter=tdb.absences}" Classes="titreCarte" />
+                            <TextBlock Grid.Column="1" Text="{Binding Absences14JoursTexte}"
+                                       FontSize="13" Foreground="#0B0B0B" />
+                        </Grid>
+                        <Viewbox Stretch="Fill" Height="168" HorizontalAlignment="Stretch">
+                            <Grid Width="520" Height="176">
+                                <Path Data="{Binding CourbeAbsencesAire}" Fill="#330B0B0B" Stretch="None" />
+                                <Path Data="{Binding CourbeAbsencesLigne}" Stroke="#0B0B0B" StrokeThickness="2.6"
+                                      Fill="Transparent" Stretch="None" StrokeLineCap="Round" StrokeJoin="Round" />
+                            </Grid>
+                        </Viewbox>
+                        <ItemsControl ItemsSource="{Binding PointsCourbeAbsences}">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <UniformGrid Rows="1" />
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate DataType="core:MarqueurCourbe">
+                                    <TextBlock Text="{Binding Libelle}" FontSize="10"
+                                               Foreground="{StaticResource BrosseMuet}"
+                                               HorizontalAlignment="Center" />
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Column="2" Classes="carte" Padding="18,16">
+                    <StackPanel Spacing="12">
+                        <TextBlock Text="{Binding Converter={StaticResource TexteUi}, ConverterParameter=tdb.vie}" Classes="titreCarte" />
+                        <Grid ColumnDefinitions="Auto,*">
+                            <Grid Width="120" Height="120">
+                                <ItemsControl ItemsSource="{Binding PartsPresence}">
+                                    <ItemsControl.ItemsPanel>
+                                        <ItemsPanelTemplate>
+                                            <Grid />
+                                        </ItemsPanelTemplate>
+                                    </ItemsControl.ItemsPanel>
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate DataType="core:PartCamembert">
+                                            <Viewbox Width="120" Height="120">
+                                                <Path Data="{Binding PathData}" Fill="{Binding Couleur}"
+                                                      Width="200" Height="200" Stretch="None" />
+                                            </Viewbox>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </Grid>
+                            <StackPanel Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Center" Spacing="8">
+                                <Border Background="#F7F7FB" CornerRadius="12" Padding="10,8">
+                                    <Grid ColumnDefinitions="*,Auto">
+                                        <TextBlock Text="{Binding Converter={StaticResource TexteUi}, ConverterParameter=tdb.aujourdhui}" FontSize="12" Foreground="{StaticResource BrosseMuet}" />
+                                        <TextBlock Grid.Column="1" Text="{Binding AbsencesTexte}" FontWeight="SemiBold" FontSize="12" />
+                                    </Grid>
+                                </Border>
+                                <Border Background="#F7F7FB" CornerRadius="12" Padding="10,8">
+                                    <Grid ColumnDefinitions="*,Auto">
+                                        <TextBlock Text="{Binding Converter={StaticResource TexteUi}, ConverterParameter=tdb.sanctions}" FontSize="12" Foreground="{StaticResource BrosseMuet}" />
+                                        <TextBlock Grid.Column="1" Text="{Binding SanctionsTexte}" FontWeight="SemiBold" FontSize="12" />
+                                    </Grid>
+                                </Border>
+                                <Border Background="#FFF1EB" CornerRadius="12" Padding="10,8">
+                                    <Grid ColumnDefinitions="*,Auto">
+                                        <TextBlock Text="{Binding Converter={StaticResource TexteUi}, ConverterParameter=tdb.copie}" FontSize="12" Foreground="{StaticResource BrossePrimaire}" />
+                                        <TextBlock Grid.Column="1" Text="{Binding DerniereSauvegardeAffichee}"
+                                                   FontWeight="SemiBold" FontSize="11" TextWrapping="Wrap" MaxWidth="120"
+                                                   Foreground="#0E1726" TextAlignment="Right" />
+                                    </Grid>
+                                </Border>
+                            </StackPanel>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <Border Classes="carte" Padding="18,16" IsVisible="{Binding ARaccourcis}">
+                <StackPanel Spacing="10">
+                    <TextBlock Text="{Binding Converter={StaticResource TexteUi}, ConverterParameter=tdb.modules}" Classes="titreCarte" />
+                    <WrapPanel>
+                        <Button Classes="primaire" Content="{Binding Converter={StaticResource TexteUi}, ConverterParameter=tdb.insc}" Height="40" Margin="0,0,8,8"
+                                Command="{Binding AllerInscriptionsCommand}" IsVisible="{Binding PeutInscriptions}" />
+                        <Button Classes="primaire" Content="{Binding Converter={StaticResource TexteUi}, ConverterParameter=tdb.caisse.btn}" Height="40" Margin="0,0,8,8"
+                                Command="{Binding AllerCaisseCommand}" IsVisible="{Binding PeutCaisse}" />
+                        <Button Classes="secondaire" Content="{Binding Converter={StaticResource TexteUi}, ConverterParameter=tdb.notes}" Height="40" Margin="0,0,8,8"
+                                Command="{Binding AllerNotesCommand}" IsVisible="{Binding PeutNotes}" />
+                        <Button Classes="secondaire" Content="{Binding Converter={StaticResource TexteUi}, ConverterParameter=tdb.edt}" Height="40" Margin="0,0,8,8"
+                                Command="{Binding AllerEmploiDuTempsCommand}" IsVisible="{Binding PeutEmploiDuTemps}" />
+                        <Button Classes="secondaire" Content="{Binding Converter={StaticResource TexteUi}, ConverterParameter=tdb.appel}" Height="40" Margin="0,0,8,8"
+                                Command="{Binding AllerVieScolaireCommand}" IsVisible="{Binding PeutVieScolaire}" />
+                        <Button Classes="secondaire" Content="{Binding Converter={StaticResource TexteUi}, ConverterParameter=tdb.paie}" Height="40" Margin="0,0,8,8"
+                                Command="{Binding AllerPaieCommand}" IsVisible="{Binding PeutPaie}" />
+                        <Button Classes="primaire" Content="{Binding Converter={StaticResource TexteUi}, ConverterParameter=tdb.portail}" Height="40" Margin="0,0,8,8"
+                                Command="{Binding AllerPortailCommand}" IsVisible="{Binding PeutPortail}" />
+                        <Button Classes="primaire" Content="{Binding Converter={StaticResource TexteUi}, ConverterParameter=tdb.param}" Height="40" Margin="0,0,8,8"
+                                Command="{Binding AllerParametrageCommand}" IsVisible="{Binding PeutParametrage}" />
+                        <Button Classes="secondaire" Content="{Binding Converter={StaticResource TexteUi}, ConverterParameter=tdb.cartes}" Height="40" Margin="0,0,8,8"
+                                Command="{Binding AllerCartesCommand}" IsVisible="{Binding PeutCartes}" />
+                    </WrapPanel>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

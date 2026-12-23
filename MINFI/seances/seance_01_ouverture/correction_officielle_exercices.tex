@@ -1,0 +1,403 @@
+\def\withanswers{1}
+\input{style_seance.tex}
+
+\begin{document}
+
+% ============================ COUVERTURE ===============================
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[navy] (current page.north west) rectangle ([yshift=-10.8cm]current page.north east);
+  \fill[teal] ([yshift=-10.8cm]current page.north west) rectangle ([yshift=-11.1cm]current page.north east);
+  % Bande aux couleurs nationales du Cameroun
+  \fill[cmgreen] (current page.north west) rectangle ([xshift=0.35cm,yshift=-3.6cm]current page.north west);
+  \fill[cmred]   ([yshift=-3.6cm]current page.north west) rectangle ([xshift=0.35cm,yshift=-7.2cm]current page.north west);
+  \fill[cmyellow]([yshift=-7.2cm]current page.north west) rectangle ([xshift=0.35cm,yshift=-10.8cm]current page.north west);
+  % Motif décoratif
+  \foreach \i in {0,...,7}{
+    \draw[white,opacity=0.06,line width=10pt] ([xshift=-2cm+\i*0.9cm,yshift=1cm]current page.north east) -- ++(-6,-14);}
+  \node[anchor=north west,text=white,align=left,text width=17.2cm]
+    at ([xshift=1.8cm,yshift=-1.4cm]current page.north west){%
+    {\small\lightfont RÉPUBLIQUE DU CAMEROUN · Paix - Travail - Patrie}\\[2pt]
+    {\small\bfseries MINISTÈRE DES FINANCES · SERVICE DES SYSTÈMES D'INFORMATION}\\[1.1cm]
+    {\fontsize{28}{32}\selectfont\blackfont\mbox{COURS DU SOIR · SÉANCE N°\,1}}\\[4pt]
+    {\fontsize{22}{26}\selectfont\lightfont LIVRET DE CORRECTION OFFICIEL}\\[0.4cm]
+    {\color{teal!60}\rule{12cm}{1pt}}\\[0.35cm]
+    {\normalsize\bfseries Formation professionnelle en informatique appliquée - 12 mois}\\[3pt]
+    {\normalsize\color{cmyellow!95!white} Correction commentée \& barème · Exercices 5.1 (A), 5.2 (B) et 5.3 (C) (30 points)}};
+\end{tikzpicture}
+
+\vspace*{10.4cm}
+
+\begin{center}
+\begin{tikzpicture}
+  \foreach \x/\ico/\bigt/\subt in {
+     0/\faCalendar*/{Vendredi}/{30 oct. 2026},
+     4.3/\faClock/{20\,h\,00 - 22\,h\,00}/{séance en ligne (2\,h)},
+     8.6/\faCheckDouble/{Corrigé 30 pts}/{Parties A, B et C},
+     12.9/\faAward/{Barème officiel}/{Grille \& explications}}{
+    \node[draw=line,fill=mist,rounded corners=4pt,minimum width=3.9cm,minimum height=2.0cm,
+          align=center] at (\x,0) {{\color{teal}\Large\ico}\\[2pt]
+          {\color{navy}\Large\bfseries\bigt}\\[1pt]{\scriptsize\color{ink!80}\subt}};}
+\end{tikzpicture}
+\end{center}
+
+\vspace{0.2cm}
+{\small
+\begin{tabularx}{\linewidth}{>{\color{navy}\bfseries}p{3.4cm}X}
+\arrayrulecolor{line}\toprule
+Structure & Ministère des Finances du Cameroun - Service des Systèmes d'Information (SSI) \\\midrule
+Sous-service & Systèmes d'Information et Comptabilité Matières \\\midrule
+Participant & Responsable du sous-service \\\midrule
+Auteur \& concepteur & \textbf{MFENJOU ANAS CHERIF}\newline
+                      {\footnotesize\color{teal}\textbf{Étudiant Chercheur en Intelligence Artificielle \& Ingénieur DevOps}} \\\midrule
+Document de travail & \textbf{Livret de correction officiel} : Réponses commentées, démarches algorithmiques, justifications techniques et barème des exercices 5.1, 5.2 et 5.3 \\\midrule
+Fil conducteur & Gestion du patrimoine et de la comptabilité matières du service \\\bottomrule
+\end{tabularx}}
+
+\vspace{0.4cm}
+\begin{flushright}
+\begin{tikzpicture}
+  \node[draw=teal!50,fill=mist,rounded corners=4pt,inner sep=6pt,text width=10.2cm,align=left] {
+    {\scriptsize\bfseries\color{teal}\faPenNib\ DOCUMENT CONÇU, RÉDIGÉ ET SIGNÉ PAR :}\\[2pt]
+    {\large\blackfont\color{navy} MFENJOU ANAS CHERIF}\\[1pt]
+    {\footnotesize\bfseries\color{teal} Étudiant Chercheur en Intelligence Artificielle \& Ingénieur DevOps}
+  };
+\end{tikzpicture}
+\end{flushright}
+
+\vspace{0.15cm}
+{\footnotesize\color{gray}Document pédagogique officiel · Séance d'ouverture du 30 octobre 2026 · Cycle 2026-2027}
+\end{titlepage}
+
+\newpage
+
+% ======================================================================
+\section{Présentation du livret de correction}
+% ======================================================================
+
+\begin{info}
+\textbf{Objet du livret} : Ce document rassemble la correction officielle des \textbf{trois premières parties} du test d'évaluation initiale de la Séance 1 (sur un total de 30 points) :
+\begin{itemize}
+  \item \textbf{Section 5.1 · Partie A} : Bureautique avancée \& Excel (\textbf{10 points}).
+  \item \textbf{Section 5.2 · Partie B} : Logique \& Raisonnement algorithmique (\textbf{10 points}).
+  \item \textbf{Section 5.3 · Partie C} : Vocabulaire informatique, Systèmes \& Bases de données (\textbf{10 points}).
+\end{itemize}
+Les énoncés des questions sont rigoureusement identiques à ceux distribués lors de la séance. Les bonnes réponses sont indiquées par la case cochée en vert (\textcolor{cmgreen}{$\boxtimes$}) ou le texte officiel (\textcolor{cmgreen}{\faCheckCircle}), accompagnés pour chaque exercice d'une note pédagogique détaillée du formateur.
+\end{info}
+
+\vspace{0.3cm}
+
+% ======================================================================
+\section{Correction des exercices du test de positionnement}
+% ======================================================================
+
+\subsection{5.1 Partie A : Bureautique avancée \& Excel (10 points)}
+
+\begin{qlist}{A}
+\item Dans Excel, que signifie la présence du signe dollar (\texttt{\$}) dans la formule \texttt{=\$B\$2 * C4} ? \pts{1}
+  \begin{itemize}
+    \item[\bon{A}] Une référence absolue qui bloque la ligne et la colonne lors de l'étirement de la formule.
+    \item[\opt{B}] Une conversion automatique de la valeur en monnaie (dollar américain).
+    \item[\opt{C}] Une formule de recherche matricielle.
+    \item[\opt{D}] Une syntaxe d'erreur de calcul.
+  \end{itemize}
+  \note{La référence \$B\$2 fige la cellule B2 lors de la copie.}
+  \begin{formateur}
+    \textbf{\faGraduationCap\ Analyse du formateur} : Le symbole \texttt{\$} est l'opérateur de verrouillage d'adresse sous Excel. Placé devant la colonne (\texttt{\$B}) et devant la ligne (\texttt{\$2}), il crée une référence absolue (raccourci clavier : touche \texttt{F4}). Si on étire la formule vers le bas ou vers la droite, la cellule cible reste invariablement \texttt{B2}, tandis que \texttt{C4} (référence relative) s'ajustera automatiquement en \texttt{C5}, \texttt{C6}, etc.
+  \end{formateur}
+
+\item Quelle formule permet d'additionner les valeurs de la colonne \texttt{D} uniquement si la colonne \texttt{B} contient le texte « Ordinateur » ? \pts{1}
+  \begin{itemize}
+    \item[\opt{A}] \texttt{=SOMME(D:D; B:B = "Ordinateur")}
+    \item[\bon{B}] \texttt{=SOMME.SI(B:B; "Ordinateur"; D:D)}
+    \item[\opt{C}] \texttt{=SI(B:B="Ordinateur"; SOMME(D:D); 0)}
+    \item[\opt{D}] \texttt{=RECHERCHEV("Ordinateur"; B:D; 3; FAUX)}
+  \end{itemize}
+  \begin{formateur}
+    \textbf{\faGraduationCap\ Analyse du formateur} : La fonction \texttt{SOMME.SI} suit la syntaxe \texttt{=SOMME.SI(plage\_critère; critère; [plage\_somme])}. Excel évalue chaque ligne de la colonne \texttt{B:B}, vérifie si le texte est exactement \texttt{"Ordinateur"}, et si la condition est vérifiée, cumule la valeur correspondante située sur la même ligne dans \texttt{D:D}.
+  \end{formateur}
+
+\item Quelle est la différence majeure entre \texttt{RECHERCHEV} et la fonction moderne \texttt{RECHERCHEX} ? \pts{2}
+  \rep[2]{RECHERCHEX n'impose pas que la colonne de recherche soit à gauche du résultat, ne nécessite pas d'indice numérique de colonne et gère nativement les erreurs sans crash.}
+  \begin{formateur}
+    \textbf{\faGraduationCap\ Analyse du formateur (Barème : 1 pt par critère distinct, max 2 pts)} :
+    \begin{enumerate}
+      \item \textbf{Recherche vers la gauche ou vers la droite} : \texttt{RECHERCHEV} exige impérativement que la clé cherchée se trouve dans la première colonne à gauche. \texttt{RECHERCHEX} recherche dans n'importe quelle direction.
+      \item \textbf{Résistance aux modifications} : \texttt{RECHERCHEV} repose sur un index numérique fixe (ex. 3). Si l'utilisateur insère une colonne, le calcul devient erroné. \texttt{RECHERCHEX} utilise des plages dynamiques.
+      \item \textbf{Gestion des erreurs native} : \texttt{RECHERCHEX} possède le paramètre \texttt{[si\_non\_trouvé]} (plus besoin d'envelopper dans \texttt{SIERREUR()}).
+    \end{enumerate}
+  \end{formateur}
+
+\newpage
+
+\item Dans un tableau de 10\,000 lignes de biens d'inventaire, quelle fonctionnalité native d'Excel permet de résumer en quelques clics le montant total des biens par service et par état (Bon, Usagé, En panne) ? \pts{1}
+  \begin{itemize}
+    \item[\opt{A}] Le filtre automatique standard.
+    \item[\bon{B}] Le Tableau Croisé Dynamique (TCD).
+    \item[\opt{C}] La validation des données.
+    \item[\opt{D}] Le gestionnaire de scénarios.
+  \end{itemize}
+  \begin{formateur}
+    \textbf{\faGraduationCap\ Analyse du formateur} : Le Tableau Croisé Dynamique (TCD) est l'outil d'analyse multidimensionnelle par excellence dans Excel. En disposant les \emph{Services} en lignes, les \emph{États} en colonnes et la \emph{Somme des montants} en valeurs, il consolide instantanément des dizaines de milliers de lignes sans aucune formule manuelle.
+  \end{formateur}
+
+\item Parmi ces formats de fichiers, lequel est un format de données brut textuel couramment utilisé pour échanger des données entre Excel et une base de données ? \pts{1}
+  \begin{itemize}
+    \item[\opt{A}] \texttt{.docx} \hspace{2cm} \bon{B} \texttt{.csv} \hspace{2cm} \opt{C} \texttt{.exe} \hspace{2cm} \opt{D} \texttt{.pdf}
+  \end{itemize}
+  \begin{formateur}
+    \textbf{\faGraduationCap\ Analyse du formateur} : Le format \texttt{.csv} (\emph{Comma-Separated Values}) stocke les données sous forme de texte brut avec séparateurs. C'est le standard d'échange universel entre les tableurs, scripts d'automatisation (Python, Bash) et moteurs de bases de données (PostgreSQL, SQLite).
+  \end{formateur}
+
+\item Un classeur Excel présente des lenteurs majeures et des erreurs de formules. Citez \textbf{deux règles d'hygiène} indispensables pour garantir la fiabilité d'un fichier de données partagé. \pts{2}
+  \rep[2]{1. Utiliser un tableau structuré (Ctrl+L) avec des noms de colonnes explicites et sans cellules fusionnées. 2. Appliquer la validation de données pour restreindre la saisie (listes déroulantes de services, dates valides).}
+  \begin{formateur}
+    \textbf{\faGraduationCap\ Analyse du formateur} : Deux règles principales sont attendues :
+    \begin{itemize}
+      \item \textbf{Tableaux structurés (\texttt{Ctrl + L})} : évite les plages orphelines, interdit les cellules fusionnées (qui bloquent tris et formules matricielles), et permet des références lisibles (\texttt{Tableau[Prix]}).
+      \item \textbf{Validation des données} : restreint les entrées utilisateur à des valeurs valides (listes fermées pour les services, plages numériques positives pour les montants, formats de date contrôlés).
+    \end{itemize}
+  \end{formateur}
+
+\item Que permet de réaliser le module \textbf{Power Query} intégré à Excel ? \pts{2}
+  \begin{itemize}
+    \item[\opt{A}] Rédiger des courriers automatisés.
+    \item[\bon{B}] Extraire, transformer, nettoyer et combiner automatiquement des données issues de multiples sources.
+    \item[\opt{C}] Créer des animations 3D.
+    \item[\opt{D}] Protéger un classeur par mot de passe chiffré.
+  \end{itemize}
+  \begin{formateur}
+    \textbf{\faGraduationCap\ Analyse du formateur} : Power Query est le moteur ETL (\emph{Extract, Transform, Load}) d'Excel. Il permet de connecter des sources hétérogènes (fichiers CSV, bases SQL, classeurs multiples), de supprimer automatiquement les lignes inutiles, dépivoter des colonnes et actualiser l'ensemble d'un simple clic lors de la réception de nouvelles données mensuelles.
+  \end{formateur}
+\end{qlist}
+
+\newpage
+
+\subsection{5.2 Partie B : Logique \& Raisonnement algorithmique (10 points)}
+
+\begin{qlist}{B}
+\item On dispose de trois variables : $X = 5$, $Y = 10$, $Z = 0$. On exécute la suite d'instructions suivante :
+\begin{center}
+\begin{tcolorbox}[colback=white,colframe=line,arc=2pt,width=8cm]
+$Z \leftarrow X$\\
+$X \leftarrow Y$\\
+$Y \leftarrow Z$
+\end{tcolorbox}
+\end{center}
+Quelles sont les valeurs finales de $X$ et de $Y$ ? Quelle opération cette séquence réalise-t-elle ? \pts{2}
+  \rep[2]{$X = 10$ et $Y = 5$. Il s'agit de l'algorithme standard d'échange (ou permutation) de deux valeurs via une variable temporaire $Z$.}
+  \begin{formateur}
+    \textbf{\faGraduationCap\ Analyse du formateur} : C'est le principe classique de l'échange de contenu entre deux récipients : on a besoin d'un troisième récipient temporaire ($Z$) pour ne pas écraser la valeur de $X$ lorsqu'on y affecte $Y$.
+    \begin{itemize}
+      \item $Z \leftarrow X$ : $Z$ mémorise la valeur $5$.
+      \item $X \leftarrow Y$ : $X$ prend la valeur $10$.
+      \item $Y \leftarrow Z$ : $Y$ prend la valeur conservée dans $Z$, soit $5$.
+    \end{itemize}
+    Valeurs finales : $\mathbf{X = 10}$ et $\mathbf{Y = 5}$.
+  \end{formateur}
+
+\item On souhaite déterminer l'état d'amortissement d'un matériel :
+\begin{itemize}
+  \item Si l'\emph{Âge} est supérieur ou égal à 5 ans, afficher « Amorti ».
+  \item Sinon, si l'\emph{État} est « Hors service », afficher « Réforme précoce ».
+  \item Dans tous les autres cas, afficher « En service actif ».
+\end{itemize}
+Quelle sera la mention affichée pour un matériel âgé de 3 ans et dont l'état est « Hors service » ? \pts{2}
+  \rep[1]{« Réforme précoce » (car $3 < 5$, et la condition secondaire État = « Hors service » est validée).}
+  \begin{formateur}
+    \textbf{\faGraduationCap\ Analyse du formateur} : Déroulement séquentiel de l'arbre de décision :
+    \begin{itemize}
+      \item Condition 1 : $\text{Âge} \ge 5 \rightarrow 3 \ge 5$ est \textbf{Faux}.
+      \item Condition 2 (Sinon si) : $\text{État} == \text{« Hors service »}$ est \textbf{Vrai}.
+      \item Résultat : L'algorithme entre dans cette branche et produit la mention \textbf{« Réforme précoce »}.
+    \end{itemize}
+  \end{formateur}
+
+\item Soit l'algorithme suivant comprenant une boucle :
+\begin{center}
+\begin{tcolorbox}[colback=white,colframe=line,arc=2pt,width=9cm]
+$Total \leftarrow 0$\\
+\textbf{Pour} $i$ allant de $1$ à $4$ \textbf{faire}\\
+\hspace*{0.6cm} $Total \leftarrow Total + (i \times 2)$\\
+\textbf{Fin Pour}
+\end{tcolorbox}
+\end{center}
+Quelle est la valeur finale de $Total$ à l'issue de la boucle ? Détaillez les étapes du calcul. \pts{2}
+  \rep[2]{Pour $i=1$: $0+2=2$ ; pour $i=2$: $2+4=6$ ; pour $i=3$: $6+6=12$ ; pour $i=4$: $12+8=20$. La valeur finale est 20.}
+  \begin{formateur}
+    \textbf{\faGraduationCap\ Analyse du formateur} : Tracé de l'accumulateur étape par étape :
+    \begin{center}\small
+    \begin{tabularx}{0.85\linewidth}{|c|c|X|c|}
+      \hline
+      \rowcolor{navy}\color{white}\bfseries Itération ($i$) & \color{white}\bfseries Terme ajouté & \color{white}\bfseries Calcul effectué & \color{white}\bfseries Nouveau $Total$ \\
+      \hline
+      Initialisation & --- & Définition de l'accumulateur & $0$ \\
+      \hline
+      $i = 1$ & $1 \times 2 = 2$ & $Total = 0 + 2$ & \textbf{2} \\
+      \hline
+      $i = 2$ & $2 \times 2 = 4$ & $Total = 2 + 4$ & \textbf{6} \\
+      \hline
+      $i = 3$ & $3 \times 2 = 6$ & $Total = 6 + 6$ & \textbf{12} \\
+      \hline
+      $i = 4$ & $4 \times 2 = 8$ & $Total = 12 + 8$ & \textbf{20} \\
+      \hline
+    \end{tabularx}
+    \end{center}
+    La valeur finale de $Total$ est donc \textbf{20}.
+  \end{formateur}
+
+\newpage
+
+\item Dans une liste non ordonnée de 1\,000 biens répertoriés, dans le pire des cas, combien d'éléments devrons-nous examiner pour vérifier si un numéro de série particulier s'y trouve ? \pts{1}
+  \begin{itemize}
+    \item \opt{A} 1 élément \hfill \opt{B} 10 éléments \hfill \opt{C} 500 éléments \hfill \bon{D} 1\,000 éléments
+  \end{itemize}
+  \note{Recherche linéaire séquentielle : dans le pire cas, l'élément est en dernière position ou absent.}
+  \begin{formateur}
+    \textbf{\faGraduationCap\ Analyse du formateur} : Sur une liste non ordonnée, aucun raccourci algorithmique (comme la recherche dichotomique) n'est possible. Il faut examiner chaque élément un à un du premier au dernier. Dans le pire des cas (l'élément est en position 1\,000 ou n'existe pas dans la liste), on effectue exactement \textbf{1\,000 comparaisons} ($O(N)$).
+  \end{formateur}
+
+\item Comment appelle-t-on le concept en programmation qui consiste à découper un traitement complexe en un bloc d'instructions réutilisable, portant un nom, et capable d'accepter des paramètres et de renvoyer un résultat ? \pts{1}
+  \begin{itemize}
+    \item \opt{A} Une boucle \hfill \bon{B} Une fonction \hfill \opt{C} Une constante \hfill \opt{D} Un pointeur
+  \end{itemize}
+  \begin{formateur}
+    \textbf{\faGraduationCap\ Analyse du formateur} : Une \textbf{fonction} (ou sous-programme / méthode) permet d'encapsuler une suite d'instructions pour la réutiliser sans dupliquer le code, en recevant des données en entrée (paramètres) et en fournissant un résultat en sortie (\texttt{return}).
+  \end{formateur}
+
+\item Pour enregistrer les données d'un équipement (Numéro de série, Marque, Année d'acquisition, Prix), quelle structure de données Python associe une clé textuelle à chaque valeur ? \pts{2}
+  \begin{itemize}
+    \item \opt{A} Entier (\texttt{int}) \hfill \opt{B} Booléen (\texttt{bool}) \hfill \bon{C} Dictionnaire (\texttt{dict}) \hfill \opt{D} Tuple
+  \end{itemize}
+  \begin{formateur}
+    \textbf{\faGraduationCap\ Analyse du formateur} : Le dictionnaire Python (\texttt{dict}) stocke des paires clé/valeur encadrées par des accolades. Exemple :
+    \begin{terminal}
+materiel = \{
+    "num\_serie": "EQ-2026-MINFI-001",
+    "marque": "HP ProBook 450",
+    "annee\_acquisition": 2025,
+    "prix": 550000
+\}
+    \end{terminal}
+    Il permet d'accéder à chaque propriété directement par son nom textuel : \texttt{materiel["marque"]}.
+  \end{formateur}
+\end{qlist}
+
+\newpage
+
+\subsection{5.3 Partie C : Vocabulaire informatique, Systèmes \& Bases de données (10 points)}
+
+\begin{qlist}{C}
+\item Classez les unités de mesure de données suivantes de la plus petite à la plus grande : \texttt{Gigaoctet (Go)}, \texttt{Octet (o)}, \texttt{Téraoctet (To)}, \texttt{Mégaoctet (Mo)}, \texttt{Kilooctet (Ko)}. \pts{1}
+  \rep[1]{Octet (o) $<$ Kilooctet (Ko) $<$ Mégaoctet (Mo) $<$ Gigaoctet (Go) $<$ Téraoctet (To).}
+  \begin{formateur}
+    \textbf{\faGraduationCap\ Analyse du formateur} : L'ordre croissant respecte les préfixes du système international :
+    $$\text{Octet (o)} < \text{Kilooctet (Ko)} < \text{Mégaoctet (Mo)} < \text{Gigaoctet (Go)} < \text{Téraoctet (To)}$$
+    Rappels : $1\text{ Ko} \approx 10^3\text{ octets}$, $1\text{ Mo} \approx 10^6\text{ octets}$, $1\text{ Go} \approx 10^9\text{ octets}$, $1\text{ To} \approx 10^{12}\text{ octets}$.
+  \end{formateur}
+
+\item Quelle est la différence fondamentale entre la mémoire vive (RAM) et le disque dur (SSD) ? \pts{2}
+  \rep[2]{La RAM est ultra-rapide et volatile (ses données disparaissent à l'extinction). Le disque SSD est un support de stockage permanent qui conserve les données après mise hors tension.}
+  \begin{formateur}
+    \textbf{\faGraduationCap\ Analyse du formateur} :
+    \begin{itemize}
+      \item \textbf{RAM (Random Access Memory)} : Mémoire de travail de court terme, ultra-rapide mais \textbf{volatile}. Si l'alimentation se coupe, toutes les données en cours de traitement non sauvegardées sont perdues.
+      \item \textbf{SSD (Solid State Drive)} : Mémoire de masse \textbf{non-volatile}. Elle stocke de façon permanente le système d'exploitation, les logiciels et les documents administratifs même hors tension.
+    \end{itemize}
+  \end{formateur}
+
+\item Que signifie le terme « Open Source » appliqué à un logiciel (comme Linux ou PostgreSQL) ? \pts{1}
+  \begin{itemize}
+    \item[\opt{A}] Le logiciel fonctionne obligatoirement sans connexion Internet.
+    \item[\bon{B}] Le code source est accessible, librement modifiable et redistribuable.
+    \item[\opt{C}] Le logiciel n'a aucun créateur connu.
+    \item[\opt{D}] Le logiciel est réservé aux écoles et universités.
+  \end{itemize}
+  \begin{formateur}
+    \textbf{\faGraduationCap\ Analyse du formateur} : Un logiciel libre / Open Source met son code source à la disposition de tous sous une licence autorisant l'audit de sécurité, l'adaptation aux besoins de l'institution et la redistribution libre de droits récurrents de licence commerciale.
+  \end{formateur}
+
+\item Qu'est-ce qu'une \textbf{clé primaire} dans une table de base de données relationnelle ? Donnez un exemple concret pour la comptabilité matières. \pts{2}
+  \rep[2]{Un champ unique et non nul identifiant sans équivoque chaque ligne de la table. Exemple : le « Numéro d'inventaire » ou le « Numéro de série » d'un équipement.}
+  \begin{formateur}
+    \textbf{\faGraduationCap\ Analyse du formateur} :
+    \begin{itemize}
+      \item \textbf{Définition (1 pt)} : Champ (ou groupe de champs) qui garantit l'unicité stricte de chaque ligne dans une table et interdit formellement les valeurs nulles (\texttt{PRIMARY KEY = UNIQUE + NOT NULL}).
+      \item \textbf{Exemple métier (1 pt)} : Le \textbf{Numéro d'immatriculation d'inventaire} (ex. \texttt{INV-2026-DGI-042}) ou le \textbf{Numéro de série constructeur}. Même si deux ordinateurs portables ont exactement la même marque, le même modèle et le même prix, leurs clés primaires sont strictement distinctes.
+    \end{itemize}
+  \end{formateur}
+
+\item Quelle instruction en langage SQL permet de récupérer le libellé et le prix de tous les matériels de la table \texttt{Equipements} dont le prix dépasse 500\,000 FCFA ? \pts{2}
+  \begin{itemize}
+    \item[\opt{A}] \texttt{FIND libelle, prix FROM Equipements IF prix > 500000}
+    \item[\bon{B}] \texttt{SELECT libelle, prix FROM Equipements WHERE prix > 500000;}
+    \item[\opt{C}] \texttt{GET ALL Equipements WITH prix > 500000}
+    \item[\opt{D}] \texttt{INSERT INTO Equipements (libelle, prix) VALUES (> 500000)}
+  \end{itemize}
+  \begin{formateur}
+    \textbf{\faGraduationCap\ Analyse du formateur} : La clause fondamentale de consultation en SQL est :
+    \begin{itemize}
+      \item \texttt{SELECT libelle, prix} : liste des attributs projetés.
+      \item \texttt{FROM Equipements} : table source des enregistrements.
+      \item \texttt{WHERE prix > 500000;} : critère de sélection conditionnel.
+    \end{itemize}
+  \end{formateur}
+
+\item À quoi sert un outil de gestion de versions comme \textbf{Git} dans le travail d'un service informatique ? \pts{2}
+  \begin{itemize}
+    \item[\opt{A}] À supprimer les virus sur les serveurs de fichiers.
+    \item[\bon{B}] À conserver l'historique de chaque modification de code, travailler en équipe sans écraser les fichiers et revenir à une version antérieure stable en cas de bogue.
+    \item[\opt{C}] À mesurer le débit de la connexion Internet.
+    \item[\opt{D}] À envoyer automatiquement des courriels d'alerte aux utilisateurs.
+  \end{itemize}
+  \begin{formateur}
+    \textbf{\faGraduationCap\ Analyse du formateur} : Git est le gestionnaire de versions distribué standard de l'industrie. Il enregistre chaque instantané de développement (\emph{commits}), permet le travail collaboratif simultané via des branches sans écrasement mutuel, et offre la capacité de restaurer immédiatement un état antérieur fonctionnel en cas d'erreur.
+  \end{formateur}
+\end{qlist}
+
+\newpage
+
+% ======================================================================
+\section{Grille d'évaluation \& Synthèse des compétences (30 points)}
+% ======================================================================
+
+\begin{center}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabularx}{\linewidth}{|X|c|c|p{4cm}|}
+\hline
+\rowcolor{navy}\color{white}\bfseries Domaine évalué & \color{white}\bfseries Total & \color{white}\bfseries Seuil attendu & \color{white}\bfseries Compétences fondamentales \\
+\hline
+\textbf{Partie A : Bureautique avancée \& Excel} & / 10 & $\ge 7{,}0$ / 10 & Formules absolues, TCD, SOMME.SI, Power Query \\
+\hline
+\textbf{Partie B : Logique \& Raisonnement algorithmique} & / 10 & $\ge 6{,}5$ / 10 & Permutations, boucles, complexité, dictionnaires \\
+\hline
+\textbf{Partie C : Vocabulaire, Systèmes \& Bases de données} & / 10 & $\ge 7{,}0$ / 10 & Architecture RAM/SSD, requêtes SQL, clés primaires, Git \\
+\hline
+\hline
+\rowcolor{mist}\textbf{TOTAL ÉVALUÉ (Parties A + B + C)} & \textbf{/ 30} & \textbf{$\ge 20{,}5$ / 30} & \textbf{Validation du socle initial} \\
+\hline
+\end{tabularx}
+\end{center}
+
+\vspace{0.4cm}
+
+\begin{info}
+\textbf{Recommandation pédagogique pour la Phase 1} :
+Ce livret permet à l'apprenant d'auto-évaluer ses acquis à l'issue de la séance inaugurale. Les notions des parties A, B et C seront directement réinvesties dès les ateliers pratiques de la semaine prochaine en laboratoire virtuel.
+\end{info}
+
+\vspace{1.2cm}
+
+\begin{flushright}
+\begin{tikzpicture}
+  \node[draw=teal!50,fill=mist,rounded corners=4pt,inner sep=7pt,text width=9.8cm,align=left] {
+    {\scriptsize\bfseries\color{teal}\faGraduationCap\ LE FORMATEUR RÉFÉRENT :}\\[2pt]
+    {\large\blackfont\color{navy} MFENJOU ANAS CHERIF}\\[1pt]
+    {\footnotesize\bfseries\color{teal} Étudiant Chercheur en Intelligence Artificielle \& Ingénieur DevOps}\\[2pt]
+    {\scriptsize\color{gray} Ministère des Finances · Service des Systèmes d'Information}
+  };
+\end{tikzpicture}
+\end{flushright}
+
+\end{document}

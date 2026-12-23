@@ -1,0 +1,521 @@
+\input{style_seance.tex}
+
+\begin{document}
+
+% ============================ COUVERTURE ===============================
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[navy] (current page.north west) rectangle ([yshift=-10.8cm]current page.north east);
+  \fill[teal] ([yshift=-10.8cm]current page.north west) rectangle ([yshift=-11.1cm]current page.north east);
+  % Bande aux couleurs nationales du Cameroun
+  \fill[cmgreen] (current page.north west) rectangle ([xshift=0.35cm,yshift=-3.6cm]current page.north west);
+  \fill[cmred]   ([yshift=-3.6cm]current page.north west) rectangle ([xshift=0.35cm,yshift=-7.2cm]current page.north west);
+  \fill[cmyellow]([yshift=-7.2cm]current page.north west) rectangle ([xshift=0.35cm,yshift=-10.8cm]current page.north west);
+  % Motif décoratif
+  \foreach \i in {0,...,7}{
+    \draw[white,opacity=0.06,line width=10pt] ([xshift=-2cm+\i*0.9cm,yshift=1cm]current page.north east) -- ++(-6,-14);}
+  \node[anchor=north west,text=white,align=left,text width=17.2cm]
+    at ([xshift=1.8cm,yshift=-1.4cm]current page.north west){%
+    {\small\lightfont RÉPUBLIQUE DU CAMEROUN · Paix - Travail - Patrie}\\[2pt]
+    {\small\bfseries MINISTÈRE DES FINANCES · SERVICE DES SYSTÈMES D'INFORMATION}\\[1.1cm]
+    {\fontsize{28}{32}\selectfont\blackfont\mbox{COURS DU SOIR · SÉANCE N°\,1}}\\[4pt]
+    {\fontsize{22}{26}\selectfont\lightfont SÉANCE D'OUVERTURE \& TEST}\\[0.4cm]
+    {\color{teal!60}\rule{12cm}{1pt}}\\[0.35cm]
+    {\normalsize\bfseries Formation professionnelle en informatique appliquée - 12 mois}\\[3pt]
+    {\normalsize\color{cmyellow!95!white} Cadrage pédagogique · Labo virtuel · Test diagnostique (40 points)}};
+\end{tikzpicture}
+
+\vspace*{10.4cm}
+
+\begin{center}
+\begin{tikzpicture}
+  \foreach \x/\ico/\bigt/\subt in {
+     0/\faCalendar*/{Vendredi}/{30 oct. 2026},
+     4.3/\faClock/{20\,h\,00 - 22\,h\,00}/{séance en ligne (2\,h)},
+     8.6/\faClipboardList/{Test 40 pts}/{4 domaines évalués},
+     12.9/\faLaptopCode/{Labo virtuel}/{Ubuntu, VS Code, Git}}{
+    \node[draw=line,fill=mist,rounded corners=4pt,minimum width=3.9cm,minimum height=2.0cm,
+          align=center] at (\x,0) {{\color{teal}\Large\ico}\\[2pt]
+          {\color{navy}\Large\bfseries\bigt}\\[1pt]{\scriptsize\color{ink!80}\subt}};}
+\end{tikzpicture}
+\end{center}
+
+\vspace{0.2cm}
+{\small
+\begin{tabularx}{\linewidth}{>{\color{navy}\bfseries}p{3.4cm}X}
+\arrayrulecolor{line}\toprule
+Structure & Ministère des Finances du Cameroun - Service des Systèmes d'Information (SSI) \\\midrule
+Sous-service & Systèmes d'Information et Comptabilité Matières \\\midrule
+Participant & Responsable du sous-service \\\midrule
+Auteur \& concepteur & \textbf{MFENJOU ANAS CHERIF}\newline
+                      {\footnotesize\color{teal}\textbf{Étudiant Chercheur en Intelligence Artificielle \& Ingénieur DevOps}} \\\midrule
+Séance de ce soir & \textbf{Séance n°\,1} : Lancement officiel, fondamentaux d'architecture, installation du laboratoire virtuel \& test de positionnement (40 pts) \\\midrule
+Fil conducteur & Gestion du patrimoine et de la comptabilité matières du service \\\bottomrule
+\end{tabularx}}
+
+\vspace{0.4cm}
+\begin{flushright}
+\begin{tikzpicture}
+  \node[draw=teal!50,fill=mist,rounded corners=4pt,inner sep=6pt,text width=10.2cm,align=left] {
+    {\scriptsize\bfseries\color{teal}\faPenNib\ DOCUMENT CONÇU ET SIGNÉ PAR :}\\[2pt]
+    {\large\blackfont\color{navy} MFENJOU ANAS CHERIF}\\[1pt]
+    {\footnotesize\bfseries\color{teal} Étudiant Chercheur en Intelligence Artificielle \& Ingénieur DevOps}
+  };
+\end{tikzpicture}
+\end{flushright}
+
+\vspace{0.15cm}
+{\footnotesize\color{gray}Document pédagogique officiel · Séance d'ouverture du 30 octobre 2026 · Cycle 2026-2027}
+\end{titlepage}
+
+\newpage
+
+% ======================================================================
+\section{Ordre du jour \& Organisation de la séance}
+% ======================================================================
+
+La séance inaugurale de ce vendredi soir s'articule en quatre séquences synchronisées :
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{>{\bfseries\color{navy}}p{2.6cm}>{\bfseries\color{teal}}p{1.8cm}X}
+\rowcolor{navy}\color{white}Séquence & \color{white}Durée & \color{white}Contenu \& Objectifs opérationnels \\
+1. Présentation & 20 min & Présentation mutuelle, explication des objectifs, calendrier, matrice des compétences et fil conducteur métier (comptabilité matières). \\
+\rowcolor{mist}2. Méthodologie & 15 min & Modalités de travail, articulation présentiel/distanciel, utilisation du carnet de bord et règles de sécurité informatique. \\
+3. Test diagnostique & 50 min & Passation du test de positionnement (4 modules : bureautique/Excel, logique, vocabulaire système, réseau). \\
+\rowcolor{mist}4. Environnement & 35 min & Présentation de la pile logicielle, démonstration de VirtualBox, consignes pour le premier TP du lundi suivant. \\
+\end{tabularx}
+\end{center}
+
+\begin{info}
+\textbf{Rappel du rythme hebdomadaire officiel} :
+\begin{itemize}
+  \item \textbf{Lundi (10\,h\,00 - 12\,h\,30, présentiel)} : Cours technique (présentation des concepts, schémas, démos).
+  \item \textbf{Mardi (10\,h\,00 - 12\,h\,30, présentiel)} : Travaux pratiques guidés en laboratoire sécurisé.
+  \item \textbf{Vendredi (20\,h\,00 - 22\,h\,00, en ligne)} : Parcours transversal (données, gouvernance, gestion de projet, IA).
+  \item \textbf{Samedi (au besoin)} : Créneau flexible de consolidation ou de rattrapage.
+\end{itemize}
+\end{info}
+
+% ======================================================================
+\section{Présentation synthétique du cursus (12 mois)}
+% ======================================================================
+
+Le programme a été spécialement conçu pour amener un cadre du Ministère des Finances d'un niveau d'utilisateur bureautique vers un niveau de concepteur, pilote technique et administrateur de systèmes d'information.
+
+\subsection{Les trois phases de progression}
+
+\begin{center}
+\begin{tikzpicture}[node distance=0.4cm, auto]
+  \node[draw=teal, fill=teal!10, rounded corners=4pt, text width=5.2cm, minimum height=3.5cm, align=left, inner sep=7pt] (p1) {
+    {\bfseries\color{teal}\faLayerGroup\ PHASE 1 : FONDATIONS}\\[2pt]
+    {\scriptsize\bfseries Mois 1 à 4 · Oct. 2026 - Fév. 2027}\\[4pt]
+    \footnotesize
+    $\blacktriangleright$ M1 : Archi \& Linux (Ligne de commande)\\
+    $\blacktriangleright$ M2 : Algorithmique \& Logique\\
+    $\blacktriangleright$ M3 : Python moderne \& Git\\
+    $\blacktriangleright$ M4 : Données \& SQL (PostgreSQL)\\
+    \vspace{2pt}
+    \textbf{Livrable} : Outil d'inventaire Python/SQL.
+  };
+  \node[draw=sky, fill=sky!10, rounded corners=4pt, text width=5.2cm, minimum height=3.5cm, align=left, inner sep=7pt, right=of p1] (p2) {
+    {\bfseries\color{sky}\faCogs\ PHASE 2 : DÉV. \& RÉSEAUX}\\[2pt]
+    {\scriptsize\bfseries Mois 5 à 8 · Mars 2027 - Juin 2027}\\[4pt]
+    \footnotesize
+    $\blacktriangleright$ M5 : Conception SI (Merise / UML)\\
+    $\blacktriangleright$ M6 : Web Front-end (HTML/CSS/JS)\\
+    $\blacktriangleright$ M7 : Web Back-end (Django / APIs)\\
+    $\blacktriangleright$ M8 : Réseaux TCP/IP \& Packet Tracer\\
+    \vspace{2pt}
+    \textbf{Livrable} : Prototype d'application web.
+  };
+  \node[draw=plum, fill=plum!10, rounded corners=4pt, text width=5.2cm, minimum height=3.5cm, align=left, inner sep=7pt, right=of p2] (p3) {
+    {\bfseries\color{plum}\faShield*\ PHASE 3 : OPS \& PROD}\\[2pt]
+    {\scriptsize\bfseries Mois 9 à 12 · Juil. 2027 - Oct. 2027}\\[4pt]
+    \footnotesize
+    $\blacktriangleright$ M9 : Administration Linux \& Windows\\
+    $\blacktriangleright$ M10 : Cybersécurité \& Lois ANTIC\\
+    $\blacktriangleright$ M11 : Docker, CI/CD \& Exploitation\\
+    $\blacktriangleright$ M12 : Projet final de synthèse\\
+    \vspace{2pt}
+    \textbf{Livrable} : Solution complète déployée.
+  };
+\end{tikzpicture}
+\end{center}
+
+\subsection{Le fil conducteur : L'application de Comptabilité Matières}
+Tous les exercices d'algorithmique, les tables de bases de données et les maquettes web convergent vers un même objectif : \textbf{développer et maîtriser une solution moderne de gestion des actifs et du patrimoine de l'État}.
+\begin{itemize}
+  \item Gestion des immobilisations et consommables (fiche signalétique, code-barres, localisation).
+  \item Journalisation des mouvements (entrées en magasin, affectations aux agents, réformes, sorties).
+  \item Calculs automatisés d'amortissement linéaire et génération d'états d'inventaire officiels.
+\end{itemize}
+
+\newpage
+
+% ======================================================================
+\section{Fondamentaux d'entrée en matière}
+% ======================================================================
+
+Avant de commencer la pratique sur machine lundi prochain, voici les quatre piliers conceptuels abordés ce soir :
+
+\subsection{1. Anatomie fonctionnelle d'un ordinateur}
+Un ordinateur moderne repose sur le modèle de \emph{Von Neumann} :
+\begin{itemize}
+  \item \textbf{Le Processeur (CPU)} : Cerveau de la machine, il exécute les instructions machine à une fréquence de plusieurs milliards de cycles par seconde (GHz).
+  \item \textbf{La Mémoire Vive (RAM)} : Espace de travail temporaire, ultra-rapide mais volatil (effacé dès l'extinction). C'est là que résident les programmes en cours d'exécution.
+  \item \textbf{Le Stockage permanent (SSD / Disque dur)} : Espace persistant contenant le système d'exploitation, les programmes et vos fichiers.
+  \item \textbf{Les Périphériques d'E/S} : Clavier, souris, écran, interfaces réseau (Ethernet, Wi-Fi).
+\end{itemize}
+
+\subsection{2. Le Système d'Exploitation (OS) : L'intermédiaire indispensable}
+L'OS (Windows, GNU/Linux, macOS) est le logiciel fondamental qui orchestre les ressources matérielles et fournit une interface aux applications :
+\begin{center}
+\begin{tikzpicture}
+  \node[draw=navy,fill=mist,rounded corners=3pt,minimum width=16cm,minimum height=0.7cm] at (0,2.4) {\textbf{Utilisateur \& Métier} (Navigateur, Outils de gestion, Scripts Python)};
+  \node[draw=teal,fill=teal!20,rounded corners=3pt,minimum width=16cm,minimum height=0.7cm] at (0,1.2) {\textbf{Système d'Exploitation} (Noyau / Kernel, Gestionnaire de mémoire, Système de fichiers, Pilotes)};
+  \node[draw=ink,fill=ink!15,rounded corners=3pt,minimum width=16cm,minimum height=0.7cm] at (0,0) {\textbf{Matériel physique} (CPU, RAM, Disques SSD, Cartes réseau)};
+  \draw[<->,thick,teal] (0,2.05) -- (0,1.55);
+  \draw[<->,thick,teal] (0,0.85) -- (0,0.35);
+\end{tikzpicture}
+\end{center}
+
+\subsection{3. Pourquoi Linux pour un ingénieur \& cadre SI ?}
+Bien que Windows domine les postes bureautiques, plus de 90\,\% des serveurs du Web, des bases de données de l'État et des infrastructures Cloud fonctionnent sous \textbf{Linux}.
+\begin{itemize}
+  \item \textbf{Stabilité \& Performance} : Capable de tourner des années sans redémarrage.
+  \item \textbf{Puissance de la ligne de commande} : Automatisation totale via des scripts.
+  \item \textbf{Sécurité} : Cloisonnement strict des utilisateurs et des permissions de fichiers.
+\end{itemize}
+
+\subsection{4. Le concept de Virtualisation}
+Pour vous permettre d'expérimenter en toute sécurité sans modifier votre système d'exploitation principal (Windows), nous utiliserons un \textbf{Hyperviseur} (Oracle VM VirtualBox). Il permet d'exécuter une « Machine Virtuelle » (Ubuntu Linux) dans une fenêtre étanche de votre ordinateur.
+
+\begin{center}
+\begin{tikzpicture}
+  \draw[draw=navy, fill=mist, rounded corners=6pt, line width=1pt] (0,0) rectangle (15,3.2);
+  \node[anchor=north west, font=\bfseries\color{navy}] at (0.3,3.0) {\faDesktop\ Votre Ordinateur Physique (PC Hôte - Windows)};
+  
+  \draw[draw=teal, fill=white, rounded corners=4pt] (0.5,0.4) rectangle (7.0,2.3);
+  \node[align=center] at (3.75,1.35) {\color{teal}\textbf{\faWindows\ Applications Hôte}\\[2pt]\footnotesize Excel, Messagerie, Navigateur};
+  
+  \draw[draw=amber!80!black, fill=amber!10, rounded corners=4pt, line width=0.9pt] (7.5,0.4) rectangle (14.5,2.5);
+  \node[anchor=north west, font=\scriptsize\bfseries\color{amber!80!black}] at (7.7,2.35) {\faCube\ Machine Virtuelle (VirtualBox)};
+  \node[align=center] at (11.0,1.25) {\color{navy}\textbf{\faLinux\ Système Invité : Ubuntu}\\[2pt]\footnotesize Environnement de TP étanche \& sécurisé};
+\end{tikzpicture}
+\end{center}
+
+\newpage
+
+% ======================================================================
+\section{Guide d'installation de l'environnement de TP}
+% ======================================================================
+
+Dès la séance de lundi matin, votre poste de travail doit être équipé des outils fondamentaux suivants. Ce guide détaille les étapes d'installation et de vérification.
+
+\subsection{1. VirtualBox \& Machine Virtuelle Ubuntu Linux}
+\begin{itemize}
+  \item \textbf{Étape 1} : Téléchargez et installez \textbf{Oracle VM VirtualBox 7.x} depuis \url{https://www.virtualbox.org}.
+  \item \textbf{Étape 2} : Installez également le \emph{VirtualBox Extension Pack} (support USB, résolutions d'écran).
+  \item \textbf{Étape 3} : Téléchargez l'image ISO officielle d'\textbf{Ubuntu Desktop 24.04 LTS} (Long Term Support) sur \url{https://ubuntu.com/download/desktop}.
+  \item \textbf{Étape 4 (Création de la VM)} :
+    \begin{itemize}
+      \item Nom : \texttt{MINFI-Lab-Ubuntu}
+      \item Mémoire vive allouée : \textbf{4\,Go} (4096 Mo) minimum (8\,Go conseillé si votre PC dispose de 16\,Go).
+      \item Processeur : \textbf{2 CPU} virtuels.
+      \item Disque virtuel : Disque dur VDI alloué dynamiquement de \textbf{40\,Go}.
+    \end{itemize}
+\end{itemize}
+
+\subsection{2. Visual Studio Code (Éditeur de code de référence)}
+\begin{itemize}
+  \item Téléchargez \textbf{VS Code} sur \url{https://code.visualstudio.com}.
+  \item Extensions indispensables à installer depuis l'onglet Extensions (\texttt{Ctrl+Shift+X}) :
+    \begin{itemize}
+      \item \textbf{Python} (édité par Microsoft).
+      \item \textbf{French Language Pack} (interface en français).
+      \item \textbf{GitLens} (visualisation avancée des modifications de code).
+    \end{itemize}
+\end{itemize}
+
+\subsection{3. Configuration initiale de Git \& Python}
+Dans le terminal de votre machine virtuelle Ubuntu (raccourci \texttt{Ctrl+Alt+T}), exécutez les commandes suivantes pour préparer votre environnement :
+
+\begin{terminal}
+\color{teal!40}\# 1. Mise à jour des paquets du système\color{white}
+sudo apt update \&\& sudo apt upgrade -y
+
+\color{teal!40}\# 2. Installation des outils indispensables\color{white}
+sudo apt install -y build-essential git python3 python3-pip python3-venv curl tree
+
+\color{teal!40}\# 3. Configuration de votre identité Git pour les projets du MINFI\color{white}
+git config --global user.name "Votre Nom et Prénom"
+git config --global user.email "votre.email@minfi.cm"
+
+\color{teal!40}\# 4. Vérification des versions installées\color{white}
+python3 --version
+git --version
+\end{terminal}
+
+\begin{attention}
+\textbf{Conseil de sauvegarde (Snapshot / Instantané)} : Une fois Ubuntu installé dans VirtualBox, éteignez la machine virtuelle, allez dans le menu \emph{Machine} $\rightarrow$ \emph{Prendre un instantané} et nommez-le « \texttt{Installation propre initiale} ». Cela vous permettra de revenir en arrière instantanément en cas d'erreur lors des futurs TP !
+\end{attention}
+
+\newpage
+
+% ======================================================================
+\section{Test de positionnement initial}
+% ======================================================================
+
+\begin{info}
+\textbf{Modalités de l'épreuve} : 
+\begin{itemize}
+  \item \textbf{Durée indicative} : 45 à 50 minutes.
+  \item \textbf{Total des points} : 40 points (10 points par domaine).
+  \item \textbf{Consignes} : Répondez aux questions avec sincérité et sans consulter Internet. Ce test n'est pas éliminatoire : son rôle est d'identifier précisément vos points forts et les éventuels points à renforcer dès les premières séances.
+\end{itemize}
+\end{info}
+
+\subsection{Partie A : Bureautique avancée \& Excel (10 points)}
+
+\begin{qlist}{A}
+\item Dans Excel, que signifie la présence du signe dollar (\texttt{\$}) dans la formule \texttt{=\$B\$2 * C4} ? \pts{1}
+  \begin{itemize}
+    \item[\bon{A}] Une référence absolue qui bloque la ligne et la colonne lors de l'étirement de la formule.
+    \item[\opt{B}] Une conversion automatique de la valeur en monnaie (dollar américain).
+    \item[\opt{C}] Une formule de recherche matricielle.
+    \item[\opt{D}] Une syntaxe d'erreur de calcul.
+  \end{itemize}
+  \note{La référence \$B\$2 fige la cellule B2 lors de la copie.}
+
+\item Quelle formule permet d'additionner les valeurs de la colonne \texttt{D} uniquement si la colonne \texttt{B} contient le texte « Ordinateur » ? \pts{1}
+  \begin{itemize}
+    \item[\opt{A}] \texttt{=SOMME(D:D; B:B = "Ordinateur")}
+    \item[\bon{B}] \texttt{=SOMME.SI(B:B; "Ordinateur"; D:D)}
+    \item[\opt{C}] \texttt{=SI(B:B="Ordinateur"; SOMME(D:D); 0)}
+    \item[\opt{D}] \texttt{=RECHERCHEV("Ordinateur"; B:D; 3; FAUX)}
+  \end{itemize}
+
+\item Quelle est la différence majeure entre \texttt{RECHERCHEV} et la fonction moderne \texttt{RECHERCHEX} ? \pts{2}
+  \rep[2]{RECHERCHEX n'impose pas que la colonne de recherche soit à gauche du résultat, ne nécessite pas d'indice numérique de colonne et gère nativement les erreurs sans crash.}
+
+\item Dans un tableau de 10\,000 lignes de biens d'inventaire, quelle fonctionnalité native d'Excel permet de résumer en quelques clics le montant total des biens par service et par état (Bon, Usagé, En panne) ? \pts{1}
+  \begin{itemize}
+    \item[\opt{A}] Le filtre automatique standard.
+    \item[\bon{B}] Le Tableau Croisé Dynamique (TCD).
+    \item[\opt{C}] La validation des données.
+    \item[\opt{D}] Le gestionnaire de scénarios.
+  \end{itemize}
+
+\item Parmi ces formats de fichiers, lequel est un format de données brut textuel couramment utilisé pour échanger des données entre Excel et une base de données ? \pts{1}
+  \begin{itemize}
+    \item[\opt{A}] \texttt{.docx} \hspace{2cm} \bon{B} \texttt{.csv} \hspace{2cm} \opt{C} \texttt{.exe} \hspace{2cm} \opt{D} \texttt{.pdf}
+  \end{itemize}
+
+\item Un classeur Excel présente des lenteurs majeures et des erreurs de formules. Citez \textbf{deux règles d'hygiène} indispensables pour garantir la fiabilité d'un fichier de données partagé. \pts{2}
+  \rep[2]{1. Utiliser un tableau structuré (Ctrl+L) avec des noms de colonnes explicites et sans cellules fusionnées. 2. Appliquer la validation de données pour restreindre la saisie (listes déroulantes de services, dates valides).}
+
+\item Que permet de réaliser le module \textbf{Power Query} intégré à Excel ? \pts{2}
+  \begin{itemize}
+    \item[\opt{A}] Rédiger des courriers automatisés.
+    \item[\bon{B}] Extraire, transformer, nettoyer et combiner automatiquement des données issues de multiples sources.
+    \item[\opt{C}] Créer des animations 3D.
+    \item[\opt{D}] Protéger un classeur par mot de passe chiffré.
+  \end{itemize}
+\end{qlist}
+
+\newpage
+
+\subsection{Partie B : Logique \& Raisonnement algorithmique (10 points)}
+
+\begin{qlist}{B}
+\item On dispose de trois variables : $X = 5$, $Y = 10$, $Z = 0$. On exécute la suite d'instructions suivante :
+\begin{center}
+\begin{tcolorbox}[colback=white,colframe=line,arc=2pt,width=8cm]
+$Z \leftarrow X$\\
+$X \leftarrow Y$\\
+$Y \leftarrow Z$
+\end{tcolorbox}
+\end{center}
+Quelles sont les valeurs finales de $X$ et de $Y$ ? Quelle opération cette séquence réalise-t-elle ? \pts{2}
+  \rep[2]{$X = 10$ et $Y = 5$. Il s'agit de l'algorithme standard d'échange (ou permutation) de deux valeurs via une variable temporaire $Z$.}
+
+\item On souhaite déterminer l'état d'amortissement d'un matériel :
+\begin{itemize}
+  \item Si l'\emph{Âge} est supérieur ou égal à 5 ans, afficher « Amorti ».
+  \item Sinon, si l'\emph{État} est « Hors service », afficher « Réforme précoce ».
+  \item Dans tous les autres cas, afficher « En service actif ».
+\end{itemize}
+Quelle sera la mention affichée pour un matériel âgé de 3 ans et dont l'état est « Hors service » ? \pts{2}
+  \rep[1]{« Réforme précoce » (car $3 < 5$, et la condition secondaire État = « Hors service » est validée).}
+
+\item Soit l'algorithme suivant comprenant une boucle :
+\begin{center}
+\begin{tcolorbox}[colback=white,colframe=line,arc=2pt,width=9cm]
+$Total \leftarrow 0$\\
+\textbf{Pour} $i$ allant de $1$ à $4$ \textbf{faire}\\
+\hspace*{0.6cm} $Total \leftarrow Total + (i \times 2)$\\
+\textbf{Fin Pour}
+\end{tcolorbox}
+\end{center}
+Quelle est la valeur finale de $Total$ à l'issue de la boucle ? Détaillez les étapes du calcul. \pts{2}
+  \rep[2]{Pour $i=1$: $0+2=2$ ; pour $i=2$: $2+4=6$ ; pour $i=3$: $6+6=12$ ; pour $i=4$: $12+8=20$. La valeur finale est 20.}
+
+\item Dans une liste non ordonnée de 1\,000 biens répertoriés, dans le pire des cas, combien d'éléments devrons-nous examiner pour vérifier si un numéro de série particulier s'y trouve ? \pts{1}
+  \begin{itemize}
+    \item \opt{A} 1 élément \hfill \opt{B} 10 éléments \hfill \opt{C} 500 éléments \hfill \bon{D} 1\,000 éléments
+  \end{itemize}
+  \note{Recherche linéaire séquentielle : dans le pire cas, l'élément est en dernière position ou absent.}
+
+\item Comment appelle-t-on le concept en programmation qui consiste à découper un traitement complexe en un bloc d'instructions réutilisable, portant un nom, et capable d'accepter des paramètres et de renvoyer un résultat ? \pts{1}
+  \begin{itemize}
+    \item \opt{A} Une boucle \hfill \bon{B} Une fonction \hfill \opt{C} Une constante \hfill \opt{D} Un pointeur
+  \end{itemize}
+
+\item Pour enregistrer les données d'un équipement (Numéro de série, Marque, Année d'acquisition, Prix), quelle structure de données Python associe une clé textuelle à chaque valeur ? \pts{2}
+  \begin{itemize}
+    \item \opt{A} Entier (\texttt{int}) \hfill \opt{B} Booléen (\texttt{bool}) \hfill \bon{C} Dictionnaire (\texttt{dict}) \hfill \opt{D} Tuple
+  \end{itemize}
+\end{qlist}
+
+\newpage
+
+\subsection{Partie C : Vocabulaire informatique, Systèmes \& Bases de données (10 points)}
+
+\begin{qlist}{C}
+\item Classez les unités de mesure de données suivantes de la plus petite à la plus grande : \texttt{Gigaoctet (Go)}, \texttt{Octet (o)}, \texttt{Téraoctet (To)}, \texttt{Mégaoctet (Mo)}, \texttt{Kilooctet (Ko)}. \pts{1}
+  \rep[1]{Octet (o) $<$ Kilooctet (Ko) $<$ Mégaoctet (Mo) $<$ Gigaoctet (Go) $<$ Téraoctet (To).}
+
+\item Quelle est la différence fondamentale entre la mémoire vive (RAM) et le disque dur (SSD) ? \pts{2}
+  \rep[2]{La RAM est ultra-rapide et volatile (ses données disparaissent à l'extinction). Le disque SSD est un support de stockage permanent qui conserve les données après mise hors tension.}
+
+\item Que signifie le terme « Open Source » appliqué à un logiciel (comme Linux ou PostgreSQL) ? \pts{1}
+  \begin{itemize}
+    \item[\opt{A}] Le logiciel fonctionne obligatoirement sans connexion Internet.
+    \item[\bon{B}] Le code source est accessible, librement modifiable et redistribuable.
+    \item[\opt{C}] Le logiciel n'a aucun créateur connu.
+    \item[\opt{D}] Le logiciel est réservé aux écoles et universités.
+  \end{itemize}
+
+\item Qu'est-ce qu'une \textbf{clé primaire} dans une table de base de données relationnelle ? Donnez un exemple concret pour la comptabilité matières. \pts{2}
+  \rep[2]{Un champ unique et non nul identifiant sans équivoque chaque ligne de la table. Exemple : le « Numéro d'inventaire » ou le « Numéro de série » d'un équipement.}
+
+\item Quelle instruction en langage SQL permet de récupérer le libellé et le prix de tous les matériels de la table \texttt{Equipements} dont le prix dépasse 500\,000 FCFA ? \pts{2}
+  \begin{itemize}
+    \item[\opt{A}] \texttt{FIND libelle, prix FROM Equipements IF prix > 500000}
+    \item[\bon{B}] \texttt{SELECT libelle, prix FROM Equipements WHERE prix > 500000;}
+    \item[\opt{C}] \texttt{GET ALL Equipements WITH prix > 500000}
+    \item[\opt{D}] \texttt{INSERT INTO Equipements (libelle, prix) VALUES (> 500000)}
+  \end{itemize}
+
+\item À quoi sert un outil de gestion de versions comme \textbf{Git} dans le travail d'un service informatique ? \pts{2}
+  \begin{itemize}
+    \item[\opt{A}] À supprimer les virus sur les serveurs de fichiers.
+    \item[\bon{B}] À conserver l'historique de chaque modification de code, travailler en équipe sans écraser les fichiers et revenir à une version antérieure stable en cas de bogue.
+    \item[\opt{C}] À mesurer le débit de la connexion Internet.
+    \item[\opt{D}] À envoyer automatiquement des courriels d'alerte aux utilisateurs.
+  \end{itemize}
+\end{qlist}
+
+\newpage
+
+\subsection{Partie D : Réseaux \& Sécurité de l'information (10 points)}
+
+\begin{qlist}{D}
+\item Parmi les adresses suivantes, laquelle correspond au format d'une adresse IPv4 valide ? \pts{1}
+  \begin{itemize}
+    \item \bon{A} \texttt{192.168.1.50} \hfill \opt{B} \texttt{192.350.1.1} \hfill \opt{C} \texttt{http://minfi.gov.cm} \hfill \opt{D} \texttt{AB:4F:98:12}
+  \end{itemize}
+  \note{Une adresse IPv4 est composée de 4 octets compris entre 0 et 255.}
+
+\item Quel protocole réseau a pour mission d'associer un nom de domaine lisible par un être humain (ex. : \texttt{minfi.gov.cm}) à son adresse IP numérique ? \pts{1}
+  \begin{itemize}
+    \item \opt{A} DHCP \hfill \bon{B} DNS \hfill \opt{C} FTP \hfill \opt{D} SMTP
+  \end{itemize}
+
+\item Dans un bureau administratif, quel équipement permet d'interconnecter plusieurs ordinateurs par câble réseau pour former un réseau local (LAN) ? \pts{1}
+  \begin{itemize}
+    \item \opt{A} Un disque externe \hfill \bon{B} Un commutateur (Switch) \hfill \opt{C} Une carte son \hfill \opt{D} Un onduleur
+  \end{itemize}
+
+\item Quelle commande de base exécutée dans un terminal permet de tester si un serveur distant est joignable à travers le réseau en mesurant le temps de réponse aller-retour ? \pts{1}
+  \begin{itemize}
+    \item \bon{A} \texttt{ping} \hfill \opt{B} \texttt{format} \hfill \opt{C} \texttt{copy} \hfill \opt{D} \texttt{dir}
+  \end{itemize}
+
+\item Qu'est-ce qu'une attaque par « Hameçonnage » (\emph{Phishing}) et quel est le réflexe immédiat à adopter face à un message suspect ? \pts{2}
+  \rep[2]{C'est un courriel ou message usurpant l'identité d'un service légitime pour inciter la victime à communiquer ses identifiants ou télécharger une pièce jointe malveillante. Réflexe : ne cliquer sur aucun lien, vérifier l'adresse réelle de l'expéditeur et avertir le responsable sécurité.}
+
+\item Que signifie le « S » dans le protocole \texttt{HTTPS} lorsqu'on consulte un portail administratif ? \pts{2}
+  \rep[2]{« Sécurisé » (Secure) : les communications entre le navigateur de l'utilisateur et le serveur sont chiffrées via TLS/SSL, empêchant l'interception ou la modification des données échangées.}
+
+\item En matière de sauvegarde informatique, qu'impose la règle reconnue dite « \textbf{3-2-1} » ? \pts{2}
+  \begin{itemize}
+    \item[\opt{A}] Faire 3 sauvegardes par jour, espacées de 2 heures, sur 1 seul ordinateur.
+    \item[\bon{B}] Disposer de 3 copies des données, sur 2 supports différents (ex. serveur local et disque externe), dont 1 copie conservée hors site (ex. distant ou cloud sécurisé).
+    \item[\opt{C}] Garder les sauvegardes pendant 3 ans, 2 mois et 1 jour.
+    \item[\opt{D}] Sauvegarder uniquement les 3 plus gros dossiers administratifs.
+  \end{itemize}
+\end{qlist}
+
+\newpage
+
+% ======================================================================
+\section{Grille d'évaluation \& Profil pédagogique}
+% ======================================================================
+
+\subsection{Barème et récapitulatif des scores}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabularx}{\linewidth}{|X|c|c|p{4cm}|}
+\hline
+\rowcolor{navy}\color{white}\bfseries Domaine évalué & \color{white}\bfseries Total & \color{white}\bfseries Note obtenue & \color{white}\bfseries Appréciation formateur \\
+\hline
+\textbf{Partie A : Bureautique avancée \& Excel} & / 10 & & \\
+\hline
+\textbf{Partie B : Logique \& Raisonnement algorithmique} & / 10 & & \\
+\hline
+\textbf{Partie C : Vocabulaire, Systèmes \& Bases de données} & / 10 & & \\
+\hline
+\textbf{Partie D : Réseaux \& Sécurité de l'information} & / 10 & & \\
+\hline
+\hline
+\rowcolor{mist}\textbf{NOTE GLOBALE DU TEST} & \textbf{/ 40} & & \textbf{Mention :} \\
+\hline
+\end{tabularx}
+\end{center}
+
+\subsection{Interprétation du score global (sur 40 points)}
+\begin{itemize}
+  \item \textbf{De 0 à 15 points (Profil Débutant motivé)} : Les bases bureautiques courantes sont présentes. Les premières séances de novembre consacreront un temps spécifique à la familiarisation avec la ligne de commande, le vocabulaire informatique et la logique algorithmique pas-à-pas.
+  \item \textbf{De 16 à 27 points (Profil Intermédiaire opérationnel)} : Bonne intuition logique et bonne culture générale des systèmes. La progression permettra d'accélérer dès les modules Python et SQL sans difficulté majeure.
+  \item \textbf{De 28 à 40 points (Profil Avancé / Autonome)} : Excellente maîtrise conceptuelle. Des projets d'approfondissement (architectures avancées, scripts d'automatisation) seront proposés dès la Phase 1.
+\end{itemize}
+
+% ======================================================================
+\section{Préparation de la prochaine séance}
+% ======================================================================
+
+\begin{info}
+\textbf{Prochaine séance : Lundi 2 novembre 2026 à 10\,h\,00 (Présentiel)}
+\begin{itemize}
+  \item \textbf{Module M1} : Architecture des ordinateurs et Systèmes d'exploitation.
+  \item \textbf{Programme} : Découverte du système binaire, architecture du processeur, installation et premier démarrage d'Ubuntu Linux dans VirtualBox.
+  \item \textbf{À apporter} : Ordinateur portable avec chargeur, VirtualBox préinstallé selon le guide fourni, clé USB pour le partage des images de laboratoire.
+\end{itemize}
+\end{info}
+
+\vspace{0.8cm}
+\begin{flushright}
+\begin{tikzpicture}
+  \node[draw=teal!50,fill=mist,rounded corners=4pt,inner sep=6pt,text width=9.5cm,align=left] {
+    {\scriptsize\bfseries\color{teal}\faGraduationCap\ LE FORMATEUR RÉFÉRENT :}\\[2pt]
+    {\large\blackfont\color{navy} MFENJOU ANAS CHERIF}\\[1pt]
+    {\footnotesize\bfseries\color{teal} Étudiant Chercheur en Intelligence Artificielle \& Ingénieur DevOps}\\[2pt]
+    {\scriptsize\color{gray} Ministère des Finances · Service des Systèmes d'Information}
+  };
+\end{tikzpicture}
+\end{flushright}
+
+\end{document}

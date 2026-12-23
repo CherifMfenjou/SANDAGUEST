@@ -1,0 +1,718 @@
+% ======================================================================
+%  SYLLABUS DE FORMATION ACCÉLÉRÉE & PROFESSIONNELLE
+%  DATA SCIENCE, MACHINE LEARNING, DEEP LEARNING & MLOps / LLMs
+%  Profil de reconversion : Master 1 Systèmes et Réseaux vers IA
+%  Auteur & Concepteur : MFENJOU ANAS CHERIF
+% ======================================================================
+\documentclass[11pt,a4paper]{article}
+
+% Langue et polices
+\usepackage{fontspec}
+\usepackage[french]{babel}
+\setmainfont{Lato}[
+  UprightFont=*-Regular, BoldFont=*-Bold,
+  ItalicFont=*-Italic, BoldItalicFont=*-BoldItalic]
+\newfontfamily\lightfont{Lato Light}
+\newfontfamily\blackfont{Lato Black}
+
+% Mise en page
+\usepackage[a4paper,top=2.2cm,bottom=2.2cm,left=2cm,right=2cm,headheight=15pt]{geometry}
+\usepackage{microtype}
+\usepackage[table]{xcolor}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{calc,positioning,babel}
+\usepackage{pgfgantt}
+\usepackage[most]{tcolorbox}
+\usepackage{enumitem}
+\usepackage{booktabs,tabularx,xltabular,multirow,array}
+\usepackage{fancyhdr,lastpage}
+\usepackage{titlesec,titletoc}
+\usepackage{fontawesome5}
+\usepackage{amssymb,amsmath}
+\usepackage[hidelinks]{hyperref}
+
+% Palette de couleurs Data & IA moderne
+\definecolor{aiNavy}{HTML}{0A192F}
+\definecolor{aiElectric}{HTML}{0072B2}
+\definecolor{aiTeal}{HTML}{009E73}
+\definecolor{aiPurple}{HTML}{785EF0}
+\definecolor{aiCoral}{HTML}{DC267F}
+\definecolor{aiAmber}{HTML}{FE6100}
+\definecolor{ink}{HTML}{1A202C}
+\definecolor{mist}{HTML}{F8FAFC}
+\definecolor{line}{HTML}{E2E8F0}
+\definecolor{codebg}{HTML}{EDF2F7}
+
+\colorlet{phase1Col}{aiElectric}
+\colorlet{phase2Col}{aiTeal}
+\colorlet{phase3Col}{aiPurple}
+\colorlet{phase4Col}{aiCoral}
+
+\color{ink}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\renewcommand{\arraystretch}{1.25}
+\hypersetup{
+  pdftitle={Syllabus de Formation Intensive - Data Science & Intelligence Artificielle},
+  pdfauthor={MFENJOU ANAS CHERIF - Étudiant Chercheur en Intelligence Artificielle & Ingénieur DevOps},
+  pdfsubject={Programme de Reconversion Professionnelle M1 Systèmes et Réseaux vers IA}}
+
+% Titres
+\titleformat{\section}
+  {\color{aiNavy}\blackfont\LARGE}
+  {\colorbox{aiNavy}{\color{white}\makebox[1.2em]{\thesection}}}{0.6em}{}
+  [\vspace{2pt}{\color{aiElectric}\titlerule[1.2pt]}]
+\titleformat{\subsection}{\color{aiElectric}\bfseries\large}{\thesubsection}{0.6em}{}
+\titleformat{\subsubsection}{\color{aiNavy}\bfseries}{}{0em}{}
+\titlespacing*{\section}{0pt}{8pt}{12pt}
+\titlespacing*{\subsection}{0pt}{14pt}{6pt}
+
+% En-têtes et pieds de page
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyhead[L]{\footnotesize\color{aiNavy}\textbf{Syllabus Data Science \& IA}}
+\fancyhead[R]{\footnotesize\color{aiElectric}\textbf{Reconversion M1 Systèmes \& Réseaux}}
+\fancyfoot[L]{\footnotesize\color{gray}Cursus Haute Performance · Conçu par Mfenjou Anas Cherif}
+\fancyfoot[R]{\footnotesize\color{aiNavy}\textbf{\thepage}\,/\,\pageref{LastPage}}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[R]{\footnotesize\color{aiNavy}\textbf{\thepage}\,/\,\pageref{LastPage}}}
+
+% Listes
+\setlist{itemsep=1pt,topsep=2pt,parsep=0pt}
+\setlist[itemize,1]{label={\color{aiElectric}\small$\blacktriangleright$},leftmargin=1.3em}
+\setlist[itemize,2]{label={\color{aiElectric}-},leftmargin=1.2em}
+\newlist{semaines}{enumerate}{1}
+\setlist[semaines]{label={\color{white}\colorbox{aiElectric}{\scriptsize\bfseries S\arabic*}},
+  leftmargin=2.4em,labelsep=0.5em,itemsep=1pt,topsep=2pt}
+
+% Boîtes d'activités & informations
+\newtcolorbox{info}[1][]{enhanced,breakable,colback=mist,colframe=aiElectric,
+  boxrule=0pt,leftrule=3.5pt,arc=2pt,left=8pt,right=8pt,top=6pt,bottom=6pt,#1}
+\newtcolorbox{atoutSys}[1][Atout Reconversion]{enhanced,breakable,colback=aiTeal!8,colframe=aiTeal,
+  boxrule=0pt,leftrule=3.5pt,arc=2pt,left=8pt,right=8pt,top=5pt,bottom=5pt,
+  title={\faServer\ \textbf{#1}},coltitle=aiTeal!80!black,fonttitle=\bfseries,
+  attach title to upper={\quad},before upper={}}
+
+% Fiche Module
+\newenvironment{moduleIA}[5]{%
+  \begin{tcolorbox}[enhanced,breakable,colback=white,colframe=#1,boxrule=0.8pt,arc=3pt,
+    left=8pt,right=8pt,top=6pt,bottom=6pt,
+    colbacktitle=#1,coltitle=white,fonttitle=\bfseries\large,
+    title={\makebox[2.6em][l]{#2}\,#3},
+    after title={\hfill\normalsize\mdseries\faCalendar*[regular]\ #4\quad\faClock[regular]\ #5},
+    before skip=10pt,after skip=10pt]
+  \colorlet{modcol}{#1}%
+  \begin{description}[style=sameline,leftmargin=3.2cm,labelwidth=3.0cm,
+     font=\color{modcol}\bfseries\small,itemsep=4pt]}
+ {\end{description}\end{tcolorbox}}
+
+\newcommand{\pill}[2]{\tikz[baseline=(t.base)]\node[fill=#1,text=white,rounded corners=2pt,
+  inner sep=2pt,font=\scriptsize\bfseries](t){#2};}
+\newcommand{\cfull}{\textcolor{aiElectric}{\Large$\bullet$}}
+\newcommand{\cpart}{\textcolor{aiElectric!80}{\Large$\circ$}}
+
+% ======================================================================
+\begin{document}
+
+% ============================ COUVERTURE ===============================
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[aiNavy] (current page.north west) rectangle ([yshift=-11.2cm]current page.north east);
+  \fill[aiElectric] ([yshift=-11.2cm]current page.north west) rectangle ([yshift=-11.5cm]current page.north east);
+
+  % Bande latérale gradient / couleur accent
+  \fill[aiTeal] (current page.north west) rectangle ([xshift=0.35cm,yshift=-3.7cm]current page.north west);
+  \fill[aiPurple] ([yshift=-3.7cm]current page.north west) rectangle ([xshift=0.35cm,yshift=-7.4cm]current page.north west);
+  \fill[aiCoral] ([yshift=-7.4cm]current page.north west) rectangle ([xshift=0.35cm,yshift=-11.2cm]current page.north west);
+
+  % Motifs réseau de neurones / données
+  \foreach \i in {0,...,7}{
+    \draw[white,opacity=0.05,line width=12pt] ([xshift=-2cm+\i*1.1cm,yshift=1cm]current page.north east) -- ++(-7,-14);}
+
+  \node[anchor=north west,text=white,align=left,text width=17.2cm]
+    at ([xshift=1.8cm,yshift=-1.4cm]current page.north west){%
+    {\small\lightfont CURSUS INTENSIF D'EXCELLENCE · RECONVERSION PROFESSIONNELLE HAUT NIVEAU}\\[2pt]
+    {\small\bfseries SPÉCIALISATION DATA SCIENCE, MACHINE LEARNING, DEEP LEARNING \& MLOps}\\[1.1cm]
+    {\fontsize{30}{34}\selectfont\blackfont\mbox{SYLLABUS DE FORMATION}}\\[4pt]
+    {\fontsize{21}{25}\selectfont\lightfont\mbox{DATA SCIENCE \& INTELLIGENCE ARTIFICIELLE}}\\[0.4cm]
+    {\color{aiTeal!70}\rule{12cm}{1.2pt}}\\[0.35cm]
+    {\normalsize\bfseries Des Fondations Mathématiques aux LLMs \& Architectures de Production}\\[3pt]
+    {\normalsize\color{aiAmber!95!white} Trajectoire optimisée pour titulaire d'un Master 1 en Systèmes \& Réseaux}};
+\end{tikzpicture}
+
+\vspace*{10.6cm}
+
+\begin{center}
+\begin{tikzpicture}
+  \foreach \x/\ico/\bigt/\subt in {
+     0/\faBrain/{4 Phases}/{Fondations vers Production},
+     4.3/\faClock/{12 Mois}/{Intensif \& Orienté Projet},
+     8.6/\faCubes/{12 Modules}/{Maths, ML, DL, LLM, MLOps},
+     12.9/\faRocket/{Portfolio}/{Projets concrets déployés}}{
+    \node[draw=line,fill=mist,rounded corners=4pt,minimum width=3.9cm,minimum height=2.1cm,
+          align=center] at (\x,0) {{\color{aiElectric}\Large\ico}\\[3pt]
+          {\color{aiNavy}\Large\bfseries\bigt}\\[1pt]{\scriptsize\color{ink!80}\subt}};}
+\end{tikzpicture}
+\end{center}
+
+\vspace{0.3cm}
+{\small
+\begin{tabularx}{\linewidth}{>{\color{aiNavy}\bfseries}p{3.6cm}X}
+\arrayrulecolor{line}\toprule
+Public cible & Titulaire d'un Master 1 en Systèmes et Réseaux en reconversion vers la Data Science \& l'IA \\\midrule
+Positionnement & Ingénieur Data / IA opérationnel à double compétence (Infrastructure + Modélisation) \\\midrule
+Auteur \& concepteur & \textbf{MFENJOU ANAS CHERIF}\newline
+                      {\footnotesize\color{aiElectric}\textbf{Étudiant Chercheur en Intelligence Artificielle \& Ingénieur DevOps}} \\\midrule
+Rythme conseillé & 15 à 20 heures par semaine (Pratique intensive, laboratoires GPU, projets fil rouge) \\\midrule
+Stack technologique & Python, NumPy, Pandas, Scikit-Learn, PyTorch, Hugging Face, MLflow, Docker, FastAPI \\\bottomrule
+\end{tabularx}}
+
+\vspace{0.4cm}
+\begin{flushright}
+\begin{tikzpicture}
+  \node[draw=aiElectric!40,fill=mist,rounded corners=4pt,inner sep=6pt,text width=10.5cm,align=left] {
+    {\scriptsize\bfseries\color{aiElectric}\faPenNib\ PROGRAMME D'INGÉNIERIE CONÇU ET SIGNÉ PAR :}\\[2pt]
+    {\large\blackfont\color{aiNavy} MFENJOU ANAS CHERIF}\\[1pt]
+    {\footnotesize\bfseries\color{aiElectric} Étudiant Chercheur en Intelligence Artificielle \& Ingénieur DevOps}
+  };
+\end{tikzpicture}
+\end{flushright}
+
+\vspace{0.1cm}
+{\footnotesize\color{gray}Document de cadrage pédagogique - Spécialisation Data Science \& Intelligence Artificielle}
+\end{titlepage}
+
+% ============================ SOMMAIRE ================================
+\setcounter{tocdepth}{2}
+\titlecontents{section}[0pt]{\vspace{6pt}\color{aiNavy}\bfseries}
+  {\contentslabel[\thecontentslabel]{1.6em}}{}{\titlerule*[0.6pc]{.}\contentspage}
+\titlecontents{subsection}[1.6em]{\small}
+  {\contentslabel[\thecontentslabel]{2.3em}}{}{\titlerule*[0.6pc]{.}\contentspage}
+{\color{aiNavy}\blackfont\LARGE Sommaire du Cursus}\par\vspace{4pt}{\color{aiElectric}\rule{\linewidth}{1.2pt}}
+\tableofcontents
+
+\newpage
+% ======================================================================
+\section{Vision et Stratégie de Reconversion}
+% ======================================================================
+
+\subsection{L'Avantage Stratégique d'un Profil Systèmes et Réseaux en IA}
+
+La plupart des formations classiques en Data Science forment des statisticiens qui éprouvent des difficultés
+considérables à déployer leurs modèles, à gérer les contraintes mémoire des serveurs, à paralléliser les calculs
+sur des grappes GPU ou à sécuriser les flux de données. 
+
+\begin{atoutSys}[Une passerelle naturelle vers le Machine Learning Engineering et le MLOps]
+Venant d'un Master 1 en Systèmes et Réseaux, l'apprenant possède déjà des compétences rares et hautement recherchées dans l'industrie de l'IA :
+\begin{itemize}
+  \item \textbf{Culture Linux \& Shell} : aisance immédiate pour piloter des serveurs de calcul distants et orchestrer des conteneurs.
+  \item \textbf{Protocoles, API \& Réseaux} : compréhension intime des flux HTTP/REST/gRPC, de la latence, de la bande passante et des sockets pour servir des modèles en temps réel.
+  \item \textbf{Architecture matérielle} : sensibilité naturelle aux contraintes CPU/GPU, mémoires VRAM, entrées/sorties disque et virtualisation.
+  \item \textbf{Sécurité \& Fiabilité} : maîtrise de la gestion des identités, des certificats TLS et de la tolérance aux pannes.
+\end{itemize}
+\textbf{L'objectif de ce syllabus n'est pas de repartir de zéro}, mais d'injecter la rigueur mathématique, l'ingénierie des données et la maîtrise des modèles (ML classique, Deep Learning, Transformers) sur ce socle solide d'ingénieur système.
+\end{atoutSys}
+
+\subsection{Objectif Général de la Formation}
+Transformer un profil issu des Systèmes et Réseaux en un **Machine Learning Engineer / Data Scientist de haut niveau**, capable non seulement de modéliser des algorithmes d'apprentissage automatique de pointe (des arbres de décision aux LLMs), mais également de concevoir l'architecture de données, de déployer des pipelines automatisés et d'assurer le monitoring en environnement de production réel.
+
+\subsection{Matrice des 8 Compétences Clés Visées (K1 à K8)}
+{\small
+\begin{tabularx}{\linewidth}{>{\centering\arraybackslash\bfseries\color{white}\columncolor{aiElectric}}p{0.8cm}X}
+K1 & \textbf{Fondations Mathématiques \& Algorithmiques} : algèbre linéaire, calcul différentiel, probabilités/statistiques appliquées et programmation scientifique vectorisée en Python.\\
+K2 & \textbf{Ingénierie \& Analyse de Données (Data Wrangling \& EDA)} : manipulation avancée de données massives (Pandas, Polars, SQL), nettoyage, détection d'anomalies et dataviz.\\
+K3 & \textbf{Machine Learning Supervisé \& Non-Supervisé} : régression, classification, SVM, méthodes ensemblistes (Random Forest, XGBoost, LightGBM), clustering et réduction de dimension (PCA, t-SNE).\\
+K4 & \textbf{Deep Learning \& Réseaux de Neurones} : rétropropagation, architectures MLP, CNN (Vision), RNN/LSTM (Séquences temporelles) sous PyTorch.\\
+K5 & \textbf{Traitement Automatique du Langage Naturel (NLP) \& Transformers} : embeddings, mécanisme d'attention, architectures BERT, GPT et modèles multimodaux.\\
+K6 & \textbf{IA Générative, LLMs \& Architectures RAG} : fine-tuning (LoRA/QLoRA), chaînes de raisonnement, bases de données vectorielles (Qdrant, ChromaDB) et agents autonomes.\\
+K7 & \textbf{MLOps, Serving \& Déploiement Scalable} : conteneurisation Docker, API REST/gRPC rapides (FastAPI, Triton), registries de modèles (MLflow), CI/CD pour l'IA et optimisation d'inférence (ONNX, TensorRT, quantisation).\\
+K8 & \textbf{Éthique, Explicabilité \& Sécurité de l'IA} : interprétabilité (SHAP, LIME), robustesse aux attaques adversariales, conformité (RGPD / AI Act) et gestion des biais.\\
+\end{tabularx}}
+
+% ======================================================================
+\section{Architecture Globale et Calendrier du Cursus}
+% ======================================================================
+
+Le programme s'articule en **4 grandes phases progressives**, totalisant **12 modules exhaustifs** :
+
+\begin{center}
+\begin{tikzpicture}[node distance=0.4cm,
+  pbox/.style={rounded corners=4pt,minimum height=2.2cm,text width=3.7cm,align=left,inner sep=6pt,font=\footnotesize}]
+\node[pbox,fill=phase1Col!10,draw=phase1Col] (p1) {{\color{phase1Col}\bfseries Phase 1 (Mois 1-3)}\\[2pt]
+  \textbf{Fondations \& Data}\\[2pt]
+  Maths pour l'IA, Python scientifique, SQL avancé, Feature Engineering.};
+\node[pbox,fill=phase2Col!10,draw=phase2Col,right=of p1] (p2) {{\color{phase2Col}\bfseries Phase 2 (Mois 4-6)}\\[2pt]
+  \textbf{Machine Learning}\\[2pt]
+  Algorithmes supervisés, non-supervisés, XGBoost, validation rigoureuse.};
+\node[pbox,fill=phase3Col!10,draw=phase3Col,right=of p2] (p3) {{\color{phase3Col}\bfseries Phase 3 (Mois 7-9)}\\[2pt]
+  \textbf{Deep Learning \& NLP}\\[2pt]
+  PyTorch, CNN, RNNs, Transformers, LLMs \& RAG.};
+\node[pbox,fill=phase4Col!10,draw=phase4Col,right=of p3] (p4) {{\color{phase4Col}\bfseries Phase 4 (Mois 10-12)}\\[2pt]
+  \textbf{MLOps \& Production}\\[2pt]
+  FastAPI, MLflow, Docker, GPU serving, Projet final de bout en bout.};
+\end{tikzpicture}
+\end{center}
+
+\subsection{Vue Synoptique du Calendrier Annuel (Gantt)}
+\begin{center}
+\scalebox{0.92}{%
+\begin{ganttchart}[
+    x unit=0.98cm, y unit chart=0.52cm, y unit title=0.55cm,
+    vgrid={*1{line,dotted}}, hgrid style/.style={draw=line},
+    title/.append style={fill=aiNavy,draw=white}, title label font=\scriptsize\bfseries\color{white},
+    bar height=0.62, bar top shift=0.19, bar label font=\scriptsize,
+    bar/.append style={draw=none,rounded corners=1.5pt},
+    milestone label font=\scriptsize\bfseries, milestone/.append style={fill=aiCoral,draw=none},
+    group label font=\scriptsize\bfseries,
+    group/.append style={fill=aiNavy!80,draw=none},
+    group right shift=0, group top shift=.35, group height=.3, group peaks height=.15]{1}{12}
+  \gantttitle{Année de Spécialisation Data Science \& Intelligence Artificielle}{12}\\
+  \gantttitle[title/.append style={fill=aiElectric}]{M1}{1}\gantttitle[title/.append style={fill=aiElectric}]{M2}{1}\gantttitle[title/.append style={fill=aiElectric}]{M3}{1}\gantttitle[title/.append style={fill=aiElectric}]{M4}{1}\gantttitle[title/.append style={fill=aiElectric}]{M5}{1}\gantttitle[title/.append style={fill=aiElectric}]{M6}{1}\gantttitle[title/.append style={fill=aiElectric}]{M7}{1}\gantttitle[title/.append style={fill=aiElectric}]{M8}{1}\gantttitle[title/.append style={fill=aiElectric}]{M9}{1}\gantttitle[title/.append style={fill=aiElectric}]{M10}{1}\gantttitle[title/.append style={fill=aiElectric}]{M11}{1}\gantttitle[title/.append style={fill=aiElectric}]{M12}{1}\\
+  \ganttgroup{Phase 1 - Fondations \& Data}{1}{3}\\
+  \ganttbar[bar/.append style={fill=phase1Col}]{M1 Mathématiques \& Python Vectorisé}{1}{1}\\
+  \ganttbar[bar/.append style={fill=phase1Col}]{M2 Data Wrangling, EDA \& Dataviz}{2}{2}\\
+  \ganttbar[bar/.append style={fill=phase1Col}]{M3 SQL Avancé \& Ingestion Systèmes}{3}{3}\\
+  \ganttmilestone{Jalon 1 : Data Pipeline Validé}{3}\\
+  \ganttgroup{Phase 2 - Machine Learning}{4}{6}\\
+  \ganttbar[bar/.append style={fill=phase2Col}]{M4 ML Supervisé (Régression / Classif.)}{4}{4}\\
+  \ganttbar[bar/.append style={fill=phase2Col}]{M5 Arbres, Ensembles \& Boosting}{5}{5}\\
+  \ganttbar[bar/.append style={fill=phase2Col}]{M6 ML Non-Supervisé \& Réduction Dim.}{6}{6}\\
+  \ganttmilestone{Jalon 2 : Modèle Tabulaire en Compétition}{6}\\
+  \ganttgroup{Phase 3 - Deep Learning \& LLMs}{7}{9}\\
+  \ganttbar[bar/.append style={fill=phase3Col}]{M7 Deep Learning Fondamental (PyTorch)}{7}{7}\\
+  \ganttbar[bar/.append style={fill=phase3Col}]{M8 Computer Vision \& Séquences}{8}{8}\\
+  \ganttbar[bar/.append style={fill=phase3Col}]{M9 NLP, Transformers \& RAG / LLMs}{9}{9}\\
+  \ganttmilestone{Jalon 3 : Système RAG Multimodal}{9}\\
+  \ganttgroup{Phase 4 - MLOps \& Projet Final}{10}{12}\\
+  \ganttbar[bar/.append style={fill=phase4Col}]{M10 Serving, FastAPI \& Optimisation Inférence}{10}{10}\\
+  \ganttbar[bar/.append style={fill=phase4Col}]{M11 MLOps, CI/CD, MLflow \& GPU Infra}{11}{11}\\
+  \ganttbar[bar/.append style={fill=phase4Col}]{M12 Projet Capstone Industriel}{12}{12}\\
+  \ganttmilestone{Jalon 4 : Solution IA Déployée}{12}
+\end{ganttchart}}
+\end{center}
+
+% ======================================================================
+\section{Détail Exhaustif des 12 Modules}
+% ======================================================================
+
+% ----------------------------- PHASE 1 --------------------------------
+\subsection{PHASE 1 : Fondations Mathématiques \& Ingénierie des Données (Mois 1 à 3)}
+
+\begin{moduleIA}{phase1Col}{M1}{Mathématiques pour l'IA \& Calcul Vectorisé Python}{Mois 1}{60\,h}
+\item[Prérequis] Notions d'algèbre et d'analyse de Licence scientifique ; pratique des scripts shell.
+\item[Objectifs]
+  \begin{itemize}
+   \item Maîtriser l'algèbre linéaire computationnelle (vecteurs, matrices, projections, valeurs/vecteurs propres, décomposition SVD).
+   \item Comprendre le calcul différentiel multivarié (gradient, jacobienne, hessienne) et l'optimisation convexe (descente de gradient, variantes Adam/RMSprop).
+   \item Manipuler les probabilités bayésiennes, distributions usuelles et tests statistiques.
+   \item Coder de manière vectorisée et ultra-performante avec NumPy sans boucle \texttt{for}.
+  \end{itemize}
+\item[Contenu]
+  \begin{itemize}
+   \item Espaces vectoriels, opérations matricielles, produit scalaire, normes $L_1, L_2$, déterminants, inversion matricielle ;
+   \item Calcul matriciel des dérivées partielles, règle de dérivation en chaîne (chain rule) ;
+   \item Variables aléatoires, espérance, variance, covariance, théorème central limite, maximum de vraisemblance (MLE) ;
+   \item NumPy en profondeur : broadcasting, indexation booléenne avancée, algèbre linéaire numérique (\texttt{np.linalg}).
+  \end{itemize}
+\item[Progression]
+  \begin{semaines}
+   \item Algèbre linéaire appliquée : manipulation vectorielle, matrices, opérations fondamentales sous NumPy.
+   \item Calcul différentiel : fonctions multivariées, gradient, visualisation des surfaces de coût.
+   \item Probabilités \& Statistiques inférentielles : tests d'hypothèses, intervalles de confiance.
+   \item Optimisation numérique : implémentation de zéro (from scratch) d'un optimiseur par descente de gradient stochastique (SGD).
+  \end{semaines}
+\item[Laboratoire \& TP] Implémentation complète d'un algorithme de régression linéaire et logistique sans Scikit-Learn, uniquement avec NumPy vectorisé.
+\item[Livrable] Dépôt Git documenté comprenant la bibliothèque mathématique personnelle et les notebooks de démonstration.
+\item[Ressources clés] \emph{Mathematics for Machine Learning} (Deisenroth, Faisal) ; Cours 3Blue1Brown (Essence of Linear Algebra).
+\end{moduleIA}
+
+\begin{moduleIA}{phase1Col}{M2}{Data Wrangling, Analyse Exploratoire (EDA) \& Dataviz}{Mois 2}{60\,h}
+\item[Prérequis] M1.
+\item[Objectifs]
+  \begin{itemize}
+   \item Nettoyer, filtrer, fusionner et pivoter des jeux de données complexes et désordonnés.
+   \item Identifier et traiter les valeurs aberrantes (outliers), les valeurs manquantes et les incohérences de types.
+   \item Réaliser une analyse exploratoire rigoureuse (EDA) pour formuler des hypothèses métiers.
+   \item Créer des visualisations analytiques percutantes avec Matplotlib, Seaborn et Plotly.
+  \end{itemize}
+\item[Contenu]
+  \begin{itemize}
+   \item Maîtrise de Pandas : Indexation, \texttt{groupby}, \texttt{agg}, \texttt{merge}, \texttt{pivot\_table}, gestion des séries temporelles (\texttt{DatetimeIndex}, fenêtres glissantes) ;
+   \item Introduction à Polars : traitement ultra-rapide en Rust pour les volumes de données dépassant la RAM ;
+   \item Feature Engineering initial : encodage de variables catégorielles (One-Hot, Ordinal, Target Encoding), normalisation et standardisation (MinMax, RobustScaler) ;
+   \item Dataviz descriptive et interactive : histogrammes, heatmaps de corrélation, pairplots, graphiques interactifs Plotly.
+  \end{itemize}
+\item[Progression]
+  \begin{semaines}
+   \item Structures de données Pandas avancées et techniques de manipulation mémoire efficiente.
+   \item Stratégies de nettoyage : imputation statistique, détection multivariée des anomalies (Isolation Forest, IQR).
+   \item Analyse exploratoire méthodique : corrélations, multicolinéarité (VIF) et formulations d'insights.
+   \item Visualisation de données pour décideurs et ingénieurs : dashboards statiques et interactifs.
+  \end{semaines}
+\item[Laboratoire \& TP] Audit complet et nettoyage d'un jeu de données réseau réel (logs de serveurs web / flux NetFlow avec plusieurs millions de lignes).
+\item[Livrable] Rapport d'analyse exploratoire interactif avec prédictions de charge et identification d'anomalies.
+\item[Ressources clés] \emph{Python for Data Analysis} (Wes McKinney) ; Documentation Polars.
+\end{moduleIA}
+
+\begin{moduleIA}{phase1Col}{M3}{Bases de Données, SQL Avancé \& Ingestion de Données}{Mois 3}{60\,h}
+\item[Prérequis] Notions d'administration Linux et réseaux (acquis M1 Systèmes).
+\item[Objectifs]
+  \begin{itemize}
+   \item Extraire et transformer des données massives avec du SQL analytique de haut vol.
+   \item Concevoir des schémas de données adaptés à l'analytique (Star Schema, Snowflake).
+   \item Interfacer Python avec des bases SQL et NoSQL (PostgreSQL, ClickHouse, MongoDB, Redis).
+   \item Construire des pipelines d'ingestion automatisés (ETL / ELT) avec ordonnancement.
+  \end{itemize}
+\item[Contenu]
+  \begin{itemize}
+   \item SQL analytique avancé : CTE récursives, fonctions de fenêtrage (\texttt{ROW\_NUMBER}, \texttt{LEAD}, \texttt{LAG}, \texttt{RANK}), agrégations temporelles ;
+   \item Bases orientées colonnes pour le Big Data analytique (ClickHouse, DuckDB) ;
+   \item Moteurs NoSQL pour données non-structurées : MongoDB (documents JSON) et Redis (cache haute performance) ;
+   \item Connexion sécurisée Python : SQLAlchemy ORM, psycopg3, requêtes asynchrones et batch processing.
+  \end{itemize}
+\item[Progression]
+  \begin{semaines}
+   \item Requêtes SQL avancées et optimisation d'indexation (plans d'exécution EXPLAIN ANALYZE).
+   \item DuckDB pour l'analyse de gros fichiers Parquet en local sans infrastructure lourde.
+   \item Ingestion de flux de données système (syslog, métriques CPU/RAM/Bande passante) vers PostgreSQL.
+   \item Automatisation de pipeline ETL complet avec validation de schéma (\texttt{pydantic}, \texttt{great\_expectations}).
+  \end{semaines}
+\item[Laboratoire \& TP] Pipeline de capture, parsing et stockage analytique de métriques d'infrastructure système en temps réel.
+\item[Livrable] Architecture de base de données analytique opérationnelle alimentée par scripts automatisés.
+\item[Ressources clés] SQL for Data Analysis (Cathy Tanimura) ; Documentation DuckDB.
+\end{moduleIA}
+
+% ----------------------------- PHASE 2 --------------------------------
+\subsection{PHASE 2 : Machine Learning Classique \& Méthodes Avancées (Mois 4 à 6)}
+
+\begin{moduleIA}{phase2Col}{M4}{Machine Learning Supervisé Fondamental}{Mois 4}{60\,h}
+\item[Prérequis] M1, M2, M3.
+\item[Objectifs]
+  \begin{itemize}
+   \item Maîtriser la théorie et l'implémentation des algorithmes supervisés de base.
+   \item Construire des pipelines de pré-traitement reproductibles avec Scikit-Learn.
+   \item Éviter le surapprentissage (overfitting) et maîtriser le compromis biais-variance.
+   \item Évaluer rigoureusement les modèles selon des métriques adaptées au contexte métier.
+  \end{itemize}
+\item[Contenu]
+  \begin{itemize}
+   \item Régression Linéaire multiple, Ridge ($L_2$), Lasso ($L_1$), ElasticNet ;
+   \item Classification binaire et multiclasse : Régression Logistique, K-Nearest Neighbors (KNN), Naive Bayes ;
+   \item Support Vector Machines (SVM) : marge maximale, fonctions noyaux (RBF, polynomial) ;
+   \item Métriques d'évaluation : RMSE, MAE, $R^2$, Matrice de confusion, Précision, Rappel, F1-score, courbe ROC et AUC ;
+   \item Validation croisée (K-Fold, Stratified K-Fold), fuites de données (data leakage) et \texttt{sklearn.pipeline.Pipeline}.
+  \end{itemize}
+\item[Progression]
+  \begin{semaines}
+   \item Formulation mathématique des modèles linéaires et régularisation.
+   \item Classification, probabilités calibrées et gestion des classes déséquilibrées (SMOTE, class weight).
+   \item Pipelines Scikit-Learn : transformateurs personnalisés, sélection de caractéristiques (RFE, SelectKBest).
+   \item Optimisation des hyperparamètres : GridSearch, RandomSearch et recherche bayésienne (Optuna).
+  \end{semaines}
+\item[Laboratoire \& TP] Prédiction des pannes de disques durs dans un datacenter (Dataset Backblaze SMART metrics) avec contrainte stricte sur le faux positif.
+\item[Livrable] Modèle de détection prédictive avec pipeline automatisé et rapport d'évaluation chiffré.
+\item[Ressources clés] \emph{Hands-On Machine Learning with Scikit-Learn, Keras, and TensorFlow} (Aurélien Géron).
+\end{moduleIA}
+
+\begin{moduleIA}{phase2Col}{M5}{Arbres de Décision, Ensembles \& Algorithmes de Gradient Boosting}{Mois 5}{60\,h}
+\item[Prérequis] M4.
+\item[Objectifs]
+  \begin{itemize}
+   \item Comprendre les mécanismes internes des arbres de décision (critères de Gini, entropie, élagage).
+   \item Exploiter la puissance du Bagging (Random Forest) et du Boosting (AdaBoost, Gradient Boosting).
+   \item Maîtriser les fleurons de l'industrie tabulaire : XGBoost, LightGBM et CatBoost.
+   \item Interpréter l'importance des variables et expliquer chaque prédiction individuelle.
+  \end{itemize}
+\item[Contenu]
+  \begin{itemize}
+   \item Arbres CART : construction, division des nœuds, régularisation de la profondeur ;
+   \item Forêts aléatoires : sous-échantillonnage bootstrap, agrégation, estimation Out-Of-Bag (OOB) ;
+   \item Théorie du Gradient Boosting : optimisation dans l'espace des fonctions, résidus pseudo-gradient ;
+   \item XGBoost (optimisation de second ordre, régularisation tree shrinkage), LightGBM (GOSS, histogrammes), CatBoost (variables catégorielles natives) ;
+   \item Explicabilité des modèles : Feature Importance intrinsèque vs SHAP values (Shapley Additive Explanations).
+  \end{itemize}
+\item[Progression]
+  \begin{semaines}
+   \item Des arbres de décision simples aux forêts aléatoires.
+   \item Principes fondamentaux du boosting et implémentation XGBoost.
+   \item Comparatif empirique : LightGBM vs CatBoost sur données volumineuses avec tuning Optuna.
+   \item Analyse d'explicabilité poussée avec la bibliothèque SHAP.
+  \end{semaines}
+\item[Laboratoire \& TP] Détection d'intrusions réseau (Dataset NSL-KDD ou CICIDS) via XGBoost/LightGBM avec explicabilité complète des alertes.
+\item[Livrable] Modèle hautement performant atteignant un score F1 optimal avec analyse d'interprétabilité SHAP détaillée.
+\item[Ressources clés] Documentation officielle XGBoost \& LightGBM ; Christoph Molnar, \emph{Interpretable Machine Learning}.
+\end{moduleIA}
+
+\begin{moduleIA}{phase2Col}{M6}{Apprentissage Non-Supervisé, Détection d'Anomalies \& Séries Temporelles}{Mois 6}{60\,h}
+\item[Prérequis] M4, M5.
+\item[Objectifs]
+  \begin{itemize}
+   \item Découvrir des structures cachées dans des données non étiquetées.
+   \item Segmenter des populations et réduire la dimensionnalité sans perte d'information majeure.
+   \item Détecter des anomalies sans supervision dans des flux d'événements.
+   \item Modéliser et prédire des séries temporelles (forecast).
+  \end{itemize}
+\item[Contenu]
+  \begin{itemize}
+   \item Algorithmes de clustering : K-Means, K-Medoids, DBSCAN (clustering basé sur la densité), Clustering Hiérarchique (Dendrogrammes) ;
+   \item Évaluation de clustering : Score Silhouette, indice de Davies-Bouldin, méthode du coude (Elbow) ;
+   \item Réduction de dimension : ACP (PCA), t-SNE et UMAP pour la projection haute dimension ;
+   \item Détection d'anomalies : Isolation Forest, Local Outlier Factor (LOF), One-Class SVM ;
+   \item Séries temporelles : stationnarité, autocorrélation (ACF/PACF), modèles ARIMA, SARIMAX et Prophet.
+  \end{itemize}
+\item[Progression]
+  \begin{semaines}
+   \item Clustering et segmentation : pratique de K-Means et DBSCAN.
+   \item Compression d'espace et visualisation : PCA et projection UMAP.
+   \item Détection d'anomalies non supervisée sur flux de trafic réseau.
+   \item Prévision de séries temporelles (forecasting de la consommation de bande passante).
+  \end{semaines}
+\item[Laboratoire \& TP] Système automatique de détection d'attaques DDoS ou d'exfiltration de données sans labels préalables.
+\item[Livrable] Notebook de clustering et modèle de détection d'anomalies avec alertes en temps réel.
+\item[Ressources clés] Rob J Hyndman, \emph{Forecasting: Principles and Practice} ; Documentation UMAP-learn.
+\end{moduleIA}
+
+% ----------------------------- PHASE 3 --------------------------------
+\subsection{PHASE 3 : Deep Learning, Vision, NLP \& Grands Modèles de Langage (Mois 7 à 9)}
+
+\begin{moduleIA}{phase3Col}{M7}{Deep Learning Fondamental avec PyTorch}{Mois 7}{60\,h}
+\item[Prérequis] M1 (calcul tensoriel, gradient), M4.
+\item[Objectifs]
+  \begin{itemize}
+   \item Comprendre les fondations des réseaux de neurones profonds (Perceptron multicouche - MLP).
+   \item Maîtriser le graphe de calcul dynamique et le moteur d'autograd de PyTorch.
+   \item Écrire des boucles d'entraînement, de validation et de test modulaires et réutilisables.
+   \item Diagnostiquer et corriger les instabilités (vanishing/exploding gradients, surapprentissage).
+  \end{itemize}
+\item[Contenu]
+  \begin{itemize}
+   \item Neurone artificiel, fonctions d'activation (ReLU, LeakyReLU, GELU, Sigmoid, Softmax) ;
+   \item Rétropropagation du gradient (Backpropagation) pas à pas ;
+   \item PyTorch core : \texttt{torch.Tensor}, allocation GPU (\texttt{cuda}), \texttt{nn.Module}, \texttt{Dataset}, \texttt{DataLoader} ;
+   \item Techniques de régularisation profonde : Dropout, Batch Normalization, Layer Normalization, Weight Decay ;
+   \item Optimiseurs modernes : SGD avec Momentum, AdamW, gestionnaires de taux d'apprentissage (Learning Rate Schedulers).
+  \end{itemize}
+\item[Progression]
+  \begin{semaines}
+   \item Tenseurs PyTorch, autograd et implémentation d'un MLP complet en pur tenseur.
+   \item Structuration de projet avec \texttt{torch.nn} et \texttt{torch.utils.data}.
+   \item Gestion de l'entraînement GPU, checkpoints de modèles, early stopping.
+   \item Suivi des métriques avec Weights \& Biases (WandB) et TensorBoard.
+  \end{semaines}
+\item[Laboratoire \& TP] Entraînement d'un MLP profond pour la classification de trafic chiffré avec suivi télémétrique WandB sur GPU.
+\item[Livrable] Architecture logicielle d'entraînement propre, modulaire et orientée objet sous PyTorch.
+\item[Ressources clés] Cours \emph{Deep Learning Specialization} (Andrew Ng) ; Documentation officielle PyTorch.
+\end{moduleIA}
+
+\begin{moduleIA}{phase3Col}{M8}{Vision par Ordinateur (CNN) \& Traitement des Séquences}{Mois 8}{60\,h}
+\item[Prérequis] M7.
+\item[Objectifs]
+  \begin{itemize}
+   \item Comprendre et manipuler les opérations de convolution spatiale pour les données 2D/images.
+   \item Utiliser le Transfer Learning avec des architectures vision de pointe (ResNet, EfficientNet, ConvNeXt).
+   \item Maîtriser le traitement des données séquentielles avec les RNNs, LSTMs et GRUs.
+  \end{itemize}
+\item[Contenu]
+  \begin{itemize}
+   \item Réseaux de neurones convolutifs (CNN) : filtres, stride, padding, pooling, champ récepteur (receptive field) ;
+   \item Architectures classiques et modernes : VGG, ResNet (connexions résiduelles), Vision Transformers (ViT) (introduction) ;
+   \item Augmentation de données (Albumentations, torchvision transforms) ;
+   \item Transfer Learning \& Fine-tuning : gel des couches (freezing), adaptation de la tête de classification ;
+   \item Réseaux récurrents pour séquences : RNN, LSTM (portes d'oubli, d'entrée, de sortie) et GRU.
+  \end{itemize}
+\item[Progression]
+  \begin{semaines}
+   \item Fondations des CNNs et écriture d'une architecture convolutive personnalisée.
+   \item Transfer Learning appliqué : classification d'images avec ResNet50 pré-entraîné.
+   \item Détection d'objets (introduction à YOLOv8) et segmentation d'images.
+   \item Réseaux récurrents LSTM pour l'analyse de séquences de paquets réseau dans le temps.
+  \end{semaines}
+\item[Laboratoire \& TP] Détection visuelle automatique de défauts de câblage et d'équipements dans des racks de serveurs par Transfer Learning.
+\item[Livrable] Modèle de vision entraîné, avec pipeline d'évaluation et matrice de confusion par classe.
+\item[Ressources clés] CS231n: Deep Learning for Computer Vision (Stanford University).
+\end{moduleIA}
+
+\begin{moduleIA}{phase3Col}{M9}{NLP, Architectures Transformers, RAG \& Grands Modèles de Langage (LLMs)}{Mois 9}{60\,h}
+\item[Prérequis] M7, M8.
+\item[Objectifs]
+  \begin{itemize}
+   \item Comprendre l'évolution du NLP : de Word2Vec / TF-IDF aux Transformers.
+   \item Décortiquer le mécanisme d'auto-attention (Self-Attention) et les blocs Encodeur / Décodeur.
+   \item Manipuler l'écosystème Hugging Face (Transformers, Datasets, Tokenizers, Accelerate).
+   \item Concevoir un système complet de Retrieval-Augmented Generation (RAG) avec base vectorielle.
+   \item Maîtriser les principes du fine-tuning efficace en paramètres (PEFT, LoRA, QLoRA).
+  \end{itemize}
+\item[Contenu]
+  \begin{itemize}
+   \item Tokenization moderne (BPE, WordPiece), Embeddings sémantiques denses ;
+   \item L'article fondateur \emph{Attention Is All You Need} : Multi-Head Attention, encodage positionnel, résidus ;
+   \item Modèles Encodeurs (BERT, RoBERTa) vs Décodeurs (GPT, Llama, Mistral) ;
+   \item Architecture RAG : chunking intelligent, modèles d'embedding (BGE, OpenAI), bases vectorielles (Qdrant, ChromaDB, PGVector), re-ranking (Cross-Encoders) ;
+   \item Fine-tuning de LLMs Open-Source avec LoRA/QLoRA sur GPU contraint.
+  \end{itemize}
+\item[Progression]
+  \begin{semaines}
+   \item NLP classique, tokenization avancée et embeddings sémantiques.
+   \item Anatomie détaillée de l'architecture Transformer et manipulation de l'API Hugging Face.
+   \item Conception d'un pipeline RAG performant (ingestion, vectorisation, recherche hybride mot-clé + sémantique, génération).
+   \item Fine-tuning d'un modèle Llama-3 / Mistral 7B via QLoRA sur une tâche spécialisée.
+  \end{semaines}
+\item[Laboratoire \& TP] Assistant intelligent technique (RAG) capable de répondre avec précision sur l'ensemble des RFCs réseaux et des manuels d'infrastructure internes, avec citations des sources.
+\item[Livrable] Système RAG complet déployé localement avec interface utilisateur de chat (Streamlit ou Chainlit).
+\item[Ressources clés] Hugging Face NLP Course (gratuit) ; Jay Alammar, \emph{The Illustrated Transformer}.
+\end{moduleIA}
+
+% ----------------------------- PHASE 4 --------------------------------
+\subsection{PHASE 4 : Ingénierie MLOps, Déploiement Scalable \& Projet Final (Mois 10 à 12)}
+
+\begin{moduleIA}{phase4Col}{M10}{Serving Haute Performance, FastAPI \& Optimisation de Modèles}{Mois 10}{60\,h}
+\item[Prérequis] M7, M9, acquis solides en réseaux (protocoles, ports, proxies).
+\item[Objectifs]
+  \begin{itemize}
+   \item Transformer un modèle expérimental (.pt, .pkl) en un microservice d'inférence prêt pour la production.
+   \item Optimiser la latence et le débit (throughput) d'inférence (quantisation 8-bit / 4-bit, élagage, ONNX).
+   \item Développer des APIs asynchrones robustes avec FastAPI et gRPC.
+   \item Maîtriser le serving spécialisé de LLMs (vLLM, Ollama, TGI).
+  \end{itemize}
+\item[Contenu]
+  \begin{itemize}
+   \item Développement d'API d'inférence avec FastAPI : schémas Pydantic stricts, validation, batching dynamique de requêtes ;
+   \item Formats d'échange de modèles : ONNX (Open Neural Network Exchange), TorchScript ;
+   \item Moteurs d'optimisation d'inférence : ONNX Runtime, TensorRT pour GPU Nvidia ;
+   \item Quantisation de modèles : Post-Training Quantization (PTQ), AWQ, GGUF ;
+   \item Serving de LLMs haute cadence avec \texttt{vLLM} (PagedAttention, continuous batching).
+  \end{itemize}
+\item[Progression]
+  \begin{semaines}
+   \item Conception d'une API d'inférence REST asynchrone avec FastAPI et benchmarks de charge (Locust).
+   \item Conversion et accélération de modèles PyTorch vers ONNX Runtime et TensorRT.
+   \item Quantisation de réseaux de neurones profonds et de LLMs (évaluation du compromis vitesse/précision).
+   \item Déploiement d'un moteur de serving vLLM pour modèle de langage à grande échelle.
+  \end{semaines}
+\item[Laboratoire \& TP] Benchmark et optimisation d'une API de scoring d'anomalies en temps réel passant de 120\,ms à moins de 8\,ms de latence par requête.
+\item[Livrable] Microservice d'inférence haut débit conteneurisé avec documentation interactive Swagger/OpenAPI.
+\item[Ressources clés] Documentation officielle FastAPI ; Guide d'optimisation Nvidia TensorRT.
+\end{moduleIA}
+
+\begin{moduleIA}{phase4Col}{M11}{MLOps : Registries, CI/CD, Monitoring \& Infrastructure IA}{Mois 11}{60\,h}
+\item[Prérequis] M10, compétences Linux \& virtualisation (atout Master 1).
+\item[Objectifs]
+  \begin{itemize}
+   \item Gérer le cycle de vie complet des modèles d'apprentissage automatique (Model Lifecycle).
+   \item Traquer les expérimentations et versionner les artefacts avec MLflow.
+   \item Mettre en place des pipelines de CI/CD automatisés pour l'entraînement et le déploiement de modèles.
+   \item Détecter la dérive des données (Data Drift) et la dérive des concepts (Concept Drift) en production.
+  \end{itemize}
+\item[Contenu]
+  \begin{itemize}
+   \item Tracking d'expériences et Model Registry avec MLflow / DVC (Data Version Control) ;
+   \item Conteneurisation avancée pour l'IA : Dockerfiles multi-stage, images CUDA optimisées pour GPU ;
+   \item Pipelines CI/CD pour le ML (GitHub Actions / GitLab CI) : tests unitaires de données, linting, tests de non-régression de performance du modèle ;
+   \item Monitoring en production : détection du drift avec Evidently AI, métriques système Prometheus \& dashboards Grafana ;
+   \item Notions d'orchestration distribuée : Kubernetes (K8s) et opérateurs ML (KServe, Ray).
+  \end{itemize}
+\item[Progression]
+  \begin{semaines}
+   \item Mise en place d'un serveur de tracking MLflow avec stockage d'artefacts distant.
+   \item Gestion des versions de données massives avec DVC synchronisé sur stockage S3/MinIO.
+   \item Pipeline CI/CD automatisé entraînant, testant et publiant automatiquement une image Docker de modèle.
+   \item Tableau de bord Grafana et alertes automatiques en cas de baisse de performance ou de dérive des données.
+  \end{semaines}
+\item[Laboratoire \& TP] Déploiement d'une chaîne MLOps complète : du commit de code à la mise en production du conteneur supervisé avec détection de dérive.
+\item[Livrable] Infrastructure MLOps automatisée entièrement documentée et reproductible via \texttt{docker-compose} et scripts CI/CD.
+\item[Ressources clés] Chip Huyen, \emph{Designing Machine Learning Systems} ; Documentation MLflow.
+\end{moduleIA}
+
+\begin{moduleIA}{aiNavy}{M12}{Projet Capstone Industriel de Fin de Cursus \& Soutenance}{Mois 12}{80\,h}
+\item[Prérequis] Ensemble des modules M1 à M11.
+\item[Objectifs]
+  \begin{itemize}
+   \item Concevoir et livrer une solution d'intelligence artificielle complète, autonome et prête pour la production.
+   \item Résoudre une problématique complexe tirant parti de la double compétence Systèmes/Réseaux + IA.
+   \item Rédiger une documentation technique et scientifique irréprochable et soutenir devant des pairs.
+  \end{itemize}
+\item[Contenu]
+  \begin{itemize}
+   \item Choix du sujet parmi 3 thématiques majeures recommandées (ou sujet sur-mesure validé) :
+     \begin{enumerate}[label=\textbf{\alph*)}]
+       \item \textbf{AIOps / NetAI} : Détection prédictive d'incidents d'infrastructure et auto-remédiation par agents LLM.
+       \item \textbf{Cybersécurité IA} : Système multimodal de détection d'attaques réseau complexes avec explicabilité SHAP en temps réel.
+       \item \textbf{Copilote Technique d'Entreprise} : Plateforme RAG privée sécurisée intégrée aux annuaires et systèmes internes.
+     \end{enumerate}
+   \item Étapes clés : Cadrage, collecte/ingestion des données, modélisation rigoureuse, pipeline d'entraînement traqué (MLflow), microservice optimisé (FastAPI/Docker), monitoring du drift et interface utilisateur.
+  \end{itemize}
+\item[Progression]
+  \begin{semaines}
+   \item Cadrage du projet, revue de l'état de l'art, architecture système et préparation du dataset.
+   \item Développement et comparaison de modèles (Baseline $\rightarrow$ ML avancé $\rightarrow$ Deep Learning).
+   \item Packaging MLOps, conteneurisation, optimisation de l'inférence et mise en place du monitoring.
+   \item Tests de charge finaux, rédaction du mémoire technique de fin de cursus et répétition de la soutenance.
+  \end{semaines}
+\item[Livrables] 
+  \begin{itemize}
+   \item Dépôt GitHub complet, documenté, avec intégration continue opérationnelle ;
+   \item Image Docker du service déployable en une seule commande ;
+   \item Rapport technique de fin d'études détaillant la méthodologie, les résultats et les perspectives ;
+   \item Démonstration en direct (Live Demo).
+  \end{itemize}
+\item[Évaluation] Démonstration technique en conditions réelles, revue approfondie du code source et soutenance du projet.
+\end{moduleIA}
+
+% ======================================================================
+\section{Environnement Technologique \& Outils du Cursus}
+% ======================================================================
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{>{\bfseries\color{aiNavy}}p{3.8cm}X}
+\rowcolor{aiNavy}\color{white}Domaine & \color{white}\bfseries Technologies \& Outils Maîtrisés\\
+Langages \& Core & Python 3.11+, SQL analytique, Bash/Shell, C++ (notions d'interopérabilité)\\
+\rowcolor{mist}Manipulation de données & NumPy, Pandas, Polars, DuckDB, SciPy, PyArrow\\
+Visualisation & Matplotlib, Seaborn, Plotly, Streamlit\\
+\rowcolor{mist}Machine Learning classique & Scikit-Learn, XGBoost, LightGBM, CatBoost, Optuna, SHAP\\
+Deep Learning & PyTorch, Torchvision, Torchaudio, PyTorch Lightning\\
+\rowcolor{mist}NLP \& LLMs & Hugging Face (Transformers, Datasets, PEFT), LangChain, LlamaIndex, vLLM\\
+Bases de données & PostgreSQL, ClickHouse, Redis, Qdrant, ChromaDB, PGVector\\
+\rowcolor{mist}MLOps \& Déploiement & FastAPI, Docker, Docker Compose, MLflow, DVC, Evidently AI, ONNX Runtime\\
+Environnement de calcul & Linux Ubuntu 22.04/24.04 LTS, Nvidia CUDA Toolkit, JupyterLab, VS Code, Git\\
+\end{tabularx}
+\end{center}
+
+\subsection{Configuration Matérielle Recommandée}
+Pour tirer le meilleur parti de ce cursus et exécuter des modèles de Deep Learning localement :
+\begin{itemize}
+  \item \textbf{Processeur (CPU)} : 8 cœurs minimum (Intel Core i7/i9 ou AMD Ryzen 7/9).
+  \item \textbf{Mémoire vive (RAM)} : 32 Go vivement recommandés (16 Go strict minimum pour les phases 1 et 2).
+  \item \textbf{Carte Graphique (GPU)} : Carte Nvidia dédiée indispensable pour PyTorch et CUDA, avec au minimum 8 Go de VRAM (ex. RTX 3060/4060 ou supérieur).
+  \item \textbf{Stockage} : 1 To SSD NVMe (les datasets de vision et les poids de LLMs demandent un débit d'accès rapide).
+  \item \textbf{Cloud / Alternatives gratuites} : Utilisation de Google Colab (GPU T4/A100), Kaggle Kernels ou instances de calcul louées à l'heure (RunPod, Vast.ai) pour les gros entraînements.
+\end{itemize}
+
+% ======================================================================
+\section{Feuille de Route pour la Reconversion (Roadmap Carrière)}
+% ======================================================================
+
+\begin{info}
+\textbf{Le positionnement idéal sur le marché du travail :}
+Avec un Master 1 en Systèmes \& Réseaux complété par ce syllabus intensif, l'apprenant ne doit pas se positionner comme un simple « analyste de données junior », mais revendiquer des postes hautement valorisés à la frontière du génie logiciel et de la science des données :
+\begin{itemize}
+  \item \textbf{Machine Learning Engineer (MLE)} : spécialité dans la mise en production, l'optimisation et la scalabilité des modèles.
+  \item \textbf{MLOps Engineer} : spécialiste de l'infrastructure d'apprentissage automatique, des pipelines CI/CD de données et des clusters GPU.
+  \item \textbf{Data Engineer / IA Architect} : spécialiste de l'ingestion massive, des architectures distribuées et de l'intégration de modèles.
+\end{itemize}
+\end{info}
+
+\vspace{0.4cm}
+\begin{center}
+\begin{tikzpicture}
+  \node[draw=aiNavy,fill=mist,rounded corners=4pt,inner sep=10pt,text width=14cm,align=center] {
+    {\large\blackfont\color{aiNavy} ENGAGEMENT D'EXCELLENCE PÉDAGOGIQUE}\\[4pt]
+    {\small Ce syllabus a été conçu pour allier la rigueur mathématique des plus grandes universités à l'exigence opérationnelle des meilleures équipes d'ingénierie IA.}\\[6pt]
+    {\bfseries\color{aiElectric} MFENJOU ANAS CHERIF}\\[1pt]
+    {\footnotesize Étudiant Chercheur en Intelligence Artificielle \& Ingénieur DevOps}
+  };
+\end{tikzpicture}
+\end{center}
+
+\end{document}

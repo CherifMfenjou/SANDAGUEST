@@ -1,0 +1,73 @@
+ville,zone_agroecologique,mois_num,mois,temperature_moy_c,pluviometrie_mm,irradiation_solaire_kwh_m2_j,humidite_pct,incidence_paludisme_p1000,rendement_pv_estime_pct
+Yaoundé,Forêt bimodale (Plateau Sud),1,Janvier,25.1,22,5.1,72,18.2,16.89
+Yaoundé,Forêt bimodale (Plateau Sud),2,Février,25.8,48,5.3,70,16.5,16.84
+Yaoundé,Forêt bimodale (Plateau Sud),3,Mars,25.4,145,5.0,76,19.4,16.87
+Yaoundé,Forêt bimodale (Plateau Sud),4,Avril,24.9,195,4.8,80,26.8,16.91
+Yaoundé,Forêt bimodale (Plateau Sud),5,Mai,24.5,215,4.6,82,31.5,16.94
+Yaoundé,Forêt bimodale (Plateau Sud),6,Juin,23.8,155,4.2,84,29.0,16.99
+Yaoundé,Forêt bimodale (Plateau Sud),7,Juillet,23.1,75,3.9,85,22.4,17.05
+Yaoundé,Forêt bimodale (Plateau Sud),8,Août,23.2,95,3.8,85,20.8,17.04
+Yaoundé,Forêt bimodale (Plateau Sud),9,Septembre,23.7,240,4.3,84,25.6,17.0
+Yaoundé,Forêt bimodale (Plateau Sud),10,Octobre,23.9,295,4.5,83,33.4,16.99
+Yaoundé,Forêt bimodale (Plateau Sud),11,Novembre,24.4,105,4.9,79,28.1,16.95
+Yaoundé,Forêt bimodale (Plateau Sud),12,Décembre,24.7,25,5.0,75,20.5,16.92
+Douala,Littoral monomodal humide,1,Janvier,27.8,38,4.8,80,21.0,16.68
+Douala,Littoral monomodal humide,2,Février,28.3,65,5.0,79,20.4,16.64
+Douala,Littoral monomodal humide,3,Mars,28.0,185,4.7,82,24.1,16.67
+Douala,Littoral monomodal humide,4,Avril,27.7,245,4.6,84,29.5,16.69
+Douala,Littoral monomodal humide,5,Mai,27.2,340,4.3,86,35.2,16.73
+Douala,Littoral monomodal humide,6,Juin,26.1,480,3.6,89,41.0,16.82
+Douala,Littoral monomodal humide,7,Juillet,25.0,710,3.1,92,44.8,16.9
+Douala,Littoral monomodal humide,8,Août,24.9,760,3.0,92,46.2,16.91
+Douala,Littoral monomodal humide,9,Septembre,25.6,560,3.5,90,42.5,16.85
+Douala,Littoral monomodal humide,10,Octobre,26.2,365,4.0,88,36.8,16.81
+Douala,Littoral monomodal humide,11,Novembre,27.0,115,4.5,85,27.4,16.75
+Douala,Littoral monomodal humide,12,Décembre,27.5,32,4.7,82,22.6,16.71
+Garoua,Soudano-sahélienne (Nord),1,Janvier,26.4,0,6.1,26,8.4,16.19
+Garoua,Soudano-sahélienne (Nord),2,Février,29.2,0,6.4,23,6.8,15.98
+Garoua,Soudano-sahélienne (Nord),3,Mars,32.8,8,6.5,28,6.2,15.7
+Garoua,Soudano-sahélienne (Nord),4,Avril,33.5,45,6.2,46,7.5,16.24
+Garoua,Soudano-sahélienne (Nord),5,Mai,31.0,115,5.8,62,14.2,16.44
+Garoua,Soudano-sahélienne (Nord),6,Juin,28.4,150,5.4,74,24.6,16.64
+Garoua,Soudano-sahélienne (Nord),7,Juillet,26.8,205,4.9,80,36.4,16.76
+Garoua,Soudano-sahélienne (Nord),8,Août,26.2,240,4.7,83,42.8,16.81
+Garoua,Soudano-sahélienne (Nord),9,Septembre,27.0,165,5.3,79,38.5,16.75
+Garoua,Soudano-sahélienne (Nord),10,Octobre,28.6,48,5.9,64,25.0,16.62
+Garoua,Soudano-sahélienne (Nord),11,Novembre,27.8,2,6.2,38,13.6,16.68
+Garoua,Soudano-sahélienne (Nord),12,Décembre,25.9,0,6.0,28,9.5,16.23
+Bafoussam,Hauts-Plateaux de l'Ouest,1,Janvier,20.8,14,5.4,60,9.2,17.23
+Bafoussam,Hauts-Plateaux de l'Ouest,2,Février,21.5,32,5.6,58,8.8,17.17
+Bafoussam,Hauts-Plateaux de l'Ouest,3,Mars,21.3,125,5.2,68,11.5,17.19
+Bafoussam,Hauts-Plateaux de l'Ouest,4,Avril,20.9,175,4.9,76,15.6,17.22
+Bafoussam,Hauts-Plateaux de l'Ouest,5,Mai,20.5,190,4.7,80,18.4,17.25
+Bafoussam,Hauts-Plateaux de l'Ouest,6,Juin,19.8,170,4.3,83,19.2,17.31
+Bafoussam,Hauts-Plateaux de l'Ouest,7,Juillet,19.1,210,3.9,86,20.5,17.36
+Bafoussam,Hauts-Plateaux de l'Ouest,8,Août,19.0,235,3.8,87,22.1,17.37
+Bafoussam,Hauts-Plateaux de l'Ouest,9,Septembre,19.5,275,4.2,85,23.8,17.33
+Bafoussam,Hauts-Plateaux de l'Ouest,10,Octobre,19.9,240,4.6,81,21.0,17.3
+Bafoussam,Hauts-Plateaux de l'Ouest,11,Novembre,20.4,65,5.2,70,14.2,17.26
+Bafoussam,Hauts-Plateaux de l'Ouest,12,Décembre,20.6,12,5.4,62,10.1,17.24
+Ngaoundéré,Hautes savanes guinéennes (Adamaoua),1,Janvier,21.2,2,6.0,35,7.5,17.2
+Ngaoundéré,Hautes savanes guinéennes (Adamaoua),2,Février,22.8,5,6.2,32,6.9,17.07
+Ngaoundéré,Hautes savanes guinéennes (Adamaoua),3,Mars,24.4,42,6.1,44,8.1,16.95
+Ngaoundéré,Hautes savanes guinéennes (Adamaoua),4,Avril,24.1,135,5.6,65,13.4,16.97
+Ngaoundéré,Hautes savanes guinéennes (Adamaoua),5,Mai,22.9,205,5.2,76,21.2,17.06
+Ngaoundéré,Hautes savanes guinéennes (Adamaoua),6,Juin,21.8,230,4.8,82,26.8,17.15
+Ngaoundéré,Hautes savanes guinéennes (Adamaoua),7,Juillet,21.1,265,4.4,85,30.4,17.2
+Ngaoundéré,Hautes savanes guinéennes (Adamaoua),8,Août,21.0,280,4.3,86,32.6,17.21
+Ngaoundéré,Hautes savanes guinéennes (Adamaoua),9,Septembre,21.4,245,4.8,83,29.8,17.18
+Ngaoundéré,Hautes savanes guinéennes (Adamaoua),10,Octobre,22.0,120,5.4,72,20.5,17.13
+Ngaoundéré,Hautes savanes guinéennes (Adamaoua),11,Novembre,21.6,12,5.9,48,11.4,17.17
+Ngaoundéré,Hautes savanes guinéennes (Adamaoua),12,Décembre,20.8,1,6.0,38,8.2,17.23
+Maroua,Soudano-sahélienne sèche (Extrême-Nord),1,Janvier,25.2,0,6.2,22,6.2,16.29
+Maroua,Soudano-sahélienne sèche (Extrême-Nord),2,Février,28.1,0,6.6,19,5.1,16.06
+Maroua,Soudano-sahélienne sèche (Extrême-Nord),3,Mars,32.2,2,6.7,22,4.8,15.74
+Maroua,Soudano-sahélienne sèche (Extrême-Nord),4,Avril,34.4,22,6.5,36,5.9,16.17
+Maroua,Soudano-sahélienne sèche (Extrême-Nord),5,Mai,32.6,75,6.1,54,11.0,16.31
+Maroua,Soudano-sahélienne sèche (Extrême-Nord),6,Juin,29.5,115,5.7,68,20.4,16.55
+Maroua,Soudano-sahélienne sèche (Extrême-Nord),7,Juillet,27.1,195,5.1,78,34.2,16.74
+Maroua,Soudano-sahélienne sèche (Extrême-Nord),8,Août,26.0,245,4.9,82,43.5,16.82
+Maroua,Soudano-sahélienne sèche (Extrême-Nord),9,Septembre,27.2,130,5.6,75,36.0,16.73
+Maroua,Soudano-sahélienne sèche (Extrême-Nord),10,Octobre,29.3,25,6.1,52,19.8,16.57
+Maroua,Soudano-sahélienne sèche (Extrême-Nord),11,Novembre,27.6,0,6.3,30,10.2,16.7
+Maroua,Soudano-sahélienne sèche (Extrême-Nord),12,Décembre,25.0,0,6.1,24,7.1,16.3

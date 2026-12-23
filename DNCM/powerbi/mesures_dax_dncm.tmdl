@@ -1,0 +1,219 @@
+createOrReplace
+
+	table _Mesures
+
+		measure 'Total Postes Contrôlés' = COUNTROWS( Fact_Postes_Controles_Brigade )
+			formatString: #,##0
+			displayFolder: 01 - Couverture & Missions Brigade
+
+		measure 'Postes Pourvus' = CALCULATE( COUNTROWS( Fact_Postes_Controles_Brigade ), Fact_Postes_Controles_Brigade[Est_Poste_Vacant] = FALSE() )
+			formatString: #,##0
+			displayFolder: 01 - Couverture & Missions Brigade
+
+		measure 'Postes Vacants' = CALCULATE( COUNTROWS( Fact_Postes_Controles_Brigade ), Fact_Postes_Controles_Brigade[Est_Poste_Vacant] = TRUE() )
+			formatString: #,##0
+			displayFolder: 01 - Couverture & Missions Brigade
+
+		measure '% Postes Vacants' = DIVIDE( [Postes Vacants], [Total Postes Contrôlés], 0 )
+			formatString: 0.0 %
+			displayFolder: 01 - Couverture & Missions Brigade
+
+		measure 'Nb Comptables-Matières Uniques' = CALCULATE( DISTINCTCOUNT( Fact_Postes_Controles_Brigade[id_cm] ), Fact_Postes_Controles_Brigade[id_cm] > 0 )
+			formatString: #,##0
+			displayFolder: 01 - Couverture & Missions Brigade
+
+		measure 'Nb Ordonnateurs Uniques' = CALCULATE( DISTINCTCOUNT( Fact_Postes_Controles_Brigade[id_ordonnateur] ), Fact_Postes_Controles_Brigade[id_ordonnateur] > 0 )
+			formatString: #,##0
+			displayFolder: 01 - Couverture & Missions Brigade
+
+		measure 'Nb Ministères / Structures Couverts' = CALCULATE( DISTINCTCOUNT( Dim_Structure[Sigle_Structure] ), CROSSFILTER( Fact_Postes_Controles_Brigade[id_structure], Dim_Structure[id_structure], Both ), Dim_Structure[Sigle_Structure] <> "Non renseigné" )
+			formatString: #,##0
+			displayFolder: 01 - Couverture & Missions Brigade
+
+		measure 'Nb Départements Couverts' = CALCULATE( DISTINCTCOUNT( Dim_Localisation[Departement] ), CROSSFILTER( Fact_Postes_Controles_Brigade[id_localisation], Dim_Localisation[id_localisation], Both ), Dim_Localisation[Departement] <> "Non renseigné" )
+			formatString: #,##0
+			displayFolder: 01 - Couverture & Missions Brigade
+
+		measure 'Nb Arrondissements Couverts' = CALCULATE( DISTINCTCOUNT( Dim_Localisation[Arrondissement] ), CROSSFILTER( Fact_Postes_Controles_Brigade[id_localisation], Dim_Localisation[id_localisation], Both ), Dim_Localisation[Arrondissement] <> "Non renseigné" )
+			formatString: #,##0
+			displayFolder: 01 - Couverture & Missions Brigade
+
+		measure 'Part Nationale (%)' = DIVIDE( [Total Postes Contrôlés], CALCULATE( [Total Postes Contrôlés], ALL( Dim_Localisation ), ALL( Dim_Structure ) ), 0 )
+			formatString: 0.0 %
+			displayFolder: 01 - Couverture & Missions Brigade
+
+		measure 'Ratio Postes / CM' = DIVIDE( [Postes Pourvus], [Nb Comptables-Matières Uniques], 0 )
+			formatString: 0.00
+			displayFolder: 02 - Cumul de Postes & Surcharge
+
+		measure 'Max Postes par CM' =
+				VAR _Agents = FILTER( VALUES( Fact_Postes_Controles_Brigade[id_cm] ), Fact_Postes_Controles_Brigade[id_cm] > 0 )
+				RETURN MAXX( _Agents, CALCULATE( COUNTROWS( Fact_Postes_Controles_Brigade ) ) )
+			formatString: #,##0
+			displayFolder: 02 - Cumul de Postes & Surcharge
+
+		measure 'Nb CM en Cumul (>= 2)' = CALCULATE( DISTINCTCOUNT( Fact_Postes_Controles_Brigade[id_cm] ), Fact_Postes_Controles_Brigade[id_cm] > 0, Dim_ComptableMatieres[Nb_Postes_Controles_Reels] >= 2 )
+			formatString: #,##0
+			displayFolder: 02 - Cumul de Postes & Surcharge
+
+		measure '% CM en Cumul' = DIVIDE( [Nb CM en Cumul (>= 2)], [Nb Comptables-Matières Uniques], 0 )
+			formatString: 0.0 %
+			displayFolder: 02 - Cumul de Postes & Surcharge
+
+		measure 'Nb CM en Surcharge (>= 5)' = CALCULATE( DISTINCTCOUNT( Fact_Postes_Controles_Brigade[id_cm] ), Fact_Postes_Controles_Brigade[id_cm] > 0, Dim_ComptableMatieres[Nb_Postes_Controles_Reels] >= 5 )
+			formatString: #,##0
+			displayFolder: 02 - Cumul de Postes & Surcharge
+
+		measure 'Nb CM en Hyper-Cumul (>= 10)' = CALCULATE( DISTINCTCOUNT( Fact_Postes_Controles_Brigade[id_cm] ), Fact_Postes_Controles_Brigade[id_cm] > 0, Dim_ComptableMatieres[Nb_Postes_Controles_Reels] >= 10 )
+			formatString: #,##0
+			displayFolder: 02 - Cumul de Postes & Surcharge
+
+		measure '% Postes détenus par CM en Surcharge' =
+				VAR _PostesSurcharge = CALCULATE( COUNTROWS( Fact_Postes_Controles_Brigade ), Fact_Postes_Controles_Brigade[id_cm] > 0, Dim_ComptableMatieres[Nb_Postes_Controles_Reels] >= 5 )
+				RETURN DIVIDE( _PostesSurcharge, [Postes Pourvus], 0 )
+			formatString: 0.0 %
+			displayFolder: 02 - Cumul de Postes & Surcharge
+
+		measure 'Nb CM Multi-Départements' = CALCULATE( DISTINCTCOUNT( Fact_Postes_Controles_Brigade[id_cm] ), Fact_Postes_Controles_Brigade[id_cm] > 0, Dim_ComptableMatieres[Nb_Departements_Intervention] >= 2 )
+			formatString: #,##0
+			displayFolder: 02 - Cumul de Postes & Surcharge
+
+		measure 'Nb CM Multi-Structures' = CALCULATE( DISTINCTCOUNT( Fact_Postes_Controles_Brigade[id_cm] ), Fact_Postes_Controles_Brigade[id_cm] > 0, Dim_ComptableMatieres[Nb_Structures_Intervention] >= 2 )
+			formatString: #,##0
+			displayFolder: 02 - Cumul de Postes & Surcharge
+
+		measure 'Nb Postes avec Acte de Nomination' = CALCULATE( COUNTROWS( Fact_Postes_Controles_Brigade ), Fact_Postes_Controles_Brigade[A_Acte_Nomination] = TRUE() )
+			formatString: #,##0
+			displayFolder: 03 - Normalisation & Conformité Réglementaire
+
+		measure '% Acte de Nomination' = DIVIDE( [Nb Postes avec Acte de Nomination], [Total Postes Contrôlés], 0 )
+			formatString: 0.0 %
+			displayFolder: 03 - Normalisation & Conformité Réglementaire
+
+		measure 'Nb Postes Accrédités' = CALCULATE( COUNTROWS( Fact_Postes_Controles_Brigade ), Fact_Postes_Controles_Brigade[A_Fiche_Accreditation] = TRUE() )
+			formatString: #,##0
+			displayFolder: 03 - Normalisation & Conformité Réglementaire
+
+		measure '% Fiche d''Accréditation' = DIVIDE( [Nb Postes Accrédités], [Total Postes Contrôlés], 0 )
+			formatString: 0.0 %
+			displayFolder: 03 - Normalisation & Conformité Réglementaire
+
+		measure 'Nb Postes Désignation Seule' = CALCULATE( COUNTROWS( Fact_Postes_Controles_Brigade ), Fact_Postes_Controles_Brigade[Statut_Conformite_DNCM] = "Désignation simple" )
+			formatString: #,##0
+			displayFolder: 03 - Normalisation & Conformité Réglementaire
+
+		measure 'Nb Postes avec PV de Passation' = CALCULATE( COUNTROWS( Fact_Postes_Controles_Brigade ), Fact_Postes_Controles_Brigade[A_PV_Passation] = TRUE() )
+			formatString: #,##0
+			displayFolder: 03 - Normalisation & Conformité Réglementaire
+
+		measure 'Nb Postes Sans Acte' = CALCULATE( COUNTROWS( Fact_Postes_Controles_Brigade ), Fact_Postes_Controles_Brigade[Statut_Conformite_DNCM] = "Irrégulier / Sans acte" )
+			formatString: #,##0
+			displayFolder: 03 - Normalisation & Conformité Réglementaire
+
+		measure 'Indice Global de Conformité DNCM (%)' =
+				VAR _Score = SUMX( Fact_Postes_Controles_Brigade, SWITCH( Fact_Postes_Controles_Brigade[Statut_Conformite_DNCM], "Conforme complet", 1.0, "Partiellement conforme", 0.6, "Désignation simple", 0.3, 0.0 ) )
+				RETURN DIVIDE( _Score, [Total Postes Contrôlés], 0 )
+			formatString: 0.0 %
+			displayFolder: 03 - Normalisation & Conformité Réglementaire
+
+		measure 'Nb Postes gérés par CM Formé' = CALCULATE( COUNTROWS( Fact_Postes_Controles_Brigade ), Fact_Postes_Controles_Brigade[Est_Forme_Row] = TRUE() )
+			formatString: #,##0
+			displayFolder: 04 - Qualification & Besoins Formation (CFCM / ENAM)
+
+		measure '% Postes gérés par CM Formé' = DIVIDE( [Nb Postes gérés par CM Formé], [Total Postes Contrôlés], 0 )
+			formatString: 0.0 %
+			displayFolder: 04 - Qualification & Besoins Formation (CFCM / ENAM)
+
+		measure '% CM Uniques CFCM' = DIVIDE( CALCULATE( DISTINCTCOUNT( Fact_Postes_Controles_Brigade[id_cm] ), Fact_Postes_Controles_Brigade[id_cm] > 0, Dim_ComptableMatieres[Diplome_Consolide] = "CFCM" ), [Nb Comptables-Matières Uniques], 0 )
+			formatString: 0.0 %
+			displayFolder: 04 - Qualification & Besoins Formation (CFCM / ENAM)
+
+		measure '% CM Uniques ENAM' = DIVIDE( CALCULATE( DISTINCTCOUNT( Fact_Postes_Controles_Brigade[id_cm] ), Fact_Postes_Controles_Brigade[id_cm] > 0, Dim_ComptableMatieres[Diplome_Consolide] = "ENAM" ), [Nb Comptables-Matières Uniques], 0 )
+			formatString: 0.0 %
+			displayFolder: 04 - Qualification & Besoins Formation (CFCM / ENAM)
+
+		measure '% CM Uniques Non Formés' = DIVIDE( CALCULATE( DISTINCTCOUNT( Fact_Postes_Controles_Brigade[id_cm] ), Fact_Postes_Controles_Brigade[id_cm] > 0, Dim_ComptableMatieres[Est_Forme] = FALSE() ), [Nb Comptables-Matières Uniques], 0 )
+			formatString: 0.0 %
+			displayFolder: 04 - Qualification & Besoins Formation (CFCM / ENAM)
+
+		measure 'Nb Anomalies Diplôme vs École' = CALCULATE( COUNTROWS( Fact_Postes_Controles_Brigade ), Fact_Postes_Controles_Brigade[Alerte_Incoherence_Formation] = TRUE() )
+			formatString: #,##0
+			displayFolder: 04 - Qualification & Besoins Formation (CFCM / ENAM)
+
+		measure 'Nb CM Recensés (Historique)' = DISTINCTCOUNT( Fact_Recensement_Historique_CM[id_cm] )
+			formatString: #,##0
+			displayFolder: 05 - Profil RH & Comparatif Recensement
+
+		measure 'Total Postes Éclatés (Historique)' = COUNTROWS( Fact_Postes_Recensement_Eclates )
+			formatString: #,##0
+			displayFolder: 05 - Profil RH & Comparatif Recensement
+
+		measure '% Femmes (CM)' = DIVIDE( CALCULATE( DISTINCTCOUNT( Fact_Recensement_Historique_CM[id_cm] ), Fact_Recensement_Historique_CM[Sexe] = "Féminin" ), [Nb CM Recensés (Historique)], 0 )
+			formatString: 0.0 %
+			displayFolder: 05 - Profil RH & Comparatif Recensement
+
+		measure '% Anglophones (CM)' = DIVIDE( CALCULATE( DISTINCTCOUNT( Fact_Recensement_Historique_CM[id_cm] ), Fact_Recensement_Historique_CM[Langue] = "Anglais" ), [Nb CM Recensés (Historique)], 0 )
+			formatString: 0.0 %
+			displayFolder: 05 - Profil RH & Comparatif Recensement
+
+		measure 'Nb Retraités Recensés' = CALCULATE( DISTINCTCOUNT( Fact_Recensement_Historique_CM[id_cm] ), Fact_Recensement_Historique_CM[Position_RH] = "Retraité" )
+			formatString: #,##0
+			displayFolder: 05 - Profil RH & Comparatif Recensement
+
+		measure '% Retraités' = DIVIDE( [Nb Retraités Recensés], [Nb CM Recensés (Historique)], 0 )
+			formatString: 0.0 %
+			displayFolder: 05 - Profil RH & Comparatif Recensement
+
+		measure 'Ancienneté Moyenne (Ans)' = AVERAGE( Fact_Recensement_Historique_CM[Anciennete_Annees] )
+			formatString: 0.0
+			displayFolder: 05 - Profil RH & Comparatif Recensement
+
+		measure 'Taux de Recouvrement Brigade vs Recensement' = DIVIDE( CALCULATE( DISTINCTCOUNT( Dim_ComptableMatieres[id_cm] ), Dim_ComptableMatieres[Source_Presence] = "Commun aux deux bases" ), [Nb CM Recensés (Historique)], 0 )
+			formatString: 0.0 %
+			displayFolder: 05 - Profil RH & Comparatif Recensement
+
+		measure 'Score de Complétude (%)' =
+				VAR _Total = [Total Postes Contrôlés]
+				VAR _S = CALCULATE( COUNTROWS( Fact_Postes_Controles_Brigade ), Dim_Structure[Sigle_Structure] <> "Non renseigné" )
+				VAR _A = CALCULATE( COUNTROWS( Fact_Postes_Controles_Brigade ), Dim_Localisation[Arrondissement] <> "Non renseigné" )
+				VAR _O = CALCULATE( COUNTROWS( Fact_Postes_Controles_Brigade ), Fact_Postes_Controles_Brigade[id_ordonnateur] > 0 )
+				VAR _C = [Postes Pourvus]
+				VAR _Act = _Total - [Nb Postes Sans Acte]
+				RETURN DIVIDE( _S + _A + _O + _C + _Act, _Total * 5, 0 )
+			formatString: 0.0 %
+			displayFolder: 06 - Qualité de Données & Dynamique UI
+
+		measure 'Titre Dynamique Filtre' =
+				VAR _Reg = IF( ISFILTERED( Dim_Localisation[Region] ), CONCATENATEX( VALUES( Dim_Localisation[Region] ), Dim_Localisation[Region], ", " ), "Toutes les 10 Régions" )
+				VAR _Str = IF( ISFILTERED( Dim_Structure[Sigle_Structure] ), CONCATENATEX( VALUES( Dim_Structure[Sigle_Structure] ), Dim_Structure[Sigle_Structure], ", " ), "Toutes Structures" )
+				RETURN "Périmètre actif : " & _Reg & " | " & _Str
+			displayFolder: 06 - Qualité de Données & Dynamique UI
+
+		measure 'Couleur Alerte Surcharge' =
+				VAR _M = [Max Postes par CM]
+				RETURN SWITCH( TRUE(), _M >= 10, "#B03A2E", _M >= 5, "#C99700", _M >= 2, "#2E86C1", "#0B5345" )
+			displayFolder: 06 - Qualité de Données & Dynamique UI
+
+		measure 'Total Biens Inventoriés (2026)' = COALESCE( SUM( Fact_Inventaire_Biens_2026[Quantite] ), 0 )
+			formatString: #,##0
+			displayFolder: 07 - Module Inventaire 2026
+
+		measure 'Valeur Patrimoine Estimée FCFA (2026)' = COALESCE( SUM( Fact_Inventaire_Biens_2026[Valeur_Estimee_FCFA] ), 0 )
+			formatString: #,##0 "FCFA"
+			displayFolder: 07 - Module Inventaire 2026
+
+		measure '% Biens Hors Service ou À Réformer (2026)' =
+				VAR _HS = CALCULATE( SUM( Fact_Inventaire_Biens_2026[Quantite] ), Fact_Inventaire_Biens_2026[Etat_Bien] IN { "Hors service", "À réformer" } )
+				RETURN DIVIDE( _HS, [Total Biens Inventoriés (2026)], 0 )
+			formatString: 0.0 %
+			displayFolder: 07 - Module Inventaire 2026
+
+		column Value
+			dataType: int64
+			isHidden
+			sourceColumn: [Value]
+
+		partition _Mesures = calculated
+			mode: import
+			source = { 0 }
+

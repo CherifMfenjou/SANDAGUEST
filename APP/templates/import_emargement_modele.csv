@@ -1,0 +1,47 @@
+#=====================================================================
+# NSANDA-GEST - CAHIER DE TEXTES ET EMARGEMENT HEBDOMADAIRE (Mode A)
+# COLLEGE POLYVALENT BILINGUE NSANDAMOUN - Excellence - Discipline - Reussite
+#---------------------------------------------------------------------
+# LOT           : LOT-2026-EMARG-S45-NJOYA-0021
+# ENSEIGNANT    : NJOYA Ibrahim        MATRICULE : AG-2024-007
+# STATUT        : VACATAIRE HORAIRE    TAUX HORAIRE : 1 200 FCFA
+# SEMAINE       : 45  (du lundi 02/11/2026 au samedi 07/11/2026)
+# ANNEE         : 2026-2027
+# GENERE LE     : 02/11/2026 a 07:30 par MFOMO Alice (Censeur)
+# SCEAU HMAC    : 3b7e19d4c0a85f26918d7b3e0c5a24f69e18c07b5d3a9612f84e7c0b29d51a63
+#---------------------------------------------------------------------
+# COMMENT REMPLIR - 5 ETAPES
+#  1. Les lignes ci-dessous sont PRE-REMPLIES depuis votre emploi du temps.
+#     Ne les supprimez pas : indiquez leur etat reel.
+#  2. Colonne STATUT, saisissez exactement l'un de ces codes :
+#       FAITE      = seance normalement dispensee
+#       NON_FAITE  = seance non tenue de votre fait (precisez le MOTIF)
+#       ANNULEE    = seance annulee par l'etablissement (ferie, evenement)
+#       REMPLACEE  = seance assuree par un collegue (indiquez son nom en MOTIF)
+#  3. Colonnes H_DEBUT_REEL et H_FIN_REEL : horaires REELLEMENT effectues,
+#     au format HH:MM. Ne declarez que ce que vous avez reellement fait.
+#  4. Colonne CONTENU_LECON : OBLIGATOIRE pour toute seance FAITE.
+#     C'est votre cahier de textes ; il justifie le paiement de l'heure.
+#  5. Colonne EFFECTIF_PRESENT : nombre d'eleves presents (facultatif mais utile).
+#
+# Si vous avez assure une seance NON PREVUE a l'emploi du temps, ajoutez une
+# ligne a la fin en laissant la colonne CRENEAU_REF vide : elle sera traitee
+# comme une declaration "hors planning" et soumise au visa du Censeur.
+#
+# RAPPEL IMPORTANT : seules les heures VISEES PAR LE CENSEUR entrent en paie.
+# Un recapitulatif mensuel vous sera remis pour signature avant tout paiement.
+#=====================================================================
+CRENEAU_REF;DATE;JOUR;H_DEBUT_PREVU;H_FIN_PREVU;CLASSE;MATIERE;SALLE;STATUT;H_DEBUT_REEL;H_FIN_REEL;CONTENU_LECON;EFFECTIF_PRESENT;MOTIF
+CRN-0114;02/11/2026;Lundi;07:30;09:30;3eme A;Mathematiques;Salle 5;;;;;;
+CRN-0127;03/11/2026;Mardi;10:00;12:00;5eme A;Mathematiques;Salle 2;;;;;;
+CRN-0133;04/11/2026;Mercredi;07:30;09:30;3eme A;Mathematiques;Salle 5;;;;;;
+CRN-0141;05/11/2026;Jeudi;13:00;15:00;5eme A;Mathematiques;Salle 2;;;;;;
+CRN-0156;06/11/2026;Vendredi;09:30;11:30;3eme A;Mathematiques;Salle 5;;;;;;
+#=====================================================================
+# FIN - 5 seance(s) prevue(s) cette semaine, soit 10 h 00 planifiees
+#
+# TOTAL DECLARE PAR L'ENSEIGNANT : ______ h ______
+#
+# Signature de l'enseignant : ______________________  Date : __________
+# Visa du Censeur (reserve a l'administration) : _____________________
+#=====================================================================

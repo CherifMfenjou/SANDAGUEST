@@ -1,0 +1,179 @@
+﻿id_structure,Sigle_Structure,Libelle_Complet_Administration,Type_Structure_Canonique,Secteur_Ministeriel
+1,ANAFOR,Agence Nationale d'Appui au Développement Forestier,Établissement Public,Secteur Productif & Environnement
+2,ANOR,Agence des Normes et de la Qualité,Établissement Public,Secteur Productif & Environnement
+3,BUNEC,Bureau National de l'État Civil,Service Central,Administration Territoriale & CTD
+4,CAA,Caisse Autonome d'Amortissement,Établissement Public,Finances & Économie
+5,CCAA,Autorité Aéronautique du Cameroun,Établissement Public,Infrastructures & Transports
+6,CENEEMA,Centre National d'Études et d'Expérimentation du Machinisme Agricole,Service Central,Secteur Productif & Environnement
+7,CTD,Collectivités Territoriales Décentralisées,Service Central,Administration Territoriale & CTD
+8,CTD,Collectivités Territoriales Décentralisées,Service Déconcentré,Administration Territoriale & CTD
+9,CURY,Centre des Urgences de Yaoundé,Service Central,Santé & Affaires Sociales
+10,CURY,Centre des Urgences de Yaoundé,Service Déconcentré,Santé & Affaires Sociales
+11,DGSN,Délégation Générale à la Sûreté Nationale,Service Central,Gouvernance & Souveraineté
+12,DGSN,Délégation Générale à la Sûreté Nationale,Service Déconcentré,Gouvernance & Souveraineté
+13,DGSN,Délégation Générale à la Sûreté Nationale,Établissement Public,Gouvernance & Souveraineté
+14,ENS,École Normale Supérieure,Établissement Public,Éducation & Recherche
+15,ENSTP,École Nationale Supérieure des Travaux Publics,Service Central,Éducation & Recherche
+16,EPA,Établissement Public Administratif,Service Central,Établissements Publics
+17,EPA,Établissement Public Administratif,Service Déconcentré,Établissements Publics
+18,EPA,Établissement Public Administratif,Établissement Public,Établissements Publics
+19,HGOPY,Hôpital Gynéco-Obstétrique et Pédiatrique de Yaoundé,Service Déconcentré,Santé & Affaires Sociales
+20,HGOPY,Hôpital Gynéco-Obstétrique et Pédiatrique de Yaoundé,Établissement Public,Santé & Affaires Sociales
+21,INS,Institut National de la Statistique,Établissement Public,Finances & Économie
+22,IRAD,Institut de Recherche Agricole pour le Développement,Établissement Public,Éducation & Recherche
+23,IRGM,Institut de Recherches Géologiques et Minières,Établissement Public,Éducation & Recherche
+24,ISPM,Institut Supérieur des Pêches Maritimes,Établissement Public,Éducation & Recherche
+25,MINAC,Ministère des Arts et de la Culture,Service Central,"Emploi, Jeunesse & Culture"
+26,MINAC,Ministère des Arts et de la Culture,Service Déconcentré,"Emploi, Jeunesse & Culture"
+27,MINADER,Ministère de l'Agriculture et du Développement Rural,Service Central,Secteur Productif & Environnement
+28,MINADER,Ministère de l'Agriculture et du Développement Rural,Service Déconcentré,Secteur Productif & Environnement
+29,MINADER,Ministère de l'Agriculture et du Développement Rural,Établissement Public,Secteur Productif & Environnement
+30,MINAS,Ministère des Affaires Sociales,Service Central,Santé & Affaires Sociales
+31,MINAS,Ministère des Affaires Sociales,Service Déconcentré,Santé & Affaires Sociales
+32,MINAT,Ministère de l'Administration Territoriale,Service Central,Administration Territoriale & CTD
+33,MINAT,Ministère de l'Administration Territoriale,Service Déconcentré,Administration Territoriale & CTD
+34,MINCOM,Ministère de la Communication,Service Central,Communication & Numérique
+35,MINCOM,Ministère de la Communication,Service Déconcentré,Communication & Numérique
+36,MINCOMMERCE,Ministère du Commerce,Multi-services (Recensement),Finances & Économie
+37,MINCOMMERCE,Ministère du Commerce,Service Central,Finances & Économie
+38,MINCOMMERCE,Ministère du Commerce,Service Déconcentré,Finances & Économie
+39,MINDCAF,"Ministère des Domaines, du Cadastre et des Affaires Foncières",Multi-services (Recensement),Finances & Économie
+40,MINDCAF,"Ministère des Domaines, du Cadastre et des Affaires Foncières",Service Central,Finances & Économie
+41,MINDCAF,"Ministère des Domaines, du Cadastre et des Affaires Foncières",Service Déconcentré,Finances & Économie
+42,MINDDEVEL,Ministère de la Décentralisation et du Développement Local,Collectivité Territoriale Décentralisée,Administration Territoriale & CTD
+43,MINDDEVEL,Ministère de la Décentralisation et du Développement Local,Multi-services (Recensement),Administration Territoriale & CTD
+44,MINDDEVEL,Ministère de la Décentralisation et du Développement Local,Service Central,Administration Territoriale & CTD
+45,MINDDEVEL,Ministère de la Décentralisation et du Développement Local,Service Déconcentré,Administration Territoriale & CTD
+46,MINDDEVEL,Ministère de la Décentralisation et du Développement Local,Établissement Public,Administration Territoriale & CTD
+47,MINDEF,Ministère de la Défense,Multi-services (Recensement),Gouvernance & Souveraineté
+48,MINDEF,Ministère de la Défense,Projet / Programme (Multi-services),Gouvernance & Souveraineté
+49,MINDEF,Ministère de la Défense,Service Central,Gouvernance & Souveraineté
+50,MINDEF,Ministère de la Défense,Service Déconcentré,Gouvernance & Souveraineté
+51,MINEDUB,Ministère de l'Éducation de Base,Service Central,Éducation & Recherche
+52,MINEDUB,Ministère de l'Éducation de Base,Service Déconcentré,Éducation & Recherche
+53,MINEDUB,Ministère de l'Éducation de Base,Établissement Public,Éducation & Recherche
+54,MINEE,Ministère de l'Eau et de l'Énergie,Service Central,Infrastructures & Transports
+55,MINEE,Ministère de l'Eau et de l'Énergie,Service Déconcentré,Infrastructures & Transports
+56,MINEE,Ministère de l'Eau et de l'Énergie,Établissement Public,Infrastructures & Transports
+57,MINEFOP,Ministère de l'Emploi et de la Formation Professionnelle,Service Central,"Emploi, Jeunesse & Culture"
+58,MINEFOP,Ministère de l'Emploi et de la Formation Professionnelle,Service Déconcentré,"Emploi, Jeunesse & Culture"
+59,MINEFOP,Ministère de l'Emploi et de la Formation Professionnelle,Établissement Public,"Emploi, Jeunesse & Culture"
+60,MINEPAT,"Ministère de l'Économie, de la Planification et de l'Aménagement du Territoire",Service Central,Finances & Économie
+61,MINEPAT,"Ministère de l'Économie, de la Planification et de l'Aménagement du Territoire",Service Déconcentré,Finances & Économie
+62,MINEPAT,"Ministère de l'Économie, de la Planification et de l'Aménagement du Territoire",Établissement Public,Finances & Économie
+63,MINEPDED,"Ministère de l'Environnement, de la Protection de la Nature et du Développement Durable",Service Central,Secteur Productif & Environnement
+64,MINEPDED,"Ministère de l'Environnement, de la Protection de la Nature et du Développement Durable",Service Déconcentré,Secteur Productif & Environnement
+65,MINEPDED,"Ministère de l'Environnement, de la Protection de la Nature et du Développement Durable",Établissement Public,Secteur Productif & Environnement
+66,MINEPIA,"Ministère de l'Élevage, des Pêches et des Industries Animales",Service Central,Secteur Productif & Environnement
+67,MINEPIA,"Ministère de l'Élevage, des Pêches et des Industries Animales",Service Déconcentré,Secteur Productif & Environnement
+68,MINEPIA,"Ministère de l'Élevage, des Pêches et des Industries Animales",Établissement Public,Secteur Productif & Environnement
+69,MINESEC,Ministère des Enseignements Secondaires,Multi-services (Recensement),Éducation & Recherche
+70,MINESEC,Ministère des Enseignements Secondaires,Projet / Programme (Multi-services),Éducation & Recherche
+71,MINESEC,Ministère des Enseignements Secondaires,Service Central,Éducation & Recherche
+72,MINESEC,Ministère des Enseignements Secondaires,Service Déconcentré,Éducation & Recherche
+73,MINESEC,Ministère des Enseignements Secondaires,Établissement Public,Éducation & Recherche
+74,MINESUP,Ministère de l'Enseignement Supérieur,Service Central,Éducation & Recherche
+75,MINESUP,Ministère de l'Enseignement Supérieur,Service Déconcentré,Éducation & Recherche
+76,MINESUP,Ministère de l'Enseignement Supérieur,Établissement Public,Éducation & Recherche
+77,MINFI,Ministère des Finances,Multi-services (Recensement),Finances & Économie
+78,MINFI,Ministère des Finances,Service Central,Finances & Économie
+79,MINFI,Ministère des Finances,Service Déconcentré,Finances & Économie
+80,MINFI,Ministère des Finances,Établissement Public,Finances & Économie
+81,MINFOF,Ministère des Forêts et de la Faune,Service Central,Secteur Productif & Environnement
+82,MINFOF,Ministère des Forêts et de la Faune,Service Déconcentré,Secteur Productif & Environnement
+83,MINFOF,Ministère des Forêts et de la Faune,Établissement Public,Secteur Productif & Environnement
+84,MINFOPRA,Ministère de la Fonction Publique et de la Réforme Administrative,Service Central,Gouvernance & Souveraineté
+85,MINFOPRA,Ministère de la Fonction Publique et de la Réforme Administrative,Service Déconcentré,Gouvernance & Souveraineté
+86,MINFOPRA,Ministère de la Fonction Publique et de la Réforme Administrative,Établissement Public,Gouvernance & Souveraineté
+87,MINHDU,Ministère de l'Habitat et du Développement Urbain,Service Central,Infrastructures & Transports
+88,MINHDU,Ministère de l'Habitat et du Développement Urbain,Service Déconcentré,Infrastructures & Transports
+89,MINISTÈRE DE L'EAU ET DE L’ENERGIE,Ministère de l'Eau et de l’Energie,Multi-services (Recensement),Autre / Non classé
+90,MINISTÈRE DE L'EAU ET DE L’ENERGIE,Ministère de l'Eau et de l’Energie,Projet / Programme (Multi-services),Autre / Non classé
+91,MINISTÈRE DE L'EAU ET DE L’ENERGIE,Ministère de l'Eau et de l’Energie,Service Central,Autre / Non classé
+92,MINISTÈRE DE L'EAU ET DE L’ENERGIE,Ministère de l'Eau et de l’Energie,Service Déconcentré,Autre / Non classé
+93,MINISTÈRE DE L'EAU ET DE L’ENERGIE,Ministère de l'Eau et de l’Energie,Établissement Public,Autre / Non classé
+94,MINISTÈRE DE LA JEUNESSE ET DE L’EDUCATION CIVIQUE,Ministère de la Jeunesse et de l’Education Civique,Multi-services (Recensement),Autre / Non classé
+95,MINISTÈRE DE LA JEUNESSE ET DE L’EDUCATION CIVIQUE,Ministère de la Jeunesse et de l’Education Civique,Projet / Programme (Multi-services),Autre / Non classé
+96,MINISTÈRE DE LA JEUNESSE ET DE L’EDUCATION CIVIQUE,Ministère de la Jeunesse et de l’Education Civique,Service Central,Autre / Non classé
+97,MINISTÈRE DE LA JEUNESSE ET DE L’EDUCATION CIVIQUE,Ministère de la Jeunesse et de l’Education Civique,Service Déconcentré,Autre / Non classé
+98,MINISTÈRE DE LA JEUNESSE ET DE L’EDUCATION CIVIQUE,Ministère de la Jeunesse et de l’Education Civique,Établissement Public,Autre / Non classé
+99,MINISTÈRE DE LA RECHERCHE SCIENTIFIQUE ET DE L’INNOVATION,Ministère de la Recherche Scientifique et de l’Innovation,Service Déconcentré,Autre / Non classé
+100,MINISTÈRE DE LA RECHERCHE SCIENTIFIQUE ET DE L’INNOVATION,Ministère de la Recherche Scientifique et de l’Innovation,Établissement Public,Autre / Non classé
+101,MINISTÈRE DE L’ADMINISTRATION TERRITORIALE,Ministère de l’Administration Territoriale,Service Central,Autre / Non classé
+102,MINISTÈRE DE L’ADMINISTRATION TERRITORIALE,Ministère de l’Administration Territoriale,Service Déconcentré,Autre / Non classé
+103,MINISTÈRE DE L’ADMINISTRATION TERRITORIALE,Ministère de l’Administration Territoriale,Établissement Public,Autre / Non classé
+104,MINISTÈRE DE L’AGRICULTURE ET DU DÉVELOPPEMENT RURAL,Ministère de l’Agriculture et du Développement Rural,Multi-services (Recensement),Autre / Non classé
+105,MINISTÈRE DE L’AGRICULTURE ET DU DÉVELOPPEMENT RURAL,Ministère de l’Agriculture et du Développement Rural,Service Central,Autre / Non classé
+106,MINISTÈRE DE L’AGRICULTURE ET DU DÉVELOPPEMENT RURAL,Ministère de l’Agriculture et du Développement Rural,Service Déconcentré,Autre / Non classé
+107,MINISTÈRE DE L’AGRICULTURE ET DU DÉVELOPPEMENT RURAL,Ministère de l’Agriculture et du Développement Rural,Établissement Public,Autre / Non classé
+108,"MINISTÈRE DE L’ECONOMIE, DE LA PLANIFICATION ET DE L’AMÉNAGEMENT DU TERRITOIRE","Ministère de l’Economie, de la Planification et de l’Aménagement du Territoire",Service Déconcentré,Autre / Non classé
+109,"MINISTÈRE DE L’ECONOMIE, DE LA PLANIFICATION ET DE L’AMÉNAGEMENT DU TERRITOIRE","Ministère de l’Economie, de la Planification et de l’Aménagement du Territoire",Établissement Public,Autre / Non classé
+110,MINISTÈRE DE L’EDUCATION DE BASE,Ministère de l’Education de Base,Multi-services (Recensement),Autre / Non classé
+111,MINISTÈRE DE L’EDUCATION DE BASE,Ministère de l’Education de Base,Service Central,Autre / Non classé
+112,MINISTÈRE DE L’EDUCATION DE BASE,Ministère de l’Education de Base,Service Déconcentré,Autre / Non classé
+113,MINISTÈRE DE L’EDUCATION DE BASE,Ministère de l’Education de Base,Établissement Public,Autre / Non classé
+114,"MINISTÈRE DE L’ELEVAGE, DES PÊCHES ET DES INDUSTRIES ANIMALES","Ministère de l’Elevage, des Pêches et des Industries Animales",Service Déconcentré,Autre / Non classé
+115,MINISTÈRE DE L’EMPLOI ET DE LA FORMATION PROFESSIONNELLE,Ministère de l’Emploi et de la Formation Professionnelle,Service Central,Autre / Non classé
+116,MINISTÈRE DE L’EMPLOI ET DE LA FORMATION PROFESSIONNELLE,Ministère de l’Emploi et de la Formation Professionnelle,Service Déconcentré,Autre / Non classé
+117,MINISTÈRE DE L’EMPLOI ET DE LA FORMATION PROFESSIONNELLE,Ministère de l’Emploi et de la Formation Professionnelle,Établissement Public,Autre / Non classé
+118,MINISTÈRE DE L’ENSEIGNEMENT SUPÉRIEUR,Ministère de l’Enseignement Supérieur,Multi-services (Recensement),Autre / Non classé
+119,MINISTÈRE DE L’ENSEIGNEMENT SUPÉRIEUR,Ministère de l’Enseignement Supérieur,Service Central,Autre / Non classé
+120,MINISTÈRE DE L’ENSEIGNEMENT SUPÉRIEUR,Ministère de l’Enseignement Supérieur,Service Déconcentré,Autre / Non classé
+121,MINISTÈRE DE L’ENSEIGNEMENT SUPÉRIEUR,Ministère de l’Enseignement Supérieur,Établissement Public,Autre / Non classé
+122,"MINISTÈRE DE L’ENVIRONNEMENT, DE LA PROTECTION DE LA NATURE ET DU DÉVELOPPEMENT DURABLE","Ministère de l’Environnement, de la Protection de la Nature et du Développement Durable",Service Déconcentré,Autre / Non classé
+123,"MINISTÈRE DES MINES, DE L’INDUSTRIE ET DU DÉVELOPPEMENT TECHNOLOGIQUE","Ministère des Mines, de l’Industrie et du Développement Technologique",Établissement Public,Autre / Non classé
+124,"MINISTÈRE DES PETITES ET MOYENNES ENTREPRISES, DE L’ECONOMIE SOCIALE ET DE L’ARTISANAT","Ministère des Petites et Moyennes Entreprises, de l’Economie Sociale et de l’Artisanat",Service Déconcentré,Autre / Non classé
+125,MINISTÈRE DES SPORTS ET DE L’EDUCATION PHYSIQUE,Ministère des Sports et de l’Education Physique,Multi-services (Recensement),Autre / Non classé
+126,MINISTÈRE DES SPORTS ET DE L’EDUCATION PHYSIQUE,Ministère des Sports et de l’Education Physique,Service Central,Autre / Non classé
+127,MINISTÈRE DES SPORTS ET DE L’EDUCATION PHYSIQUE,Ministère des Sports et de l’Education Physique,Service Déconcentré,Autre / Non classé
+128,MINISTÈRE DES SPORTS ET DE L’EDUCATION PHYSIQUE,Ministère des Sports et de l’Education Physique,Établissement Public,Autre / Non classé
+129,MINISTÈRE DU DÉVELOPPEMENT URBAIN ET DE L’HABITAT,Ministère du Développement Urbain et de l’Habitat,Service Central,Autre / Non classé
+130,MINJEC,Ministère de la Jeunesse et de l'Éducation Civique,Service Central,"Emploi, Jeunesse & Culture"
+131,MINJEC,Ministère de la Jeunesse et de l'Éducation Civique,Service Déconcentré,"Emploi, Jeunesse & Culture"
+132,MINJUSTICE,Ministère de la Justice,Multi-services (Recensement),Gouvernance & Souveraineté
+133,MINJUSTICE,Ministère de la Justice,Service Central,Gouvernance & Souveraineté
+134,MINJUSTICE,Ministère de la Justice,Service Déconcentré,Gouvernance & Souveraineté
+135,MINJUSTICE,Ministère de la Justice,Établissement Public,Gouvernance & Souveraineté
+136,MINMAP,Ministère des Marchés Publics,Service Central,Gouvernance & Souveraineté
+137,MINMAP,Ministère des Marchés Publics,Service Déconcentré,Gouvernance & Souveraineté
+138,MINMIDT,"Ministère des Mines, de l'Industrie et du Développement Technologique",Service Central,Secteur Productif & Environnement
+139,MINMIDT,"Ministère des Mines, de l'Industrie et du Développement Technologique",Service Déconcentré,Secteur Productif & Environnement
+140,MINPMEESA,"Ministère des Petites et Moyennes Entreprises, de l'Économie Sociale et de l'Artisanat",Service Central,Finances & Économie
+141,MINPMEESA,"Ministère des Petites et Moyennes Entreprises, de l'Économie Sociale et de l'Artisanat",Service Déconcentré,Finances & Économie
+142,MINPMEESA,"Ministère des Petites et Moyennes Entreprises, de l'Économie Sociale et de l'Artisanat",Établissement Public,Finances & Économie
+143,MINPOSTEL,Ministère des Postes et Télécommunications,Service Central,Communication & Numérique
+144,MINPOSTEL,Ministère des Postes et Télécommunications,Service Déconcentré,Communication & Numérique
+145,MINPOSTEL,Ministère des Postes et Télécommunications,Établissement Public,Communication & Numérique
+146,MINPROFF,Ministère de la Promotion de la Femme et de la Famille,Service Central,Santé & Affaires Sociales
+147,MINPROFF,Ministère de la Promotion de la Femme et de la Famille,Service Déconcentré,Santé & Affaires Sociales
+148,MINPROFF,Ministère de la Promotion de la Femme et de la Famille,Établissement Public,Santé & Affaires Sociales
+149,MINRESI,Ministère de la Recherche Scientifique et de l'Innovation,Service Central,Éducation & Recherche
+150,MINRESI,Ministère de la Recherche Scientifique et de l'Innovation,Service Déconcentré,Éducation & Recherche
+151,MINREX,Ministère des Relations Extérieures,Service Déconcentré,Gouvernance & Souveraineté
+152,MINSANTE,Ministère de la Santé Publique,Multi-services (Recensement),Santé & Affaires Sociales
+153,MINSANTE,Ministère de la Santé Publique,Projet / Programme (Multi-services),Santé & Affaires Sociales
+154,MINSANTE,Ministère de la Santé Publique,Service Central,Santé & Affaires Sociales
+155,MINSANTE,Ministère de la Santé Publique,Service Déconcentré,Santé & Affaires Sociales
+156,MINSANTE,Ministère de la Santé Publique,Établissement Public,Santé & Affaires Sociales
+157,MINSEP,Ministère des Sports et de l'Éducation Physique,Service Central,"Emploi, Jeunesse & Culture"
+158,MINSEP,Ministère des Sports et de l'Éducation Physique,Service Déconcentré,"Emploi, Jeunesse & Culture"
+159,MINSEP,Ministère des Sports et de l'Éducation Physique,Établissement Public,"Emploi, Jeunesse & Culture"
+160,MINTOUL,Ministère du Tourisme et des Loisirs,Service Central,"Emploi, Jeunesse & Culture"
+161,MINTOUL,Ministère du Tourisme et des Loisirs,Service Déconcentré,"Emploi, Jeunesse & Culture"
+162,MINTP,Ministère des Travaux Publics,Service Central,Infrastructures & Transports
+163,MINTP,Ministère des Travaux Publics,Service Déconcentré,Infrastructures & Transports
+164,MINTP,Ministère des Travaux Publics,Établissement Public,Infrastructures & Transports
+165,MINTRANS,Ministère des Transports,Service Déconcentré,Infrastructures & Transports
+166,MINTSS,Ministère du Travail et de la Sécurité Sociale,Service Central,"Emploi, Jeunesse & Culture"
+167,MINTSS,Ministère du Travail et de la Sécurité Sociale,Service Déconcentré,"Emploi, Jeunesse & Culture"
+168,MIPROMALO,Mission de Promotion des Matériaux Locaux,Établissement Public,Éducation & Recherche
+169,Non renseigné,Non renseigné,Multi-services (Recensement),Non renseigné
+170,Non renseigné,Non renseigné,Service Central,Non renseigné
+171,Non renseigné,Non renseigné,Service Déconcentré,Non renseigné
+172,Non renseigné,Non renseigné,Établissement Public,Non renseigné
+173,PRC,Présidence de la République du Cameroun,Service Central,Gouvernance & Souveraineté
+174,PRC,Présidence de la République du Cameroun,Service Déconcentré,Gouvernance & Souveraineté
+175,UYI,Université de Yaoundé I,Service Central,Éducation & Recherche
+176,UYI,Université de Yaoundé I,Établissement Public,Éducation & Recherche
+177,UYII,Université de Yaoundé II,Service Central,Éducation & Recherche
+178,UYII,Université de Yaoundé II,Établissement Public,Éducation & Recherche

@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <RootNamespace>NsandaGest.LocalWeb</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\NsandaGest.Core\NsandaGest.Core.csproj" />
+    <ProjectReference Include="..\NsandaGest.Data\NsandaGest.Data.csproj" />
+  </ItemGroup>
+</Project>

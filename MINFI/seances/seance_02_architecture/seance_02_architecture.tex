@@ -1,0 +1,789 @@
+\input{style_seance.tex}
+
+\begin{document}
+
+% ============================ COUVERTURE ===============================
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[navy] (current page.north west) rectangle ([yshift=-10.8cm]current page.north east);
+  \fill[teal] ([yshift=-10.8cm]current page.north west) rectangle ([yshift=-11.1cm]current page.north east);
+  % Bande aux couleurs nationales du Cameroun
+  \fill[cmgreen] (current page.north west) rectangle ([xshift=0.35cm,yshift=-3.6cm]current page.north west);
+  \fill[cmred]   ([yshift=-3.6cm]current page.north west) rectangle ([xshift=0.35cm,yshift=-7.2cm]current page.north west);
+  \fill[cmyellow]([yshift=-7.2cm]current page.north west) rectangle ([xshift=0.35cm,yshift=-10.8cm]current page.north west);
+  % Motif décoratif
+  \foreach \i in {0,...,7}{
+    \draw[white,opacity=0.06,line width=10pt] ([xshift=-2cm+\i*0.9cm,yshift=1cm]current page.north east) -- ++(-6,-14);}
+  \node[anchor=north west,text=white,align=left,text width=17.2cm]
+    at ([xshift=1.8cm,yshift=-1.4cm]current page.north west){%
+    {\small\lightfont RÉPUBLIQUE DU CAMEROUN · Paix - Travail - Patrie}\\[2pt]
+    {\small\bfseries MINISTÈRE DES FINANCES · SERVICE DES SYSTÈMES D'INFORMATION}\\[1.1cm]
+    {\fontsize{28}{32}\selectfont\blackfont\mbox{SÉANCE N°\,\numseance\ · MODULE M1}}\\[4pt]
+    {\fontsize{20}{24}\selectfont\lightfont ARCHITECTURE \& REPRÉSENTATION DES DONNÉES}\\[0.4cm]
+    {\color{teal!60}\rule{12cm}{1pt}}\\[0.35cm]
+    {\normalsize\bfseries Formation professionnelle en informatique appliquée - 12 mois}\\[3pt]
+    {\normalsize\color{cmyellow!95!white} Processeur et mémoires · Binaire et hexadécimal · Installation d'Ubuntu en machine virtuelle}};
+\end{tikzpicture}
+
+\vspace*{10.4cm}
+
+\begin{center}
+\begin{tikzpicture}
+  \foreach \x/\ico/\bigt/\subt in {
+     0/\faCalendar*/{Lundi}/{9 nov. 2026},
+     4.3/\faClock/{10\,h - 12\,h\,30}/{présentiel (2\,h\,30)},
+     8.6/\faMicrochip/{Module M1}/{semaine 1 sur 4},
+     12.9/\faLinux/{Ubuntu 24.04}/{VirtualBox 7.x}}{
+    \node[draw=line,fill=mist,rounded corners=4pt,minimum width=3.9cm,minimum height=2.0cm,
+          align=center] at (\x,0) {{\color{teal}\Large\ico}\\[2pt]
+          {\color{navy}\Large\bfseries\bigt}\\[1pt]{\scriptsize\color{ink!80}\subt}};}
+\end{tikzpicture}
+\end{center}
+
+\vspace{0.2cm}
+{\small
+\begin{tabularx}{\linewidth}{>{\color{navy}\bfseries}p{3.4cm}X}
+\arrayrulecolor{line}\toprule
+Structure & Ministère des Finances du Cameroun - Service des Systèmes d'Information (SSI) \\\midrule
+Sous-service & Systèmes d'Information et Comptabilité Matières \\\midrule
+Participant & Responsable du sous-service \\\midrule
+Auteur \& concepteur & \textbf{MFENJOU ANAS CHERIF}\newline
+                      {\footnotesize\color{teal}\textbf{Étudiant Chercheur en Intelligence Artificielle \& Ingénieur DevOps}} \\\midrule
+Séance du jour & \textbf{Séance n°\,\numseance} : Composants matériels, cycle d'instruction, hiérarchie des mémoires, numération binaire et hexadécimale, unités, codage du texte ; installation guidée d'Ubuntu dans VirtualBox \\\midrule
+Compétence visée & \textbf{C1} - Comprendre le fonctionnement d'un ordinateur, d'un système d'exploitation et d'un réseau \\\bottomrule
+\end{tabularx}}
+
+\vspace{0.4cm}
+\begin{flushright}
+\begin{tikzpicture}
+  \node[draw=teal!50,fill=mist,rounded corners=4pt,inner sep=6pt,text width=10.2cm,align=left] {
+    {\scriptsize\bfseries\color{teal}\faPenNib\ DOCUMENT CONÇU ET SIGNÉ PAR :}\\[2pt]
+    {\large\blackfont\color{navy} MFENJOU ANAS CHERIF}\\[1pt]
+    {\footnotesize\bfseries\color{teal} Étudiant Chercheur en Intelligence Artificielle \& Ingénieur DevOps}
+  };
+\end{tikzpicture}
+\end{flushright}
+
+\vspace{0.15cm}
+{\footnotesize\color{gray}Document pédagogique officiel · Séance n°\,\numseance\ du \dateseance\ · Cycle 2026-2027}
+\end{titlepage}
+
+\newpage
+
+% ======================================================================
+\section{Ordre du jour \& objectifs de la séance}
+% ======================================================================
+
+Cette séance ouvre le \textbf{module M1 - Architecture des ordinateurs et systèmes d'exploitation}
+(semaine 1 sur 4 : \emph{composants matériels, binaire ; installation de VirtualBox et d'Ubuntu}).
+Elle transforme les notions survolées lors de la séance d'ouverture en connaissances précises et mesurables.
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{>{\bfseries\color{navy}}p{1.9cm}>{\bfseries\color{navy}}p{3.4cm}>{\bfseries\color{teal}}p{1.4cm}X}
+\rowcolor{navy}\color{white}Horaire & \color{white}Séquence & \color{white}Durée & \color{white}Contenu \\
+10\,h\,00 & 1. Retour sur la séance 1 & 15 min & Correction collective des points clés du test, questions sur l'installation de l'environnement. \\
+\rowcolor{mist}10\,h\,15 & 2. Architecture matérielle & 40 min & Modèle de Von Neumann, processeur, cycle d'instruction, hiérarchie des mémoires, démarrage d'un ordinateur. \\
+10\,h\,55 & 3. Représentation des données & 40 min & Bits et octets, binaire, hexadécimal, unités (Go / Gio), codage du texte (ASCII, UTF-8). \\
+\rowcolor{mist}11\,h\,35 & \multicolumn{2}{l}{\color{gray}\mdseries Pause - 10 min} & \\
+11\,h\,45 & 4. Démonstration guidée & 35 min & Création de la machine virtuelle, installation d'Ubuntu 24.04, premiers pas dans le terminal pour « lire » son matériel. \\
+\rowcolor{mist}12\,h\,20 & 5. Synthèse & 10 min & Points à retenir, travail personnel, préparation du TP de mardi. \\
+\end{tabularx}
+\end{center}
+
+\begin{info}
+\textbf{\faBullseye\ À l'issue de cette séance, vous serez capable de :}
+\begin{enumerate}[label=\textbf{O\arabic*.},leftmargin=2.2em]
+  \item nommer les composants d'un ordinateur et expliquer le rôle de chacun dans l'exécution d'un programme ;
+  \item expliquer pourquoi un ordinateur combine plusieurs types de mémoire (registres, cache, RAM, SSD) ;
+  \item convertir un nombre entre les bases 10, 2 et 16, et justifier l'usage de chacune ;
+  \item distinguer bit et octet, Go et Gio, et calculer une taille de fichier ou un temps de transfert ;
+  \item expliquer l'origine des caractères accentués « cassés » dans un fichier CSV ;
+  \item installer Ubuntu dans une machine virtuelle et identifier les caractéristiques matérielles d'un poste en ligne de commande.
+\end{enumerate}
+\end{info}
+
+% ======================================================================
+\section{Retour sur la séance d'ouverture}
+% ======================================================================
+
+Le test de positionnement a montré que les notions suivantes, déjà rencontrées, seront \textbf{approfondies aujourd'hui} :
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{>{\bfseries}p{4.6cm}X>{\color{teal}\bfseries}p{2.6cm}}
+\rowcolor{navy}\color{white}Question du test & \color{white}\bfseries Ce qu'il fallait retenir & \color{white}\bfseries Approfondi en \\
+C1 - Unités de mesure & o $<$ Ko $<$ Mo $<$ Go $<$ To & § 4.4 (Go et Gio) \\
+\rowcolor{mist}C2 - RAM / SSD & RAM rapide et volatile ; SSD permanent & § 3.3 (hiérarchie) \\
+D1 - Adresse IPv4 valide & 4 nombres compris entre 0 et 255 & § 4.2 (pourquoi 255 ?) \\
+\rowcolor{mist}A5 - Format \texttt{.csv} & Texte brut, format d'échange universel & § 4.5 (encodage) \\
+B6 - Dictionnaire Python & Paires clé / valeur & séances M3 (janvier) \\
+\end{tabularx}
+\end{center}
+
+\begin{attention}
+\textbf{Vérification de l'environnement} : avant de commencer, vérifiez que VirtualBox est installé et que l'image
+ISO d'Ubuntu 24.04 LTS est disponible sur votre poste (ou sur la clé USB du formateur). Si ce n'est pas le cas,
+la copie sera effectuée pendant la séquence 2 afin d'être prêt pour la démonstration de 11\,h\,45.
+\end{attention}
+
+\newpage
+% ======================================================================
+\section{Architecture matérielle d'un ordinateur}
+% ======================================================================
+
+\subsection{Le modèle de Von Neumann}
+
+Proposé en 1945 par le mathématicien John von Neumann, ce modèle décrit encore aujourd'hui l'organisation
+de la quasi-totalité des ordinateurs, du poste de bureau au serveur du Ministère. Son idée centrale :
+\textbf{les instructions du programme et les données sont stockées dans la même mémoire}.
+
+\begin{center}
+\begin{tikzpicture}[
+  blk/.style={draw=#1,fill=#1!10,rounded corners=4pt,align=center,inner sep=6pt,line width=0.9pt},
+  bus/.style={line width=5pt,draw=amber!70},
+  >=Stealth]
+  % Processeur
+  \node[draw=navy,fill=mist,rounded corners=6pt,minimum width=7.6cm,minimum height=3.6cm,line width=1pt] (cpu) at (0,0) {};
+  \node[anchor=north west,font=\bfseries\color{navy}] at (cpu.north west) {\ \faMicrochip\ Processeur (CPU)};
+  \node[blk=teal,minimum width=2.9cm,minimum height=1.2cm] (uc) at (-2.0,-0.1) {\textbf{Unité de contrôle}\\\scriptsize décode et séquence};
+  \node[blk=sky,minimum width=2.9cm,minimum height=1.2cm] (ual) at (2.0,-0.1) {\textbf{UAL}\\\scriptsize calculs et comparaisons};
+  \node[blk=plum,minimum width=6.9cm,minimum height=0.55cm,inner sep=2pt] (reg) at (0,-1.3) {\scriptsize\textbf{Registres} (mémoires internes ultra-rapides) · \textbf{Horloge} (cadence en GHz)};
+  \draw[<->,thick,navy] (uc) -- (ual);
+  % Memoire
+  \node[blk=teal,minimum width=4.2cm,minimum height=2.2cm] (mem) at (7.4,0) {\faMemory\\[2pt]\textbf{Mémoire centrale}\\\scriptsize (RAM)\\\scriptsize programmes \textbf{et} données};
+  % E/S
+  \node[blk=amber!90!black,minimum width=12.6cm,minimum height=0.9cm] (es) at (2.7,-4.3) {\faKeyboard\ \faDesktop\ \faHdd\ \faNetworkWired\quad\textbf{Entrées / Sorties} : clavier, écran, disques, carte réseau, USB};
+  % Bus (connecteurs puis etiquettes par-dessus)
+  \draw[bus] (0,-1.8) -- (0,-2.8);
+  \draw[bus] (7.4,-1.1) -- (7.4,-2.8);
+  \draw[bus] (2.7,-2.8) -- (2.7,-3.85);
+  \draw[bus] (-2.6,-2.8) -- (9.2,-2.8);
+  \node[draw=amber!80!black,fill=white,rounded corners=2pt,font=\scriptsize\bfseries\color{navy},inner sep=3pt] at (3.3,-2.8) {BUS SYSTÈME : données · adresses · contrôle};
+\end{tikzpicture}
+\end{center}
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{>{\bfseries\color{navy}}p{3.4cm}X}
+\rowcolor{navy}\color{white}Composant & \color{white}\bfseries Rôle \\
+Unité de contrôle & Va chercher la prochaine instruction en mémoire, la décode et commande les autres organes. \\
+\rowcolor{mist}UAL & Unité arithmétique et logique : additions, soustractions, comparaisons ($<$, $=$, $>$), opérations logiques (ET, OU, NON). \\
+Registres & Quelques dizaines de petites cases mémoire \emph{dans} le processeur. Le \emph{compteur ordinal} (PC) contient l'adresse de la prochaine instruction. \\
+\rowcolor{mist}Horloge & Donne le rythme : à 3\,GHz, le processeur reçoit 3 milliards de « tops » par seconde (un cycle dure environ 0,33\,ns). \\
+Mémoire centrale & La RAM contient le système, les programmes ouverts et leurs données pendant leur exécution. \\
+\rowcolor{mist}Bus & Les « autoroutes » qui relient les composants : le \emph{bus d'adresses} indique \emph{où}, le \emph{bus de données} transporte \emph{quoi}, le \emph{bus de contrôle} précise \emph{lecture ou écriture}. \\
+\end{tabularx}
+\end{center}
+
+\subsection{Le processeur et le cycle d'instruction}
+
+Un programme (un tableur, un script Python, Ubuntu lui-même) n'est, pour le processeur, qu'une longue suite
+d'instructions très simples. Chacune est traitée selon un cycle immuable, répété des milliards de fois par seconde :
+
+\begin{center}
+\begin{tikzpicture}[
+  st/.style={circle,draw=#1,fill=#1!12,line width=1pt,minimum size=2.5cm,align=center,font=\small},
+  >=Stealth]
+  \node[st=teal]  (f) at (90:2.4)  {\textbf{1. Chercher}\\\scriptsize(\emph{fetch})\\\scriptsize lire l'instruction\\\scriptsize à l'adresse du PC};
+  \node[st=sky]   (d) at (-30:2.4) {\textbf{2. Décoder}\\\scriptsize(\emph{decode})\\\scriptsize comprendre\\\scriptsize l'opération};
+  \node[st=plum]  (e) at (210:2.4) {\textbf{3. Exécuter}\\\scriptsize(\emph{execute})\\\scriptsize calculer, ranger,\\\scriptsize PC $\leftarrow$ PC + 1};
+  \draw[->,line width=1.6pt,navy] (f) to[bend left=25] (d);
+  \draw[->,line width=1.6pt,navy] (d) to[bend left=25] (e);
+  \draw[->,line width=1.6pt,navy] (e) to[bend left=25] (f);
+  \node[font=\scriptsize\bfseries\color{navy},align=center] at (0,0) {\faSync\\cadencé par\\l'horloge};
+\end{tikzpicture}
+\end{center}
+
+\begin{metier}
+\textbf{\faBalanceScale\ Analogie métier} : le processeur se comporte comme un agent comptable qui traite une pile de
+bordereaux. Il \emph{prend} le bordereau suivant (chercher), \emph{lit} ce qui est demandé (décoder), puis
+\emph{effectue} l'écriture dans le registre d'inventaire (exécuter). Sa rapidité dépend de la cadence (GHz)
+et du nombre d'agents travaillant en parallèle : ce sont les \textbf{cœurs}.
+\end{metier}
+
+\begin{definition}{Cœurs, threads et cache}
+\begin{itemize}
+  \item \textbf{Cœur} : unité de traitement complète. Un processeur à 8 cœurs peut exécuter 8 suites d'instructions simultanément.
+  \item \textbf{Thread} (fil d'exécution) : certains cœurs traitent deux fils en alternance rapide (\emph{Hyper-Threading} chez Intel, \emph{SMT} chez AMD).
+  \item \textbf{Mémoire cache} (L1, L2, L3) : petite mémoire très rapide intégrée au processeur, qui conserve les données utilisées récemment pour éviter d'attendre la RAM.
+\end{itemize}
+\end{definition}
+
+\subsection{La hiérarchie des mémoires}
+
+Aucune mémoire n'est à la fois rapide, vaste, bon marché et permanente. L'ordinateur combine donc plusieurs
+niveaux : plus on descend, plus la capacité augmente\ldots{} et plus l'accès est lent.
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth]
+  \def\h{0.95}
+  \foreach \i/\c/\lab/\w in {0/plum/Registres/1.6, 1/sky/Cache L1 · L2 · L3/3.2, 2/teal/Mémoire vive (RAM)/4.8, 3/amber/SSD (NVMe ou SATA)/6.4, 4/ink/Disque dur (HDD) · archives/8.0}{
+    \fill[\c!22,draw=\c,line width=0.8pt] (-\w/2-0.8,-\i*\h) -- (\w/2+0.8,-\i*\h) -- (\w/2,-\i*\h+\h-0.08) -- (-\w/2,-\i*\h+\h-0.08) -- cycle;
+    \node[font=\small\bfseries] at (0,-\i*\h+\h/2-0.04) {\lab};}
+  \draw[->,line width=1.2pt,cmred] (-5.6,-3.9) -- node[midway,left,align=right,font=\scriptsize\bfseries]{plus\\rapide\\plus cher} (-5.6,0.9);
+  \draw[->,line width=1.2pt,cmgreen] (5.6,0.9) -- node[midway,right,align=left,font=\scriptsize\bfseries]{plus\\grand\\permanent} (5.6,-3.9);
+\end{tikzpicture}
+\end{center}
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{>{\bfseries}p{3.1cm}p{3.0cm}p{2.6cm}>{\raggedright\arraybackslash}X}
+\rowcolor{navy}\color{white}Niveau & \color{white}\bfseries Capacité typique & \color{white}\bfseries Temps d'accès & \color{white}\bfseries Si 1\,ns durait 1 seconde\ldots \\
+Registres & quelques centaines d'octets & $<$ 1\,ns & moins d'une seconde \\
+\rowcolor{mist}Cache L1 à L3 & de 64\,Ko à 64\,Mo & 1 à 10\,ns & 1 à 10 secondes \\
+RAM & 8 à 64\,Go & $\approx$ 100\,ns & environ 2 minutes \\
+\rowcolor{mist}SSD NVMe & 256\,Go à 4\,To & $\approx$ 0,1\,ms & environ 1 jour \\
+Disque dur (HDD) & 1 à 20\,To & 5 à 10\,ms & 2 à 4 mois \\
+\rowcolor{mist}\multicolumn{4}{l}{\footnotesize\color{gray}Ordres de grandeur indicatifs : ils varient selon les générations de matériel.}\\
+\end{tabularx}
+\end{center}
+
+\begin{metier}
+\textbf{\faWarehouse\ Analogie de la comptabilité matières} : les \emph{registres} sont les fournitures que l'agent tient
+en main ; le \emph{cache}, celles posées sur son bureau ; la \emph{RAM}, l'armoire du bureau ; le \emph{SSD}, le magasin
+central du bâtiment ; le \emph{disque dur}, le dépôt d'archives en périphérie. On va chercher le moins souvent possible
+dans les niveaux éloignés. Et comme une armoire vidée chaque soir, \textbf{la RAM perd tout son contenu à l'extinction} :
+d'où l'importance d'enregistrer régulièrement son travail.
+\end{metier}
+
+\subsection{La carte mère et le démarrage d'un ordinateur}
+
+La \textbf{carte mère} est le circuit imprimé qui accueille et relie le processeur, la RAM, les connecteurs de stockage
+(SATA, M.2) et les ports d'extension (PCIe, USB, réseau). Elle contient aussi un petit logiciel permanent, le
+\textbf{micrologiciel UEFI} (successeur du BIOS), qui prend la main dès la mise sous tension :
+
+\begin{center}
+\begin{tikzpicture}[
+  stp/.style={draw=#1,fill=#1!12,rounded corners=3pt,align=center,minimum height=1.35cm,text width=2.45cm,font=\scriptsize,line width=0.8pt},
+  >=Stealth, node distance=0.35cm]
+  \node[stp=ink]   (a) {\textbf{\faPowerOff\ Mise sous tension}\\alimentation};
+  \node[stp=amber,right=of a] (b) {\textbf{POST · UEFI}\\test du matériel, choix du disque};
+  \node[stp=sky,right=of b]   (c) {\textbf{Chargeur}\\(GRUB, Windows Boot Manager)};
+  \node[stp=teal,right=of c]  (d) {\textbf{Noyau}\\chargé en RAM, pilote le matériel};
+  \node[stp=plum,right=of d]  (e) {\textbf{Services}\\(systemd) puis session utilisateur};
+  \foreach \u/\v in {a/b,b/c,c/d,d/e} \draw[->,thick,navy] (\u) -- (\v);
+\end{tikzpicture}
+\end{center}
+
+\begin{info}
+\textbf{\faLightbulb\ Lien avec la virtualisation} : c'est dans l'UEFI que l'on active l'option
+\textbf{Intel VT-x} ou \textbf{AMD-V} (parfois nommée « Virtualization Technology » ou « SVM Mode »).
+Sans elle, VirtualBox ne peut pas exécuter de machine virtuelle 64 bits. Sous Windows, on vérifie son état
+dans le \emph{Gestionnaire des tâches} $\rightarrow$ \emph{Performance} $\rightarrow$ \emph{Processeur} $\rightarrow$
+ligne « Virtualisation : Activé ».
+\end{info}
+
+\subsection{Application métier : lire une fiche technique}
+
+Lors d'une acquisition ou d'une prise en charge en comptabilité matières, la fiche technique du fournisseur doit être
+comprise et reportée dans la fiche signalétique du bien. Exemple (fiche fictive inspirée d'un modèle courant) :
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{>{\bfseries\color{navy}}p{3.3cm}>{\ttfamily\footnotesize}p{6.4cm}X}
+\rowcolor{navy}\color{white}Rubrique & \color{white}\rmfamily\bfseries\normalsize Mention fournisseur & \color{white}\bfseries Ce qu'il faut comprendre \\
+Processeur & Intel Core i5, 10 cœurs / 12 threads, jusqu'à 4,6\,GHz, cache 12\,Mo & 10 unités de calcul, 12 fils simultanés, cadence maximale, cache L3. \\
+\rowcolor{mist}Mémoire vive & 16\,Go DDR4-3200 (2 x 8\,Go), max. 32\,Go & 16\,Go installés en deux barrettes, extensible à 32\,Go. \\
+Stockage & SSD M.2 NVMe 512\,Go & Stockage rapide ; Windows affichera $\approx$ 476\,Go (voir § 4.4). \\
+\rowcolor{mist}Réseau & Wi-Fi 6, Ethernet RJ45 1\,Gbit/s & Débit filaire maximal : 1\,Gbit/s = 125\,Mo/s. \\
+Virtualisation & Intel VT-x, VT-d & Compatible VirtualBox (à activer dans l'UEFI). \\
+\end{tabularx}
+\end{center}
+
+\newpage
+% ======================================================================
+\section{Représentation des données}
+% ======================================================================
+
+\subsection{Le bit et l'octet}
+
+Un ordinateur ne manipule que des signaux électriques à \textbf{deux états} : courant ou absence de courant,
+charge ou absence de charge. On les note \texttt{1} et \texttt{0}. Toute information - un montant, un nom,
+une photo, un programme - est donc ramenée à une suite de 0 et de 1.
+
+\begin{definition}{Vocabulaire fondamental}
+\begin{itemize}
+  \item \textbf{Bit} (\emph{binary digit}) : la plus petite unité d'information, valant 0 ou 1. Symbole : \textbf{b}.
+  \item \textbf{Octet} (\emph{byte} en anglais) : groupe de \textbf{8 bits}. C'est l'unité de base du stockage. Symbole : \textbf{o} (ou \textbf{B} en anglais).
+  \item Avec $n$ bits, on peut former $2^n$ combinaisons différentes : 1 bit $\rightarrow$ 2 ; 4 bits $\rightarrow$ 16 ; \textbf{8 bits $\rightarrow$ 256} ; 16 bits $\rightarrow$ 65\,536.
+\end{itemize}
+\end{definition}
+
+\subsection{Le système binaire (base 2)}
+
+Notre système décimal est \emph{positionnel} : dans 345, le 3 vaut 3 centaines car chaque position vaut 10 fois plus
+que celle de droite ($345 = 3\times10^2 + 4\times10^1 + 5\times10^0$). Le binaire applique exactement la même règle,
+mais avec des puissances de \textbf{2}.
+
+\subsubsection*{Conversion binaire $\rightarrow$ décimal : additionner les poids des « 1 »}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{>{\bfseries\color{navy}}l*{8}{>{\centering\arraybackslash}p{1.15cm}}}
+Position & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 \\
+Poids $2^n$ & \cellcolor{mist}128 & \cellcolor{mist}64 & \cellcolor{mist}32 & \cellcolor{mist}16 & \cellcolor{mist}8 & \cellcolor{mist}4 & \cellcolor{mist}2 & \cellcolor{mist}1 \\
+\bits{11001000} & \cellcolor{teal!25}\textbf{1} & \cellcolor{teal!25}\textbf{1} & 0 & 0 & \cellcolor{teal!25}\textbf{1} & 0 & 0 & 0 \\
+\end{tabular}
+\end{center}
+\vspace{-4pt}
+\[ \bits{11001000} = 128 + 64 + 8 = \dec{200} \]
+
+\subsubsection*{Conversion décimal $\rightarrow$ binaire : deux méthodes}
+
+\begin{center}
+\begin{tcolorbox}[enhanced,colback=white,colframe=line,arc=3pt,width=\linewidth,sidebyside,sidebyside align=top,
+  lefthand width=0.47\linewidth,segmentation style={draw=line}]
+\textbf{\color{teal}Méthode 1 - Divisions successives par 2}\par\smallskip
+\small On divise par 2 jusqu'à obtenir 0 et on lit les \textbf{restes de bas en haut}. Exemple : 45.
+\begin{center}\footnotesize
+\begin{tabular}{rcl}
+$45 \div 2 = 22$ & reste & \textbf{1} \\
+$22 \div 2 = 11$ & reste & \textbf{0} \\
+$11 \div 2 = 5$ & reste & \textbf{1} \\
+$5 \div 2 = 2$ & reste & \textbf{1} \\
+$2 \div 2 = 1$ & reste & \textbf{0} \\
+$1 \div 2 = 0$ & reste & \textbf{1} \\
+\end{tabular}
+\end{center}
+Lecture de bas en haut : $\dec{45} = \bits{101101}$
+\tcblower
+\textbf{\color{teal}Méthode 2 - Soustraction des poids}\par\smallskip
+\small On retire le plus grand poids possible (128, 64, 32\ldots) et on note 1 ; sinon 0. Exemple : 45.
+\begin{center}\footnotesize
+\begin{tabular}{rcl}
+32 tient dans 45 ? & oui & \textbf{1} \quad reste 13 \\
+16 tient dans 13 ? & non & \textbf{0} \\
+8 tient dans 13 ? & oui & \textbf{1} \quad reste 5 \\
+4 tient dans 5 ? & oui & \textbf{1} \quad reste 1 \\
+2 tient dans 1 ? & non & \textbf{0} \\
+1 tient dans 1 ? & oui & \textbf{1} \quad reste 0 \\
+\end{tabular}
+\end{center}
+Résultat : $\dec{45} = \bits{101101}$ (ou \bits{00101101} sur un octet)
+\end{tcolorbox}
+\end{center}
+
+\begin{info}
+\textbf{\faNetworkWired\ Pourquoi une adresse IPv4 s'arrête-t-elle à 255 ?} (question D1 du test)\par
+Une adresse IPv4 comme \texttt{192.168.1.50} est composée de \textbf{4 octets}. Un octet compte 8 bits, soit
+$2^8 = 256$ valeurs possibles : de \bits{00000000} = 0 à \bits{11111111} = 255. Une valeur comme 350 exigerait
+au moins 9 bits : elle est donc impossible. Ainsi, \texttt{192.168.1.50} s'écrit en binaire
+\texttt{11000000.10101000.00000001.00110010}. Nous réutiliserons ce calcul au module M8 (Réseaux).
+\end{info}
+
+\subsection{Le système hexadécimal (base 16)}
+
+Les longues suites de 0 et de 1 sont illisibles pour un humain. L'hexadécimal utilise 16 symboles :
+les chiffres \texttt{0} à \texttt{9} puis les lettres \texttt{A} (10) à \texttt{F} (15). Son grand avantage :
+\textbf{un chiffre hexadécimal correspond exactement à 4 bits}, donc un octet s'écrit toujours avec 2 chiffres hexadécimaux.
+
+\begin{center}\small
+\setlength{\tabcolsep}{3.2pt}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{>{\bfseries\color{navy}}l*{16}{>{\centering\arraybackslash\ttfamily}p{0.72cm}}}
+\rowcolor{navy}\color{white}Décimal & \color{white}0&\color{white}1&\color{white}2&\color{white}3&\color{white}4&\color{white}5&\color{white}6&\color{white}7&\color{white}8&\color{white}9&\color{white}10&\color{white}11&\color{white}12&\color{white}13&\color{white}14&\color{white}15\\
+Binaire & \scriptsize 0000&\scriptsize 0001&\scriptsize 0010&\scriptsize 0011&\scriptsize 0100&\scriptsize 0101&\scriptsize 0110&\scriptsize 0111&\scriptsize 1000&\scriptsize 1001&\scriptsize 1010&\scriptsize 1011&\scriptsize 1100&\scriptsize 1101&\scriptsize 1110&\scriptsize 1111\\
+\rowcolor{mist}Hexa & 0&1&2&3&4&5&6&7&8&9&\bfseries A&\bfseries B&\bfseries C&\bfseries D&\bfseries E&\bfseries F\\
+\end{tabular}
+\end{center}
+
+\textbf{Méthode de conversion binaire $\leftrightarrow$ hexadécimal} : on découpe en paquets de 4 bits en partant de la droite.
+\[ \bits{1100\,1000} \;\rightarrow\; \underbrace{1100}_{\texttt{C}}\;\underbrace{1000}_{\texttt{8}} \;\rightarrow\; \hex{C8}
+\qquad\text{et}\qquad \hex{C8} = 12\times16 + 8 = \dec{200} \]
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{>{\bfseries\color{navy}}p{3.6cm}>{\ttfamily}p{4.2cm}X}
+\rowcolor{navy}\color{white}Usage courant & \color{white}\rmfamily\bfseries Exemple & \color{white}\bfseries Lecture \\
+Adresse MAC (carte réseau) & 08:00:27:3A:5F:C1 & 6 octets ; le préfixe \texttt{08:00:27} identifie une carte virtuelle VirtualBox. \\
+\rowcolor{mist}Couleur sur écran / web & \#0B2E4F & Rouge = \hex{0B} = 11, Vert = \hex{2E} = 46, Bleu = \hex{4F} = 79 : c'est le bleu marine de ce document ! \\
+Adresses mémoire, codes d'erreur & 0x7FFE, 0xC000021A & Le préfixe \texttt{0x} signale un nombre hexadécimal (notation des programmeurs). \\
+\end{tabularx}
+\end{center}
+
+\subsection{Les unités de mesure : Go ou Gio ?}
+
+Deux systèmes cohabitent, ce qui explique bien des incompréhensions lors de la réception d'un matériel :
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{>{\bfseries}p{3.2cm}XX}
+\rowcolor{navy}\color{white}Préfixe & \color{white}\bfseries Système décimal (SI) - fabricants & \color{white}\bfseries Système binaire (CEI) - systèmes d'exploitation \\
+Kilo & 1 Ko = $10^3$ = 1\,000 octets & 1 Kio = $2^{10}$ = 1\,024 octets \\
+\rowcolor{mist}Méga & 1 Mo = $10^6$ = 1\,000\,000 octets & 1 Mio = $2^{20}$ = 1\,048\,576 octets \\
+Giga & 1 Go = $10^9$ octets & 1 Gio = $2^{30}$ = 1\,073\,741\,824 octets \\
+\rowcolor{mist}Téra & 1 To = $10^{12}$ octets & 1 Tio = $2^{40}$ octets \\
+\end{tabularx}
+\end{center}
+
+\begin{metier}
+\textbf{\faSearch\ Cas réel de réception de matériel} : un fournisseur livre un ordinateur avec un « SSD 512\,Go ».
+Windows affiche une capacité d'environ 476\,Go. Il n'y a \textbf{ni fraude ni défaut} : le fabricant compte en Go
+décimaux, Windows en Gio binaires (tout en affichant « Go »).
+\[ \frac{512 \times 10^9}{2^{30}} = \frac{512\,000\,000\,000}{1\,073\,741\,824} \approx 476{,}8 \text{ Gio} \]
+\end{metier}
+
+\begin{attention}
+\textbf{Bits ou octets ?} Les débits réseau s'expriment en \textbf{bits} par seconde (b/s), les tailles de fichiers en
+\textbf{octets} (o). Une connexion de 100\,Mbit/s transfère au mieux $100 \div 8 = 12{,}5$ Mo par seconde.
+Retenez : \textbf{b minuscule = bit ; o ou B majuscule = octet}.
+\end{attention}
+
+\subsection{Le codage du texte : ASCII et UTF-8}
+
+Pour stocker du texte, chaque caractère reçoit un numéro, lui-même stocké en binaire.
+
+\begin{itemize}
+  \item \textbf{ASCII} (1963) : 128 caractères codés sur 7 bits (lettres anglaises, chiffres, ponctuation).
+        Exemple : \texttt{A} = 65 = \hex{41} = \bits{01000001} ; \texttt{a} = 97 ; \texttt{0} = 48.
+        Aucune lettre accentuée !
+  \item \textbf{Windows-1252} (ou « ANSI », « Latin-1 ») : extension à 256 caractères sur un octet, incluant
+        les accents français ; très répandu dans les anciens fichiers Windows.
+  \item \textbf{UTF-8} : norme universelle (Unicode) utilisée par Linux, le Web et Python. Les caractères ASCII
+        occupent 1 octet, les lettres accentuées \textbf{2 octets} : \texttt{é} = \hex{C3}\,\hex{A9}.
+\end{itemize}
+
+\begin{metier}
+\textbf{\faFileCsv\ Pourquoi les accents apparaissent-ils parfois déformés dans un fichier CSV ?}
+Lorsqu'un fichier CSV enregistré en \textbf{UTF-8} est ouvert par un logiciel qui suppose l'encodage
+\textbf{Windows-1252}, les 2 octets d'une lettre accentuée sont lus comme deux caractères séparés :
+la lettre « \texttt{é} » (octets \hex{C3} et \hex{A9}) se transforme alors en deux symboles parasites
+(« \texttt{Ã} » suivi de « \texttt{©} »), et le mot « \emph{Données} » s'affiche de façon illisible
+(« \texttt{DonnÃ©es} »). Ce problème touche aussi les noms de fichiers transférés d'un système à un autre.
+\textbf{Remède dans Excel} : passer par \emph{Données} $\rightarrow$ \emph{À partir d'un fichier texte/CSV}
+$\rightarrow$ \emph{Origine du fichier} : choisir « \texttt{65001 : Unicode (UTF-8)} ».
+Nous y reviendrons au module T1 (qualité des données) et lors de l'import CSV en Python.
+\end{metier}
+
+\subsection{Et les images ?}
+Une image est une grille de \textbf{pixels} ; chaque pixel est décrit par trois intensités (rouge, vert, bleu) de 0 à 255,
+soit 3 octets. Une photo d'écran en Full HD non compressée occupe donc
+$1920 \times 1080 \times 3 = 6\,220\,800$ octets, soit environ 6,2\,Mo. Les formats JPEG ou PNG la compressent
+pour la réduire fortement : c'est pourquoi la numérisation des pièces justificatives doit tenir compte du format choisi.
+
+\newpage
+% ======================================================================
+\section{Démonstration guidée : installation d'Ubuntu dans VirtualBox}
+% ======================================================================
+
+\begin{info}
+\textbf{Principe} : le formateur réalise chaque étape à l'écran ; le participant la reproduit sur son poste.
+L'installation complète (15 à 25 minutes selon le poste) se poursuit pendant la synthèse ou au TP de mardi.
+Rappel : l'installation \textbf{n'efface que le disque virtuel} de 40\,Go créé pour la machine, jamais le disque de Windows.
+\end{info}
+
+\subsection{Étape 1 - Créer la machine virtuelle}
+\begin{enumerate}[label=\protect\colorbox{teal}{\color{white}\scriptsize\bfseries\arabic*},leftmargin=2.2em]
+  \item Ouvrir VirtualBox $\rightarrow$ bouton \textbf{Nouvelle} (\texttt{Ctrl+N}).
+  \item \textbf{Nom} : \texttt{MINFI-Lab-Ubuntu} ; \textbf{Image ISO} : sélectionner \texttt{ubuntu-24.04.x-desktop-amd64.iso} ;
+        type \emph{Linux}, version \emph{Ubuntu (64-bit)}.
+  \item Cocher \textbf{« Skip Unattended Installation »} (ignorer l'installation automatisée) afin de réaliser
+        et comprendre chaque étape soi-même.
+  \item \textbf{Matériel} : mémoire vive \textbf{4096\,Mo} (8192\,Mo si le PC dispose de 16\,Go) ; \textbf{2 processeurs}.
+  \item \textbf{Disque dur} : créer un disque virtuel \textbf{VDI} de \textbf{40\,Go}, alloué dynamiquement
+        (le fichier ne grossit qu'au fur et à mesure de son remplissage).
+  \item Avant de démarrer : \emph{Configuration} $\rightarrow$ \emph{Affichage} $\rightarrow$ mémoire vidéo \textbf{128\,Mo} ;
+        \emph{Réseau} : laisser \textbf{NAT} (la VM accède à Internet via le PC hôte, tout en restant isolée du réseau du service).
+\end{enumerate}
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth]
+  \node[draw=navy,fill=mist,rounded corners=4pt,minimum width=15.5cm,minimum height=2.4cm] (h) {};
+  \node[anchor=north west,font=\small\bfseries\color{navy}] at (h.north west) {\ \faDesktop\ PC hôte (Windows) - ressources physiques : 4 cœurs, 16 Go RAM, SSD 512 Go};
+  \node[draw=amber!80!black,fill=amber!12,rounded corners=3pt,align=center,font=\scriptsize,text width=6.6cm] at (3.9,-0.25)
+    {\textbf{\faCube\ MINFI-Lab-Ubuntu} (VM)\\2 vCPU · 4 Go RAM · fichier \texttt{.vdi} de 40 Go\\carte réseau virtuelle en NAT};
+  \node[draw=teal,fill=white,rounded corners=3pt,align=center,font=\scriptsize,text width=5.6cm] at (-3.9,-0.25)
+    {\textbf{Ce qui reste à Windows}\\2 cœurs · 12 Go RAM · le reste du SSD};
+\end{tikzpicture}
+\end{center}
+
+\begin{attention}
+\textbf{Règle de dimensionnement} : ne jamais attribuer à la VM plus de la \textbf{moitié} de la RAM et des cœurs du PC
+hôte, sinon Windows et la VM ralentissent tous les deux. Message « VT-x is disabled in the BIOS » au démarrage :
+il faut activer la virtualisation dans l'UEFI (§ 3.4).
+\end{attention}
+
+\subsection{Étape 2 - Installer Ubuntu 24.04 LTS}
+\begin{enumerate}[label=\protect\colorbox{teal}{\color{white}\scriptsize\bfseries\arabic*},leftmargin=2.2em]
+  \item Démarrer la VM, choisir \emph{Try or Install Ubuntu} dans le menu GRUB.
+  \item Langue : \textbf{Français} ; accessibilité : passer ; clavier : \textbf{Français (AZERTY)} - tester les touches \texttt{é}, \texttt{@}, \texttt{\#}.
+  \item Connexion : réseau filaire (fourni par le NAT de VirtualBox).
+  \item \emph{Installer Ubuntu} $\rightarrow$ \emph{Installation interactive} $\rightarrow$ \emph{Sélection par défaut} des applications ;
+        cocher l'installation des logiciels tiers (pilotes, formats multimédias).
+  \item Type d'installation : \textbf{Effacer le disque et installer Ubuntu} (il s'agit du disque virtuel de 40\,Go).
+  \item Compte : votre nom ; nom de la machine \texttt{minfi-lab} ; un mot de passe \textbf{robuste} que vous retiendrez
+        (il sera demandé par la commande \texttt{sudo}).
+  \item Fuseau horaire : \textbf{Douala} (Afrique/Douala, UTC+1) $\rightarrow$ \emph{Installer}.
+  \item À la fin : \emph{Redémarrer maintenant} ; si demandé, appuyer sur \texttt{Entrée} pour éjecter le média d'installation.
+\end{enumerate}
+
+\subsection{Étape 3 - Finaliser : mises à jour, Additions invité, instantané}
+
+\begin{console}
+# 1. Mettre le système à jour (le mot de passe ne s'affiche pas : c'est normal)
+sudo apt update && sudo apt upgrade -y
+
+# 2. Prérequis des Additions invité VirtualBox
+sudo apt install -y build-essential bzip2 linux-headers-$(uname -r)
+\end{console}
+
+\begin{enumerate}[label=\protect\colorbox{teal}{\color{white}\scriptsize\bfseries\arabic*},leftmargin=2.2em,start=3]
+  \item Menu de la fenêtre VM : \emph{Périphériques} $\rightarrow$ \emph{Insérer l'image CD des Additions invité}, puis lancer la commande
+        \texttt{sudo sh /media/\$USER/VBox\_GAs\_*/VBoxLinuxAdditions.run} et redémarrer.
+        Bénéfice : affichage adapté à la taille de la fenêtre, presse-papiers partagé (\emph{Périphériques} $\rightarrow$
+        \emph{Presse-papiers partagé} $\rightarrow$ \emph{Bidirectionnel}).
+  \item Éteindre la VM puis \emph{Machine} $\rightarrow$ \emph{Outils} $\rightarrow$ \emph{Instantanés} $\rightarrow$
+        \emph{Prendre} (nom : « \texttt{Installation propre initiale} »).
+\end{enumerate}
+
+\newpage
+% ======================================================================
+\section{Premiers pas : « lire » son matériel en ligne de commande}
+% ======================================================================
+
+Ouvrez un terminal (\texttt{Ctrl+Alt+T}). Les commandes ci-dessous relient directement ce que nous avons vu en
+théorie à la machine réelle (ici, la VM). Tapez-les une à une et observez.
+
+\begin{console}
+uname -a          # nom du noyau Linux, version, architecture (x86_64 = 64 bits)
+hostnamectl       # nom de la machine, système, virtualisation détectée
+lscpu             # processeur : modèle, nombre de coeurs, threads, caches L1/L2/L3
+nproc             # nombre de processeurs logiques disponibles
+free -h           # mémoire vive totale, utilisée, disponible (-h = lisible)
+lsblk             # disques et partitions (sda = premier disque)
+df -h             # espace occupé et libre sur chaque système de fichiers
+ip -br address    # cartes réseau et adresses IP (aperçu du module M8)
+\end{console}
+
+\subsubsection*{Extrait commenté (obtenu dans la VM \texttt{MINFI-Lab-Ubuntu})}
+\begin{console}
+$ lscpu | grep -E "Nom de modèle|^Processeur|Cache L3|Hyperviseur"
+Processeur(s) :               2
+Nom de modèle :               Intel(R) Core(TM) i5-1335U
+Fournisseur d'hyperviseur :   KVM
+Cache L3 :                    12 MiB (1 instance)
+
+$ free -h
+               total       utilisé      libre     partagé tamp/cache   disponible
+Mem:           3,8Gi       1,2Gi        1,1Gi      45Mi       1,7Gi        2,6Gi
+\end{console}
+
+\begin{info}
+\textbf{\faEye\ Ce que l'on observe} : la VM ne voit que les \textbf{2 processeurs} et les \textbf{4\,Go} que nous lui
+avons attribués (affichés « 3,8Gi » : unités binaires, et une partie est réservée au noyau). Le suffixe
+« Gi » ou « MiB » confirme que Linux compte en unités binaires (§ 4.4). Le libellé exact (français ou anglais) et le
+fournisseur d'hyperviseur peuvent varier selon la configuration.
+\end{info}
+
+\subsubsection*{Vérifier nos conversions avec la machine}
+\begin{console}
+python3 -c "print(bin(45), hex(200), int('11001000', 2), int('C8', 16))"
+# Résultat attendu : 0b101101 0xc8 200 200
+
+printf "é" | od -An -tx1   # octets UTF-8 du caractère é  ->  c3 a9
+printf "A" | od -An -tx1   # code ASCII de A              ->  41
+\end{console}
+
+\begin{attention}
+\textbf{Règles de sécurité du laboratoire} : la commande \texttt{sudo} donne les pleins pouvoirs d'administrateur.
+Ne l'utilisez que pour les commandes indiquées par le formateur, et jamais sur un poste de production. En cas
+d'erreur dans la VM : restauration de l'instantané en quelques secondes.
+\end{attention}
+
+\newpage
+% ======================================================================
+\section{Exercices d'application (20 points)}
+% ======================================================================
+
+\begin{info}
+Exercices à réaliser \textbf{sans calculatrice} pour les parties A et B (vérification possible ensuite avec \texttt{python3}).
+Ils seront corrigés en début de TP mardi. Durée indicative : 45 minutes.
+\end{info}
+
+\subsection{Partie A : Numération (8 points)}
+
+\begin{qlist}{A}
+\item Convertir en décimal : (a) \bits{1010} \quad (b) \bits{01100100} \quad (c) \bits{10000000} \quad (d) \bits{11111111}. \pts{2}
+  \rep[1]{(a) 8 + 2 = 10 \quad (b) 64 + 32 + 4 = 100 \quad (c) 128 \quad (d) 255}
+  \analyse{On additionne les poids des positions contenant un 1 (128, 64, 32, 16, 8, 4, 2, 1). Le (d) est à
+  retenir : 8 bits à 1 donnent la valeur maximale d'un octet, $2^8 - 1 = 255$. Barème : 0,5 pt par conversion.}
+
+\item Convertir en binaire sur 8 bits : (a) 13 \quad (b) 64 \quad (c) 172 \quad (d) 250. \pts{2}
+  \rep[1]{(a) 00001101 \quad (b) 01000000 \quad (c) 10101100 \quad (d) 11111010}
+  \analyse{(a) $13 = 8 + 4 + 1$ ; (b) 64 est une puissance de 2 : un seul bit à 1 ;
+  (c) $172 = 128 + 32 + 8 + 4$ ; (d) $250 = 128 + 64 + 32 + 16 + 8 + 2$. Les deux méthodes (divisions
+  successives ou soustraction des poids) sont acceptées ; 0,5 pt par conversion.}
+
+\item Convertir : (a) \hex{1F} en décimal \quad (b) \hex{A0} en décimal \quad (c) \bits{10110110} en hexadécimal \quad (d) 250 en hexadécimal. \pts{2}
+  \rep[1]{(a) 31 \quad (b) 160 \quad (c) B6 \quad (d) FA}
+  \analyse{(a) $1\times16 + 15 = 31$ ; (b) $10\times16 + 0 = 160$ ; (c) $1011 \rightarrow$ B, $0110 \rightarrow 6$ ;
+  (d) on repart du binaire trouvé en A2 : $1111\,1010 \rightarrow$ F A. Montrer l'intérêt du découpage en paquets de 4 bits.}
+
+\item Le service doit attribuer un code numérique unique à chacun de ses \textbf{5\,000 biens}. Combien de bits faut-il
+      au minimum pour coder ces identifiants ? Justifier. \pts{2}
+  \rep[2]{13 bits : $2^{12} = 4\,096 < 5\,000 \le 2^{13} = 8\,192$.}
+  \analyse{Il faut trouver la plus petite puissance de 2 supérieure ou égale à 5\,000. Avec 12 bits on ne code que
+  4\,096 valeurs, insuffisant ; 13 bits en offrent 8\,192, ce qui laisse en plus une marge pour les acquisitions futures.
+  1 pt pour la réponse, 1 pt pour la justification par les puissances de 2.}
+\end{qlist}
+
+\subsection{Partie B : Unités et capacités (6 points)}
+
+\begin{qlist}{B}
+\item Un fichier d'inventaire compte \textbf{25\,000 lignes} de \textbf{200 octets} chacune. Quelle est sa taille en Mo ? \pts{1}
+  \rep[1]{$25\,000 \times 200 = 5\,000\,000$ octets = 5 Mo.}
+  \analyse{Le fichier tient largement sur une clé USB ou en pièce jointe. Montre qu'un inventaire, même volumineux, reste
+  un petit fichier : ce sont les photos et pièces numérisées qui occupent l'espace.}
+
+\item Combien de photos de \textbf{4\,Mo} peut-on stocker sur une clé USB de \textbf{32\,Go} (en unités décimales) ? \pts{1}
+  \rep[1]{$32\,000 \text{ Mo} \div 4 \text{ Mo} = 8\,000$ photos.}
+  \analyse{1 Go = 1\,000 Mo en unités décimales. En pratique un peu moins, car le système de fichiers de la clé
+  occupe une petite place.}
+
+\item Un disque vendu « \textbf{1\,To} » apparaît sous Windows avec environ \textbf{931\,Go}. Expliquer cet écart par un calcul. \pts{2}
+  \rep[2]{Le fabricant compte $1 \text{ To} = 10^{12}$ octets ; Windows divise par $2^{30}$ : $10^{12} \div 1\,073\,741\,824 \approx 931$ Gio.}
+  \analyse{1 pt pour l'identification des deux systèmes d'unités (décimal / binaire), 1 pt pour le calcul.
+  Message clé pour la réception de matériel : il ne s'agit ni d'une erreur de livraison ni d'un disque défectueux.}
+
+\item L'image ISO d'Ubuntu pèse environ \textbf{6\,Go}. Combien de temps faut-il pour la télécharger avec une connexion
+      de \textbf{10\,Mbit/s} ? Pourquoi est-elle distribuée par clé USB pendant la formation ? \pts{2}
+  \rep[2]{$6 \text{ Go} = 48\,000 \text{ Mbit}$ ; $48\,000 \div 10 = 4\,800$ s = 80 minutes au minimum. La copie par clé USB prend quelques minutes.}
+  \analyse{Piège à éviter : oublier de multiplier par 8 (octets $\rightarrow$ bits). $6 \times 1\,000 \times 8 = 48\,000$ Mbit.
+  En conditions réelles (connexion partagée, coupures), le temps peut doubler : d'où la consigne d'anticiper
+  les téléchargements et de préparer les supports en local.}
+\end{qlist}
+
+\subsection{Partie C : Architecture et encodage (6 points)}
+
+\begin{qlist}{C}
+\item Classer du plus rapide au plus lent : RAM, disque dur, registres, SSD, cache. \pts{1}
+  \rep[1]{Registres $>$ cache $>$ RAM $>$ SSD $>$ disque dur.}
+
+\item Lors d'une coupure d'électricité, un agent perd le tableau Excel qu'il n'avait pas enregistré, alors que les
+      fichiers enregistrés la veille sont intacts. Expliquer à l'aide des notions de la séance. \pts{1}
+  \rep[2]{Le tableau non enregistré n'existait qu'en RAM, mémoire volatile effacée à la coupure ; les fichiers enregistrés sont sur le disque (SSD), mémoire permanente.}
+  \analyse{Bonne occasion de recommander un onduleur et l'enregistrement automatique (\emph{Fichier} $\rightarrow$
+  \emph{Options} $\rightarrow$ \emph{Enregistrement}), dans un contexte où les délestages sont fréquents.}
+
+\item Quel composant du processeur effectue la comparaison « \emph{valeur du bien} $>$ 500\,000 FCFA » ? \pts{1}
+  \begin{itemize}
+    \item \opt{A} L'horloge \hfill \opt{B} Le bus d'adresses \hfill \bon{C} L'UAL \hfill \opt{D} La carte réseau
+  \end{itemize}
+  \note{L'unité arithmétique et logique réalise calculs et comparaisons ; l'unité de contrôle en ordonne l'exécution.}
+
+\item Remettre dans l'ordre les étapes du démarrage : \emph{noyau}, \emph{UEFI/POST}, \emph{session utilisateur}, \emph{chargeur GRUB}, \emph{mise sous tension}. \pts{1}
+  \rep[1]{Mise sous tension $\rightarrow$ UEFI/POST $\rightarrow$ chargeur GRUB $\rightarrow$ noyau $\rightarrow$ session utilisateur.}
+
+\item Un fichier \texttt{inventaire.csv} reçu d'un autre service affiche les lettres accentuées sous forme de
+      symboles parasites (par exemple « \emph{é} » remplacé par deux caractères « \texttt{Ã©} » dans
+      « \emph{Bureau du Délégué} »). Diagnostiquer le problème et proposer la correction. \pts{2}
+  \rep[2]{Le fichier est encodé en UTF-8 (é = 2 octets C3 A9) mais ouvert comme du Windows-1252 : chaque octet est affiché séparément (Ã et ©). Correction : importer via Données > À partir d'un fichier texte/CSV en choisissant l'origine 65001 : Unicode (UTF-8).}
+  \analyse{1 pt pour le diagnostic (incohérence d'encodage UTF-8 / Windows-1252), 1 pt pour la correction.
+  Les données ne sont \textbf{pas} corrompues : seule leur interprétation est erronée. Ne surtout pas « corriger »
+  manuellement les caractères dans le fichier.}
+\end{qlist}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabularx}{0.8\linewidth}{|X|c|c|}
+\hline
+\rowcolor{navy}\color{white}\bfseries Partie & \color{white}\bfseries Barème & \color{white}\bfseries Note obtenue \\\hline
+A - Numération & / 8 & \\\hline
+B - Unités et capacités & / 6 & \\\hline
+C - Architecture et encodage & / 6 & \\\hline\hline
+\rowcolor{mist}\textbf{TOTAL} & \textbf{/ 20} & \\\hline
+\end{tabularx}
+\end{center}
+
+\newpage
+% ======================================================================
+\section{Synthèse de la séance}
+% ======================================================================
+
+\begin{center}
+\begin{tikzpicture}[
+  card/.style={draw=#1,fill=#1!8,rounded corners=4pt,text width=7.6cm,align=left,inner sep=7pt,font=\small,minimum height=3.1cm},
+  node distance=0.4cm]
+  \node[card=teal] (a) {{\bfseries\color{teal}\faMicrochip\ Architecture}\\[3pt]
+    Processeur (unité de contrôle + UAL + registres) qui répète \emph{chercher - décoder - exécuter} ;
+    programmes et données en RAM ; composants reliés par des bus ; UEFI au démarrage.};
+  \node[card=sky,right=of a] (b) {{\bfseries\color{sky}\faLayerGroup\ Mémoires}\\[3pt]
+    Registres $>$ cache $>$ RAM $>$ SSD $>$ HDD : plus c'est rapide, plus c'est petit et cher.
+    La RAM est \textbf{volatile} ; le stockage est \textbf{permanent}.};
+  \node[card=plum,below=of a] (c) {{\bfseries\color{plum}\faCalculator\ Numération}\\[3pt]
+    1 octet = 8 bits = 256 valeurs (0 à 255). Binaire : poids 128, 64, 32, 16, 8, 4, 2, 1.
+    Hexadécimal : 1 chiffre = 4 bits ; \hex{C8} = \bits{11001000} = 200.};
+  \node[card=amber,below=of b] (d) {{\bfseries\color{amber!80!black}\faRuler\ Unités \& encodage}\\[3pt]
+    Go (fabricant, $10^9$) $\neq$ Gio (système, $2^{30}$). Débit en bits, taille en octets ($\div 8$).
+    UTF-8 : « é » occupe 2 octets (\hex{C3}\,\hex{A9}) ; des accents déformés signalent un mauvais encodage à l'ouverture.};
+\end{tikzpicture}
+\end{center}
+
+\subsection{Glossaire de la séance}
+{\small
+\begin{tabularx}{\linewidth}{>{\bfseries\color{navy}}p{3.0cm}X}
+\arrayrulecolor{line}\toprule
+UAL & Unité arithmétique et logique : partie du processeur qui calcule et compare. \\
+Registre & Mémoire interne au processeur, la plus rapide, de très faible capacité. \\
+Cache & Mémoire rapide intégrée au processeur qui conserve les données récemment utilisées. \\
+Cœur / thread & Unité de calcul indépendante / fil d'exécution traité par un cœur. \\
+Bus & Ensemble de liaisons transportant adresses, données et signaux de contrôle. \\
+UEFI (BIOS) & Micrologiciel de la carte mère qui teste le matériel et lance le système d'exploitation. \\
+Noyau (kernel) & Cœur du système d'exploitation, intermédiaire entre logiciels et matériel. \\
+Hyperviseur & Logiciel qui exécute des machines virtuelles (VirtualBox, Hyper-V, KVM). \\
+VT-x / AMD-V & Extensions matérielles du processeur nécessaires à la virtualisation. \\
+Instantané & Sauvegarde de l'état complet d'une VM, restaurable à tout moment (\emph{snapshot}). \\
+Kio, Mio, Gio & Unités binaires : multiples de 1\,024. \\
+UTF-8 & Encodage universel des caractères ; standard de Linux, du Web et de Python. \\\bottomrule
+\end{tabularx}}
+
+% ======================================================================
+\section{Travail personnel \& préparation de la prochaine séance}
+% ======================================================================
+
+\subsection{Travail personnel (environ 4 heures)}
+\begin{itemize}
+  \item[{\faCheckSquare[regular]}] \textbf{Finaliser la VM} : installation, mises à jour, Additions invité et instantané « Installation propre initiale ».
+  \item[{\faCheckSquare[regular]}] \textbf{Exercices} : terminer les exercices de la section 7 (20 points).
+  \item[{\faCheckSquare[regular]}] \textbf{Fiche signalétique de son poste} : à l'aide de Windows (\emph{Paramètres} $\rightarrow$ \emph{Système}
+        $\rightarrow$ \emph{Informations système}) et des commandes de la section 6, compléter le tableau ci-dessous.
+  \item[{\faCheckSquare[regular]}] \textbf{Lecture} : \emph{The Linux Command Line} (W.\,Shotts), chapitres 1 et 2 ; Linux Journey, rubrique \emph{Getting Started}.
+  \item[{\faCheckSquare[regular]}] \textbf{Carnet de bord} : remplir la fiche de la semaine 1 (notions, réalisations, difficultés).
+\end{itemize}
+
+\begin{tcolorbox}[enhanced,colback=white,colframe=line,arc=3pt,boxrule=0.8pt,left=8pt,right=8pt,
+  title={\faClipboardList\ Fiche signalétique informatique de mon poste de travail},fonttitle=\small\bfseries,
+  colbacktitle=navy,coltitle=white]
+\small
+\begin{tabularx}{\linewidth}{>{\bfseries\color{navy}}p{4.4cm}X>{\bfseries\color{navy}}p{3.4cm}X}
+\arrayrulecolor{line}
+Marque / modèle & & N° d'inventaire & \\\midrule
+Processeur (modèle) & & Cœurs / threads & \\\midrule
+Mémoire vive installée & & Type de stockage & \\\midrule
+Capacité annoncée & & Capacité affichée & \\\midrule
+Système d'exploitation & & Virtualisation activée & $\square$ oui \ $\square$ non \\\midrule
+Adresse MAC (filaire) & & Date d'acquisition & \\
+\end{tabularx}
+\end{tcolorbox}
+
+\begin{info}
+\textbf{Prochaine séance : Mardi 10 novembre 2026, 10\,h\,00 - 12\,h\,30 (présentiel) - Travaux pratiques M1}
+\begin{itemize}
+  \item \textbf{Programme} : correction des exercices ; finalisation des installations ; atelier « exploration du matériel »
+        (comparaison PC hôte / VM) ; manipulation des instantanés (prendre, casser, restaurer) ; premiers déplacements dans
+        l'arborescence Linux (\texttt{pwd}, \texttt{ls}, \texttt{cd}).
+  \item \textbf{À apporter} : ordinateur portable et chargeur, VM installée (ou ISO disponible), fiche signalétique complétée,
+        exercices réalisés.
+  \item \textbf{Semaine suivante (16 et 17 novembre)} : arborescence et commandes de base, manipulation de fichiers.
+\end{itemize}
+\end{info}
+
+\vspace{0.6cm}
+\begin{flushright}
+\begin{tikzpicture}
+  \node[draw=teal!50,fill=mist,rounded corners=4pt,inner sep=6pt,text width=10.2cm,align=left] {
+    {\scriptsize\bfseries\color{teal}\faGraduationCap\ LE FORMATEUR RÉFÉRENT :}\\[2pt]
+    {\large\blackfont\color{navy} MFENJOU ANAS CHERIF}\\[1pt]
+    {\footnotesize\bfseries\color{teal} Étudiant Chercheur en Intelligence Artificielle \& Ingénieur DevOps}\\[2pt]
+    {\scriptsize\color{gray} Ministère des Finances · Service des Systèmes d'Information}
+  };
+\end{tikzpicture}
+\end{flushright}
+
+\end{document}
+

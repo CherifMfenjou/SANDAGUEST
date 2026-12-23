@@ -1,0 +1,570 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:NsandaGest.App.ViewModels"
+             x:Class="NsandaGest.App.Views.ChoixEtablissementView"
+             x:DataType="vm:ChoixEtablissementViewModel">
+    <UserControl.Styles>
+        <!-- Style interactif et dynamique des cartes de sélection -->
+        <Style Selector="Button.carteChoix">
+            <Setter Property="Background" Value="#FFFFFF" />
+            <Setter Property="BorderBrush" Value="#E2E8F0" />
+            <Setter Property="BorderThickness" Value="1.5" />
+            <Setter Property="CornerRadius" Value="20" />
+            <Setter Property="Padding" Value="24,22" />
+            <Setter Property="MinHeight" Value="220" />
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+            <Setter Property="VerticalAlignment" Value="Stretch" />
+            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+            <Setter Property="VerticalContentAlignment" Value="Stretch" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="RenderTransform" Value="none" />
+            <Setter Property="Transitions">
+                <Transitions>
+                    <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.25" Easing="CubicEaseOut" />
+                    <BrushTransition Property="BorderBrush" Duration="0:0:0.2" />
+                </Transitions>
+            </Setter>
+        </Style>
+
+        <!-- Effet au survol : la carte s'élève avec fluidité et s'illumine d'orange chaud officiel -->
+        <Style Selector="Button.carteChoix:pointerover">
+            <Setter Property="RenderTransform" Value="translateY(-6px) scale(1.01)" />
+            <Setter Property="BorderBrush" Value="#E65A1F" />
+        </Style>
+        <Style Selector="Button.carteChoix:pointerover /template/ ContentPresenter">
+            <Setter Property="Background" Value="#FFFAF7" />
+            <Setter Property="BorderBrush" Value="#E65A1F" />
+            <Setter Property="BorderThickness" Value="1.5" />
+        </Style>
+
+        <!-- Animation dynamique de la flèche d'action lors du survol de la carte -->
+        <Style Selector="Button.carteChoix TextBlock.fleche">
+            <Setter Property="RenderTransform" Value="none" />
+            <Setter Property="Transitions">
+                <Transitions>
+                    <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.22" Easing="CubicEaseOut" />
+                </Transitions>
+            </Setter>
+        </Style>
+        <Style Selector="Button.carteChoix:pointerover TextBlock.fleche">
+            <Setter Property="RenderTransform" Value="translateX(6px)" />
+        </Style>
+
+        <!-- Changement de teinte du bouton interne au survol -->
+        <Style Selector="Button.carteChoix:pointerover Border.btnActionPrimaire">
+            <Setter Property="Background" Value="#C94710" />
+        </Style>
+        <Style Selector="Button.carteChoix:pointerover Border.btnActionSecondaire">
+            <Setter Property="Background" Value="#1E293B" />
+        </Style>
+
+        <Style Selector="Button.carteChoix:disabled">
+            <Setter Property="Opacity" Value="0.4" />
+            <Setter Property="Cursor" Value="No" />
+        </Style>
+    </UserControl.Styles>
+
+    <Grid>
+        <!-- Fond sombre prestigieux avec profondeur atmosphérique -->
+        <Border HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
+            <Border.Background>
+                <RadialGradientBrush Center="50%,45%" GradientOrigin="50%,45%" RadiusX="65%" RadiusY="65%">
+                    <GradientStop Color="#162032" Offset="0" />
+                    <GradientStop Color="#0E1726" Offset="0.6" />
+                    <GradientStop Color="#060911" Offset="1" />
+                </RadialGradientBrush>
+            </Border.Background>
+        </Border>
+
+        <!-- Halos lumineux d'ambiance pour supprimer l'aspect plat et terne -->
+        <Grid IsHitTestVisible="False">
+            <!-- Halo supérieur chaud (Terracotta / Orange officiel) -->
+            <Border HorizontalAlignment="Left" VerticalAlignment="Top"
+                    Margin="-100,-150,0,0" Width="650" Height="650" CornerRadius="325" Opacity="0.12">
+                <Border.Background>
+                    <RadialGradientBrush Center="50%,50%" RadiusX="50%" RadiusY="50%">
+                        <GradientStop Color="#E65A1F" Offset="0" />
+                        <GradientStop Color="Transparent" Offset="1" />
+                    </RadialGradientBrush>
+                </Border.Background>
+            </Border>
+
+            <!-- Halo inférieur froid (Bleu Institutionnel) -->
+            <Border HorizontalAlignment="Right" VerticalAlignment="Bottom"
+                    Margin="0,0,-150,-180" Width="700" Height="700" CornerRadius="350" Opacity="0.08">
+                <Border.Background>
+                    <RadialGradientBrush Center="50%,50%" RadiusX="50%" RadiusY="50%">
+                        <GradientStop Color="#2563EB" Offset="0" />
+                        <GradientStop Color="Transparent" Offset="1" />
+                    </RadialGradientBrush>
+                </Border.Background>
+            </Border>
+        </Grid>
+
+        <!-- Fenêtre centrale d'aiguillage avec verre doux et ombrage haut de gamme -->
+        <Border Width="940" HorizontalAlignment="Center" VerticalAlignment="Center"
+                Background="#FFFFFF" CornerRadius="24" Padding="36,28"
+                BorderBrush="#FFFFFF40" BorderThickness="1"
+                BoxShadow="0 30 70 -10 #75000000, 0 10 25 -5 #40000000">
+            <StackPanel Spacing="22">
+
+                <!-- 1. En-tête officiel de l'établissement -->
+                <Grid ColumnDefinitions="Auto,*,Auto" VerticalAlignment="Center">
+                    <!-- Logo officiel + Identité institutionnelle -->
+                    <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="16" VerticalAlignment="Center">
+                        <Border Width="72" Height="72" CornerRadius="18" Background="#FFFFFF"
+                                BorderBrush="#FED7AA" BorderThickness="1.5"
+                                BoxShadow="0 8 20 0 #20E65A1F" ClipToBounds="True">
+                            <Image Source="avares://NsandaGest/Assets/logo.png" Stretch="Uniform" Margin="4" />
+                        </Border>
+                        <StackPanel VerticalAlignment="Center" Spacing="3">
+                            <TextBlock Text="COMPLEXE SCOLAIRE POLYVALENT BILINGUE NSANDAMOUN"
+                                       FontSize="11" FontWeight="Bold" LetterSpacing="0.8"
+                                       Foreground="#E65A1F" />
+                            <StackPanel Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+                                <TextBlock Text="NSANDA-GEST" FontSize="22" FontWeight="Bold" Foreground="#0E1726" />
+                                <Border Background="#FFF1EB" CornerRadius="8" Padding="8,2" VerticalAlignment="Center">
+                                    <TextBlock Text="Session 2026-2027" FontSize="11.5" FontWeight="Bold" Foreground="#E65A1F" />
+                                </Border>
+                            </StackPanel>
+                            <TextBlock Text="Campus Njikpara / Magba  ·  Gestion Éducative Intégrée"
+                                       FontSize="12" Foreground="#64748B" />
+                        </StackPanel>
+                    </StackPanel>
+
+                    <!-- Session active + Sélecteur de langue -->
+                    <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+                        <Button Classes="secondaire"
+                                Command="{Binding BasculerLangueCommand}"
+                                MinWidth="48" MinHeight="36" Padding="14,6"
+                                FontWeight="Bold" FontSize="12.5" CornerRadius="10"
+                                Content="{Binding LibelleLangueBouton}"
+                                ToolTip.Tip="Basculer la langue / Switch language (FR / EN)" />
+
+                        <!-- Badge utilisateur -->
+                        <Border Background="#F8FAFC" BorderBrush="#E2E8F0" BorderThickness="1"
+                                CornerRadius="12" Padding="14,8">
+                            <StackPanel Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+                                <Border Width="30" Height="30" CornerRadius="15" Background="#0E1726">
+                                    <TextBlock Text="A" FontSize="13" FontWeight="Bold" Foreground="#FFFFFF"
+                                               HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                </Border>
+                                <StackPanel Spacing="1">
+                                    <TextBlock Text="{Binding NomUtilisateur}" FontWeight="Bold" FontSize="13" Foreground="#0E1726" />
+                                    <TextBlock Text="{Binding RoleUtilisateur}" FontSize="11" FontWeight="SemiBold"
+                                               Foreground="#64748B" />
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </Grid>
+
+                <Rectangle Height="1" Fill="#F1F5F9" />
+
+                <!-- 2. Stepper interactif connecté -->
+                <Grid ColumnDefinitions="*,16,*,16,*">
+                    <!-- Étape 1 -->
+                    <Border Grid.Column="0" CornerRadius="12" Padding="14,10"
+                            Background="{Binding Etape1Active, Converter={x:Null}}">
+                        <Border.Styles>
+                            <Style Selector="Border">
+                                <Setter Property="Background" Value="#F8FAFC" />
+                                <Setter Property="BorderBrush" Value="#E2E8F0" />
+                                <Setter Property="BorderThickness" Value="1" />
+                            </Style>
+                        </Border.Styles>
+                        <Grid ColumnDefinitions="Auto,*">
+                            <!-- Numéro / Statut -->
+                            <Border Grid.Column="0" Width="24" Height="24" CornerRadius="12"
+                                    Background="#E65A1F" VerticalAlignment="Center" Margin="0,0,10,0">
+                                <TextBlock Text="1" FontSize="11" FontWeight="Bold" Foreground="#FFFFFF"
+                                           HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            </Border>
+                            <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                <TextBlock Text="{Binding Etape1Libelle}" FontSize="12.5" FontWeight="Bold"
+                                           Foreground="#0E1726" />
+                                <TextBlock Text="Maternelle, Primaire ou Collège" FontSize="10.5" Foreground="#64748B" />
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+
+                    <!-- Étape 2 -->
+                    <Border Grid.Column="2" CornerRadius="12" Padding="14,10"
+                            Background="#F8FAFC" BorderBrush="#E2E8F0" BorderThickness="1">
+                        <Grid ColumnDefinitions="Auto,*">
+                            <Border Grid.Column="0" Width="24" Height="24" CornerRadius="12"
+                                    Background="#94A3B8" VerticalAlignment="Center" Margin="0,0,10,0">
+                                <TextBlock Text="2" FontSize="11" FontWeight="Bold" Foreground="#FFFFFF"
+                                           HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            </Border>
+                            <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                <TextBlock Text="{Binding Etape2Libelle}" FontSize="12.5" FontWeight="Bold"
+                                           Foreground="#0E1726" />
+                                <TextBlock Text="Général (ESG) ou Technique (EST)" FontSize="10.5" Foreground="#64748B" />
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+
+                    <!-- Étape 3 -->
+                    <Border Grid.Column="4" CornerRadius="12" Padding="14,10"
+                            Background="#F8FAFC" BorderBrush="#E2E8F0" BorderThickness="1">
+                        <Grid ColumnDefinitions="Auto,*">
+                            <Border Grid.Column="0" Width="24" Height="24" CornerRadius="12"
+                                    Background="#94A3B8" VerticalAlignment="Center" Margin="0,0,10,0">
+                                <TextBlock Text="3" FontSize="11" FontWeight="Bold" Foreground="#FFFFFF"
+                                           HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            </Border>
+                            <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                <TextBlock Text="{Binding Etape3Libelle}" FontSize="12.5" FontWeight="Bold"
+                                           Foreground="#0E1726" />
+                                <TextBlock Text="Francophone ou Anglophone" FontSize="10.5" Foreground="#64748B" />
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+                </Grid>
+
+                <!-- 3. Titre et sous-titre de l'étape -->
+                <StackPanel Spacing="3">
+                    <TextBlock Text="{Binding Titre}" FontSize="20" FontWeight="Bold" Foreground="#0E1726" />
+                    <TextBlock Text="{Binding SousTitre}" FontSize="13" Foreground="#64748B" />
+                </StackPanel>
+
+                <!-- ========================================================================= -->
+                <!-- 4. CONTENU ÉTAPE 1 : Choix de l'ordre d'enseignement                      -->
+                <!-- ========================================================================= -->
+                <Grid ColumnDefinitions="*,20,*" IsVisible="{Binding EtapeEtablissement}">
+                    <!-- Carte Maternelle & Primaire -->
+                    <Button Grid.Column="0" Classes="carteChoix"
+                            Command="{Binding ChoisirPrimaireCommand}"
+                            IsEnabled="{Binding PeutPrimaire}">
+                        <Grid RowDefinitions="Auto,*,Auto" VerticalAlignment="Stretch">
+                            <!-- En-tête carte -->
+                            <Grid Grid.Row="0" ColumnDefinitions="Auto,*,Auto" Margin="0,0,0,16">
+                                <Border Grid.Column="0" Width="48" Height="48" CornerRadius="14"
+                                        Background="#FFF1EB" BorderBrush="#FED7AA" BorderThickness="1.5"
+                                        VerticalAlignment="Center">
+                                    <Path Width="22" Height="22" Stretch="Uniform" Fill="#E65A1F"
+                                          Data="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 4h5v8l-2.5-1.5L6 12V4z"
+                                          HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                </Border>
+                                <Border Grid.Column="2" Classes="badge" VerticalAlignment="Center">
+                                    <TextBlock Text="Maternelle · Primaire" FontSize="11.5" FontWeight="Bold" Foreground="#C2410C" />
+                                </Border>
+                            </Grid>
+
+                            <!-- Contenu épuré sans liste de classes rébarbative -->
+                            <StackPanel Grid.Row="1" Spacing="6" VerticalAlignment="Center" Margin="0,0,0,20">
+                                <TextBlock Text="Enseignement Primaire &amp; Maternel"
+                                           FontSize="18" FontWeight="Bold" Foreground="#0E1726" />
+                                <TextBlock Text="Nursery &amp; Primary Bilingual School"
+                                           FontSize="13" Foreground="#64748B" />
+
+                                <StackPanel Spacing="6" Margin="0,10,0,0">
+                                    <StackPanel Orientation="Horizontal" Spacing="8">
+                                        <TextBlock Text="✓" FontWeight="Bold" Foreground="#16A34A" />
+                                        <TextBlock Text="Cycles complets de la Petite Section au CM2 / Class 6"
+                                                   FontSize="12.5" Foreground="#334155" />
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal" Spacing="8">
+                                        <TextBlock Text="✓" FontWeight="Bold" Foreground="#16A34A" />
+                                        <TextBlock Text="Sections Francophone &amp; Anglophone intégrées"
+                                                   FontSize="12.5" Foreground="#334155" />
+                                    </StackPanel>
+                                </StackPanel>
+                            </StackPanel>
+
+                            <!-- Bouton interactif avec flèche dynamique -->
+                            <Border Grid.Row="2" Classes="btnActionSecondaire"
+                                    Background="#0E1726" CornerRadius="12" Padding="18,12">
+                                <Grid ColumnDefinitions="*,Auto">
+                                    <TextBlock Text="Accéder au Primaire" FontSize="13.5" FontWeight="SemiBold"
+                                               Foreground="#FFFFFF" VerticalAlignment="Center" />
+                                    <TextBlock Grid.Column="1" Text="→" Classes="fleche" FontSize="16" FontWeight="Bold"
+                                               Foreground="#FFFFFF" VerticalAlignment="Center" />
+                                </Grid>
+                            </Border>
+                        </Grid>
+                    </Button>
+
+                    <!-- Carte Secondaire -->
+                    <Button Grid.Column="2" Classes="carteChoix"
+                            Command="{Binding ChoisirSecondaireCommand}"
+                            IsEnabled="{Binding PeutSecondaire}">
+                        <Grid RowDefinitions="Auto,*,Auto" VerticalAlignment="Stretch">
+                            <!-- En-tête carte -->
+                            <Grid Grid.Row="0" ColumnDefinitions="Auto,*,Auto" Margin="0,0,0,16">
+                                <Border Grid.Column="0" Width="48" Height="48" CornerRadius="14"
+                                        Background="#FFF1EB" BorderBrush="#FED7AA" BorderThickness="1.5"
+                                        VerticalAlignment="Center">
+                                    <Path Width="24" Height="24" Stretch="Uniform" Fill="#E65A1F"
+                                          Data="M12 3L1 9l11 6 9-4.91V17h2V9L12 3zm0 14.5l-8.5-4.64V17c0 3.03 3.81 5.5 8.5 5.5s8.5-2.47 8.5-5.5v-4.14L12 17.5z"
+                                          HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                </Border>
+                                <Border Grid.Column="2" Classes="badge" VerticalAlignment="Center">
+                                    <TextBlock Text="Collège · Lycée" FontSize="11.5" FontWeight="Bold" Foreground="#C2410C" />
+                                </Border>
+                            </Grid>
+
+                            <!-- Contenu épuré -->
+                            <StackPanel Grid.Row="1" Spacing="6" VerticalAlignment="Center" Margin="0,0,0,20">
+                                <TextBlock Text="Collège &amp; Lycée Secondaire"
+                                           FontSize="18" FontWeight="Bold" Foreground="#0E1726" />
+                                <TextBlock Text="Bilingual Secondary College"
+                                           FontSize="13" Foreground="#64748B" />
+
+                                <StackPanel Spacing="6" Margin="0,10,0,0">
+                                    <StackPanel Orientation="Horizontal" Spacing="8">
+                                        <TextBlock Text="✓" FontWeight="Bold" Foreground="#16A34A" />
+                                        <TextBlock Text="Du 1er cycle au second cycle (6e en Tle / Forms 1-U6)"
+                                                   FontSize="12.5" Foreground="#334155" />
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal" Spacing="8">
+                                        <TextBlock Text="✓" FontWeight="Bold" Foreground="#16A34A" />
+                                        <TextBlock Text="Filières Enseignement Général (ESG) &amp; Technique (EST)"
+                                                   FontSize="12.5" Foreground="#334155" />
+                                    </StackPanel>
+                                </StackPanel>
+                            </StackPanel>
+
+                            <!-- Bouton interactif orange chaleureux -->
+                            <Border Grid.Row="2" Classes="btnActionPrimaire"
+                                    Background="#E65A1F" CornerRadius="12" Padding="18,12">
+                                <Grid ColumnDefinitions="*,Auto">
+                                    <TextBlock Text="Accéder au Secondaire" FontSize="13.5" FontWeight="SemiBold"
+                                               Foreground="#FFFFFF" VerticalAlignment="Center" />
+                                    <TextBlock Grid.Column="1" Text="→" Classes="fleche" FontSize="16" FontWeight="Bold"
+                                               Foreground="#FFFFFF" VerticalAlignment="Center" />
+                                </Grid>
+                            </Border>
+                        </Grid>
+                    </Button>
+                </Grid>
+
+                <!-- ========================================================================= -->
+                <!-- 5. CONTENU ÉTAPE 2 : Choix de la filière académique du Secondaire         -->
+                <!-- ========================================================================= -->
+                <Grid ColumnDefinitions="*,20,*" IsVisible="{Binding EtapeFiliere}">
+                    <!-- Carte Enseignement Général -->
+                    <Button Grid.Column="0" Classes="carteChoix"
+                            Command="{Binding ChoisirGeneraleCommand}">
+                        <Grid RowDefinitions="Auto,*,Auto" VerticalAlignment="Stretch">
+                            <Grid Grid.Row="0" ColumnDefinitions="Auto,*,Auto" Margin="0,0,0,16">
+                                <Border Grid.Column="0" Width="48" Height="48" CornerRadius="14"
+                                        Background="#ECFDF5" BorderBrush="#A7F3D0" BorderThickness="1.5"
+                                        VerticalAlignment="Center">
+                                    <TextBlock Text="ESG" FontSize="16" FontWeight="Bold" Foreground="#047857"
+                                               HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                </Border>
+                                <Border Grid.Column="2" Classes="badge" VerticalAlignment="Center">
+                                    <TextBlock Text="Général · Grammar" FontSize="11.5" FontWeight="Bold" Foreground="#047857" />
+                                </Border>
+                            </Grid>
+
+                            <StackPanel Grid.Row="1" Spacing="6" VerticalAlignment="Center" Margin="0,0,0,20">
+                                <TextBlock Text="Enseignement Général (ESG)"
+                                           FontSize="18" FontWeight="Bold" Foreground="#0E1726" />
+                                <TextBlock Text="General Secondary &amp; Grammar Education"
+                                           FontSize="13" Foreground="#64748B" />
+
+                                <StackPanel Spacing="6" Margin="0,10,0,0">
+                                    <StackPanel Orientation="Horizontal" Spacing="8">
+                                        <TextBlock Text="✓" FontWeight="Bold" Foreground="#16A34A" />
+                                        <TextBlock Text="Séries Littéraires (A), Scientifiques (C, D) et Informatique"
+                                                   FontSize="12.5" Foreground="#334155" />
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal" Spacing="8">
+                                        <TextBlock Text="✓" FontWeight="Bold" Foreground="#16A34A" />
+                                        <TextBlock Text="Préparation aux examens officiels du Baccalauréat &amp; GCE"
+                                                   FontSize="12.5" Foreground="#334155" />
+                                    </StackPanel>
+                                </StackPanel>
+                            </StackPanel>
+
+                            <Border Grid.Row="2" Classes="btnActionSecondaire"
+                                    Background="#0E1726" CornerRadius="12" Padding="18,12">
+                                <Grid ColumnDefinitions="*,Auto">
+                                    <TextBlock Text="Choisir Général (ESG)" FontSize="13.5" FontWeight="SemiBold"
+                                               Foreground="#FFFFFF" VerticalAlignment="Center" />
+                                    <TextBlock Grid.Column="1" Text="→" Classes="fleche" FontSize="16" FontWeight="Bold"
+                                               Foreground="#FFFFFF" VerticalAlignment="Center" />
+                                </Grid>
+                            </Border>
+                        </Grid>
+                    </Button>
+
+                    <!-- Carte Enseignement Technique -->
+                    <Button Grid.Column="2" Classes="carteChoix"
+                            Command="{Binding ChoisirTechniqueCommand}">
+                        <Grid RowDefinitions="Auto,*,Auto" VerticalAlignment="Stretch">
+                            <Grid Grid.Row="0" ColumnDefinitions="Auto,*,Auto" Margin="0,0,0,16">
+                                <Border Grid.Column="0" Width="48" Height="48" CornerRadius="14"
+                                        Background="#FFFBEB" BorderBrush="#FDE68A" BorderThickness="1.5"
+                                        VerticalAlignment="Center">
+                                    <TextBlock Text="EST" FontSize="16" FontWeight="Bold" Foreground="#B45309"
+                                               HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                </Border>
+                                <Border Grid.Column="2" Classes="badge" VerticalAlignment="Center">
+                                    <TextBlock Text="Technique · Technical" FontSize="11.5" FontWeight="Bold" Foreground="#B45309" />
+                                </Border>
+                            </Grid>
+
+                            <StackPanel Grid.Row="1" Spacing="6" VerticalAlignment="Center" Margin="0,0,0,20">
+                                <TextBlock Text="Enseignement Technique &amp; Commercial"
+                                           FontSize="18" FontWeight="Bold" Foreground="#0E1726" />
+                                <TextBlock Text="Technical &amp; Vocational Education"
+                                           FontSize="13" Foreground="#64748B" />
+
+                                <StackPanel Spacing="6" Margin="0,10,0,0">
+                                    <StackPanel Orientation="Horizontal" Spacing="8">
+                                        <TextBlock Text="✓" FontWeight="Bold" Foreground="#16A34A" />
+                                        <TextBlock Text="Filières Tertiaires (SES, ESF) &amp; Industrielles (Génie Civil, Élec)"
+                                                   FontSize="12.5" Foreground="#334155" />
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal" Spacing="8">
+                                        <TextBlock Text="✓" FontWeight="Bold" Foreground="#16A34A" />
+                                        <TextBlock Text="Cursus professionnalisant et diplômes techniques d'État"
+                                                   FontSize="12.5" Foreground="#334155" />
+                                    </StackPanel>
+                                </StackPanel>
+                            </StackPanel>
+
+                            <Border Grid.Row="2" Classes="btnActionPrimaire"
+                                    Background="#E65A1F" CornerRadius="12" Padding="18,12">
+                                <Grid ColumnDefinitions="*,Auto">
+                                    <TextBlock Text="Choisir Technique (EST)" FontSize="13.5" FontWeight="SemiBold"
+                                               Foreground="#FFFFFF" VerticalAlignment="Center" />
+                                    <TextBlock Grid.Column="1" Text="→" Classes="fleche" FontSize="16" FontWeight="Bold"
+                                               Foreground="#FFFFFF" VerticalAlignment="Center" />
+                                </Grid>
+                            </Border>
+                        </Grid>
+                    </Button>
+                </Grid>
+
+                <!-- ========================================================================= -->
+                <!-- 6. CONTENU ÉTAPE 3 : Choix du sous-système pédagogique                    -->
+                <!-- ========================================================================= -->
+                <Grid ColumnDefinitions="*,20,*" IsVisible="{Binding EtapeSousSysteme}">
+                    <!-- Sous-système Francophone -->
+                    <Button Grid.Column="0" Classes="carteChoix"
+                            Command="{Binding ChoisirFrancophoneCommand}">
+                        <Grid RowDefinitions="Auto,*,Auto" VerticalAlignment="Stretch">
+                            <Grid Grid.Row="0" ColumnDefinitions="Auto,*,Auto" Margin="0,0,0,16">
+                                <Border Grid.Column="0" Width="48" Height="48" CornerRadius="14"
+                                        Background="#EFF6FF" BorderBrush="#BFDBFE" BorderThickness="1.5"
+                                        VerticalAlignment="Center">
+                                    <TextBlock Text="FR" FontSize="17" FontWeight="Bold" Foreground="#1D4ED8"
+                                               HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                </Border>
+                                <Border Grid.Column="2" Classes="badge" VerticalAlignment="Center">
+                                    <TextBlock Text="Système National" FontSize="11.5" FontWeight="Bold" Foreground="#1D4ED8" />
+                                </Border>
+                            </Grid>
+
+                            <StackPanel Grid.Row="1" Spacing="6" VerticalAlignment="Center" Margin="0,0,0,20">
+                                <TextBlock Text="Sous-système Francophone"
+                                           FontSize="18" FontWeight="Bold" Foreground="#0E1726" />
+                                <TextBlock Text="Programme Officiel Camerounais (MINESEC)"
+                                           FontSize="13" Foreground="#64748B" />
+
+                                <StackPanel Spacing="6" Margin="0,10,0,0">
+                                    <StackPanel Orientation="Horizontal" Spacing="8">
+                                        <TextBlock Text="✓" FontWeight="Bold" Foreground="#16A34A" />
+                                        <TextBlock Text="Organisation annuelle en 6 séquences d'évaluation"
+                                                   FontSize="12.5" Foreground="#334155" />
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal" Spacing="8">
+                                        <TextBlock Text="✓" FontWeight="Bold" Foreground="#16A34A" />
+                                        <TextBlock Text="Bulletins périodiques sur barème 20 et relevés officiels"
+                                                   FontSize="12.5" Foreground="#334155" />
+                                    </StackPanel>
+                                </StackPanel>
+                            </StackPanel>
+
+                            <Border Grid.Row="2" Classes="btnActionSecondaire"
+                                    Background="#0E1726" CornerRadius="12" Padding="18,12">
+                                <Grid ColumnDefinitions="*,Auto">
+                                    <TextBlock Text="Ouvrir la session Francophone" FontSize="13.5" FontWeight="SemiBold"
+                                               Foreground="#FFFFFF" VerticalAlignment="Center" />
+                                    <TextBlock Grid.Column="1" Text="→" Classes="fleche" FontSize="16" FontWeight="Bold"
+                                               Foreground="#FFFFFF" VerticalAlignment="Center" />
+                                </Grid>
+                            </Border>
+                        </Grid>
+                    </Button>
+
+                    <!-- Sous-système Anglophone -->
+                    <Button Grid.Column="2" Classes="carteChoix"
+                            Command="{Binding ChoisirAnglophoneCommand}">
+                        <Grid RowDefinitions="Auto,*,Auto" VerticalAlignment="Stretch">
+                            <Grid Grid.Row="0" ColumnDefinitions="Auto,*,Auto" Margin="0,0,0,16">
+                                <Border Grid.Column="0" Width="48" Height="48" CornerRadius="14"
+                                        Background="#FFF1EB" BorderBrush="#FED7AA" BorderThickness="1.5"
+                                        VerticalAlignment="Center">
+                                    <TextBlock Text="EN" FontSize="17" FontWeight="Bold" Foreground="#E65A1F"
+                                               HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                </Border>
+                                <Border Grid.Column="2" Classes="badge" VerticalAlignment="Center">
+                                    <TextBlock Text="Official Curriculum" FontSize="11.5" FontWeight="Bold" Foreground="#C2410C" />
+                                </Border>
+                            </Grid>
+
+                            <StackPanel Grid.Row="1" Spacing="6" VerticalAlignment="Center" Margin="0,0,0,20">
+                                <TextBlock Text="Cameroon Anglophone Subsystem"
+                                           FontSize="18" FontWeight="Bold" Foreground="#0E1726" />
+                                <TextBlock Text="Official English-Language Curriculum"
+                                           FontSize="13" Foreground="#64748B" />
+
+                                <StackPanel Spacing="6" Margin="0,10,0,0">
+                                    <StackPanel Orientation="Horizontal" Spacing="8">
+                                        <TextBlock Text="✓" FontWeight="Bold" Foreground="#16A34A" />
+                                        <TextBlock Text="3 Academic Terms (Terms 1, 2, 3) with Continuous Assessment"
+                                                   FontSize="12.5" Foreground="#334155" />
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal" Spacing="8">
+                                        <TextBlock Text="✓" FontWeight="Bold" Foreground="#16A34A" />
+                                        <TextBlock Text="GCE Board Grade Points &amp; Terminal Examination standard"
+                                                   FontSize="12.5" Foreground="#334155" />
+                                    </StackPanel>
+                                </StackPanel>
+                            </StackPanel>
+
+                            <Border Grid.Row="2" Classes="btnActionPrimaire"
+                                    Background="#E65A1F" CornerRadius="12" Padding="18,12">
+                                <Grid ColumnDefinitions="*,Auto">
+                                    <TextBlock Text="Open Anglophone Session" FontSize="13.5" FontWeight="SemiBold"
+                                               Foreground="#FFFFFF" VerticalAlignment="Center" />
+                                    <TextBlock Grid.Column="1" Text="→" Classes="fleche" FontSize="16" FontWeight="Bold"
+                                               Foreground="#FFFFFF" VerticalAlignment="Center" />
+                                </Grid>
+                            </Border>
+                        </Grid>
+                    </Button>
+                </Grid>
+
+                <Rectangle Height="1" Fill="#F1F5F9" Margin="0,2,0,0" />
+
+                <!-- 7. Barre d'action inférieure : Bouton Retour et mentions institutionnelles -->
+                <Grid Margin="0,0,0,0">
+                    <Button Classes="secondaire"
+                            Command="{Binding RetourCommand}"
+                            IsVisible="{Binding !EtapeEtablissement}"
+                            HorizontalAlignment="Left"
+                            Padding="16,8" CornerRadius="10">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <TextBlock Text="←" FontWeight="Bold" />
+                            <TextBlock Text="Étape précédente" FontWeight="SemiBold" FontSize="12.5" />
+                        </StackPanel>
+                    </Button>
+
+                    <StackPanel HorizontalAlignment="Right" VerticalAlignment="Center" Orientation="Horizontal" Spacing="8">
+                        <TextBlock Text="NSANDA-GEST" FontSize="11" FontWeight="Bold" Foreground="#64748B" />
+                        <TextBlock Text="·" FontSize="11" Foreground="#CBD5E1" />
+                        <TextBlock Text="Système Éducatif Bilingue Camerounais" FontSize="11" Foreground="#94A3B8" />
+                    </StackPanel>
+                </Grid>
+
+            </StackPanel>
+        </Border>
+    </Grid>
+</UserControl>

@@ -1,0 +1,32 @@
+\babel@toc {french}{}\relax 
+\ttl@change@i {\@ne }{section}{0pt}{\vspace {6pt}\color {navy}\bfseries }{\contentslabel [\thecontentslabel ]{1.6em}}{}{\titlerule *[0.6pc]{.}\contentspage }\relax 
+\ttl@change@v {section}{}{}{}\relax 
+\ttl@change@i {\@ne }{subsection}{1.6em}{\small }{\contentslabel [\thecontentslabel ]{2.3em}}{}{\titlerule *[0.6pc]{.}\contentspage }\relax 
+\ttl@change@v {subsection}{}{}{}\relax 
+\contentsline {section}{\numberline {1}Contexte et finalité de la formation}{2}{section.1}%
+\contentsline {subsection}{\numberline {1.1}Compétences visées}{2}{subsection.1.1}%
+\contentsline {subsection}{\numberline {1.2}Profil d'entrée et prérequis}{2}{subsection.1.2}%
+\contentsline {section}{\numberline {2}Objectifs de la formation}{3}{section.2}%
+\contentsline {subsection}{\numberline {2.1}Objectif général}{3}{subsection.2.1}%
+\contentsline {subsection}{\numberline {2.2}Objectifs par horizon}{3}{subsection.2.2}%
+\contentsline {subsection}{\numberline {2.3}Matrice compétences × modules}{4}{subsection.2.3}%
+\contentsline {section}{\numberline {3}Organisation pédagogique}{4}{section.3}%
+\contentsline {subsection}{\numberline {3.1}Rythme hebdomadaire}{5}{subsection.3.1}%
+\contentsline {subsection}{\numberline {3.2}Méthodes pédagogiques}{5}{subsection.3.2}%
+\contentsline {subsection}{\numberline {3.3}Calendrier général}{5}{subsection.3.3}%
+\contentsline {section}{\numberline {4}Détail des modules}{6}{section.4}%
+\contentsline {subsection}{\numberline {4.1}Parcours technique (lundi et mardi)}{6}{subsection.4.1}%
+\contentsline {subsection}{\numberline {4.2}Parcours transversal (vendredi en ligne, 2\,h)}{13}{subsection.4.2}%
+\contentsline {section}{\numberline {5}Évaluation et suivi}{15}{section.5}%
+\contentsline {subsection}{\numberline {5.1}Modalités}{15}{subsection.5.1}%
+\contentsline {subsection}{\numberline {5.2}Pondération et validation}{15}{subsection.5.2}%
+\contentsline {subsection}{\numberline {5.3}Indicateurs de réussite}{16}{subsection.5.3}%
+\contentsline {section}{\numberline {6}Ressources et conditions de réussite}{16}{section.6}%
+\contentsline {subsection}{\numberline {6.1}Ressources recommandées}{16}{subsection.6.1}%
+\contentsline {subsection}{\numberline {6.2}Conditions de réussite}{16}{subsection.6.2}%
+\contentsline {subsection}{\numberline {6.3}Règles d'usage des données}{16}{subsection.6.3}%
+\contentsline {section}{\numberline {A}Annexes}{17}{appendix.A}%
+\contentsline {subsection}{\numberline {A.1}Calendrier des séances clés}{17}{subsection.A.1}%
+\contentsline {subsection}{\numberline {A.2}Modèle de fiche hebdomadaire du carnet de bord}{17}{subsection.A.2}%
+\contentsline {subsection}{\numberline {A.3}Glossaire}{17}{subsection.A.3}%
+\contentsfinish 

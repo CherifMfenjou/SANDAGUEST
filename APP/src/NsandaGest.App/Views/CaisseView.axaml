@@ -1,0 +1,541 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:NsandaGest.App.ViewModels"
+             x:Class="NsandaGest.App.Views.CaisseView"
+             x:DataType="vm:CaisseViewModel">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Spacing="16" Margin="22,8,22,22">
+            <Border Classes="hero">
+                <Grid ColumnDefinitions="*,Auto">
+                    <StackPanel Spacing="4">
+                        <TextBlock Text="{Binding Converter={StaticResource TexteUi}, ConverterParameter=caisse.hero}" FontSize="22" FontWeight="Bold" Foreground="White" />
+                        <TextBlock Text="{Binding Converter={StaticResource TexteUi}, ConverterParameter=caisse.lead}"
+                                   FontSize="13" Foreground="#E0E7FF" TextWrapping="Wrap" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                        <Border Background="#33FFFFFF" CornerRadius="12" Padding="12,8">
+                            <StackPanel>
+                                <TextBlock Text="{Binding Converter={StaticResource TexteUi}, ConverterParameter=caisse.aujourdhui}" FontSize="11" Foreground="#C7D2FE" />
+                                <TextBlock Text="{Binding TotalGeneralJourFormate}" FontSize="13" FontWeight="Bold" Foreground="White" />
+                            </StackPanel>
+                        </Border>
+                        <Border Background="#33FFFFFF" CornerRadius="12" Padding="12,8">
+                            <StackPanel>
+                                <TextBlock Text="{Binding Converter={StaticResource TexteUi}, ConverterParameter=caisse.especes}" FontSize="11" Foreground="#C7D2FE" />
+                                <TextBlock Text="{Binding TotalEspecesJourFormate}" FontSize="13" FontWeight="Bold" Foreground="White" />
+                            </StackPanel>
+                        </Border>
+                        <Border Background="#33FFFFFF" CornerRadius="12" Padding="12,8">
+                            <StackPanel>
+                                <TextBlock Text="{Binding Converter={StaticResource TexteUi}, ConverterParameter=caisse.mobile}" FontSize="11" Foreground="#C7D2FE" />
+                                <TextBlock Text="{Binding TotalMobileJourFormate}" FontSize="13" FontWeight="Bold" Foreground="White" />
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </Grid>
+            </Border>
+            <Border Classes="onglets">
+                <StackPanel Orientation="Horizontal" Spacing="2">
+                    <Button Classes="onglet"
+                            Classes.actif="{Binding EstOngletEncaissement}"
+                            Content="{Binding Converter={StaticResource TexteUi}, ConverterParameter=caisse.tab.encaissement}"
+                            Command="{Binding AfficherOngletEncaissementCommand}" />
+                    <Button Classes="onglet"
+                            Classes.actif="{Binding EstOngletJournal}"
+                            Content="{Binding Converter={StaticResource TexteUi}, ConverterParameter=caisse.tab.journal}"
+                            Command="{Binding AfficherOngletJournalCommand}" />
+                    <Button Classes="onglet"
+                            Classes.actif="{Binding EstOngletImpayes}"
+                            Content="{Binding Converter={StaticResource TexteUi}, ConverterParameter=caisse.tab.impayes}"
+                            Command="{Binding AfficherOngletImpayesCommand}" />
+                </StackPanel>
+            </Border>
+
+            <!-- Notifications globales -->
+            <Border Classes="alerteSucces" IsVisible="{Binding EstSucces}">
+                <Grid ColumnDefinitions="*,Auto">
+                    <TextBlock Text="{Binding MessageStatut}"
+                               FontSize="15"
+                               Foreground="{StaticResource BrosseSucces}"
+                               TextWrapping="Wrap"
+                               VerticalAlignment="Center" />
+                    <StackPanel Grid.Column="1"
+                                Orientation="Horizontal"
+                                Spacing="8"
+                                Margin="12,0,0,0"
+                                IsVisible="{Binding ARecuDisponible}">
+                        <Button Classes="primaire"
+                                Content="{Binding Converter={StaticResource TexteUi}, ConverterParameter=caisse.imprimer_recu}"
+                                Command="{Binding ImprimerDernierRecuCommand}" />
+                        <Button Classes="secondaire"
+                                Content="{Binding Converter={StaticResource TexteUi}, ConverterParameter=caisse.telecharger_recu}"
+                                Command="{Binding TelechargerDernierRecuCommand}" />
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <Border Classes="alerteErreur" IsVisible="{Binding EstEchec}">
+                <TextBlock Text="{Binding MessageStatut}"
+                           FontSize="15"
+                           Foreground="{StaticResource BrosseDanger}"
+                           TextWrapping="Wrap" />
+            </Border>
+
+            <!-- ========================================================================= -->
+            <!-- ONGLET 0 : ENCAISSEMENT RAPIDE                                            -->
+            <!-- ========================================================================= -->
+            <StackPanel Spacing="16" IsVisible="{Binding EstOngletEncaissement}">
+                <!-- Bandeau de recherche élève -->
+                <Border Classes="carte" Padding="14">
+                    <TextBox Text="{Binding TexteRecherche, Mode=TwoWay}"
+                             Watermark="{Binding Converter={StaticResource TexteUi}, ConverterParameter=caisse.recherche.ph}"
+                             Height="40"
+                             TextChanged="SurRechercheChangee" />
+                </Border>
+
+                <!-- Liste des résultats si plusieurs trouvés -->
+                <Border Classes="carte" Padding="0" IsVisible="{Binding AfficherListeResultats}">
+                    <StackPanel Spacing="8" Margin="16,12">
+                        <TextBlock Text="{Binding Converter={StaticResource TexteUi}, ConverterParameter=caisse.recherche.titre}"
+                                   FontWeight="Bold"
+                                   FontSize="15"
+                                   Foreground="{StaticResource BrosseTitre}" />
+                        <ItemsControl ItemsSource="{Binding ResultatsRecherche}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate DataType="vm:EleveInscritItem">
+                                    <Border BorderBrush="{StaticResource BrosseBordure}" BorderThickness="0,0,0,1" Padding="0,6">
+                                        <Grid ColumnDefinitions="1.2*,2*,1.2*,1.5*,Auto">
+                                            <TextBlock Grid.Column="0" Text="{Binding Matricule}" FontWeight="SemiBold" VerticalAlignment="Center" />
+                                            <TextBlock Grid.Column="1" Text="{Binding NomComplet}" FontWeight="Bold" VerticalAlignment="Center" />
+                                            <TextBlock Grid.Column="2" Text="{Binding ClasseLibelle}" VerticalAlignment="Center" />
+                                            <TextBlock Grid.Column="3" Text="{Binding SoldeFormate}" FontWeight="SemiBold" VerticalAlignment="Center" />
+                                            <Button Grid.Column="4"
+                                                    Classes="secondaire"
+                                                    Content="{Binding Converter={StaticResource TexteUi}, ConverterParameter=caisse.selectionner}"
+                                                    Height="32"
+                                                    Command="{Binding ((vm:CaisseViewModel)DataContext).SelectionnerEleveCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                    CommandParameter="{Binding}" />
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+
+                <!-- Écran principal d'encaissement : Détail élève & échéancier à gauche (1.4*), Saisie caisse à droite (1*) -->
+                <Grid ColumnDefinitions="1.4*,18,*" RowDefinitions="Auto">
+                    <!-- Colonne Gauche : Dossier et échéancier -->
+                    <Border Grid.Column="0" Classes="carte">
+                        <StackPanel Spacing="14">
+                            <!-- Titre et identité -->
+                            <Grid ColumnDefinitions="*,Auto">
+                                <StackPanel Grid.Column="0" Spacing="2">
+                                    <TextBlock Text="{Binding Converter={StaticResource TexteUi}, ConverterParameter=caisse.eleve}"
+                                               FontSize="16"
+                                               FontWeight="SemiBold"
+                                               Foreground="{StaticResource BrosseTitre}" />
+                                    <TextBlock Text="{Binding EleveSelectionne.NomComplet, FallbackValue='—'}"
+                                               FontSize="16"
+                                               FontWeight="Bold"
+                                               Foreground="{StaticResource BrosseOr}" />
+                                    <TextBlock Text="{Binding EleveSelectionne.Matricule, StringFormat='Matricule : {0}', FallbackValue=''}"
+                                               FontSize="14"
+                                               Foreground="{StaticResource BrosseMuet}" />
+                                </StackPanel>
+
+                                <Border Grid.Column="1"
+                                        Classes="badge"
+                                        VerticalAlignment="Center"
+                                        IsVisible="{Binding EleveSelectionne, Converter={x:Static ObjectConverters.IsNotNull}}">
+                                    <TextBlock Text="{Binding EleveSelectionne.ClasseLibelle, StringFormat='Classe : {0}'}"
+                                               FontWeight="SemiBold"
+                                               FontSize="15" />
+                                </Border>
+                            </Grid>
+
+                            <!-- Synthèse 3 cases : Dû, Réglé, Solde -->
+                            <Border Background="{StaticResource BrosseFondGris}"
+                                    BorderBrush="{StaticResource BrosseBordure}"
+                                    BorderThickness="1"
+                                    CornerRadius="16"
+                                    Padding="14,10"
+                                    IsVisible="{Binding EleveSelectionne, Converter={x:Static ObjectConverters.IsNotNull}}">
+                                <Grid ColumnDefinitions="*,*,*">
+                                    <StackPanel Grid.Column="0" Spacing="2">
+                                        <TextBlock Text="{Binding Converter={StaticResource TexteUi}, ConverterParameter=caisse.total_frais}" FontSize="14" Foreground="{StaticResource BrosseMuet}" />
+                                        <TextBlock Text="{Binding EleveSelectionne.TotalDu, StringFormat='{}{0:#,##0} FCFA'}"
+                                                   FontWeight="SemiBold" FontSize="16" />
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="1" Spacing="2">
+                                        <TextBlock Text="{Binding Converter={StaticResource TexteUi}, ConverterParameter=caisse.deja_verse}" FontSize="14" Foreground="{StaticResource BrosseMuet}" />
+                                        <TextBlock Text="{Binding EleveSelectionne.TotalRegle, StringFormat='{}{0:#,##0} FCFA'}"
+                                                   FontWeight="SemiBold" FontSize="16" Foreground="{StaticResource BrosseSucces}" />
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="2" Spacing="2">
+                                        <TextBlock Text="{Binding Converter={StaticResource TexteUi}, ConverterParameter=caisse.reste_payer}" FontSize="14" Foreground="{StaticResource BrosseMuet}" />
+                                        <TextBlock Text="{Binding EleveSelectionne.SoldeFormate}"
+                                                   FontWeight="Bold" FontSize="16" Foreground="{StaticResource BrosseTitre}" />
+                                    </StackPanel>
+                                </Grid>
+                            </Border>
+
+                            <!-- Échéancier par poste (INSCRIPTION, APEE, PENSION) -->
+                            <StackPanel Spacing="6" IsVisible="{Binding EleveSelectionne, Converter={x:Static ObjectConverters.IsNotNull}}">
+                                <TextBlock Text="{Binding Converter={StaticResource TexteUi}, ConverterParameter=caisse.echeancier}"
+                                           FontWeight="SemiBold"
+                                           FontSize="14"
+                                           Foreground="{StaticResource BrosseMuet}" />
+
+                                <Grid ColumnDefinitions="2*,*,*,*" Background="{StaticResource BrosseFondGris}" Height="30" Margin="0,4,0,0">
+                                    <TextBlock Grid.Column="0" Text="{Binding Converter={StaticResource TexteUi}, ConverterParameter=caisse.col.poste}" FontWeight="SemiBold" FontSize="14" VerticalAlignment="Center" Margin="8,0" />
+                                    <TextBlock Grid.Column="1" Text="{Binding Converter={StaticResource TexteUi}, ConverterParameter=caisse.col.du}" FontWeight="SemiBold" FontSize="14" VerticalAlignment="Center" Margin="4,0" />
+                                    <TextBlock Grid.Column="2" Text="{Binding Converter={StaticResource TexteUi}, ConverterParameter=caisse.col.regle}" FontWeight="SemiBold" FontSize="14" VerticalAlignment="Center" Margin="4,0" />
+                                    <TextBlock Grid.Column="3" Text="{Binding Converter={StaticResource TexteUi}, ConverterParameter=caisse.col.solde}" FontWeight="SemiBold" FontSize="14" VerticalAlignment="Center" Margin="4,0" />
+                                </Grid>
+
+                                <ItemsControl ItemsSource="{Binding EcheancierLignes}">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <Border BorderBrush="{StaticResource BrosseBordure}" BorderThickness="0,0,0,1" Padding="0,8">
+                                                <Grid ColumnDefinitions="2*,*,*,*">
+                                                    <TextBlock Grid.Column="0" Text="{Binding PosteLibelleAffiche}" FontWeight="SemiBold" FontSize="14" Margin="8,0" />
+                                                    <TextBlock Grid.Column="1" Text="{Binding MontantDu, StringFormat='{}{0:#,##0} F'}" FontSize="14" Margin="4,0" />
+                                                    <TextBlock Grid.Column="2" Text="{Binding MontantRegle, StringFormat='{}{0:#,##0} F'}" Foreground="{StaticResource BrosseSucces}" FontWeight="SemiBold" FontSize="14" Margin="4,0" />
+                                                    <TextBlock Grid.Column="3" Text="{Binding Solde, StringFormat='{}{0:#,##0} F'}" FontWeight="Bold" FontSize="14" Margin="4,0" />
+                                                </Grid>
+                                            </Border>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </StackPanel>
+
+                            <!-- Message si aucun élève sélectionné -->
+                            <Border Padding="20,40" HorizontalAlignment="Center" IsVisible="{Binding EleveSelectionne, Converter={x:Static ObjectConverters.IsNull}}">
+                                <StackPanel Spacing="6" HorizontalAlignment="Center">
+                                    <TextBlock Text="{Binding Converter={StaticResource TexteUi}, ConverterParameter=caisse.aucun_eleve}"
+                                               FontSize="16"
+                                               FontWeight="SemiBold"
+                                               Foreground="{StaticResource BrosseMuet}"
+                                               HorizontalAlignment="Center" />
+                                    <TextBlock Text="{Binding Converter={StaticResource TexteUi}, ConverterParameter=caisse.aucun_eleve.aide}"
+                                               FontSize="14"
+                                               Foreground="{StaticResource BrosseMuet}"
+                                               HorizontalAlignment="Center" />
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Colonne Droite : Formulaire d'encaissement direct -->
+                    <Border Grid.Column="2" Classes="carte">
+                        <StackPanel Spacing="16">
+                            <TextBlock Text="{Binding Converter={StaticResource TexteUi}, ConverterParameter=caisse.encaissement}"
+                                       FontSize="16"
+                                       FontWeight="SemiBold"
+                                       Foreground="{StaticResource BrosseTitre}" />
+
+                            <!-- Saisie du montant -->
+                            <StackPanel Spacing="4">
+                                <TextBlock Text="{Binding Converter={StaticResource TexteUi}, ConverterParameter=caisse.montant}" Classes="libelleChamp" />
+                                <TextBox Text="{Binding MontantSaisi, Mode=TwoWay}"
+                                         Watermark="{Binding Converter={StaticResource TexteUi}, ConverterParameter=caisse.montant.ph}"
+                                         TextChanged="SurMontantChangee"
+                                         Height="44"
+                                         FontSize="18"
+                                         FontWeight="Bold">
+                                    <TextBox.KeyBindings>
+                                        <KeyBinding Gesture="Enter" Command="{Binding EncaisserCommand}" />
+                                    </TextBox.KeyBindings>
+                                </TextBox>
+                                <TextBlock Text="{Binding ConsignePlafond}"
+                                           FontSize="12"
+                                           Foreground="#B91C1C"
+                                           TextWrapping="Wrap"
+                                           IsVisible="{Binding ConsignePlafond, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                            </StackPanel>
+
+                            <!-- Mode de règlement -->
+                            <StackPanel Spacing="4">
+                                <TextBlock Text="{Binding Converter={StaticResource TexteUi}, ConverterParameter=caisse.mode}" Classes="libelleChamp" />
+                                <ComboBox ItemsSource="{Binding ModesReglement}"
+                                          SelectedItem="{Binding ModeReglementSelectionne, Mode=TwoWay}"
+                                          Height="40"
+                                          HorizontalAlignment="Stretch" />
+                            </StackPanel>
+
+                            <!-- Nom du payeur -->
+                            <StackPanel Spacing="4">
+                                <TextBlock Text="{Binding Converter={StaticResource TexteUi}, ConverterParameter=caisse.payeur}" Classes="libelleChamp" />
+                                <TextBox Text="{Binding NomPayeurSaisi, Mode=TwoWay}"
+                                         Watermark="{Binding Converter={StaticResource TexteUi}, ConverterParameter=caisse.payeur.ph}"
+                                         Height="40" />
+                            </StackPanel>
+
+                            <!-- Gros bouton Encaisser (≥ 48px) -->
+                            <Button Classes="succes"
+                                    Content="{Binding Converter={StaticResource TexteUi}, ConverterParameter=caisse.encaisser}"
+                                    Height="48"
+                                    FontSize="16"
+                                    FontWeight="Bold"
+                                    HorizontalAlignment="Stretch"
+                                    Command="{Binding EncaisserCommand}"
+                                    IsEnabled="{Binding EleveSelectionne, Converter={x:Static ObjectConverters.IsNotNull}}"
+                                    Margin="0,8,0,0" />
+
+                            <StackPanel Spacing="8" IsVisible="{Binding ARecuDisponible}">
+                                <Button Classes="primaire"
+                                        Content="{Binding Converter={StaticResource TexteUi}, ConverterParameter=caisse.imprimer_recu}"
+                                        Height="42"
+                                        HorizontalAlignment="Stretch"
+                                        Command="{Binding ImprimerDernierRecuCommand}" />
+                                <Button Classes="secondaire"
+                                        Content="{Binding Converter={StaticResource TexteUi}, ConverterParameter=caisse.telecharger_recu}"
+                                        Height="42"
+                                        HorizontalAlignment="Stretch"
+                                        Command="{Binding TelechargerDernierRecuCommand}" />
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+            </StackPanel>
+
+            <!-- ========================================================================= -->
+            <!-- ONGLET 1 : JOURNAL DE CAISSE DU JOUR & CONTRE-PASSATION                    -->
+            <!-- ========================================================================= -->
+            <StackPanel Spacing="16" IsVisible="{Binding EstOngletJournal}">
+                <!-- Cartes récapitulatives du jour -->
+                <Grid ColumnDefinitions="*,*,*">
+                    <!-- Total Général -->
+                    <Border Grid.Column="0" Classes="carte" Margin="0,0,8,0" Background="{StaticResource BrosseEncre}">
+                        <StackPanel Spacing="2">
+                            <TextBlock Text="{Binding Converter={StaticResource TexteUi}, ConverterParameter=caisse.journal.total_net}" FontSize="14" Foreground="{StaticResource BrosseOrPale}" />
+                            <TextBlock Text="{Binding TotalGeneralJourFormate}" FontSize="20" FontWeight="Bold" Foreground="White" />
+                            <TextBlock Text="{Binding DateJournalAffichee, StringFormat='{}{0}'}" FontSize="14" Foreground="{StaticResource BrosseOrPale}" />
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Espèces -->
+                    <Border Grid.Column="1" Classes="carte" Margin="4,0,4,0">
+                        <StackPanel Spacing="2">
+                            <TextBlock Text="{Binding Converter={StaticResource TexteUi}, ConverterParameter=caisse.journal.total_especes}" FontSize="14" Foreground="{StaticResource BrosseMuet}" />
+                            <TextBlock Text="{Binding TotalEspecesJourFormate}" FontSize="18" FontWeight="Bold" Foreground="{StaticResource BrosseTitre}" />
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Mobile money -->
+                    <Border Grid.Column="2" Classes="carte" Margin="8,0,0,0">
+                        <StackPanel Spacing="2">
+                            <TextBlock Text="{Binding Converter={StaticResource TexteUi}, ConverterParameter=caisse.journal.total_mobile}" FontSize="14" Foreground="{StaticResource BrosseMuet}" />
+                            <TextBlock Text="{Binding TotalMobileJourFormate}" FontSize="18" FontWeight="Bold" Foreground="{StaticResource BrosseTitre}" />
+                        </StackPanel>
+                    </Border>
+                </Grid>
+
+                <!-- Tableau des pièces du jour -->
+                <Border Classes="carte" Padding="0">
+                    <Grid RowDefinitions="Auto,Auto,*">
+                        <Grid Grid.Row="0" Margin="20,16,20,10" ColumnDefinitions="*,Auto">
+                            <TextBlock Text="{Binding Converter={StaticResource TexteUi}, ConverterParameter=caisse.journal.pieces_titre}"
+                                       FontSize="16"
+                                       FontWeight="Bold"
+                                       Foreground="{StaticResource BrosseTitre}"
+                                       VerticalAlignment="Center" />
+                            <Button Grid.Column="1"
+                                    Classes="secondaire"
+                                    Content="{Binding Converter={StaticResource TexteUi}, ConverterParameter=caisse.journal.actualiser}"
+                                    Height="32"
+                                    Command="{Binding ActualiserJournalDuJourCommand}" />
+                        </Grid>
+
+                        <!-- Entête tableau -->
+                        <Grid Grid.Row="1"
+                              ColumnDefinitions="1.2*,1.2*,1.2*,1.1*,1.8*,1.8*,Auto"
+                              Background="{StaticResource BrosseFondGris}"
+                              Margin="20,0,20,0"
+                              Height="36">
+                            <TextBlock Grid.Column="0" Text="{Binding Converter={StaticResource TexteUi}, ConverterParameter=caisse.col.piece}" FontWeight="SemiBold" FontSize="14" VerticalAlignment="Center" Margin="6,0" />
+                            <TextBlock Grid.Column="1" Text="{Binding Converter={StaticResource TexteUi}, ConverterParameter=caisse.col.type}" FontWeight="SemiBold" FontSize="14" VerticalAlignment="Center" Margin="6,0" />
+                            <TextBlock Grid.Column="2" Text="{Binding Converter={StaticResource TexteUi}, ConverterParameter=caisse.montant}" FontWeight="SemiBold" FontSize="14" VerticalAlignment="Center" Margin="6,0" />
+                            <TextBlock Grid.Column="3" Text="{Binding Converter={StaticResource TexteUi}, ConverterParameter=caisse.col.mode}" FontWeight="SemiBold" FontSize="14" VerticalAlignment="Center" Margin="6,0" />
+                            <TextBlock Grid.Column="4" Text="{Binding Converter={StaticResource TexteUi}, ConverterParameter=caisse.payeur}" FontWeight="SemiBold" FontSize="14" VerticalAlignment="Center" Margin="6,0" />
+                            <TextBlock Grid.Column="5" Text="{Binding Converter={StaticResource TexteUi}, ConverterParameter=caisse.col.motif}" FontWeight="SemiBold" FontSize="14" VerticalAlignment="Center" Margin="6,0" />
+                            <TextBlock Grid.Column="6" Text="{Binding Converter={StaticResource TexteUi}, ConverterParameter=caisse.col.action}" FontWeight="SemiBold" FontSize="14" VerticalAlignment="Center" Margin="6,0" Width="110" TextAlignment="Center" />
+                        </Grid>
+
+                        <!-- Lignes de pièces -->
+                        <ItemsControl Grid.Row="2" ItemsSource="{Binding PiecesDuJour}" Margin="20,0,20,16">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate DataType="vm:EcritureCaisseItem">
+                                    <Border BorderBrush="{StaticResource BrosseBordure}" BorderThickness="0,0,0,1" Padding="0,8">
+                                        <Grid ColumnDefinitions="1.2*,1.2*,1.2*,1.1*,1.8*,1.8*,Auto">
+                                            <TextBlock Grid.Column="0" Text="{Binding NumeroPiece}" FontWeight="SemiBold" FontSize="14" VerticalAlignment="Center" Margin="6,0" />
+                                            <TextBlock Grid.Column="1" Text="{Binding Type}" FontWeight="SemiBold" FontSize="14" VerticalAlignment="Center" Margin="6,0" />
+                                            <TextBlock Grid.Column="2" Text="{Binding MontantFormate}" FontWeight="Bold" FontSize="14" VerticalAlignment="Center" Margin="6,0" />
+                                            <TextBlock Grid.Column="3" Text="{Binding ModeReglementLibelle}" FontSize="14" VerticalAlignment="Center" Margin="6,0" />
+                                            <TextBlock Grid.Column="4" Text="{Binding NomPayeur}" FontSize="14" VerticalAlignment="Center" Margin="6,0" />
+                                            <TextBlock Grid.Column="5" Text="{Binding Motif}" FontSize="14" Foreground="{StaticResource BrosseMuet}" VerticalAlignment="Center" Margin="6,0" TextTrimming="CharacterEllipsis" />
+                                            <StackPanel Grid.Column="6" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                                                <Button Classes="secondaire"
+                                                        Content="{Binding Converter={StaticResource TexteUi}, ConverterParameter=caisse.btn.recu}"
+                                                        Height="30"
+                                                        Command="{Binding ((vm:CaisseViewModel)DataContext).ImprimerRecuPieceCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                        CommandParameter="{Binding}" />
+                                                <Button Classes="danger"
+                                                        Content="{Binding Converter={StaticResource TexteUi}, ConverterParameter=caisse.btn.contre_passer}"
+                                                        Height="30"
+                                                        IsVisible="{Binding EstAnnulable}"
+                                                        Command="{Binding ((vm:CaisseViewModel)DataContext).OuvrirContrePassationCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                        CommandParameter="{Binding}" />
+                                            </StackPanel>
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </Grid>
+                </Border>
+
+                <!-- Volet / Boîte modale de contre-passation (I8) -->
+                <Border Classes="carte" Background="{StaticResource BrosseFondGris}" BorderBrush="{StaticResource BrosseDanger}" BorderThickness="2" IsVisible="{Binding EstVoletContrePassationVisible}">
+                    <StackPanel Spacing="14">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <StackPanel Grid.Column="0" Spacing="2">
+                                <TextBlock Text="Contre-passation"
+                                           FontSize="16"
+                                           FontWeight="SemiBold"
+                                           Foreground="{StaticResource BrosseDanger}" />
+                                <TextBlock Text="{Binding PieceSelectionneePourCp.NumeroPiece, StringFormat='Annulation de la pièce n° {0}'}"
+                                           FontSize="15"
+                                           FontWeight="SemiBold" />
+                            </StackPanel>
+                            <Button Grid.Column="1"
+                                    Classes="secondaire"
+                                    Content="Fermer"
+                                    Height="32"
+                                    Command="{Binding FermerContrePassationCommand}" />
+                        </Grid>
+
+                        <TextBlock Text="Un autre agent doit confirmer avec son identifiant et son mot de passe."
+                                   FontSize="14"
+                                   Foreground="{StaticResource BrosseMuet}" />
+
+                        <Grid ColumnDefinitions="*,*,*" RowDefinitions="Auto,Auto">
+                            <!-- Motif -->
+                            <StackPanel Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="3" Spacing="4" Margin="0,0,0,10">
+                                <TextBlock Text="Motif" Classes="libelleChamp" />
+                                <TextBox Text="{Binding MotifContrePassation, Mode=TwoWay}"
+                                         Watermark="Motif"
+                                         Height="40" />
+                            </StackPanel>
+
+                            <!-- Identifiant second agent -->
+                            <StackPanel Grid.Row="1" Grid.Column="0" Spacing="4" Margin="0,0,6,0">
+                                <TextBlock Text="Second agent" Classes="libelleChamp" />
+                                <TextBox Text="{Binding IdentifiantSecondAgent, Mode=TwoWay}"
+                                         Watermark="Identifiant"
+                                         Height="40" />
+                            </StackPanel>
+
+                            <!-- Mot de passe second agent -->
+                            <StackPanel Grid.Row="1" Grid.Column="1" Spacing="4" Margin="6,0,6,0">
+                                <TextBlock Text="Mot de passe" Classes="libelleChamp" />
+                                <TextBox Text="{Binding MotDePasseSecondAgent, Mode=TwoWay}"
+                                         PasswordChar="●"
+                                         Watermark="Mot de passe"
+                                         Height="40" />
+                            </StackPanel>
+
+                            <!-- Bouton valider -->
+                            <Button Grid.Row="1" Grid.Column="2"
+                                    Classes="danger"
+                                    Content="Valider la contre-passation"
+                                    Height="40"
+                                    VerticalAlignment="Bottom"
+                                    HorizontalAlignment="Stretch"
+                                    Margin="6,0,0,0"
+                                    Command="{Binding ValiderContrePassationCommand}" />
+                        </Grid>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+
+            <!-- ========================================================================= -->
+            <!-- ONGLET 2 : IMPAYÉS DE L'ANNÉE                                             -->
+            <!-- ========================================================================= -->
+            <StackPanel Spacing="16" IsVisible="{Binding EstOngletImpayes}">
+                <Border Classes="carte" Padding="0">
+                    <Grid RowDefinitions="Auto,Auto,*">
+                        <Grid Grid.Row="0" Margin="20,16,20,10" ColumnDefinitions="*,220,Auto">
+                            <StackPanel Grid.Column="0" Spacing="2" VerticalAlignment="Center">
+                                <TextBlock Text="{Binding Converter={StaticResource TexteUi}, ConverterParameter=caisse.impayes.titre}"
+                                           FontSize="16"
+                                           FontWeight="Bold"
+                                           Foreground="{StaticResource BrosseTitre}" />
+                                <TextBlock Text="{Binding Converter={StaticResource TexteUi}, ConverterParameter=caisse.impayes.aide}"
+                                           FontSize="14"
+                                           Foreground="{StaticResource BrosseMuet}" />
+                            </StackPanel>
+
+                            <ComboBox Grid.Column="1"
+                                      ItemsSource="{Binding ClassesFiltreImpayes}"
+                                      SelectedItem="{Binding FiltreClasseImpayes, Mode=TwoWay}"
+                                      Height="36"
+                                      HorizontalAlignment="Stretch"
+                                      Margin="0,0,10,0">
+                                <ComboBox.ItemTemplate>
+                                    <DataTemplate DataType="vm:ClasseOptionItem">
+                                        <TextBlock Text="{Binding Libelle}" />
+                                    </DataTemplate>
+                                </ComboBox.ItemTemplate>
+                            </ComboBox>
+
+                            <Button Grid.Column="2"
+                                    Classes="secondaire"
+                                    Content="{Binding Converter={StaticResource TexteUi}, ConverterParameter=caisse.impayes.actualiser}"
+                                    Height="36"
+                                    Command="{Binding ActualiserImpayesCommand}" />
+                        </Grid>
+
+                        <!-- Entête impayés -->
+                        <Grid Grid.Row="1"
+                              ColumnDefinitions="1.2*,2*,1.2*,1.5*,Auto"
+                              Background="{StaticResource BrosseFondGris}"
+                              Margin="20,0,20,0"
+                              Height="36">
+                            <TextBlock Grid.Column="0" Text="{Binding Converter={StaticResource TexteUi}, ConverterParameter=caisse.col.matricule}" FontWeight="SemiBold" FontSize="14" VerticalAlignment="Center" Margin="6,0" />
+                            <TextBlock Grid.Column="1" Text="{Binding Converter={StaticResource TexteUi}, ConverterParameter=caisse.col.nom}" FontWeight="SemiBold" FontSize="14" VerticalAlignment="Center" Margin="6,0" />
+                            <TextBlock Grid.Column="2" Text="{Binding Converter={StaticResource TexteUi}, ConverterParameter=caisse.col.classe}" FontWeight="SemiBold" FontSize="14" VerticalAlignment="Center" Margin="6,0" />
+                            <TextBlock Grid.Column="3" Text="{Binding Converter={StaticResource TexteUi}, ConverterParameter=caisse.col.solde_du}" FontWeight="SemiBold" FontSize="14" VerticalAlignment="Center" Margin="6,0" />
+                            <TextBlock Grid.Column="4" Text="{Binding Converter={StaticResource TexteUi}, ConverterParameter=caisse.col.action}" FontWeight="SemiBold" FontSize="14" VerticalAlignment="Center" Margin="6,0" Width="100" TextAlignment="Center" />
+                        </Grid>
+
+                        <!-- Liste impayés -->
+                        <ItemsControl Grid.Row="2" ItemsSource="{Binding ListeImpayes}" Margin="20,0,20,16">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate DataType="vm:EleveInscritItem">
+                                    <Border BorderBrush="{StaticResource BrosseBordure}" BorderThickness="0,0,0,1" Padding="0,8">
+                                        <Grid ColumnDefinitions="1.2*,2*,1.2*,1.5*,Auto">
+                                            <TextBlock Grid.Column="0" Text="{Binding Matricule}" FontWeight="SemiBold" FontSize="14" VerticalAlignment="Center" Margin="6,0" />
+                                            <TextBlock Grid.Column="1" Text="{Binding NomComplet}" FontWeight="Bold" FontSize="15" VerticalAlignment="Center" Margin="6,0" />
+                                            <TextBlock Grid.Column="2" Text="{Binding ClasseLibelle}" FontSize="14" VerticalAlignment="Center" Margin="6,0" />
+                                            <TextBlock Grid.Column="3" Text="{Binding SoldeFormate}" FontWeight="Bold" FontSize="15" Foreground="{StaticResource BrosseDanger}" VerticalAlignment="Center" Margin="6,0" />
+                                            <Button Grid.Column="4"
+                                                    Classes="primaire"
+                                                    Content="{Binding Converter={StaticResource TexteUi}, ConverterParameter=caisse.encaisser}"
+                                                    Height="30"
+                                                    Width="100"
+                                                    VerticalAlignment="Center"
+                                                    Command="{Binding ((vm:CaisseViewModel)DataContext).SelectionnerDepuisImpayesCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                    CommandParameter="{Binding}" />
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </Grid>
+                </Border>
+            </StackPanel>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

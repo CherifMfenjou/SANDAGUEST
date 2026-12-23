@@ -1,0 +1,973 @@
+% ======================================================================
+%  SYLLABUS DE FORMATION EN INFORMATIQUE - 12 MOIS
+%  Ministère des Finances du Cameroun - Service des Systèmes d'Information
+%  Compilation : latexmk -xelatex syllabus_formation_informatique.tex
+% ======================================================================
+\documentclass[11pt,a4paper]{article}
+
+% Langue et polices
+\usepackage{fontspec}
+\usepackage[french]{babel}
+\setmainfont{Lato}[
+  UprightFont=*-Regular, BoldFont=*-Bold,
+  ItalicFont=*-Italic, BoldItalicFont=*-BoldItalic]
+\newfontfamily\lightfont{Lato Light}
+\newfontfamily\blackfont{Lato Black}
+
+% Mise en page
+\usepackage[a4paper,top=2.3cm,bottom=2.2cm,left=2cm,right=2cm,headheight=15pt]{geometry}
+\usepackage{microtype}
+\usepackage[table]{xcolor}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{calc,positioning,babel}
+\usepackage{pgfgantt}
+\usepackage[most]{tcolorbox}
+\usepackage{enumitem}
+\usepackage{booktabs,tabularx,xltabular,multirow,array}
+\usepackage{fancyhdr,lastpage}
+\usepackage{titlesec,titletoc}
+\usepackage{fontawesome5}
+\usepackage{amssymb}
+\usepackage[hidelinks]{hyperref}
+
+% Couleurs
+\definecolor{navy}{HTML}{0B2E4F}
+\definecolor{teal}{HTML}{147A80}
+\definecolor{sky}{HTML}{2F6FB3}
+\definecolor{plum}{HTML}{6B3FA0}
+\definecolor{amber}{HTML}{D9822B}
+\definecolor{ink}{HTML}{23303D}
+\definecolor{mist}{HTML}{F2F5F8}
+\definecolor{line}{HTML}{D5DDE5}
+\definecolor{cmgreen}{HTML}{007A5E}
+\definecolor{cmred}{HTML}{CE1126}
+\definecolor{cmyellow}{HTML}{FCD116}
+\colorlet{phaseA}{teal}
+\colorlet{phaseB}{sky}
+\colorlet{phaseC}{plum}
+\colorlet{transv}{amber}
+
+\color{ink}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\renewcommand{\arraystretch}{1.25}
+\hypersetup{pdftitle={Syllabus de formation en informatique - 12 mois},
+  pdfauthor={MFENJOU ANAS CHERIF - Étudiant Chercheur en Intelligence Artificielle & Ingénieur DevOps},
+  pdfsubject={Programme de formation 2026-2027}}
+
+% Titres
+\titleformat{\section}
+  {\color{navy}\blackfont\LARGE}
+  {\colorbox{navy}{\color{white}\makebox[1.2em]{\thesection}}}{0.6em}{}
+  [\vspace{2pt}{\color{teal}\titlerule[1.2pt]}]
+\titleformat{\subsection}{\color{teal}\bfseries\large}{\thesubsection}{0.6em}{}
+\titleformat{\subsubsection}{\color{navy}\bfseries}{}{0em}{}
+\titlespacing*{\section}{0pt}{6pt}{12pt}
+\titlespacing*{\subsection}{0pt}{14pt}{6pt}
+
+% En-tetes / pieds
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyhead[L]{\small\color{navy}\textbf{Syllabus} · Formation en informatique - 12 mois}
+\fancyhead[R]{\small\color{teal}MINFI · Service des Systèmes d'Information}
+\fancyfoot[L]{\footnotesize\color{gray}30 octobre 2026 - 29 octobre 2027 · Mfenjou Anas Cherif}
+\fancyfoot[R]{\footnotesize\color{navy}\textbf{\thepage}\,/\,\pageref{LastPage}}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[R]{\footnotesize\color{navy}\textbf{\thepage}\,/\,\pageref{LastPage}}}
+
+% Listes
+\setlist{itemsep=1pt,topsep=2pt,parsep=0pt}
+\setlist[itemize,1]{label={\color{teal}\small$\blacktriangleright$},leftmargin=1.3em}
+\setlist[itemize,2]{label={\color{teal}-},leftmargin=1.2em}
+\newlist{semaines}{enumerate}{1}
+\setlist[semaines]{label={\color{white}\colorbox{teal}{\scriptsize\bfseries S\arabic*}},
+  leftmargin=2.4em,labelsep=0.5em,itemsep=1pt,topsep=2pt}
+
+% Encadres
+\newtcolorbox{info}[1][]{enhanced,breakable,colback=mist,colframe=teal,
+  boxrule=0pt,leftrule=3pt,arc=2pt,left=8pt,right=8pt,top=5pt,bottom=5pt,#1}
+
+% Fiches modules
+\newenvironment{module}[5]{%
+  \begin{tcolorbox}[enhanced,breakable,colback=white,colframe=#1,boxrule=0.8pt,arc=3pt,
+    left=8pt,right=8pt,top=6pt,bottom=6pt,
+    colbacktitle=#1,coltitle=white,fonttitle=\bfseries\large,
+    title={\makebox[2.6em][l]{#2}\,#3},
+    after title={\hfill\normalsize\mdseries\faCalendar*[regular]\ #4\quad\faClock[regular]\ #5},
+    before skip=10pt,after skip=10pt]
+  \colorlet{modcol}{#1}%
+  \begin{description}[style=sameline,leftmargin=2.9cm,labelwidth=2.7cm,
+     font=\color{modcol}\bfseries\small,itemsep=4pt]}
+ {\end{description}\end{tcolorbox}}
+
+% Pastille
+\newcommand{\pill}[2]{\tikz[baseline=(t.base)]\node[fill=#1,text=white,rounded corners=2pt,
+  inner sep=2pt,font=\scriptsize\bfseries](t){#2};}
+\newcommand{\cfull}{\textcolor{teal}{\Large$\bullet$}}
+\newcommand{\cpart}{\textcolor{teal!80}{\Large$\circ$}}
+
+% ======================================================================
+\begin{document}
+
+% ============================ COUVERTURE ===============================
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[navy] (current page.north west) rectangle ([yshift=-12.2cm]current page.north east);
+  \fill[teal] ([yshift=-12.2cm]current page.north west) rectangle ([yshift=-12.5cm]current page.north east);
+  % Bande aux couleurs nationales du Cameroun
+  \fill[cmgreen] (current page.north west) rectangle ([xshift=0.35cm,yshift=-4.06cm]current page.north west);
+  \fill[cmred]   ([yshift=-4.06cm]current page.north west) rectangle ([xshift=0.35cm,yshift=-8.13cm]current page.north west);
+  \fill[cmyellow]([yshift=-8.13cm]current page.north west) rectangle ([xshift=0.35cm,yshift=-12.2cm]current page.north west);
+  % Motif décoratif en filigrane
+  \foreach \i in {0,...,8}{
+    \draw[white,opacity=0.06,line width=10pt] ([xshift=-2cm+\i*0.9cm,yshift=1cm]current page.north east) -- ++(-6,-15);}
+  \node[anchor=north west,text=white,align=left,text width=17.2cm]
+    at ([xshift=1.8cm,yshift=-1.3cm]current page.north west){%
+    {\small\lightfont RÉPUBLIQUE DU CAMEROUN · Paix - Travail - Patrie}\\[2pt]
+    {\small\bfseries MINISTÈRE DES FINANCES · SERVICE DES SYSTÈMES D'INFORMATION}\\[0.9cm]
+    {\fontsize{32}{36}\selectfont\blackfont\mbox{SYLLABUS DE FORMATION}}\\[4pt]
+    {\fontsize{24}{28}\selectfont\lightfont EN INFORMATIQUE}\\[0.35cm]
+    {\color{teal!60}\rule{14.5cm}{1.2pt}}\\[0.3cm]
+    {\normalsize\bfseries Programmation · Génie logiciel · Réseaux et systèmes}\\[3pt]
+    {\normalsize\color{cmyellow!95!white} Gestion de projet · Données · Gouvernance · Transformation numérique}\\[0.45cm]
+    \begin{tikzpicture}
+      \node[draw=teal!70,fill=navy!70!black,rounded corners=4pt,inner sep=7pt,text width=14.5cm,align=left] {
+        {\scriptsize\bfseries\color{cmyellow}\faUserTie\ AUTEUR \& CONCEPTEUR DU PROGRAMME :}\quad
+        {\large\bfseries\color{white} MFENJOU ANAS CHERIF}\\[2pt]
+        {\footnotesize\color{teal!25}\faGraduationCap\ Étudiant Chercheur en Intelligence Artificielle \& Ingénieur DevOps}
+      };
+    \end{tikzpicture}
+  };
+\end{tikzpicture}
+
+\vspace*{11.8cm}
+
+\begin{center}
+\begin{tikzpicture}
+  \foreach \x/\ico/\bigt/\subt in {
+     0/\faCalendar*/{12 mois}/{30 oct. 2026 - 29 oct. 2027},
+     4.3/\faClock/{\(\approx\) 316 h}/{présentiel, en ligne et projets},
+     8.6/\faLayerGroup/{16 modules}/{12 techniques + 4 transversaux},
+     12.9/\faProjectDiagram/{1 projet}/{fil rouge comptabilité matières}}{
+    \node[draw=line,fill=mist,rounded corners=4pt,minimum width=3.9cm,minimum height=2.0cm,
+          align=center] at (\x,0) {{\color{teal}\Large\ico}\\[2pt]
+          {\color{navy}\Large\bfseries\bigt}\\[1pt]{\scriptsize\color{ink!80}\subt}};}
+\end{tikzpicture}
+\end{center}
+
+\vspace{0.25cm}
+{\small
+\begin{tabularx}{\linewidth}{>{\color{navy}\bfseries}p{3.6cm}X}
+\arrayrulecolor{line}\toprule
+Structure de tutelle & Ministère des Finances du Cameroun - Service des Systèmes d'Information (SSI) \\\midrule
+Sous-service & Systèmes d'Information et Comptabilité Matières \\\midrule
+Participant cible & Responsable du sous-service \\\midrule
+Auteur \& concepteur & \textbf{MFENJOU ANAS CHERIF}\newline
+                      {\footnotesize\color{teal}\textbf{Étudiant Chercheur en Intelligence Artificielle \& Ingénieur DevOps}} \\\midrule
+Rythme officiel & Lundi et mardi 10\,h\,00 - 12\,h\,30 (présentiel)\newline
+                 Vendredi 20\,h\,00 (en ligne, 2\,h) · samedi : rattrapage \\\midrule
+Projet d'application & Gestion du patrimoine et de la comptabilité matières du service \\\bottomrule
+\end{tabularx}}
+
+\vspace{0.35cm}
+\begin{flushright}
+\begin{tikzpicture}
+  \node[draw=teal!50,fill=mist,rounded corners=4pt,inner sep=6pt,text width=10.5cm,align=left] {
+    {\scriptsize\bfseries\color{teal}\faPenNib\ DOCUMENT OFFICIEL CONÇU ET DÉPOSÉ PAR :}\\[2pt]
+    {\large\blackfont\color{navy} MFENJOU ANAS CHERIF}\\[1pt]
+    {\footnotesize\bfseries\color{teal} Étudiant Chercheur en Intelligence Artificielle \& Ingénieur DevOps}
+  };
+\end{tikzpicture}
+\end{flushright}
+
+\vspace{0.15cm}
+{\footnotesize\color{gray}Document de référence pédagogique · Programme de formation 2026-2027 · MINFI / SSI}
+\end{titlepage}
+
+% ============================ SOMMAIRE ================================
+\setcounter{tocdepth}{2}
+\titlecontents{section}[0pt]{\vspace{6pt}\color{navy}\bfseries}
+  {\contentslabel[\thecontentslabel]{1.6em}}{}{\titlerule*[0.6pc]{.}\contentspage}
+\titlecontents{subsection}[1.6em]{\small}
+  {\contentslabel[\thecontentslabel]{2.3em}}{}{\titlerule*[0.6pc]{.}\contentspage}
+{\color{navy}\blackfont\LARGE Sommaire}\par\vspace{4pt}{\color{teal}\rule{\linewidth}{1.2pt}}
+\tableofcontents
+
+\newpage
+% ======================================================================
+\section{Contexte et finalité de la formation}
+% ======================================================================
+
+Le sous-service \emph{Systèmes d'Information et Comptabilité Matières} gère à la fois des données
+patrimoniales sensibles et un nombre croissant d'outils informatiques. Son responsable a exprimé le besoin
+de maîtriser les langages de programmation, la conception et le développement de logiciels, ainsi que les
+réseaux et les systèmes. Son poste le conduit aussi à superviser des développements et des acquisitions,
+à suivre des prestataires, à produire des états fiables et à conduire la modernisation de son service.
+
+La formation s'articule autour de deux volets pédagogiques :
+
+\begin{center}
+\begin{tikzpicture}[box/.style={rounded corners=4pt,minimum height=2.3cm,text width=7.4cm,align=left,inner sep=8pt}]
+\node[box,fill=teal!10,draw=teal] (a) {{\color{teal}\bfseries\faLaptopCode\ Parcours technique} \hfill{\scriptsize lundi + mardi}\\[3pt]
+  \small De la logique de programmation au déploiement sécurisé d'une application : systèmes, Python, SQL,
+  conception, web, réseaux, administration, sécurité, exploitation.};
+\node[box,fill=amber!10,draw=amber,right=0.5cm of a] (b) {{\color{amber!80!black}\bfseries\faChartLine\ Parcours transversal} \hfill{\scriptsize vendredi soir (2\,h)}\\[3pt]
+  \small Les compétences de pilotage : données et tableaux de bord, gestion de projet et marchés publics,
+  gouvernance des services (ITIL), transformation numérique et IA.};
+\node[fill=navy,text=white,rounded corners=3pt,inner sep=5pt,font=\small\bfseries,below=0.35cm of $(a.south)!0.5!(b.south)$]
+  {\faProjectDiagram\ Un projet fil rouge commun : l'application de gestion de la comptabilité matières};
+\end{tikzpicture}
+\end{center}
+
+\subsection{Compétences visées}
+À l'issue de la formation, le participant sera capable de :
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{>{\centering\arraybackslash\bfseries\color{white}\columncolor{teal}}p{0.8cm}X}
+C1 & comprendre le fonctionnement d'un ordinateur, d'un système d'exploitation et d'un réseau ;\\
+C2 & écrire des programmes en Python et interroger des bases de données en SQL ;\\
+C3 & analyser un besoin, concevoir et développer une application web avec base de données ;\\
+C4 & configurer et administrer des serveurs Linux et Windows et un réseau d'entreprise de taille moyenne ;\\
+C5 & sécuriser, déployer, superviser et documenter une application ;\\
+C6 & analyser des données avec Excel et Power BI et produire des tableaux de bord fiables ;\\
+C7 & conduire un projet informatique, rédiger un cahier des charges et suivre un prestataire dans le cadre d'un marché public ;\\
+C8 & organiser la gestion des incidents et du parc informatique selon les bonnes pratiques ITIL\,4 ;\\
+C9 & identifier les opportunités de dématérialisation et d'intelligence artificielle pour la comptabilité matières et bâtir une feuille de route.\\
+\end{tabularx}
+\end{center}
+
+\subsection{Profil d'entrée et prérequis}
+\begin{itemize}
+  \item \textbf{Prérequis} : usage courant d'un ordinateur (bureautique, messagerie, navigation), connaissance
+        métier de la comptabilité matières ; aucune connaissance préalable en programmation n'est exigée.
+  \item \textbf{Test de positionnement} (séance d'ouverture du vendredi 30 octobre 2026) : bureautique et Excel,
+        logique, vocabulaire informatique, notions de réseau. Durée : 2 heures.
+  \item \textbf{Remise à niveau ciblée} si nécessaire, pendant les premières semaines de travail personnel :
+        maîtrise des raccourcis, gestion avancée des fichiers, bases de données tabulaires, anglais technique.
+\end{itemize}
+
+% ======================================================================
+\section{Objectifs de la formation}
+% ======================================================================
+\subsection{Objectif général}
+\begin{info}
+Doter le responsable du sous-service d'un \textbf{niveau technique opérationnel} en programmation,
+développement logiciel, réseaux et systèmes, et des \textbf{compétences de pilotage} (projets, données,
+services informatiques, transformation numérique), afin de concevoir, superviser et moderniser les
+solutions informatiques de gestion de la comptabilité matières.
+\end{info}
+
+\subsection{Objectifs par horizon}
+{\small
+\begin{xltabular}{\linewidth}{>{\raggedright\arraybackslash}p{2.6cm}XX}
+\rowcolor{navy}\color{white}\bfseries Horizon & \color{white}\bfseries Objectifs à atteindre & \color{white}\bfseries Résultats attendus\\
+\endhead
+\cellcolor{phaseA!12}{\color{phaseA}\bfseries Court terme}\newline Mois 1 à 4\newline\footnotesize oct. 2026 - fév. 2027 &
+\begin{itemize}
+ \item Comprendre l'architecture d'un ordinateur et le rôle d'un système d'exploitation.
+ \item Utiliser Linux en ligne de commande et créer une machine virtuelle.
+ \item Maîtriser la logique algorithmique, écrire des programmes Python autonomes, utiliser Git.
+ \item Créer et interroger une base de données relationnelle en SQL.
+ \item Maîtriser Excel avancé, appliquer des règles de qualité des données, construire un tableau de bord Power BI.
+\end{itemize} &
+\begin{itemize}
+ \item Programme Python de gestion d'inventaire versionné.
+ \item Base de données du patrimoine du service.
+ \item Tableau de bord du patrimoine (Excel et Power BI).
+ \item Validation du bilan d'étape 1 (26 février 2027).
+\end{itemize}\\\arrayrulecolor{line}\midrule
+\cellcolor{phaseB!12}{\color{phaseB}\bfseries Moyen terme}\newline Mois 5 à 8\newline\footnotesize mars - juin 2027 &
+\begin{itemize}
+ \item Analyser un besoin et le modéliser (Merise, UML).
+ \item Développer une application web (Django, API REST) avec tests.
+ \item Comprendre et configurer un réseau TCP/IP (adressage, routage, VLAN, DNS, DHCP).
+ \item Rédiger un cahier des charges, planifier un projet, connaître les étapes d'un marché public informatique.
+ \item Appliquer les pratiques ITIL\,4 de base pour la gestion des services et du parc.
+\end{itemize} &
+\begin{itemize}
+ \item Dossier de conception et prototype web fonctionnel.
+ \item Simulation d'un réseau d'entreprise multi-sous-réseaux.
+ \item Cahier des charges et plan de projet.
+ \item Validation du bilan d'étape 2 (25 juin 2027).
+\end{itemize}\\\midrule
+\cellcolor{phaseC!12}{\color{phaseC}\bfseries Long terme}\newline Mois 9 à 12\newline\footnotesize juil. - oct. 2027 &
+\begin{itemize}
+ \item Administrer des serveurs Linux et Windows ; sécuriser une infrastructure et une application ; mettre en place sauvegardes et plan de reprise.
+ \item Déployer une application avec Docker et l'intégration continue, et la superviser.
+ \item Tenir un registre du parc et des indicateurs de service ; formaliser la gestion des incidents.
+ \item Bâtir une feuille de route de transformation numérique.
+ \item Mener à terme un projet complet et fonctionnel.
+\end{itemize} &
+\begin{itemize}
+ \item Application déployée et documentée.
+ \item Audit de sécurité et plan de sauvegarde.
+ \item Procédure de gestion des incidents et registre du parc.
+ \item Feuille de route de transformation numérique.
+ \item Présentation et validation finale du projet (fin octobre 2027).
+\end{itemize}\\\bottomrule
+\end{xltabular}}
+
+\subsection{Matrice compétences × modules}
+{\small Légende : \cfull{} contribution principale \quad \cpart{} contribution secondaire}
+
+\begin{center}\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{>{\raggedright\arraybackslash}p{6.4cm}*{9}{>{\centering\arraybackslash}p{0.85cm}}}
+\rowcolor{navy}\color{white}\bfseries Module & \color{white}\bfseries C1 & \color{white}\bfseries C2 & \color{white}\bfseries C3 & \color{white}\bfseries C4 & \color{white}\bfseries C5 & \color{white}\bfseries C6 & \color{white}\bfseries C7 & \color{white}\bfseries C8 & \color{white}\bfseries C9\\
+\rowcolor{phaseA!8} M1 Architecture et systèmes d'exploitation & \cfull &&&\cpart&&&&&\\
+\rowcolor{phaseA!8} M2 Algorithmique & & \cfull &&&&&&&\\
+\rowcolor{phaseA!8} M3 Python et Git & & \cfull &\cpart&&&&&&\\
+\rowcolor{phaseA!8} M4 Bases de données et SQL & & \cfull &\cpart&&&\cpart&&&\\
+\rowcolor{phaseB!8} M5 Conception de SI & & & \cfull &&&&\cpart&&\\
+\rowcolor{phaseB!8} M6 Web front-end & & & \cfull &&&&&&\\
+\rowcolor{phaseB!8} M7 Web back-end & &\cpart& \cfull &&\cpart&&&&\\
+\rowcolor{phaseB!8} M8 Réseaux & \cfull &&& \cfull &&&&&\\
+\rowcolor{phaseC!8} M9 Administration des systèmes & \cpart &&& \cfull &&&&&\\
+\rowcolor{phaseC!8} M10 Sécurité & &&&\cpart& \cfull &&&&\\
+\rowcolor{phaseC!8} M11 Déploiement et exploitation & &&&\cpart& \cfull &&&\cpart&\\
+\rowcolor{phaseC!8} M12 Projet final & &&\cfull&&\cfull&&\cpart&&\cpart\\
+\rowcolor{transv!10} T1 Données et tableaux de bord & &\cpart&&&& \cfull &&&\\
+\rowcolor{transv!10} T2 Gestion de projet & &&&&&& \cfull &&\\
+\rowcolor{transv!10} T3 Gouvernance des services & &&&&&&& \cfull &\\
+\rowcolor{transv!10} T4 Transformation numérique et IA & &&&&&&&& \cfull\\
+\end{tabular}
+\end{center}
+
+% ======================================================================
+\section{Organisation pédagogique}
+% ======================================================================
+\subsection{Rythme hebdomadaire}
+{\small
+\begin{tabularx}{\linewidth}{>{\bfseries}p{3.3cm}p{2.3cm}X}
+\rowcolor{navy}\color{white}Créneau & \color{white}\bfseries Durée & \color{white}\bfseries Rôle\\
+\rowcolor{phaseA!8}Lundi 10\,h\,00 - 12\,h\,30\newline{\mdseries\footnotesize présentiel} & 2\,h\,30 &
+  \textbf{Parcours technique - cours} : présentation de la notion de la semaine, démonstrations, exemples commentés.\\
+\rowcolor{phaseA!8}Mardi 10\,h\,00 - 12\,h\,30\newline{\mdseries\footnotesize présentiel} & 2\,h\,30 &
+  \textbf{Parcours technique - travaux pratiques} : exercices guidés en laboratoire (machines virtuelles, code, simulateurs).\\
+\rowcolor{transv!10}Vendredi 20\,h\,00\newline{\mdseries\footnotesize en ligne} & 2\,h &
+  \textbf{Parcours transversal} : cours, ateliers et études de cas. Le dernier vendredi du mois est consacré au \textbf{point de suivi mensuel} et aux bilans d'étape.\\
+Samedi\newline{\mdseries\footnotesize si besoin} & selon séance & Rattrapage d'une séance manquée dans la semaine.\\
+En autonomie & 4 à 6\,h & Exercices, lectures, avancement du projet fil rouge (deux créneaux de 2 à 3\,h conseillés).\\
+\end{tabularx}}
+
+\subsection{Méthodes pédagogiques}
+\begin{itemize}
+  \item \textbf{Alternance théorie et pratique} : chaque concept est immédiatement appliqué à des données concrètes.
+  \item \textbf{Laboratoire sécurisé} : tous les exercices s'effectuent sur des machines virtuelles isolées et des simulateurs,
+        garantissant une sécurité absolue pour les systèmes réels.
+  \item \textbf{Apprentissage par projet} : chaque module apporte une composante directement intégrable au projet fil rouge.
+  \item \textbf{Accompagnement pédagogique} : revues de code régulières et assistance méthodologique lors des séances.
+  \item \textbf{Carnet de bord personnel} : synthèse hebdomadaire des acquis, des réalisations et des difficultés (modèle en annexe~\ref{ann:carnet}), versionnée avec les projets Git.
+\end{itemize}
+
+\subsection{Calendrier général}
+{\small
+\begin{xltabular}{\linewidth}{>{\centering\arraybackslash}p{0.6cm}>{\raggedright\arraybackslash}p{2.7cm}XX}
+\rowcolor{navy}\color{white}\bfseries Mois & \color{white}\bfseries Période & \color{white}\bfseries Parcours technique (lun. - mar.) & \color{white}\bfseries Parcours transversal (ven. 2\,h)\\
+\endhead
+\rowcolor{phaseA!8}1 & 30 oct. - 30 nov. 2026 & M1 Architecture des ordinateurs et Linux & Séance d'ouverture (30 oct.) · T1 Excel avancé\\
+\rowcolor{phaseA!8}2 & Décembre 2026 & M2 Algorithmique et logique de programmation & T1 Tableaux croisés dynamiques, qualité des données\\
+\rowcolor{phaseA!8}3 & Janvier 2027 & M3 Python : bases et Git & T1 Power BI et tableaux de bord\\
+\rowcolor{phaseA!8}4 & Février 2027 & M4 Bases de données et SQL & T2 Cycle de vie, expression de besoin · \textbf{Bilan 1}\\
+\rowcolor{phaseB!8}5 & Mars 2027 & M5 Conception de SI & T2 Cahier des charges, planification\\
+\rowcolor{phaseB!8}6 & Avril 2027 & M6 Développement web : front-end & T2 Marchés publics, suivi des prestataires\\
+\rowcolor{phaseB!8}7 & Mai 2027 & M7 Développement web : back-end & T3 ITIL\,4, catalogue de services\\
+\rowcolor{phaseB!8}8 & Juin 2027 & M8 Réseaux informatiques & T3 Gestion des incidents, gestion des parcs · \textbf{Bilan 2}\\
+\rowcolor{phaseC!8}9 & Juillet 2027 & M9 Administration des systèmes & T3 Gestion du parc, indicateurs · T4 Dématérialisation\\
+\rowcolor{phaseC!8}10 & Août 2027 & M10 Sécurité informatique & T4 Administration électronique, inventaire mobile\\
+\rowcolor{phaseC!8}11 & Septembre 2027 & M11 Déploiement et exploitation & T4 IA appliquée au métier, feuille de route\\
+\rowcolor{navy!8}12 & 1\textsuperscript{er} - 29 oct. 2027 & M12 Projet de fin de formation & Finalisation des livrables · \textbf{Validation finale}\\
+\end{xltabular}}
+
+\subsubsection*{Vue d'ensemble de la progression}
+\begin{center}
+\scalebox{0.92}{%
+\begin{ganttchart}[
+    x unit=0.98cm, y unit chart=0.5cm, y unit title=0.55cm,
+    vgrid={*1{line,dotted}}, hgrid style/.style={draw=line},
+    title/.append style={fill=navy,draw=white}, title label font=\scriptsize\bfseries\color{white},
+    bar height=0.62, bar top shift=0.19, bar label font=\scriptsize,
+    bar/.append style={draw=none,rounded corners=1.5pt},
+    milestone label font=\scriptsize\bfseries, milestone/.append style={fill=cmred,draw=none},
+    group label font=\scriptsize\bfseries,
+    group/.append style={fill=navy!70,draw=none},
+    group right shift=0, group top shift=.35, group height=.3, group peaks height=.15]{1}{12}
+  \gantttitle{2026}{2}\gantttitle{2027}{10}\\
+  \gantttitle[title/.append style={fill=teal}]{Nov}{1}\gantttitle[title/.append style={fill=teal}]{Déc}{1}\gantttitle[title/.append style={fill=teal}]{Jan}{1}\gantttitle[title/.append style={fill=teal}]{Fév}{1}\gantttitle[title/.append style={fill=teal}]{Mar}{1}\gantttitle[title/.append style={fill=teal}]{Avr}{1}\gantttitle[title/.append style={fill=teal}]{Mai}{1}\gantttitle[title/.append style={fill=teal}]{Juin}{1}\gantttitle[title/.append style={fill=teal}]{Juil}{1}\gantttitle[title/.append style={fill=teal}]{Août}{1}\gantttitle[title/.append style={fill=teal}]{Sep}{1}\gantttitle[title/.append style={fill=teal}]{Oct}{1}\\
+  \ganttgroup{Phase 1 - Fondations}{1}{4}\\
+  \ganttbar[bar/.append style={fill=phaseA}]{M1 Architecture, Linux}{1}{1}\\
+  \ganttbar[bar/.append style={fill=phaseA}]{M2 Algorithmique}{2}{2}\\
+  \ganttbar[bar/.append style={fill=phaseA}]{M3 Python, Git}{3}{3}\\
+  \ganttbar[bar/.append style={fill=phaseA}]{M4 Bases de données, SQL}{4}{4}\\
+  \ganttmilestone{Bilan 1}{4}\\
+  \ganttgroup{Phase 2 - Développement et réseaux}{5}{8}\\
+  \ganttbar[bar/.append style={fill=phaseB}]{M5 Conception de SI}{5}{5}\\
+  \ganttbar[bar/.append style={fill=phaseB}]{M6 Web front-end}{6}{6}\\
+  \ganttbar[bar/.append style={fill=phaseB}]{M7 Web back-end}{7}{7}\\
+  \ganttbar[bar/.append style={fill=phaseB}]{M8 Réseaux}{8}{8}\\
+  \ganttmilestone{Bilan 2}{8}\\
+  \ganttgroup{Phase 3 - Systèmes, sécurité, production}{9}{12}\\
+  \ganttbar[bar/.append style={fill=phaseC}]{M9 Administration}{9}{9}\\
+  \ganttbar[bar/.append style={fill=phaseC}]{M10 Sécurité}{10}{10}\\
+  \ganttbar[bar/.append style={fill=phaseC}]{M11 Déploiement}{11}{11}\\
+  \ganttbar[bar/.append style={fill=phaseC}]{M12 Projet final}{12}{12}\\
+  \ganttmilestone{Projet finalisé}{12}\\
+  \ganttgroup{Parcours transversal}{1}{12}\\
+  \ganttbar[bar/.append style={fill=transv}]{T1 Données, tableaux de bord}{1}{3}\\
+  \ganttbar[bar/.append style={fill=transv}]{T2 Gestion de projet}{4}{6}\\
+  \ganttbar[bar/.append style={fill=transv}]{T3 Gouvernance (ITIL 4)}{7}{9}\\
+  \ganttbar[bar/.append style={fill=transv}]{T4 Transformation numérique, IA}{9}{11}
+\end{ganttchart}}
+\end{center}
+
+% ======================================================================
+\section{Détail des modules}
+% ======================================================================
+\subsection{Parcours technique (lundi et mardi)}
+Chaque module suit la même structure : le lundi présente la notion de la semaine, le mardi la met en pratique ;
+le livrable du module enrichit le projet fil rouge.
+
+\subsubsection*{\pill{phaseA}{PHASE 1} \ Fondations - court terme, mois 1 à 4}
+
+\begin{module}{phaseA}{M1}{Architecture des ordinateurs et systèmes d'exploitation}{30 oct. - 30 nov. 2026}{22,5\,h}
+\item[Prérequis] Aucun.
+\item[Objectifs]
+  \begin{itemize}
+   \item Expliquer le fonctionnement d'un ordinateur et la représentation binaire des données.
+   \item Installer et utiliser un système Linux en machine virtuelle.
+   \item Se déplacer et agir en ligne de commande ; automatiser une tâche simple.
+  \end{itemize}
+\item[Contenu]
+  \begin{itemize}
+   \item Processeur, mémoire, stockage, périphériques ; binaire, hexadécimal, unités (octet, Go) ;
+   \item Rôle et composants d'un système d'exploitation ; Linux et Windows comparés ;
+   \item Linux : arborescence, fichiers, droits, processus, gestion des paquets ; introduction aux scripts shell ;
+   \item Virtualisation avec VirtualBox : machine virtuelle, instantanés.
+  \end{itemize}
+\item[Progression]
+  \begin{semaines}
+   \item Composants matériels, binaire ; installation de VirtualBox et d'Ubuntu.
+   \item Arborescence et commandes de base ; manipulation de fichiers.
+   \item Utilisateurs, droits, processus, paquets.
+   \item Scripts shell : variables, boucles, tâche de sauvegarde ; évaluation.
+  \end{semaines}
+\item[Travaux pratiques] Installation d'Ubuntu en machine virtuelle ; manipulation de fichiers et de droits ;
+  premier script shell de sauvegarde d'un dossier.
+\item[Livrable] Machine virtuelle Linux fonctionnelle et script shell documenté.
+\item[Évaluation] Test pratique en ligne de commande et QCM de validation des concepts.
+\item[Ressources] \emph{The Linux Command Line} (W.\,Shotts, gratuit en ligne) ; Linux Journey ; documentation Ubuntu.
+\end{module}
+
+\begin{module}{phaseA}{M2}{Algorithmique et logique de programmation}{Décembre 2026}{22,5\,h}
+\item[Prérequis] M1.
+\item[Objectifs]
+  \begin{itemize}
+   \item Décomposer un problème en étapes logiques.
+   \item Écrire des algorithmes avec variables, conditions, boucles et fonctions, puis les traduire en Python.
+  \end{itemize}
+\item[Contenu]
+  \begin{itemize}
+   \item Variables, types, opérateurs ; structures conditionnelles et boucles ;
+   \item Tableaux, fonctions, récursivité (introduction) ; recherche et tri simples ;
+   \item Pseudo-code et organigrammes, traduction immédiate en Python (VS Code ou Thonny) ; tests et débogage.
+  \end{itemize}
+\item[Progression]
+  \begin{semaines}
+   \item Variables, types, entrées-sorties ; premiers programmes.
+   \item Conditions et boucles ; organigrammes.
+   \item Tableaux et fonctions ; recherche d'un élément.
+   \item Tri, récursivité, débogage ; épreuve pratique.
+  \end{semaines}
+\item[Travaux pratiques] Série d'une trentaine d'exercices progressifs ; cas pratiques : calcul de
+  l'amortissement linéaire d'un équipement, recherche d'un bien dans une liste.
+\item[Livrable] Recueil des exercices résolus, commentés dans le carnet de bord.
+\item[Évaluation] Mini-évaluations hebdomadaires et épreuve de synthèse en fin de module.
+\item[Ressources] France-IOI (parcours algorithmique) ; CS50 (semaines 0 à 2).
+\end{module}
+
+\begin{module}{phaseA}{M3}{Python : bases et gestion de versions}{Janvier 2027}{20\,h}
+\item[Prérequis] M2.
+\item[Objectifs]
+  \begin{itemize}
+   \item Écrire des programmes Python structurés et lisibles.
+   \item Lire et écrire des fichiers, gérer les erreurs.
+   \item Utiliser Git et GitHub (ou GitLab) pour versionner son travail.
+  \end{itemize}
+\item[Contenu]
+  \begin{itemize}
+   \item Syntaxe, listes, dictionnaires, fonctions, modules ; environnement virtuel (\texttt{venv}) et \texttt{pip} ;
+   \item Fichiers CSV et JSON, gestion des exceptions ;
+   \item Programmation orientée objet (introduction) ; bonnes pratiques de lisibilité (PEP\,8) ;
+   \item Git : dépôt, commits, branches, fusion, dépôt distant.
+  \end{itemize}
+\item[Progression]
+  \begin{semaines}
+   \item Structures de données et fonctions ; installation de l'environnement.
+   \item Fichiers CSV/JSON, exceptions.
+   \item Classes et objets ; modélisation d'un « bien patrimonial ».
+   \item Git et GitHub ; finalisation et démonstration.
+  \end{semaines}
+\item[Travaux pratiques] Programme d'inventaire en ligne de commande (ajout, recherche, sortie d'un bien) ;
+  import d'un fichier CSV du patrimoine.
+\item[Livrable] Programme Python d'inventaire versionné sur Git, avec fichier \texttt{README}.
+\item[Évaluation] Revue de code et démonstration du programme.
+\item[Ressources] \emph{Automate the Boring Stuff with Python} (gratuit en ligne) ; documentation Python officielle ; Learn Git Branching.
+\end{module}
+
+\begin{module}{phaseA}{M4}{Bases de données et SQL}{Février 2027}{20\,h}
+\item[Prérequis] M3.
+\item[Objectifs]
+  \begin{itemize}
+   \item Modéliser des données sous forme de tables liées.
+   \item Écrire des requêtes SQL (sélection, jointure, agrégation).
+   \item Connecter un programme Python à une base de données.
+  \end{itemize}
+\item[Contenu]
+  \begin{itemize}
+   \item Modèle relationnel, clés primaires et étrangères, normalisation (1FN à 3FN) ;
+   \item SQL : \texttt{SELECT}, \texttt{INSERT}, \texttt{UPDATE}, \texttt{DELETE}, jointures, \texttt{GROUP BY}, vues ; PostgreSQL ;
+   \item Transactions et intégrité ; sauvegarde et restauration (\texttt{pg\_dump}) ; connexion Python/SQL.
+  \end{itemize}
+\item[Progression]
+  \begin{semaines}
+   \item Modèle relationnel ; création des tables.
+   \item Requêtes simples, filtres, tris.
+   \item Jointures, agrégations, vues de reporting.
+   \item Transactions, sauvegarde, connexion Python ; épreuve pratique.
+  \end{semaines}
+\item[Travaux pratiques] Création de la base du patrimoine (équipements, affectations, mouvements, agents) ;
+  requêtes de reporting : inventaire par service, biens à réformer.
+\item[Livrable] Base de données du patrimoine avec jeu de données de test anonymisé.
+\item[Évaluation] Épreuve pratique de requêtes SQL. \textbf{Bilan d'étape 1} (26 février 2027).
+\item[Ressources] SQLBolt ; documentation PostgreSQL ; pgAdmin ou DBeaver.
+\end{module}
+
+\subsubsection*{\pill{phaseB}{PHASE 2} \ Développement et réseaux - moyen terme, mois 5 à 8}
+
+\begin{module}{phaseB}{M5}{Conception de systèmes d'information}{Mars 2027}{20\,h}
+\item[Prérequis] M4 ; en parallèle de T2.
+\item[Objectifs]
+  \begin{itemize}
+   \item Recueillir et formaliser un besoin fonctionnel et technique.
+   \item Modéliser un système avec Merise et UML.
+  \end{itemize}
+\item[Contenu]
+  \begin{itemize}
+   \item Analyse des besoins : règles de gestion, exigences fonctionnelles et non fonctionnelles ;
+   \item Merise : MCD et MLD ; UML : cas d'utilisation, diagrammes de classes et de séquence ;
+   \item Maquettes d'écrans (outils de prototypage visuel) ; méthodes : cycle en V, Agile, Scrum.
+  \end{itemize}
+\item[Progression]
+  \begin{semaines}
+   \item Recueil des besoins et analyse des règles de gestion de la comptabilité matières.
+   \item MCD et MLD de l'application.
+   \item Cas d'utilisation, classes, séquences ; maquettes d'interface.
+   \item Méthodes de développement ; validation du dossier.
+  \end{semaines}
+\item[Travaux pratiques] Formalisation des besoins utilisateurs ; modélisation complète de l'application de comptabilité matières.
+\item[Livrable] Dossier de conception complet (besoins, modèles de données, cas d'utilisation, maquettes).
+\item[Évaluation] Revue technique et validation du dossier de conception.
+\item[Ressources] P.\,Roques, \emph{UML\,2 par la pratique} ; draw.io ; Guide Scrum officiel.
+\end{module}
+
+\begin{module}{phaseB}{M6}{Développement web : front-end}{Avril 2027}{20\,h}
+\item[Prérequis] M5.
+\item[Objectifs]
+  \begin{itemize}
+   \item Construire des pages web adaptées à tous les écrans et ergonomiques.
+   \item Ajouter de l'interactivité avec JavaScript.
+  \end{itemize}
+\item[Contenu]
+  \begin{itemize}
+   \item HTML5 sémantique et CSS3 ; mise en page responsive (Flexbox, Grid) ;
+   \item JavaScript moderne : DOM, événements, formulaires, appels asynchrones (\texttt{fetch}) ;
+   \item Bootstrap pour concevoir rapidement des interfaces professionnelles ; ergonomie.
+  \end{itemize}
+\item[Progression]
+  \begin{semaines}
+   \item HTML et CSS ; structure des pages et navigation.
+   \item Responsive design et Bootstrap ; écrans de consultation.
+   \item JavaScript : manipulation du DOM et gestion des événements.
+   \item Formulaires interactifs, contrôles côté client et ergonomie.
+  \end{semaines}
+\item[Travaux pratiques] Réalisation des écrans de saisie, de recherche et de consultation des biens ; validation dynamique.
+\item[Livrable] Maquette web fonctionnelle de l'application (écrans principaux interactifs).
+\item[Évaluation] Démonstration technique et revue d'ergonomie.
+\item[Ressources] MDN Web Docs (français) ; documentation officielle Bootstrap.
+\end{module}
+
+\begin{module}{phaseB}{M7}{Développement web : back-end}{Mai 2027}{22,5\,h}
+\item[Prérequis] M4, M6.
+\item[Objectifs]
+  \begin{itemize}
+   \item Développer la logique serveur d'une application web.
+   \item Gérer l'authentification et les droits d'accès.
+   \item Tester et sécuriser son code.
+  \end{itemize}
+\item[Contenu]
+  \begin{itemize}
+   \item Django : architecture MVT, modèles (ORM), vues, gabarits, console d'administration, migrations ;
+   \item API REST (Django REST Framework) ; authentification et rôles ; tests unitaires ; journalisation.
+  \end{itemize}
+\item[Progression]
+  \begin{semaines}
+   \item Projet Django, modèles et migrations vers la base PostgreSQL.
+   \item Vues, gabarits, intégration des interfaces front-end développées au M6.
+   \item Authentification, sessions et gestion des profils (administrateur, gestionnaire, consultation).
+   \item API REST, tests unitaires, journalisation ; démonstration.
+  \end{semaines}
+\item[Travaux pratiques] Développement des fonctionnalités métier : enregistrement des biens, affectations, réformes, états imprimables.
+\item[Livrable] Prototype complet connecté à la base de données, couvert par des tests automatisés.
+\item[Évaluation] Démonstration du prototype et revue de code.
+\item[Ressources] Tutoriel officiel Django ; Django Girls Tutorial ; DRF documentation.
+\end{module}
+
+\begin{module}{phaseB}{M8}{Réseaux informatiques}{Juin 2027}{22,5\,h}
+\item[Prérequis] M1.
+\item[Objectifs]
+  \begin{itemize}
+   \item Expliquer l'architecture et le fonctionnement d'un réseau d'entreprise.
+   \item Concevoir un plan d'adressage et configurer routeurs et commutateurs en simulation.
+  \end{itemize}
+\item[Contenu]
+  \begin{itemize}
+   \item Modèles OSI et TCP/IP ; adressage IPv4, masques et sous-réseaux (VLSM) ; notions d'IPv6 ;
+   \item Commutation, VLAN ; routage statique et dynamique (OSPF) ; services DNS, DHCP, NAT ;
+   \item Wi-Fi, câblage et topologies ; outils de diagnostic (\texttt{ping}, \texttt{traceroute}, \texttt{nslookup}).
+  \end{itemize}
+\item[Progression]
+  \begin{semaines}
+   \item Modèles en couches ; calcul d'adressage IPv4 et découpage en sous-réseaux.
+   \item Commutation, segmentation et VLAN dans Cisco Packet Tracer.
+   \item Routage inter-VLAN ; configuration DHCP, DNS, NAT.
+   \item Conception complète du réseau d'un site ; épreuve pratique.
+  \end{semaines}
+\item[Travaux pratiques] Simulations sur Cisco Packet Tracer : conception du réseau multi-sous-réseaux d'un bâtiment administratif.
+\item[Livrable] Schéma d'architecture réseau, plan d'adressage IP et fichier de configuration simulé.
+\item[Évaluation] Épreuve pratique de configuration réseau. \textbf{Bilan d'étape 2} (25 juin 2027).
+\item[Ressources] Cisco Networking Academy (« Networking Basics ») ; simulateur Cisco Packet Tracer.
+\end{module}
+
+\subsubsection*{\pill{phaseC}{PHASE 3} \ Systèmes, sécurité et mise en production - long terme, mois 9 à 12}
+
+\begin{module}{phaseC}{M9}{Administration des systèmes}{Juillet 2027}{20\,h}
+\item[Prérequis] M1, M8.
+\item[Objectifs]
+  \begin{itemize}
+   \item Installer et administrer un serveur Linux et un serveur Windows.
+   \item Mettre en place et superviser les services de base d'une infrastructure.
+  \end{itemize}
+\item[Contenu]
+  \begin{itemize}
+   \item Linux serveur : utilisateurs, services (\texttt{systemd}), tâches planifiées (\texttt{cron}), journaux, SSH sécurisé ;
+   \item Windows Server : Active Directory, gestion des utilisateurs, stratégies de groupe (GPO), partages réseaux ;
+   \item Serveur web Nginx, serveur de base de données PostgreSQL distant ; virtualisation et snapshots.
+  \end{itemize}
+\item[Progression]
+  \begin{semaines}
+   \item Serveur Ubuntu : durcissement de base, comptes, clés SSH, gestion des services.
+   \item Nginx en serveur mandataire inverse (reverse proxy), PostgreSQL, tâches planifiées.
+   \item Windows Server : création de domaine, Active Directory, GPO.
+   \item Déploiement de l'application sur le serveur de test ; épreuve pratique d'administration.
+  \end{semaines}
+\item[Travaux pratiques] Déploiement de l'application sur un serveur de test ; configuration d'un domaine et de comptes utilisateurs.
+\item[Livrable] Environnement serveur opérationnel avec l'application et la base de données configurées.
+\item[Évaluation] Épreuve pratique d'administration système.
+\item[Ressources] Documentation Ubuntu Server ; Microsoft Learn (modules Windows Server).
+\end{module}
+
+\begin{module}{phaseC}{M10}{Sécurité informatique}{Août 2027}{20\,h}
+\item[Prérequis] M7, M9.
+\item[Objectifs]
+  \begin{itemize}
+   \item Identifier les vulnérabilités courantes des systèmes et applications.
+   \item Mettre en œuvre des mesures de protection, sauvegardes et plans de continuité.
+  \end{itemize}
+\item[Contenu]
+  \begin{itemize}
+   \item Principes DICP (disponibilité, intégrité, confidentialité, preuve) ; chiffrement, certificats TLS ; pare-feu (UFW) ;
+   \item Durcissement des serveurs ; vulnérabilités web selon l'OWASP Top\,10 (injections, XSS, contrôle d'accès) ;
+   \item Hygiène numérique, authentification multifacteur (MFA), protection contre l'hameçonnage ;
+   \item Sauvegardes automatisées (règle 3-2-1), plan de reprise d'activité (PRA) ;
+   \item Contexte juridique camerounais : loi n°\,2010/012 sur la cybersécurité et la cybercriminalité, rôle de l'ANTIC, loi de 2024 sur les données personnelles.
+  \end{itemize}
+\item[Progression]
+  \begin{semaines}
+   \item Menaces, cadre légal, politique de sécurité des systèmes d'information.
+   \item Durcissement Linux et Windows ; pare-feu ; certificats HTTPS.
+   \item OWASP Top\,10 : audit de sécurité du prototype web et corrections.
+   \item Stratégie de sauvegarde, tests de restauration et PRA ; rapport de sécurité.
+  \end{semaines}
+\item[Travaux pratiques] Audit de sécurité complet de son prototype applicatif ; mise en œuvre d'un plan de sauvegarde testé par une restauration réelle.
+\item[Livrable] Rapport d'audit de sécurité et plan de sauvegarde / reprise d'activité.
+\item[Évaluation] Présentation du rapport d'audit et vérification de la correction des failles.
+\item[Ressources] Guide d'hygiène informatique (ANSSI) ; OWASP Top\,10 ; guides et alertes de l'ANTIC.
+\end{module}
+
+\begin{module}{phaseC}{M11}{Déploiement et exploitation}{Septembre 2027}{20\,h}
+\item[Prérequis] M9, M10.
+\item[Objectifs]
+  \begin{itemize}
+   \item Automatiser le déploiement et la supervision d'une application.
+   \item Rédiger la documentation technique et opérationnelle.
+  \end{itemize}
+\item[Contenu]
+  \begin{itemize}
+   \item Git avancé (branches de production, revues), conteneurisation Docker et Docker Compose ;
+   \item Intégration continue (GitHub Actions ou GitLab CI) : automatisation des tests et vérifications à chaque commit ;
+   \item Supervision de disponibilité et journalisation (Uptime Kuma ou Zabbix) ; gestion des incidents de production ;
+   \item Rédaction de la documentation technique, du manuel d'exploitation et du guide utilisateur.
+  \end{itemize}
+\item[Progression]
+  \begin{semaines}
+   \item Docker : images, conteneurs, volumes et réseaux virtuels.
+   \item Docker Compose : orchestration application Django + base PostgreSQL + Nginx.
+   \item Intégration continue et automatisation des déploiements.
+   \item Supervision, journalisation et finalisation de la documentation d'exploitation.
+  \end{semaines}
+\item[Travaux pratiques] Conteneurisation complète de l'application ; procédure de déploiement automatisée et reproductible.
+\item[Livrable] Application conteneurisée déployée en environnement de test avec guide complet d'exploitation.
+\item[Évaluation] Démonstration d'un déploiement complet automatisé à partir d'un environnement vierge.
+\item[Ressources] Documentation officielle Docker ; guides GitHub Actions / GitLab CI.
+\end{module}
+
+\begin{module}{navy}{M12}{Projet de fin de formation}{1\textsuperscript{er} - 29 oct. 2027}{20\,h}
+\item[Prérequis] Ensemble des modules.
+\item[Objectifs] Finaliser, tester en profondeur et valider l'application complète de bout en bout.
+\item[Contenu]
+  \begin{itemize}
+   \item Tests fonctionnels, correction des anomalies résiduelles, gel du code ;
+   \item Préparation du dossier de projet final et intégration des livrables transversaux (tableaux de bord, cahier des charges, registre de parc, feuille de route).
+  \end{itemize}
+\item[Progression]
+  \begin{semaines}
+   \item Campagne de tests fonctionnels et recette applicative.
+   \item Corrections, consolidation de la documentation technique et du manuel utilisateur.
+   \item Finalisation de la présentation et démonstration complète des livrables.
+   \item Validation et clôture du projet de formation (29 octobre 2027).
+  \end{semaines}
+\item[Livrable] Application de gestion de la comptabilité matières déployée, dossier technique complet, manuel d'utilisation et ensemble des livrables transversaux.
+\item[Évaluation] Démonstration technique de l'application et revue du dossier de projet.
+\end{module}
+
+\subsection{Parcours transversal (vendredi en ligne, 2\,h)}
+Les modules T1 à T4 s'étalent sur l'année à raison d'une séance hebdomadaire de 2 heures le vendredi soir,
+directement reliée au cas pratique de la comptabilité matières.
+
+\begin{module}{transv}{T1}{Données et tableaux de bord}{Nov. 2026 - janv. 2027}{16\,h · 8 séances de 2\,h}
+\item[Objectifs]
+  \begin{itemize}
+   \item Manipuler et analyser des données patrimoniales avec Excel avancé.
+   \item Évaluer et améliorer la qualité des données du patrimoine.
+   \item Concevoir des tableaux de bord interactifs et lisibles avec Power BI.
+  \end{itemize}
+\item[Contenu]
+  \begin{itemize}
+   \item Excel avancé : fonctions de recherche (RECHERCHEX, RECHERCHEV), conditions, tableaux structurés, validation des données, mise en forme conditionnelle ;
+   \item Tableaux croisés dynamiques et graphiques associés ; Power Query pour le nettoyage des données ;
+   \item Qualité des données : doublons, valeurs manquantes, codification standardisée, règles de cohérence ;
+   \item Power BI : import, modélisation des relations, mesures en DAX de base, visuels interactifs ;
+   \item Choix des indicateurs de gestion patrimoniale et principes de conception d'un tableau de bord efficace.
+  \end{itemize}
+\item[Travaux pratiques] Nettoyage d'un fichier d'inventaire complet ; création du tableau de bord patrimonial (biens par service, état d'amortissement, valeur globale, biens à réformer).
+\item[Livrable] Tableau de bord du patrimoine (Excel et Power BI) et note de cadrage sur la qualité des données.
+\item[Évaluation] Épreuve pratique sur données réelles et revue du tableau de bord.
+\item[Ressources] Microsoft Learn (parcours Excel et Power BI) ; Power BI Desktop.
+\end{module}
+
+\begin{module}{transv}{T2}{Gestion de projet informatique et marchés publics}{Fév. - avr. 2027}{20\,h · 10 séances de 2\,h}
+\item[Objectifs]
+  \begin{itemize}
+   \item Cadrer un projet informatique et formaliser l'expression des besoins.
+   \item Rédiger un cahier des charges fonctionnel et technique rigoureux.
+   \item Maîtriser le cadre des marchés publics informatiques et le pilotage des prestataires.
+  \end{itemize}
+\item[Contenu]
+  \begin{itemize}
+   \item Cycle de vie d'un projet, parties prenantes, planification (WBS, diagramme de Gantt, jalons), budget, risques ;
+   \item Expression de besoin et cahier des charges : spécifications, critères d'acceptation, niveaux de priorité ;
+   \item Marchés publics informatiques : dispositions du Code des marchés publics au Cameroun (décret n°\,2018/366 du 20 juin 2018), étapes clés (programmation, DAO, dépouillement, attribution, suivi d'exécution), rôle de l'ARMP et des commissions de passation ;
+   \item Suivi des prestataires : conventions de service (SLA), opérations de recette, pénalités, gestion des avenants.
+  \end{itemize}
+\item[Travaux pratiques] Rédaction du cahier des charges fonctionnel et technique de l'application (en parallèle du M5) ; planning prévisionnel, budget estimatif et registre des risques ; simulation d'analyse d'offres.
+\item[Livrable] Cahier des charges et dossier de cadrage de projet (planning, budget estimatif, matrice des risques).
+\item[Évaluation] Revue du cahier des charges et exercice de simulation.
+\item[Ressources] Code des marchés publics du Cameroun ; publications de l'ARMP ; GanttProject ou ProjectLibre.
+\end{module}
+
+\begin{module}{transv}{T3}{Gouvernance et gestion des services informatiques}{Mai - mi-juil. 2027}{16\,h · 8 séances de 2\,h}
+\item[Objectifs]
+  \begin{itemize}
+   \item Organiser les services informatiques selon le référentiel de bonnes pratiques ITIL\,4.
+   \item Gérer incidents, demandes et changements pour assurer la continuité opérationnelle.
+   \item Mettre en place un inventaire fiable et à jour du parc informatique.
+  \end{itemize}
+\item[Contenu]
+  \begin{itemize}
+   \item ITIL\,4 : système de valeur des services (SVS), chaîne de valeur, catalogue de services, accords de niveau de service (SLA) ;
+   \item Pratiques opérationnelles : gestion des incidents, des problèmes, des demandes de service, gestion des changements ;
+   \item Gestion des actifs informatiques (ITAM) : inventaire, cycle de vie, garanties, contrats d'assistance, articulation entre gestion comptable et gestion technique d'un équipement ;
+   \item Indicateurs clés : taux de disponibilité, délai moyen de résolution (MTTR), satisfaction utilisateur ;
+   \item Gouvernance du SI : alignement stratégique, comités de suivi, tableaux de bord de pilotage.
+  \end{itemize}
+\item[Travaux pratiques] Déploiement et configuration d'un outil de gestion de parc et tickets (GLPI) en machine virtuelle ; modélisation de la procédure de traitement des incidents et de suivi du matériel.
+\item[Livrable] Procédure de gestion des incidents, registre structuré du parc et tableau d'indicateurs de service.
+\item[Évaluation] Présentation de la procédure et du registre de parc configuré.
+\item[Ressources] Référentiel ITIL\,4 Foundation ; documentation et communauté GLPI.
+\end{module}
+
+\begin{module}{transv}{T4}{Transformation numérique et intelligence artificielle}{Mi-juil. - sept. 2027}{16\,h · 8 séances de 2\,h}
+\item[Objectifs]
+  \begin{itemize}
+   \item Comprendre les opportunités et les enjeux de la dématérialisation administrative.
+   \item Identifier les cas d'usage pertinents et les limites de l'IA pour la comptabilité matières.
+   \item Construire une feuille de route réaliste de transformation numérique.
+  \end{itemize}
+\item[Contenu]
+  \begin{itemize}
+   \item Administration électronique : dématérialisation des circuits, signature électronique, archivage à valeur probante, interopérabilité des systèmes ;
+   \item Modernisation de la comptabilité matières : inventaires mobiles par codes-barres ou QR codes, numérisation des pièces justificatives ;
+   \item Introduction à l'IA : machine learning et IA générative ; opportunités concrètes (aide à la codification des biens, détection d'anomalies d'inventaire, synthèse documentaire) ;
+   \item Enjeux de sécurité et limites : prévention des hallucinations, confidentialité stricte des données publiques, souveraineté numérique, obligation de contrôle humain ;
+   \item Conduite du changement, formation des équipes et accompagnement des utilisateurs.
+  \end{itemize}
+\item[Travaux pratiques] Expérimentation encadrée d'outils d'IA sur des jeux de données d'inventaire fictifs (prompt engineering, contrôle de véracité) ; élaboration d'une cartographie des processus à moderniser.
+\item[Livrable] Feuille de route de transformation numérique (priorisation des projets, calendrier, budget prévisionnel, indicateurs de succès).
+\item[Évaluation] Présentation de la feuille de route de transformation numérique.
+\item[Ressources] Programme \emph{Elements of AI} (gratuit en ligne) ; publications de l'ANTIC et du MINPOSTEL.
+\end{module}
+
+% ======================================================================
+\section{Évaluation et suivi}
+% ======================================================================
+\subsection{Modalités}
+\begin{itemize}
+  \item \textbf{Test de positionnement} lors de la séance d'ouverture du 30 octobre 2026 (durée : 2\,h) pour calibrer le point de départ.
+  \item \textbf{Évaluation continue} : exercices hebdomadaires, revues de code, carnet de bord personnel.
+  \item \textbf{Évaluations modulaires} : épreuve pratique ou livrable technique à l'issue de chaque module.
+  \item \textbf{Points de suivi mensuels} : le dernier vendredi de chaque mois pour faire le point sur les acquis et ajuster les priorités.
+  \item \textbf{Bilans d'étape} : bilan de phase 1 (26 février 2027), bilan de phase 2 (25 juin 2027).
+  \item \textbf{Validation finale du projet} : présentation technique de l'application et revue globale des livrables (fin octobre 2027).
+\end{itemize}
+
+\subsection{Pondération et validation}
+\begin{center}
+\begin{tikzpicture}
+  \def\w{17}
+  \foreach \s/\e/\c/\t in {0/0.20/teal/{Contrôle continu 20\,\%},0.20/0.55/sky/{Modules techniques 35\,\%},
+                           0.55/0.70/amber/{Livrables transv. 15\,\%},0.70/1/navy/{Projet final 30\,\%}}{
+    \fill[\c] (\s*\w,0) rectangle (\e*\w,0.9);
+    \node[text=white,font=\small\bfseries] at ({(\s+\e)/2*\w},0.45) {\t};}
+\end{tikzpicture}
+\end{center}
+\begin{itemize}
+  \item \textbf{Validation d'un module} : note \(\geq\) 10/20. En cas de note inférieure, des exercices ciblés de remédiation permettent de valider les acquis.
+  \item \textbf{Validation globale du parcours} : moyenne pondérée \(\geq\) 12/20 avec validation du projet final.
+  \item \textbf{Assiduité} : objectif de présence et de réalisation des travaux pratiques d'au moins 85\,\%.
+\end{itemize}
+
+\subsection{Indicateurs de réussite}
+{\small
+\begin{tabularx}{\linewidth}{>{\bfseries}p{3.6cm}X}
+\rowcolor{navy}\color{white}Échéance & \color{white}\bfseries Résultat attendu\\
+\rowcolor{phaseA!8}Fin du mois 4\newline{\mdseries février 2027} & Capacité à écrire des programmes Python autonomes, requêter une base PostgreSQL en SQL, utiliser Linux en ligne de commande et Git ; production d'un tableau de bord patrimonial sous Excel et Power BI.\\
+\rowcolor{phaseB!8}Fin du mois 8\newline{\mdseries juin 2027} & Réalisation d'un prototype web fonctionnel avec Django ; conception d'une architecture réseau multi-sous-réseaux sous Packet Tracer ; rédaction du cahier des charges de l'application.\\
+\rowcolor{phaseC!8}Fin du mois 12\newline{\mdseries octobre 2027} & Application complète déployée et conteneurisée avec Docker, sécurisée et documentée ; registre de parc opérationnel, procédure de gestion des incidents et feuille de route de transformation numérique finalisée.\\
+\end{tabularx}}
+
+% ======================================================================
+\section{Ressources et conditions de réussite}
+% ======================================================================
+\subsection{Ressources recommandées}
+\begin{itemize}
+  \item \textbf{Cours et documentations en ligne gratuits} : CS50 (Harvard), freeCodeCamp, Cisco Networking Academy, Microsoft Learn, OpenClassrooms, Elements of AI.
+  \item \textbf{Logiciels utilisés} (libres, gratuits ou communautaires) : VirtualBox, Ubuntu, Python, Git, PostgreSQL, Visual Studio Code, Cisco Packet Tracer, Docker, Excel, Power BI Desktop, GLPI.
+  \item \textbf{Environnement matériel conseillé} : ordinateur portable ou fixe avec au moins 16\,Go de mémoire vive (8\,Go minimum), processeur compatible avec la virtualisation matérielle, 200\,Go d'espace disque disponible (SSD recommandé) ; clé 4G et onduleur recommandés pour la continuité de travail.
+\end{itemize}
+
+\subsection{Conditions de réussite}
+\begin{itemize}
+  \item Régularité constante : consacrer de 4 à 6 heures de travail personnel chaque semaine, réparties sur des créneaux fixes ;
+  \item Assiduité aux séances techniques du lundi et mardi, et à la séance hebdomadaire en ligne du vendredi (2\,h) ;
+  \item Rattrapage systématique le samedi en cas d'empêchement en semaine ;
+  \item Pratique continue sur machine virtuelle et application méthodique des acquis sur le cas d'étude du service ;
+  \item Anticipation technique : préparation des supports en local pour parer aux éventuelles coupures d'électricité ou d'Internet.
+\end{itemize}
+
+\subsection{Règles d'usage des données}
+\begin{info}
+\begin{itemize}
+  \item Tous les travaux pratiques et tests s'effectuent exclusivement avec des \textbf{données fictives ou anonymisées} ; aucune donnée nominative réelle ne quitte le cadre sécurisé.
+  \item Les développements et tests s'exécutent strictement en environnement de laboratoire isolé, sans interaction avec les systèmes en production.
+  \item Aucune donnée confidentielle ou interne n'est transmise à des assistants d'IA en ligne ou des services infonuagiques non maîtrisés.
+  \item Les dépôts de code source sont conservés en mode privé, sans aucun mot de passe ni identifiant secret stocké dans le code.
+\end{itemize}
+\end{info}
+
+% ======================================================================
+\appendix
+\renewcommand{\thesection}{\Alph{section}}
+\section{Annexes}
+% ======================================================================
+\subsection{Calendrier des séances clés}\label{ann:suivi}
+{\small
+\begin{tabularx}{\linewidth}{p{4.6cm}X}
+\rowcolor{navy}\color{white}\bfseries Date & \color{white}\bfseries Séance\\
+Vendredi 30 octobre 2026 & Séance d'ouverture : présentation du cursus, test de positionnement (2\,h), installation de l'environnement\\
+\rowcolor{mist}Vendredi 27 novembre 2026 & Point de suivi mensuel n°\,1\\
+Vendredi 18 décembre 2026 & Point de suivi mensuel n°\,2\\
+\rowcolor{mist}Vendredi 29 janvier 2027 & Point de suivi mensuel n°\,3\\
+Vendredi 26 février 2027 & \textbf{Bilan d'étape 1}\\
+\rowcolor{mist}Jeudi 25 mars 2027 & Point de suivi mensuel n°\,5\\
+Vendredi 30 avril 2027 & Point de suivi mensuel n°\,6\\
+\rowcolor{mist}Vendredi 28 mai 2027 & Point de suivi mensuel n°\,7\\
+Vendredi 25 juin 2027 & \textbf{Bilan d'étape 2}\\
+\rowcolor{mist}Vendredi 30 juillet 2027 & Point de suivi mensuel n°\,9\\
+Vendredi 27 août 2027 & Point de suivi mensuel n°\,10\\
+\rowcolor{mist}Vendredi 24 septembre 2027 & Point de suivi mensuel n°\,11\\
+Vendredi 22 octobre 2027 & \textbf{Présentation et validation du projet final}\\
+\rowcolor{mist}Vendredi 29 octobre 2027 & Clôture du cycle de formation et bilan personnel\\
+\end{tabularx}}
+
+\subsection{Modèle de fiche hebdomadaire du carnet de bord}\label{ann:carnet}
+\begin{tcolorbox}[enhanced,colback=white,colframe=line,arc=3pt,boxrule=0.8pt,left=10pt,right=10pt]
+\small
+\textbf{Semaine n°} \rule{1.5cm}{0.4pt} \quad du \rule{2.5cm}{0.4pt} au \rule{2.5cm}{0.4pt} \hfill \textbf{Module :} \rule{3cm}{0.4pt}\par\medskip
+\begin{tabularx}{\linewidth}{>{\bfseries\color{navy}}p{4.2cm}X}
+\arrayrulecolor{line}\toprule
+Notions étudiées & \\[0.5cm]\midrule
+Réalisations pratiques & \\[0.5cm]\midrule
+Application au projet & \\[0.5cm]\midrule
+Difficultés rencontrées & \\[0.5cm]\midrule
+Points à approfondir / Questions & \\[0.5cm]\midrule
+Temps de travail personnel & \rule{1cm}{0.4pt}\,h \qquad Avancement : $\square$ en avance \ $\square$ à l'heure \ $\square$ en retard\\\bottomrule
+\end{tabularx}
+\end{tcolorbox}
+
+\subsection{Glossaire}
+{\small
+\begin{xltabular}{\linewidth}{>{\bfseries\color{navy}}p{2.6cm}X}
+API REST & Interface de programmation permettant l'échange standardisé de données sur le Web.\\
+ARMP & Agence de régulation des marchés publics.\\
+CI/CD & Intégration et déploiement continus : automatisation des tests et des mises en service.\\
+DAX & Langage d'expression et de formules utilisé dans Power BI.\\
+DHCP / DNS & Attribution dynamique des adresses IP / résolution des noms de domaines en adresses IP.\\
+Docker & Plateforme de conteneurisation isolant une application et ses dépendances.\\
+Git & Système de gestion de versions décentralisé pour le suivi des modifications du code.\\
+ITIL\,4 & Référentiel international de gestion des services informatiques orienté valeur.\\
+MCD / MLD & Modèles conceptuel et logique de données selon la méthode Merise.\\
+NAT & Mécanisme de translation d'adresses réseau entre réseaux privés et publics.\\
+ORM & Couche logicielle permettant de manipuler des bases de données relationnelles via des objets.\\
+OWASP & Référentiel mondial de sécurité recensant les vulnérabilités applicatives majeures.\\
+PRA & Plan de reprise d'activité garantissant la continuité des opérations après sinistre.\\
+PostgreSQL & Système de gestion de base de données relationnelle puissant et open source.\\
+SQL & Langage standardisé pour la gestion et l'interrogation de bases de données relationnelles.\\
+UML & Langage standard de modélisation visuelle pour l'analyse et la conception logicielle.\\
+VLAN & Réseau local virtuel permettant de segmenter logiquement le trafic réseau.\\
+VM & Machine virtuelle reproduisant un environnement matériel complet.\\
+XSS & Type de vulnérabilité web permettant l'injection de scripts malveillants côté client.\\
+\end{xltabular}}
+
+\end{document}

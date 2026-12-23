@@ -1,0 +1,30 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="clr-namespace:NsandaGest.App.ViewModels"
+        xmlns:views="clr-namespace:NsandaGest.App.Views"
+        x:Class="NsandaGest.App.MainWindow"
+        x:DataType="vm:MainViewModel"
+        Title="NSANDA-GEST — Complexe Scolaire Polyvalent Bilingue NSANDAMOUN"
+        Icon="avares://NsandaGest/Assets/logo.ico"
+        Width="1280"
+        Height="800"
+        MinWidth="900"
+        MinHeight="640"
+        WindowStartupLocation="CenterScreen">
+    <ContentControl Content="{Binding VueActive}">
+        <ContentControl.DataTemplates>
+            <DataTemplate DataType="vm:ConnexionViewModel">
+                <views:ConnexionView />
+            </DataTemplate>
+            <DataTemplate DataType="vm:ChangerMotDePasseViewModel">
+                <views:ChangerMotDePasseView />
+            </DataTemplate>
+            <DataTemplate DataType="vm:ChoixEtablissementViewModel">
+                <views:ChoixEtablissementView />
+            </DataTemplate>
+            <DataTemplate DataType="vm:ShellViewModel">
+                <views:ShellView />
+            </DataTemplate>
+        </ContentControl.DataTemplates>
+    </ContentControl>
+</Window>

@@ -1,0 +1,179 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:NsandaGest.App.ViewModels"
+             x:Class="NsandaGest.App.Views.ConnexionView"
+             x:DataType="vm:ConnexionViewModel">
+    <UserControl.Styles>
+        <Style Selector="Button.connexion:pointerover /template/ ContentPresenter">
+            <Setter Property="Background" Value="#C94710" />
+            <Setter Property="CornerRadius" Value="26" />
+        </Style>
+    </UserControl.Styles>
+
+    <Grid>
+        <Grid.Background>
+            <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,100%">
+                <GradientStop Color="#0E1726" Offset="0" />
+                <GradientStop Color="#1E293B" Offset="0.5" />
+                <GradientStop Color="#2A1B16" Offset="1" />
+            </LinearGradientBrush>
+        </Grid.Background>
+
+        <Ellipse Width="420" Height="420" Fill="#33E65A1F" Opacity="0.30"
+                 HorizontalAlignment="Left" VerticalAlignment="Top" Margin="-140,-160,0,0" />
+        <Ellipse Width="280" Height="280" Fill="#44070A12" Opacity="0.25"
+                 HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,-80,-80" />
+
+        <Border Margin="28" CornerRadius="32" ClipToBounds="True"
+                BoxShadow="0 28 70 0 #44000000">
+            <Grid ColumnDefinitions="1.15*,0.85*">
+                <Border Grid.Column="0" Background="{StaticResource DegradeLogin}">
+                    <Grid>
+                        <Ellipse Width="340" Height="340" Fill="#33FFFFFF" Opacity="0.08"
+                                 HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,-80,-80,0" />
+                        <Ellipse Width="220" Height="220" Fill="#E65A1F" Opacity="0.25"
+                                 HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="-70,0,0,-60" />
+
+                        <Grid RowDefinitions="Auto,*,Auto" Margin="48,44,40,36">
+                            <StackPanel x:Name="BlocIdentite" Spacing="16">
+                                <Border Width="120" Height="120" CornerRadius="26" Background="#FFFFFF"
+                                        BoxShadow="0 14 36 0 #4D000000" ClipToBounds="True"
+                                        HorizontalAlignment="Left">
+                                    <Image Source="avares://NsandaGest/Assets/logo.png"
+                                           Stretch="Uniform" Margin="6" />
+                                </Border>
+                                <TextBlock Text="NSANDA-GEST" FontSize="34" FontWeight="Bold"
+                                           Foreground="White" LetterSpacing="0.8" />
+                                <TextBlock Text="{Binding Accroche}"
+                                           FontSize="16" Foreground="#FED7AA" TextWrapping="Wrap" />
+                                <TextBlock Text="{Binding Denomination}"
+                                           FontSize="14" FontWeight="SemiBold"
+                                           Foreground="White" TextWrapping="Wrap" />
+                            </StackPanel>
+
+                            <StackPanel x:Name="BlocMetiers" Grid.Row="1" VerticalAlignment="Center" Spacing="14">
+                                <Border Background="#1AFFFFFF" CornerRadius="18" Padding="16,14">
+                                    <StackPanel Orientation="Horizontal" Spacing="14">
+                                        <Border Width="36" Height="36" CornerRadius="18" Background="#E65A1F">
+                                            <TextBlock Text="1" Foreground="White" FontWeight="Bold"
+                                                       HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                        </Border>
+                                        <StackPanel>
+                                            <TextBlock Text="{Binding Metier1}" FontWeight="SemiBold" Foreground="White" />
+                                            <TextBlock Text="{Binding Metier1b}" Foreground="#E2E8F0" FontSize="13" />
+                                        </StackPanel>
+                                    </StackPanel>
+                                </Border>
+                                <Border Background="#1AFFFFFF" CornerRadius="18" Padding="16,14">
+                                    <StackPanel Orientation="Horizontal" Spacing="14">
+                                        <Border Width="36" Height="36" CornerRadius="18" Background="#FFFFFF">
+                                            <TextBlock Text="2" Foreground="#E65A1F" FontWeight="Bold"
+                                                       HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                        </Border>
+                                        <StackPanel>
+                                            <TextBlock Text="{Binding Metier2}" FontWeight="SemiBold" Foreground="White" />
+                                            <TextBlock Text="{Binding Metier2b}" Foreground="#E2E8F0" FontSize="13" />
+                                        </StackPanel>
+                                    </StackPanel>
+                                </Border>
+                                <Border Background="#1AFFFFFF" CornerRadius="18" Padding="16,14">
+                                    <StackPanel Orientation="Horizontal" Spacing="14">
+                                        <Border Width="36" Height="36" CornerRadius="18" Background="#B51E05">
+                                            <TextBlock Text="3" Foreground="White" FontWeight="Bold"
+                                                       HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                        </Border>
+                                        <StackPanel>
+                                            <TextBlock Text="{Binding Metier3}" FontWeight="SemiBold" Foreground="White" />
+                                            <TextBlock Text="{Binding Metier3b}" Foreground="#E2E8F0" FontSize="13" />
+                                        </StackPanel>
+                                    </StackPanel>
+                                </Border>
+                            </StackPanel>
+
+                            <Border x:Name="PiedGauche" Grid.Row="2"
+                                    Background="#18FFFFFF" CornerRadius="18" Padding="14,12"
+                                    HorizontalAlignment="Left">
+                                <TextBlock Text="{Binding PiedGauche}"
+                                           FontSize="13" Foreground="#FFEDD5" />
+                            </Border>
+                        </Grid>
+                    </Grid>
+                </Border>
+
+                <Border Grid.Column="1" Background="#F8FAFC">
+                    <Border x:Name="CarteConnexion"
+                            Width="400"
+                            Padding="8"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center">
+                        <Border Background="White" CornerRadius="24" Padding="32,30"
+                                BoxShadow="0 18 48 0 #1A0B0B18">
+                            <StackPanel Spacing="18">
+                                <Button Classes="secondaire"
+                                        Content="{Binding LibelleLangueBouton}"
+                                        Command="{Binding BasculerLangueCommand}"
+                                        HorizontalAlignment="Right"
+                                        MinWidth="48" MinHeight="32" Padding="12,4"
+                                        FontWeight="Bold" FontSize="12" />
+                                <StackPanel Spacing="6">
+                                    <TextBlock Text="{Binding Bienvenue}" FontSize="13" FontWeight="SemiBold"
+                                               Foreground="{StaticResource BrossePrimaire}" />
+                                    <TextBlock Text="{Binding OuvrirSession}" FontSize="30" FontWeight="Bold"
+                                               Foreground="{StaticResource BrosseTitre}" />
+                                    <TextBlock Text="{Binding AideIdentifiant}"
+                                               FontSize="13" Foreground="{StaticResource BrosseMuet}"
+                                               TextWrapping="Wrap" />
+                                </StackPanel>
+
+                                <Border Classes="alerteErreur" IsVisible="{Binding AErreur}">
+                                    <TextBlock Text="{Binding MessageErreur}"
+                                               Foreground="{StaticResource BrosseDanger}"
+                                               FontSize="13" TextWrapping="Wrap" />
+                                </Border>
+
+                                <StackPanel Spacing="6">
+                                    <TextBlock Text="{Binding LibelleIdentifiant}" Classes="libelleChamp" />
+                                    <TextBox x:Name="TxtIdentifiant"
+                                             Text="{Binding Identifiant, Mode=TwoWay}"
+                                             Watermark="ex. censeur"
+                                             TabIndex="1" />
+                                </StackPanel>
+
+                                <StackPanel Spacing="6">
+                                    <TextBlock Text="{Binding LibelleMotDePasse}" Classes="libelleChamp" />
+                                    <Grid ColumnDefinitions="*,Auto">
+                                        <TextBox Text="{Binding MotDePasse, Mode=TwoWay}"
+                                                 PasswordChar="{Binding CaractereMasqueMotDePasse}"
+                                                 Watermark="Votre mot de passe"
+                                                 TabIndex="2" />
+                                        <Button Grid.Column="1"
+                                                Classes="secondaire"
+                                                Content="{Binding LibelleVisibiliteMotDePasse}"
+                                                Command="{Binding BasculerVisibiliteMotDePasseCommand}"
+                                                Margin="8,0,0,0"
+                                                MinWidth="96"
+                                                TabIndex="3" />
+                                    </Grid>
+                                </StackPanel>
+
+                                <Button Classes="primaire connexion"
+                                        Content="{Binding Entrer}"
+                                        Command="{Binding SeConnecterCommand}"
+                                        HotKey="Enter"
+                                        TabIndex="4"
+                                        Height="48"
+                                        HorizontalAlignment="Stretch" />
+
+                                <Border Background="#FFF1EB" CornerRadius="16" Padding="12,10"
+                                        IsVisible="{Binding AfficherAideAdminInitial}">
+                                    <TextBlock FontSize="12" Foreground="#C2410C" TextWrapping="Wrap"
+                                               Text="{Binding PremierAcces}" />
+                                </Border>
+                            </StackPanel>
+                        </Border>
+                    </Border>
+                </Border>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

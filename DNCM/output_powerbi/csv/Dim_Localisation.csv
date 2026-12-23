@@ -1,0 +1,619 @@
+﻿id_localisation,Region,Code_ISO_Region,Region_Map_Query,Departement,Arrondissement,Lieu,Latitude_Region,Longitude_Region
+1,ADAMAOUA,CM-AD,"Adamawa, Cameroon",Djérem,Ngaoundal,Non renseigné,7.3167,13.5833
+2,ADAMAOUA,CM-AD,"Adamawa, Cameroon",Djérem,Tibati,MARMA,7.3167,13.5833
+3,ADAMAOUA,CM-AD,"Adamawa, Cameroon",Djérem,Tibati,MBAKAOU,7.3167,13.5833
+4,ADAMAOUA,CM-AD,"Adamawa, Cameroon",Djérem,Tibati,MBILIMI,7.3167,13.5833
+5,ADAMAOUA,CM-AD,"Adamawa, Cameroon",Djérem,Tibati,Malarba,7.3167,13.5833
+6,ADAMAOUA,CM-AD,"Adamawa, Cameroon",Djérem,Tibati,NGATT,7.3167,13.5833
+7,ADAMAOUA,CM-AD,"Adamawa, Cameroon",Djérem,Tibati,Ngaoundal,7.3167,13.5833
+8,ADAMAOUA,CM-AD,"Adamawa, Cameroon",Djérem,Tibati,Non renseigné,7.3167,13.5833
+9,ADAMAOUA,CM-AD,"Adamawa, Cameroon",Djérem,Tibati,TIBATI,7.3167,13.5833
+10,ADAMAOUA,CM-AD,"Adamawa, Cameroon",Djérem,Tibati,Tibati,7.3167,13.5833
+11,ADAMAOUA,CM-AD,"Adamawa, Cameroon",Djérem,Tibati,Tongo,7.3167,13.5833
+12,ADAMAOUA,CM-AD,"Adamawa, Cameroon",Djérem,Tibati,d’Allat Mengock,7.3167,13.5833
+13,ADAMAOUA,CM-AD,"Adamawa, Cameroon",Faro-et-Déo,Mayo-Baleo,Mayo-Baleo,7.3167,13.5833
+14,ADAMAOUA,CM-AD,"Adamawa, Cameroon",Faro-et-Déo,Non renseigné,Non renseigné,7.3167,13.5833
+15,ADAMAOUA,CM-AD,"Adamawa, Cameroon",Faro-et-Déo,Non renseigné,Tignère,7.3167,13.5833
+16,ADAMAOUA,CM-AD,"Adamawa, Cameroon",Faro-et-Déo,Tignère,Non renseigné,7.3167,13.5833
+17,ADAMAOUA,CM-AD,"Adamawa, Cameroon",Faro-et-Déo,Tignère,Tignère,7.3167,13.5833
+18,ADAMAOUA,CM-AD,"Adamawa, Cameroon",Faro-et-Déo,Tignère,district,7.3167,13.5833
+19,ADAMAOUA,CM-AD,"Adamawa, Cameroon",Mayo-Banyo,Bankim,Bankim,7.3167,13.5833
+20,ADAMAOUA,CM-AD,"Adamawa, Cameroon",Mayo-Banyo,Banyo,Banyo,7.3167,13.5833
+21,ADAMAOUA,CM-AD,"Adamawa, Cameroon",Mayo-Banyo,Banyo,Non renseigné,7.3167,13.5833
+22,ADAMAOUA,CM-AD,"Adamawa, Cameroon",Mbéré,Dir,Non renseigné,7.3167,13.5833
+23,ADAMAOUA,CM-AD,"Adamawa, Cameroon",Mbéré,Djohong,Non renseigné,7.3167,13.5833
+24,ADAMAOUA,CM-AD,"Adamawa, Cameroon",Mbéré,Meiganga,Meiganga,7.3167,13.5833
+25,ADAMAOUA,CM-AD,"Adamawa, Cameroon",Mbéré,Meiganga,Meïganga,7.3167,13.5833
+26,ADAMAOUA,CM-AD,"Adamawa, Cameroon",Mbéré,Meiganga,Non renseigné,7.3167,13.5833
+27,ADAMAOUA,CM-AD,"Adamawa, Cameroon",Mbéré,Ngaoui,Non renseigné,7.3167,13.5833
+28,ADAMAOUA,CM-AD,"Adamawa, Cameroon",Mbéré,Non renseigné,Mbéré,7.3167,13.5833
+29,ADAMAOUA,CM-AD,"Adamawa, Cameroon",Mbéré,Non renseigné,Meiganga,7.3167,13.5833
+30,ADAMAOUA,CM-AD,"Adamawa, Cameroon",Mbéré,Non renseigné,Non renseigné,7.3167,13.5833
+31,ADAMAOUA,CM-AD,"Adamawa, Cameroon",Non renseigné,Non renseigné,Non renseigné,7.3167,13.5833
+32,ADAMAOUA,CM-AD,"Adamawa, Cameroon",Vina,Belel,Belel,7.3167,13.5833
+33,ADAMAOUA,CM-AD,"Adamawa, Cameroon",Vina,Belel,TELLO,7.3167,13.5833
+34,ADAMAOUA,CM-AD,"Adamawa, Cameroon",Vina,Martap,Martap,7.3167,13.5833
+35,ADAMAOUA,CM-AD,"Adamawa, Cameroon",Vina,Martap,Non renseigné,7.3167,13.5833
+36,ADAMAOUA,CM-AD,"Adamawa, Cameroon",Vina,Ngan-ha,NGANGASSAOU,7.3167,13.5833
+37,ADAMAOUA,CM-AD,"Adamawa, Cameroon",Vina,Ngan-ha,Ngan ha,7.3167,13.5833
+38,ADAMAOUA,CM-AD,"Adamawa, Cameroon",Vina,Ngan-ha,Non renseigné,7.3167,13.5833
+39,ADAMAOUA,CM-AD,"Adamawa, Cameroon",Vina,Ngaoundal,Beka hosere,7.3167,13.5833
+40,ADAMAOUA,CM-AD,"Adamawa, Cameroon",Vina,Ngaoundéré 1er,BURKINA,7.3167,13.5833
+41,ADAMAOUA,CM-AD,"Adamawa, Cameroon",Vina,Ngaoundéré 1er,Bamiyanga,7.3167,13.5833
+42,ADAMAOUA,CM-AD,"Adamawa, Cameroon",Vina,Ngaoundéré 1er,Ngaoundere,7.3167,13.5833
+43,ADAMAOUA,CM-AD,"Adamawa, Cameroon",Vina,Ngaoundéré 1er,Ngaoundéré,7.3167,13.5833
+44,ADAMAOUA,CM-AD,"Adamawa, Cameroon",Vina,Ngaoundéré 1er,Ngaoundéré 1er,7.3167,13.5833
+45,ADAMAOUA,CM-AD,"Adamawa, Cameroon",Vina,Ngaoundéré 1er,Non renseigné,7.3167,13.5833
+46,ADAMAOUA,CM-AD,"Adamawa, Cameroon",Vina,Ngaoundéré 2ème,BEKA HOSERE,7.3167,13.5833
+47,ADAMAOUA,CM-AD,"Adamawa, Cameroon",Vina,Ngaoundéré 2ème,BEKA MODIBBO,7.3167,13.5833
+48,ADAMAOUA,CM-AD,"Adamawa, Cameroon",Vina,Ngaoundéré 2ème,GADA MABANGA,7.3167,13.5833
+49,ADAMAOUA,CM-AD,"Adamawa, Cameroon",Vina,Ngaoundéré 2ème,Ngaoundere,7.3167,13.5833
+50,ADAMAOUA,CM-AD,"Adamawa, Cameroon",Vina,Ngaoundéré 2ème,Ngaoundéré 2ème,7.3167,13.5833
+51,ADAMAOUA,CM-AD,"Adamawa, Cameroon",Vina,Ngaoundéré 2ème,Non renseigné,7.3167,13.5833
+52,ADAMAOUA,CM-AD,"Adamawa, Cameroon",Vina,Ngaoundéré 2ème,WACK,7.3167,13.5833
+53,ADAMAOUA,CM-AD,"Adamawa, Cameroon",Vina,Ngaoundéré 3eme,Dibi,7.3167,13.5833
+54,ADAMAOUA,CM-AD,"Adamawa, Cameroon",Vina,Ngaoundéré 3eme,Ngaoundere,7.3167,13.5833
+55,ADAMAOUA,CM-AD,"Adamawa, Cameroon",Vina,Ngaoundéré 3eme,Ngaoundéré 3eme,7.3167,13.5833
+56,ADAMAOUA,CM-AD,"Adamawa, Cameroon",Vina,Ngaoundéré 3eme,Ngounyanga,7.3167,13.5833
+57,ADAMAOUA,CM-AD,"Adamawa, Cameroon",Vina,Non renseigné,BEKA,7.3167,13.5833
+58,ADAMAOUA,CM-AD,"Adamawa, Cameroon",Vina,Non renseigné,Berem,7.3167,13.5833
+59,ADAMAOUA,CM-AD,"Adamawa, Cameroon",Vina,Non renseigné,KARNA MANGA,7.3167,13.5833
+60,ADAMAOUA,CM-AD,"Adamawa, Cameroon",Vina,Non renseigné,MBE,7.3167,13.5833
+61,ADAMAOUA,CM-AD,"Adamawa, Cameroon",Vina,Non renseigné,Malang,7.3167,13.5833
+62,ADAMAOUA,CM-AD,"Adamawa, Cameroon",Vina,Non renseigné,Manwi,7.3167,13.5833
+63,ADAMAOUA,CM-AD,"Adamawa, Cameroon",Vina,Non renseigné,Martap,7.3167,13.5833
+64,ADAMAOUA,CM-AD,"Adamawa, Cameroon",Vina,Non renseigné,Marza,7.3167,13.5833
+65,ADAMAOUA,CM-AD,"Adamawa, Cameroon",Vina,Non renseigné,NGAOUNDERE,7.3167,13.5833
+66,ADAMAOUA,CM-AD,"Adamawa, Cameroon",Vina,Non renseigné,Nganha,7.3167,13.5833
+67,ADAMAOUA,CM-AD,"Adamawa, Cameroon",Vina,Non renseigné,Ngaoundere,7.3167,13.5833
+68,ADAMAOUA,CM-AD,"Adamawa, Cameroon",Vina,Non renseigné,Ngaoundéré,7.3167,13.5833
+69,ADAMAOUA,CM-AD,"Adamawa, Cameroon",Vina,Non renseigné,Ngaoundéré 1er,7.3167,13.5833
+70,ADAMAOUA,CM-AD,"Adamawa, Cameroon",Vina,Non renseigné,Non renseigné,7.3167,13.5833
+71,ADAMAOUA,CM-AD,"Adamawa, Cameroon",Vina,Non renseigné,Tourningal/Ngaoundere,7.3167,13.5833
+72,ADAMAOUA,CM-AD,"Adamawa, Cameroon",Vina,Non renseigné,Wakwa,7.3167,13.5833
+73,ADAMAOUA,CM-AD,"Adamawa, Cameroon",Vina,Nyambaka,NYAMBAKA,7.3167,13.5833
+74,ADAMAOUA,CM-AD,"Adamawa, Cameroon",Vina,Nyambaka,Non renseigné,7.3167,13.5833
+75,ADAMAOUA,CM-AD,"Adamawa, Cameroon",Vina,Nyambaka,wasandé,7.3167,13.5833
+76,ADAMAOUA,CM-AD,"Adamawa, Cameroon",Vina,Taibong,TAIBONG,7.3167,13.5833
+77,CENTRE,CM-CE,"Centre, Cameroon",Haute-Sanaga,Mbandjock,MBANDJOCK,3.8667,11.5167
+78,CENTRE,CM-CE,"Centre, Cameroon",Haute-Sanaga,Mbandjock,Mbandjock,3.8667,11.5167
+79,CENTRE,CM-CE,"Centre, Cameroon",Haute-Sanaga,Mbandjock,Non renseigné,3.8667,11.5167
+80,CENTRE,CM-CE,"Centre, Cameroon",Haute-Sanaga,Nanga-Eboko,BIBEY,3.8667,11.5167
+81,CENTRE,CM-CE,"Centre, Cameroon",Haute-Sanaga,Nanga-Eboko,NANGA EBOKO,3.8667,11.5167
+82,CENTRE,CM-CE,"Centre, Cameroon",Haute-Sanaga,Nanga-Eboko,NKOTENG,3.8667,11.5167
+83,CENTRE,CM-CE,"Centre, Cameroon",Haute-Sanaga,Nanga-Eboko,Nanga Eboko,3.8667,11.5167
+84,CENTRE,CM-CE,"Centre, Cameroon",Haute-Sanaga,Nanga-Eboko,Non renseigné,3.8667,11.5167
+85,CENTRE,CM-CE,"Centre, Cameroon",Haute-Sanaga,Nanga-Eboko,finances,3.8667,11.5167
+86,CENTRE,CM-CE,"Centre, Cameroon",Haute-Sanaga,Nanga-Eboko,professionnelle,3.8667,11.5167
+87,CENTRE,CM-CE,"Centre, Cameroon",Haute-Sanaga,Nkoteng,NKOTENG,3.8667,11.5167
+88,CENTRE,CM-CE,"Centre, Cameroon",Haute-Sanaga,Nkoteng,Nkoteng,3.8667,11.5167
+89,CENTRE,CM-CE,"Centre, Cameroon",Haute-Sanaga,Nkoteng,Non renseigné,3.8667,11.5167
+90,CENTRE,CM-CE,"Centre, Cameroon",Haute-Sanaga,Non renseigné,EBOKO rurale,3.8667,11.5167
+91,CENTRE,CM-CE,"Centre, Cameroon",Haute-Sanaga,Non renseigné,Nkoteng,3.8667,11.5167
+92,CENTRE,CM-CE,"Centre, Cameroon",Lekié,Elig-Mfomo,NKOLOSSAN,3.8667,11.5167
+93,CENTRE,CM-CE,"Centre, Cameroon",Lekié,Elig-Mfomo,delig-mfomo,3.8667,11.5167
+94,CENTRE,CM-CE,"Centre, Cameroon",Lekié,Evodoula,Non renseigné,3.8667,11.5167
+95,CENTRE,CM-CE,"Centre, Cameroon",Lekié,Evodoula,PONGSOLO,3.8667,11.5167
+96,CENTRE,CM-CE,"Centre, Cameroon",Lekié,Lobo,Akok,3.8667,11.5167
+97,CENTRE,CM-CE,"Centre, Cameroon",Lekié,Monatélé,Monatélé,3.8667,11.5167
+98,CENTRE,CM-CE,"Centre, Cameroon",Lekié,Monatélé,Non renseigné,3.8667,11.5167
+99,CENTRE,CM-CE,"Centre, Cameroon",Lekié,Non renseigné,Batchenga,3.8667,11.5167
+100,CENTRE,CM-CE,"Centre, Cameroon",Lekié,Non renseigné,Minkama,3.8667,11.5167
+101,CENTRE,CM-CE,"Centre, Cameroon",Lekié,Non renseigné,Monatele,3.8667,11.5167
+102,CENTRE,CM-CE,"Centre, Cameroon",Lekié,Non renseigné,Nkolossan,3.8667,11.5167
+103,CENTRE,CM-CE,"Centre, Cameroon",Lekié,Non renseigné,Nkolpoblo,3.8667,11.5167
+104,CENTRE,CM-CE,"Centre, Cameroon",Lekié,Non renseigné,Nkometou,3.8667,11.5167
+105,CENTRE,CM-CE,"Centre, Cameroon",Lekié,Non renseigné,Nkomotou,3.8667,11.5167
+106,CENTRE,CM-CE,"Centre, Cameroon",Lekié,Non renseigné,Non renseigné,3.8667,11.5167
+107,CENTRE,CM-CE,"Centre, Cameroon",Lekié,Non renseigné,Obala,3.8667,11.5167
+108,CENTRE,CM-CE,"Centre, Cameroon",Lekié,Non renseigné,Sa'a,3.8667,11.5167
+109,CENTRE,CM-CE,"Centre, Cameroon",Lekié,Obala,Nkometou centre,3.8667,11.5167
+110,CENTRE,CM-CE,"Centre, Cameroon",Lekié,Obala,Nkomotou,3.8667,11.5167
+111,CENTRE,CM-CE,"Centre, Cameroon",Lekié,Obala,Non renseigné,3.8667,11.5167
+112,CENTRE,CM-CE,"Centre, Cameroon",Lekié,Obala,Obala,3.8667,11.5167
+113,CENTRE,CM-CE,"Centre, Cameroon",Lekié,Okola,Non renseigné,3.8667,11.5167
+114,CENTRE,CM-CE,"Centre, Cameroon",Lekié,Okola,Ntuissong,3.8667,11.5167
+115,CENTRE,CM-CE,"Centre, Cameroon",Lekié,Sa'a,Non renseigné,3.8667,11.5167
+116,CENTRE,CM-CE,"Centre, Cameroon",Lekié,Sa'a,Saa,3.8667,11.5167
+117,CENTRE,CM-CE,"Centre, Cameroon",Logone-et-Chari,Obala,Non renseigné,3.8667,11.5167
+118,CENTRE,CM-CE,"Centre, Cameroon",Mayo-Louti,Yaoundé III,Yaoundé III,3.8667,11.5167
+119,CENTRE,CM-CE,"Centre, Cameroon",Mbam-et-Inoubou,Bafia,BOKITO,3.8667,11.5167
+120,CENTRE,CM-CE,"Centre, Cameroon",Mbam-et-Inoubou,Bafia,Bafia,3.8667,11.5167
+121,CENTRE,CM-CE,"Centre, Cameroon",Mbam-et-Inoubou,Bafia,Bafia Lambata,3.8667,11.5167
+122,CENTRE,CM-CE,"Centre, Cameroon",Mbam-et-Inoubou,Bafia,Deuk,3.8667,11.5167
+123,CENTRE,CM-CE,"Centre, Cameroon",Mbam-et-Inoubou,Bafia,Guetsambana,3.8667,11.5167
+124,CENTRE,CM-CE,"Centre, Cameroon",Mbam-et-Inoubou,Bafia,Ndikinimeki,3.8667,11.5167
+125,CENTRE,CM-CE,"Centre, Cameroon",Mbam-et-Inoubou,Bafia,Nebolen,3.8667,11.5167
+126,CENTRE,CM-CE,"Centre, Cameroon",Mbam-et-Inoubou,Bafia,Non renseigné,3.8667,11.5167
+127,CENTRE,CM-CE,"Centre, Cameroon",Mbam-et-Inoubou,Bafia,Ombessa,3.8667,11.5167
+128,CENTRE,CM-CE,"Centre, Cameroon",Mbam-et-Inoubou,Bokito,Bokito,3.8667,11.5167
+129,CENTRE,CM-CE,"Centre, Cameroon",Mbam-et-Inoubou,Bokito,Non renseigné,3.8667,11.5167
+130,CENTRE,CM-CE,"Centre, Cameroon",Mbam-et-Inoubou,Kiiki,Kiiki,3.8667,11.5167
+131,CENTRE,CM-CE,"Centre, Cameroon",Mbam-et-Inoubou,Kiiki,Non renseigné,3.8667,11.5167
+132,CENTRE,CM-CE,"Centre, Cameroon",Mbam-et-Inoubou,Makenene,Makenene,3.8667,11.5167
+133,CENTRE,CM-CE,"Centre, Cameroon",Mbam-et-Inoubou,Ombessa,Non renseigné,3.8667,11.5167
+134,CENTRE,CM-CE,"Centre, Cameroon",Mbam-et-Inoubou,Ombessa,Ombessa,3.8667,11.5167
+135,CENTRE,CM-CE,"Centre, Cameroon",Mbam-et-Kim,Mbandjock,MBANDJOCK,3.8667,11.5167
+136,CENTRE,CM-CE,"Centre, Cameroon",Mbam-et-Kim,Mbangassina,BIAKOA,3.8667,11.5167
+137,CENTRE,CM-CE,"Centre, Cameroon",Mbam-et-Kim,Mbangassina,BILOMO,3.8667,11.5167
+138,CENTRE,CM-CE,"Centre, Cameroon",Mbam-et-Kim,Mbangassina,DE NYAMANGA II,3.8667,11.5167
+139,CENTRE,CM-CE,"Centre, Cameroon",Mbam-et-Kim,Mbangassina,MBANGASSINA,3.8667,11.5167
+140,CENTRE,CM-CE,"Centre, Cameroon",Mbam-et-Kim,Mbangassina,Non renseigné,3.8667,11.5167
+141,CENTRE,CM-CE,"Centre, Cameroon",Mbam-et-Kim,Nanga-Eboko,Non renseigné,3.8667,11.5167
+142,CENTRE,CM-CE,"Centre, Cameroon",Mbam-et-Kim,Ngambé-Tikar,Non renseigné,3.8667,11.5167
+143,CENTRE,CM-CE,"Centre, Cameroon",Mbam-et-Kim,Ngoro,Non renseigné,3.8667,11.5167
+144,CENTRE,CM-CE,"Centre, Cameroon",Mbam-et-Kim,Ntui,NTUI,3.8667,11.5167
+145,CENTRE,CM-CE,"Centre, Cameroon",Mbam-et-Kim,Ntui,Non renseigné,3.8667,11.5167
+146,CENTRE,CM-CE,"Centre, Cameroon",Mbam-et-Kim,Ntui,Ntui,3.8667,11.5167
+147,CENTRE,CM-CE,"Centre, Cameroon",Mbam-et-Kim,Yoko,MPEM ET DJIM,3.8667,11.5167
+148,CENTRE,CM-CE,"Centre, Cameroon",Mbam-et-Kim,Yoko,Non renseigné,3.8667,11.5167
+149,CENTRE,CM-CE,"Centre, Cameroon",Mbam-et-Kim,Yoko,YOKO,3.8667,11.5167
+150,CENTRE,CM-CE,"Centre, Cameroon",Mbam-et-Kim,Yoko,Yoko,3.8667,11.5167
+151,CENTRE,CM-CE,"Centre, Cameroon",Mbam-et-Kim,Yoko,yoko,3.8667,11.5167
+152,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Dikome-Balue,Dikome-Balue,3.8667,11.5167
+153,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Non renseigné,ACROW,3.8667,11.5167
+154,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Non renseigné,CAMEROUN,3.8667,11.5167
+155,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Non renseigné,CT1,3.8667,11.5167
+156,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Non renseigné,ENSTP,3.8667,11.5167
+157,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Non renseigné,Liaison,3.8667,11.5167
+158,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Non renseigné,Liaisons,3.8667,11.5167
+159,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Non renseigné,MENDONG,3.8667,11.5167
+160,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Non renseigné,Matériel,3.8667,11.5167
+161,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Non renseigné,Non renseigné,3.8667,11.5167
+162,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Non renseigné,ONT,3.8667,11.5167
+163,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Non renseigné,PACD),3.8667,11.5167
+164,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Non renseigné,PFC,3.8667,11.5167
+165,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Non renseigné,SAD),3.8667,11.5167
+166,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Non renseigné,SDPCI,3.8667,11.5167
+167,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Non renseigné,SDPM,3.8667,11.5167
+168,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Non renseigné,SiGIPES,3.8667,11.5167
+169,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Non renseigné,Sud,3.8667,11.5167
+170,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Non renseigné,TCRI,3.8667,11.5167
+171,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Non renseigné,TERI,3.8667,11.5167
+172,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Non renseigné,WARAK,3.8667,11.5167
+173,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Non renseigné,neufs,3.8667,11.5167
+174,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé I,ACROW,3.8667,11.5167
+175,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé I,Archives,3.8667,11.5167
+176,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé I,Autoroutes,3.8667,11.5167
+177,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé I,BUDGET,3.8667,11.5167
+178,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé I,CIVILES,3.8667,11.5167
+179,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé I,CONCOURS,3.8667,11.5167
+180,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé I,Cameroun,3.8667,11.5167
+181,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé I,EDUCATIVES,3.8667,11.5167
+182,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé I,EMANA,3.8667,11.5167
+183,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé I,Emana village,3.8667,11.5167
+184,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé I,Entreprises,3.8667,11.5167
+185,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé I,Environnementale,3.8667,11.5167
+186,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé I,FONCTIONNAIRES,3.8667,11.5167
+187,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé I,Ferroviaires,3.8667,11.5167
+188,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé I,Fluviale,3.8667,11.5167
+189,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé I,HUMAINES,3.8667,11.5167
+190,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé I,LIAISON,3.8667,11.5167
+191,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé I,Liaison,3.8667,11.5167
+192,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé I,MAINTENANCE,3.8667,11.5167
+193,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé I,MATERNEL,3.8667,11.5167
+194,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé I,Ministère,3.8667,11.5167
+195,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé I,NEUFS,3.8667,11.5167
+196,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé I,NKOL ETON,3.8667,11.5167
+197,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé I,NORD),3.8667,11.5167
+198,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé I,Non renseigné,3.8667,11.5167
+199,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé I,Nord,3.8667,11.5167
+200,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé I,Nyom,3.8667,11.5167
+201,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé I,OUEST),3.8667,11.5167
+202,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé I,Ouest,3.8667,11.5167
+203,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé I,PERSONNELS,3.8667,11.5167
+204,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé I,PLANUT,3.8667,11.5167
+205,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé I,PRATRIMOINE,3.8667,11.5167
+206,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé I,PRIMAIRE,3.8667,11.5167
+207,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé I,Patrimoine,3.8667,11.5167
+208,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé I,Plantes,3.8667,11.5167
+209,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé I,Publique,3.8667,11.5167
+210,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé I,SDAPPS),3.8667,11.5167
+211,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé I,SDBM),3.8667,11.5167
+212,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé I,SDPSP),3.8667,11.5167
+213,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé I,STATISTIQUES,3.8667,11.5167
+214,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé I,SUD),3.8667,11.5167
+215,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé I,Sud,3.8667,11.5167
+216,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé I,TECHNIQUES,3.8667,11.5167
+217,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé I,TOURISME,3.8667,11.5167
+218,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé I,Yaoundé I,3.8667,11.5167
+219,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé I,administrative,3.8667,11.5167
+220,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé I,agréments,3.8667,11.5167
+221,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé I,archives,3.8667,11.5167
+222,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé I,aéroportuaires,3.8667,11.5167
+223,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé I,champignons,3.8667,11.5167
+224,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé I,climatique,3.8667,11.5167
+225,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé I,d'art,3.8667,11.5167
+226,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé I,d'habitat,3.8667,11.5167
+227,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé I,documentation,3.8667,11.5167
+228,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé I,eboko,3.8667,11.5167
+229,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé I,l'architecture,3.8667,11.5167
+230,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé I,l'onchocerse,3.8667,11.5167
+231,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé I,liaison,3.8667,11.5167
+232,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé I,maintenance,3.8667,11.5167
+233,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé I,multimédia,3.8667,11.5167
+234,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé I,nkongsamba,3.8667,11.5167
+235,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé I,pensions,3.8667,11.5167
+236,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé I,personnels,3.8667,11.5167
+237,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé I,projets,3.8667,11.5167
+238,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé I,publics,3.8667,11.5167
+239,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé I,pédagogiques,3.8667,11.5167
+240,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé I,pénitentiaires,3.8667,11.5167
+241,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé I,régie,3.8667,11.5167
+242,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé I,sport,3.8667,11.5167
+243,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé I,transmissibles,3.8667,11.5167
+244,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé I,triennale,3.8667,11.5167
+245,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé I,tubercules,3.8667,11.5167
+246,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé I,urbaine,3.8667,11.5167
+247,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé I,énergétique,3.8667,11.5167
+248,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé I,équipements,3.8667,11.5167
+249,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé II,CITEE VERTE,3.8667,11.5167
+250,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé II,Certifications,3.8667,11.5167
+251,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé II,Cité verte,3.8667,11.5167
+252,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé II,DOCUMENTATION,3.8667,11.5167
+253,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé II,Douala,3.8667,11.5167
+254,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé II,Non renseigné,3.8667,11.5167
+255,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé II,PERSONNEL,3.8667,11.5167
+256,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé II,PROFESSIONNELLE,3.8667,11.5167
+257,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé II,PROGRAMMES,3.8667,11.5167
+258,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé II,Supérieur,3.8667,11.5167
+259,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé II,YAOUNDÉ,3.8667,11.5167
+260,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé II,Yaoundé II,3.8667,11.5167
+261,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé III,ARCHIVES,3.8667,11.5167
+262,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé III,Armées,3.8667,11.5167
+263,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé III,BIODIVERSITE,3.8667,11.5167
+264,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé III,CLIMAT,3.8667,11.5167
+265,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé III,D'INFORMATION,3.8667,11.5167
+266,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé III,D'ÉTAT,3.8667,11.5167
+267,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé III,DANGEREUX,3.8667,11.5167
+268,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé III,DECIN,3.8667,11.5167
+269,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé III,Documentation,3.8667,11.5167
+270,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé III,EMA,3.8667,11.5167
+271,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé III,ENVIRONNEMENTALE,3.8667,11.5167
+272,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé III,ENVIRONNEMENTALES,3.8667,11.5167
+273,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé III,Educatives,3.8667,11.5167
+274,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé III,Financement,3.8667,11.5167
+275,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé III,IST,3.8667,11.5167
+276,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé III,L'EPIDEMIOSURVEILLANCE,3.8667,11.5167
+277,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé III,LIAISON,3.8667,11.5167
+278,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé III,Leclerc,3.8667,11.5167
+279,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé III,MAINTENANCE,3.8667,11.5167
+280,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé III,MINDEF,3.8667,11.5167
+281,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé III,Maintenance,3.8667,11.5167
+282,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé III,NATURE,3.8667,11.5167
+283,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé III,NORMES,3.8667,11.5167
+284,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé III,Nationale,3.8667,11.5167
+285,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé III,Non renseigné,3.8667,11.5167
+286,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé III,ONJ,3.8667,11.5167
+287,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé III,Ouest,3.8667,11.5167
+288,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé III,PENSIONS,3.8667,11.5167
+289,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé III,PNISHI),3.8667,11.5167
+290,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé III,Pension,3.8667,11.5167
+291,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé III,Pompiers,3.8667,11.5167
+292,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé III,REAMORCE,3.8667,11.5167
+293,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé III,REGIE,3.8667,11.5167
+294,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé III,SDACL,3.8667,11.5167
+295,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé III,SDCAL,3.8667,11.5167
+296,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé III,SDLEP),3.8667,11.5167
+297,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé III,SDLMCNT),3.8667,11.5167
+298,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé III,SDLTS),3.8667,11.5167
+299,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé III,SDPSP,3.8667,11.5167
+300,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé III,SDSP),3.8667,11.5167
+301,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé III,SDSR,3.8667,11.5167
+302,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé III,SENSIBILISATION,3.8667,11.5167
+303,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé III,Tuberculose,3.8667,11.5167
+304,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé III,VIS,3.8667,11.5167
+305,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé III,Vaccination,3.8667,11.5167
+306,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé III,Volontariat,3.8667,11.5167
+307,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé III,Yaoundé III,3.8667,11.5167
+308,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé III,budget,3.8667,11.5167
+309,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé III,cameroon,3.8667,11.5167
+310,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé III,communautaire,3.8667,11.5167
+311,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé III,cécité,3.8667,11.5167
+312,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé III,humaines,3.8667,11.5167
+313,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé III,infantile,3.8667,11.5167
+314,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé III,l'Onchocercose,3.8667,11.5167
+315,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé III,loisirs,3.8667,11.5167
+316,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé III,maintenance,3.8667,11.5167
+317,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé III,maraîchère,3.8667,11.5167
+318,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé III,négligées,3.8667,11.5167
+319,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé III,pesticides,3.8667,11.5167
+320,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé III,primaires,3.8667,11.5167
+321,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé III,publique,3.8667,11.5167
+322,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé III,rural,3.8667,11.5167
+323,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé III,rural),3.8667,11.5167
+324,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé III,sanitaires,3.8667,11.5167
+325,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé III,schistosomiase,3.8667,11.5167
+326,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé III,végétales,3.8667,11.5167
+327,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé IV,Anguissa,3.8667,11.5167
+328,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé IV,EKOUNOU,3.8667,11.5167
+329,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé IV,ENVIRONS,3.8667,11.5167
+330,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé IV,Minkan,3.8667,11.5167
+331,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé IV,NKOLDONGO,3.8667,11.5167
+332,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé IV,Non renseigné,3.8667,11.5167
+333,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé IV,ODZA,3.8667,11.5167
+334,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé IV,PATDHS,3.8667,11.5167
+335,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé IV,Volontariat,3.8667,11.5167
+336,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé IV,YAOUNDE,3.8667,11.5167
+337,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé IV,Yaoundé,3.8667,11.5167
+338,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé IV,Yaoundé IV,3.8667,11.5167
+339,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé IV,fluviales,3.8667,11.5167
+340,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé IV,kondengui,3.8667,11.5167
+341,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé IV,Énergétique,3.8667,11.5167
+342,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé V,Non renseigné,3.8667,11.5167
+343,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé V,YAOUNDE,3.8667,11.5167
+344,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé V,Yaoundé V,3.8667,11.5167
+345,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé VI,BYEM ASSI,3.8667,11.5167
+346,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé VI,CE1),3.8667,11.5167
+347,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé VI,MIPROMALO,3.8667,11.5167
+348,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé VI,Mendong,3.8667,11.5167
+349,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé VI,Polytech,3.8667,11.5167
+350,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé VI,Yaoundé VI,3.8667,11.5167
+351,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé VI,pensions,3.8667,11.5167
+352,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé VI,professionnelle,3.8667,11.5167
+353,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé VII,Ekorezok,3.8667,11.5167
+354,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé VII,NKOLBISSON,3.8667,11.5167
+355,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé VII,Non renseigné,3.8667,11.5167
+356,CENTRE,CM-CE,"Centre, Cameroon",Mfoundi,Yaoundé VII,Yaoundé VII,3.8667,11.5167
+357,CENTRE,CM-CE,"Centre, Cameroon",Méfou-et-Afamba,Akonolinga,Non renseigné,3.8667,11.5167
+358,CENTRE,CM-CE,"Centre, Cameroon",Méfou-et-Afamba,Ayos,Ayos,3.8667,11.5167
+359,CENTRE,CM-CE,"Centre, Cameroon",Méfou-et-Afamba,Mfou,MFOU,3.8667,11.5167
+360,CENTRE,CM-CE,"Centre, Cameroon",Méfou-et-Afamba,Mfou,Non renseigné,3.8667,11.5167
+361,CENTRE,CM-CE,"Centre, Cameroon",Méfou-et-Afamba,Non renseigné,Akonolinga,3.8667,11.5167
+362,CENTRE,CM-CE,"Centre, Cameroon",Méfou-et-Afamba,Non renseigné,Mbeloa-Nsimalen,3.8667,11.5167
+363,CENTRE,CM-CE,"Centre, Cameroon",Méfou-et-Afamba,Non renseigné,Mfou,3.8667,11.5167
+364,CENTRE,CM-CE,"Centre, Cameroon",Méfou-et-Afamba,Non renseigné,Nkoabang-Nkolafamba,3.8667,11.5167
+365,CENTRE,CM-CE,"Centre, Cameroon",Méfou-et-Afamba,Non renseigné,Nkolnda,3.8667,11.5167
+366,CENTRE,CM-CE,"Centre, Cameroon",Méfou-et-Afamba,Non renseigné,Non renseigné,3.8667,11.5167
+367,CENTRE,CM-CE,"Centre, Cameroon",Méfou-et-Afamba,Non renseigné,d'Essazok-Nsimalen,3.8667,11.5167
+368,CENTRE,CM-CE,"Centre, Cameroon",Méfou-et-Afamba,Non renseigné,routier,3.8667,11.5167
+369,CENTRE,CM-CE,"Centre, Cameroon",Méfou-et-Afamba,Soa,RECTEUR,3.8667,11.5167
+370,CENTRE,CM-CE,"Centre, Cameroon",Méfou-et-Afamba,Soa,Soa,3.8667,11.5167
+371,CENTRE,CM-CE,"Centre, Cameroon",Méfou-et-Afamba,Soa,UNIVERSITAIRE,3.8667,11.5167
+372,CENTRE,CM-CE,"Centre, Cameroon",Méfou-et-Afamba,Soa,soa,3.8667,11.5167
+373,CENTRE,CM-CE,"Centre, Cameroon",Méfou-et-Akono,Akono,Akono,3.8667,11.5167
+374,CENTRE,CM-CE,"Centre, Cameroon",Méfou-et-Akono,Akono,Non renseigné,3.8667,11.5167
+375,CENTRE,CM-CE,"Centre, Cameroon",Méfou-et-Akono,Bikok,Bikok,3.8667,11.5167
+376,CENTRE,CM-CE,"Centre, Cameroon",Méfou-et-Akono,Bikok,bikok,3.8667,11.5167
+377,CENTRE,CM-CE,"Centre, Cameroon",Méfou-et-Akono,Mbankomo,mbakomo,3.8667,11.5167
+378,CENTRE,CM-CE,"Centre, Cameroon",Méfou-et-Akono,Ngoumou,Non renseigné,3.8667,11.5167
+379,CENTRE,CM-CE,"Centre, Cameroon",Méfou-et-Akono,Non renseigné,Akono,3.8667,11.5167
+380,CENTRE,CM-CE,"Centre, Cameroon",Méfou-et-Akono,Non renseigné,Angongo,3.8667,11.5167
+381,CENTRE,CM-CE,"Centre, Cameroon",Méfou-et-Akono,Non renseigné,Bikok,3.8667,11.5167
+382,CENTRE,CM-CE,"Centre, Cameroon",Méfou-et-Akono,Non renseigné,Binguela,3.8667,11.5167
+383,CENTRE,CM-CE,"Centre, Cameroon",Méfou-et-Akono,Non renseigné,Mbalngong,3.8667,11.5167
+384,CENTRE,CM-CE,"Centre, Cameroon",Méfou-et-Akono,Non renseigné,Mbankomo,3.8667,11.5167
+385,CENTRE,CM-CE,"Centre, Cameroon",Méfou-et-Akono,Non renseigné,Meyila,3.8667,11.5167
+386,CENTRE,CM-CE,"Centre, Cameroon",Méfou-et-Akono,Non renseigné,NGOUMOU,3.8667,11.5167
+387,CENTRE,CM-CE,"Centre, Cameroon",Méfou-et-Akono,Non renseigné,Nkolbiyen,3.8667,11.5167
+388,CENTRE,CM-CE,"Centre, Cameroon",Méfou-et-Akono,Non renseigné,Non renseigné,3.8667,11.5167
+389,CENTRE,CM-CE,"Centre, Cameroon",Méfou-et-Akono,Non renseigné,Ongot,3.8667,11.5167
+390,CENTRE,CM-CE,"Centre, Cameroon",Méfou-et-Akono,Non renseigné,d'Oveng-Mbankomo,3.8667,11.5167
+391,CENTRE,CM-CE,"Centre, Cameroon",Méfou-et-Akono,Non renseigné,mefomo,3.8667,11.5167
+392,CENTRE,CM-CE,"Centre, Cameroon",Non renseigné,Non renseigné,Non renseigné,3.8667,11.5167
+393,CENTRE,CM-CE,"Centre, Cameroon",Nyong-et-Mfoumou,Akonolinga,Akonolinga,3.8667,11.5167
+394,CENTRE,CM-CE,"Centre, Cameroon",Nyong-et-Mfoumou,Akonolinga,Non renseigné,3.8667,11.5167
+395,CENTRE,CM-CE,"Centre, Cameroon",Nyong-et-Mfoumou,Non renseigné,Akonolinga,3.8667,11.5167
+396,CENTRE,CM-CE,"Centre, Cameroon",Nyong-et-Mfoumou,Non renseigné,Ayos,3.8667,11.5167
+397,CENTRE,CM-CE,"Centre, Cameroon",Nyong-et-Mfoumou,Non renseigné,Non renseigné,3.8667,11.5167
+398,CENTRE,CM-CE,"Centre, Cameroon",Nyong-et-So'o,Mbalmayo,MENGUEME,3.8667,11.5167
+399,CENTRE,CM-CE,"Centre, Cameroon",Nyong-et-So'o,Mbalmayo,Non renseigné,3.8667,11.5167
+400,CENTRE,CM-CE,"Centre, Cameroon",Nyong-et-So'o,Non renseigné,Mbalmayo,3.8667,11.5167
+401,CENTRE,CM-CE,"Centre, Cameroon",Nyong-et-So'o,Non renseigné,Mengueme,3.8667,11.5167
+402,CENTRE,CM-CE,"Centre, Cameroon",Nyong-et-So'o,Non renseigné,Nkolmetet,3.8667,11.5167
+403,CENTRE,CM-CE,"Centre, Cameroon",Nyong-et-So'o,Non renseigné,Non renseigné,3.8667,11.5167
+404,CENTRE,CM-CE,"Centre, Cameroon",Nyong-et-So'o,Non renseigné,forêts,3.8667,11.5167
+405,EST,CM-ES,"East, Cameroon",Boumba-et-Ngoko,Gari-Gombo,Gari-Gombo,4.5833,13.6833
+406,EST,CM-ES,"East, Cameroon",Boumba-et-Ngoko,Non renseigné,Non renseigné,4.5833,13.6833
+407,EST,CM-ES,"East, Cameroon",Boumba-et-Ngoko,Yokadouma,Yokadouma,4.5833,13.6833
+408,EST,CM-ES,"East, Cameroon",Djérem,Bertoua,Bertoua,4.5833,13.6833
+409,EST,CM-ES,"East, Cameroon",Djérem,Bertoua II,Bertoua II,4.5833,13.6833
+410,EST,CM-ES,"East, Cameroon",Haut-Nyong,Abong-Mbang,Abong-Mbang,4.5833,13.6833
+411,EST,CM-ES,"East, Cameroon",Haut-Nyong,Dimako,Dimako,4.5833,13.6833
+412,EST,CM-ES,"East, Cameroon",Haut-Nyong,Doumé,Doumé,4.5833,13.6833
+413,EST,CM-ES,"East, Cameroon",Haut-Nyong,Lomié,Lomié,4.5833,13.6833
+414,EST,CM-ES,"East, Cameroon",Haut-Nyong,Mboma,Mboma,4.5833,13.6833
+415,EST,CM-ES,"East, Cameroon",Haut-Nyong,Messamena,Messamena,4.5833,13.6833
+416,EST,CM-ES,"East, Cameroon",Haut-Nyong,Ngoyla,Ngoyla,4.5833,13.6833
+417,EST,CM-ES,"East, Cameroon",Haut-Nyong,Non renseigné,Non renseigné,4.5833,13.6833
+418,EST,CM-ES,"East, Cameroon",Kadey,Batouri I,Batouri I,4.5833,13.6833
+419,EST,CM-ES,"East, Cameroon",Kadey,Ndélélé,Ndélélé,4.5833,13.6833
+420,EST,CM-ES,"East, Cameroon",Lom-et-Djérem,Belabo,Belabo,4.5833,13.6833
+421,EST,CM-ES,"East, Cameroon",Lom-et-Djérem,Bertoua,Bertoua,4.5833,13.6833
+422,EST,CM-ES,"East, Cameroon",Lom-et-Djérem,Bertoua II,Bertoua II,4.5833,13.6833
+423,EST,CM-ES,"East, Cameroon",Lom-et-Djérem,Bétare-Oya,Bétare-Oya,4.5833,13.6833
+424,EST,CM-ES,"East, Cameroon",Lom-et-Djérem,Diang,Diang,4.5833,13.6833
+425,EST,CM-ES,"East, Cameroon",Lom-et-Djérem,Garoua-Boulai,Garoua-Boulai,4.5833,13.6833
+426,EST,CM-ES,"East, Cameroon",Lom-et-Djérem,Mandjou,Mandjou,4.5833,13.6833
+427,EST,CM-ES,"East, Cameroon",Lom-et-Djérem,Ngoura,Ngoura,4.5833,13.6833
+428,EST,CM-ES,"East, Cameroon",Lom-et-Djérem,Non renseigné,Bertoua,4.5833,13.6833
+429,EST,CM-ES,"East, Cameroon",Lom-et-Djérem,Non renseigné,Letta,4.5833,13.6833
+430,EST,CM-ES,"East, Cameroon",Lom-et-Djérem,Non renseigné,Non renseigné,4.5833,13.6833
+431,EST,CM-ES,"East, Cameroon",Non renseigné,Non renseigné,Non renseigné,4.5833,13.6833
+432,EXTRÊME-NORD,CM-EN,"Far North, Cameroon",Diamaré,Dargala,Dargala,10.591,14.3159
+433,EXTRÊME-NORD,CM-EN,"Far North, Cameroon",Diamaré,Maroua I,Maroua I,10.591,14.3159
+434,EXTRÊME-NORD,CM-EN,"Far North, Cameroon",Diamaré,Maroua II,Maroua II,10.591,14.3159
+435,EXTRÊME-NORD,CM-EN,"Far North, Cameroon",Diamaré,Maroua III,Maroua III,10.591,14.3159
+436,EXTRÊME-NORD,CM-EN,"Far North, Cameroon",Diamaré,Pette,Pette,10.591,14.3159
+437,EXTRÊME-NORD,CM-EN,"Far North, Cameroon",Logone-et-Chari,Fotokol,Fotokol,10.591,14.3159
+438,EXTRÊME-NORD,CM-EN,"Far North, Cameroon",Logone-et-Chari,Goulfey,Goulfey,10.591,14.3159
+439,EXTRÊME-NORD,CM-EN,"Far North, Cameroon",Logone-et-Chari,Kousséri,Kousséri,10.591,14.3159
+440,EXTRÊME-NORD,CM-EN,"Far North, Cameroon",Logone-et-Chari,Makary,Makary,10.591,14.3159
+441,EXTRÊME-NORD,CM-EN,"Far North, Cameroon",Mayo-Kani,Guidiguis,Guidiguis,10.591,14.3159
+442,EXTRÊME-NORD,CM-EN,"Far North, Cameroon",Mayo-Kani,Kaélé,Kaélé,10.591,14.3159
+443,EXTRÊME-NORD,CM-EN,"Far North, Cameroon",Mayo-Kani,Mindif,Mindif,10.591,14.3159
+444,EXTRÊME-NORD,CM-EN,"Far North, Cameroon",Mayo-Kani,Non renseigné,Non renseigné,10.591,14.3159
+445,EXTRÊME-NORD,CM-EN,"Far North, Cameroon",Mayo-Sava,Mora,Mora,10.591,14.3159
+446,EXTRÊME-NORD,CM-EN,"Far North, Cameroon",Mayo-Sava,Tokombéré,Tokombéré,10.591,14.3159
+447,EXTRÊME-NORD,CM-EN,"Far North, Cameroon",Mayo-Tsanaga,Koza,Koza,10.591,14.3159
+448,EXTRÊME-NORD,CM-EN,"Far North, Cameroon",Mayo-Tsanaga,Mokolo,Mokolo,10.591,14.3159
+449,EXTRÊME-NORD,CM-EN,"Far North, Cameroon",Mayo-Tsanaga,Non renseigné,Non renseigné,10.591,14.3159
+450,EXTRÊME-NORD,CM-EN,"Far North, Cameroon",Non renseigné,Non renseigné,Non renseigné,10.591,14.3159
+451,LITTORAL,CM-LT,"Littoral, Cameroon",Moungo,Bare-Bakem,BAKWAT,4.0511,9.7679
+452,LITTORAL,CM-LT,"Littoral, Cameroon",Moungo,Bare-Bakem,Bare-Bakem,4.0511,9.7679
+453,LITTORAL,CM-LT,"Littoral, Cameroon",Moungo,Bare-Bakem,Barre Mbeng,4.0511,9.7679
+454,LITTORAL,CM-LT,"Littoral, Cameroon",Moungo,Bare-Bakem,Baré,4.0511,9.7679
+455,LITTORAL,CM-LT,"Littoral, Cameroon",Moungo,Dibombari,Dibombari,4.0511,9.7679
+456,LITTORAL,CM-LT,"Littoral, Cameroon",Moungo,Ebone,Ebone,4.0511,9.7679
+457,LITTORAL,CM-LT,"Littoral, Cameroon",Moungo,Ebone,NDoungue,4.0511,9.7679
+458,LITTORAL,CM-LT,"Littoral, Cameroon",Moungo,Fiko,Fiko,4.0511,9.7679
+459,LITTORAL,CM-LT,"Littoral, Cameroon",Moungo,Fiko,Mangamba,4.0511,9.7679
+460,LITTORAL,CM-LT,"Littoral, Cameroon",Moungo,Loum,Kwata à Loum,4.0511,9.7679
+461,LITTORAL,CM-LT,"Littoral, Cameroon",Moungo,Loum,LOUM,4.0511,9.7679
+462,LITTORAL,CM-LT,"Littoral, Cameroon",Moungo,Loum,Loum,4.0511,9.7679
+463,LITTORAL,CM-LT,"Littoral, Cameroon",Moungo,Loum,Loum cie,4.0511,9.7679
+464,LITTORAL,CM-LT,"Littoral, Cameroon",Moungo,Loum,babong,4.0511,9.7679
+465,LITTORAL,CM-LT,"Littoral, Cameroon",Moungo,Manjo,Manjo,4.0511,9.7679
+466,LITTORAL,CM-LT,"Littoral, Cameroon",Moungo,Mbanga,Mbanga,4.0511,9.7679
+467,LITTORAL,CM-LT,"Littoral, Cameroon",Moungo,Melong,MELONG,4.0511,9.7679
+468,LITTORAL,CM-LT,"Littoral, Cameroon",Moungo,Melong,Mbokambo,4.0511,9.7679
+469,LITTORAL,CM-LT,"Littoral, Cameroon",Moungo,Melong,Melong,4.0511,9.7679
+470,LITTORAL,CM-LT,"Littoral, Cameroon",Moungo,Mombo,Mombo,4.0511,9.7679
+471,LITTORAL,CM-LT,"Littoral, Cameroon",Moungo,Nionako,Bakwat,4.0511,9.7679
+472,LITTORAL,CM-LT,"Littoral, Cameroon",Moungo,Nionako,Ebone,4.0511,9.7679
+473,LITTORAL,CM-LT,"Littoral, Cameroon",Moungo,Nionako,Nionako,4.0511,9.7679
+474,LITTORAL,CM-LT,"Littoral, Cameroon",Moungo,Njombé-Penja,Njombé-Penja,4.0511,9.7679
+475,LITTORAL,CM-LT,"Littoral, Cameroon",Moungo,Nkonasamba III,Nkonasamba III,4.0511,9.7679
+476,LITTORAL,CM-LT,"Littoral, Cameroon",Moungo,Nkongsamba I,Nkongsamba I,4.0511,9.7679
+477,LITTORAL,CM-LT,"Littoral, Cameroon",Moungo,Nkongsamba I,nkongsamba,4.0511,9.7679
+478,LITTORAL,CM-LT,"Littoral, Cameroon",Moungo,Nkongsamba II,EKANTE,4.0511,9.7679
+479,LITTORAL,CM-LT,"Littoral, Cameroon",Moungo,Nkongsamba II,Nkongsamba II,4.0511,9.7679
+480,LITTORAL,CM-LT,"Littoral, Cameroon",Moungo,Non renseigné,MATOUKE,4.0511,9.7679
+481,LITTORAL,CM-LT,"Littoral, Cameroon",Moungo,Non renseigné,MUYUKA,4.0511,9.7679
+482,LITTORAL,CM-LT,"Littoral, Cameroon",Moungo,Non renseigné,Non renseigné,4.0511,9.7679
+483,LITTORAL,CM-LT,"Littoral, Cameroon",Moungo,Non renseigné,kombe,4.0511,9.7679
+484,LITTORAL,CM-LT,"Littoral, Cameroon",Moungo,Yabassi,BAJEM,4.0511,9.7679
+485,LITTORAL,CM-LT,"Littoral, Cameroon",Nkam,Nkondjock,Nkondjock,4.0511,9.7679
+486,LITTORAL,CM-LT,"Littoral, Cameroon",Nkam,Non renseigné,Non renseigné,4.0511,9.7679
+487,LITTORAL,CM-LT,"Littoral, Cameroon",Nkam,Yabassi,Yabassi,4.0511,9.7679
+488,LITTORAL,CM-LT,"Littoral, Cameroon",Nkam,Yingui,Yingui,4.0511,9.7679
+489,LITTORAL,CM-LT,"Littoral, Cameroon",Non renseigné,Non renseigné,Non renseigné,4.0511,9.7679
+490,LITTORAL,CM-LT,"Littoral, Cameroon",Sanaga-Maritime,Edéa I,EDEA,4.0511,9.7679
+491,LITTORAL,CM-LT,"Littoral, Cameroon",Sanaga-Maritime,Edéa I,Edéa I,4.0511,9.7679
+492,LITTORAL,CM-LT,"Littoral, Cameroon",Sanaga-Maritime,Edéa II,Edéa II,4.0511,9.7679
+493,LITTORAL,CM-LT,"Littoral, Cameroon",Wouri,Douala I,Douala I,4.0511,9.7679
+494,LITTORAL,CM-LT,"Littoral, Cameroon",Wouri,Douala III,Douala III,4.0511,9.7679
+495,LITTORAL,CM-LT,"Littoral, Cameroon",Wouri,Douala IV,Douala IV,4.0511,9.7679
+496,LITTORAL,CM-LT,"Littoral, Cameroon",Wouri,Douala Il,Douala Il,4.0511,9.7679
+497,LITTORAL,CM-LT,"Littoral, Cameroon",Wouri,Douala V,Douala V,4.0511,9.7679
+498,LITTORAL,CM-LT,"Littoral, Cameroon",Wouri,Non renseigné,Non renseigné,4.0511,9.7679
+499,NORD,CM-NO,"North, Cameroon",Bénoué,Bare-Bakem,Mayo Hourna,9.3014,13.3977
+500,NORD,CM-NO,"North, Cameroon",Bénoué,Bascheo,Bascheo,9.3014,13.3977
+501,NORD,CM-NO,"North, Cameroon",Bénoué,Basheo,Basheo,9.3014,13.3977
+502,NORD,CM-NO,"North, Cameroon",Bénoué,Bibémi,Bibémi,9.3014,13.3977
+503,NORD,CM-NO,"North, Cameroon",Bénoué,Dembo,DEMBO,9.3014,13.3977
+504,NORD,CM-NO,"North, Cameroon",Bénoué,Dembo,Dembo,9.3014,13.3977
+505,NORD,CM-NO,"North, Cameroon",Bénoué,Demsa,DEMSA,9.3014,13.3977
+506,NORD,CM-NO,"North, Cameroon",Bénoué,Demsa,Demsa,9.3014,13.3977
+507,NORD,CM-NO,"North, Cameroon",Bénoué,Dja,DJALINGO,9.3014,13.3977
+508,NORD,CM-NO,"North, Cameroon",Bénoué,Garoua I,Garoua I,9.3014,13.3977
+509,NORD,CM-NO,"North, Cameroon",Bénoué,Garoua I+CC1994:C2015,Garoua I+CC1994:C2015,9.3014,13.3977
+510,NORD,CM-NO,"North, Cameroon",Bénoué,Garoua II,Garoua II,9.3014,13.3977
+511,NORD,CM-NO,"North, Cameroon",Bénoué,Garoua III,Doumo,9.3014,13.3977
+512,NORD,CM-NO,"North, Cameroon",Bénoué,Garoua III,Garoua III,9.3014,13.3977
+513,NORD,CM-NO,"North, Cameroon",Bénoué,Lagdo,Lagdo,9.3014,13.3977
+514,NORD,CM-NO,"North, Cameroon",Bénoué,Non renseigné,Bascheo,9.3014,13.3977
+515,NORD,CM-NO,"North, Cameroon",Bénoué,Non renseigné,Bibémi,9.3014,13.3977
+516,NORD,CM-NO,"North, Cameroon",Bénoué,Non renseigné,Démo,9.3014,13.3977
+517,NORD,CM-NO,"North, Cameroon",Bénoué,Non renseigné,Garoua,9.3014,13.3977
+518,NORD,CM-NO,"North, Cameroon",Bénoué,Non renseigné,Mayo Hourna,9.3014,13.3977
+519,NORD,CM-NO,"North, Cameroon",Bénoué,Non renseigné,Non renseigné,9.3014,13.3977
+520,NORD,CM-NO,"North, Cameroon",Bénoué,Non renseigné,Nord,9.3014,13.3977
+521,NORD,CM-NO,"North, Cameroon",Bénoué,Non renseigné,Poli,9.3014,13.3977
+522,NORD,CM-NO,"North, Cameroon",Bénoué,Pitoa,PITOA,9.3014,13.3977
+523,NORD,CM-NO,"North, Cameroon",Bénoué,Pitoa,Pitoa,9.3014,13.3977
+524,NORD,CM-NO,"North, Cameroon",Bénoué,Tchéboa,Ngong,9.3014,13.3977
+525,NORD,CM-NO,"North, Cameroon",Bénoué,Tchéboa,Tchéboa,9.3014,13.3977
+526,NORD,CM-NO,"North, Cameroon",Faro,Poli,Poli,9.3014,13.3977
+527,NORD,CM-NO,"North, Cameroon",Mayo-Louti,Figuil,Figuil,9.3014,13.3977
+528,NORD,CM-NO,"North, Cameroon",Mayo-Louti,Figuil,MINDJIWO,9.3014,13.3977
+529,NORD,CM-NO,"North, Cameroon",Mayo-Louti,Guider,BIDZAR,9.3014,13.3977
+530,NORD,CM-NO,"North, Cameroon",Mayo-Louti,Guider,BOURWAY,9.3014,13.3977
+531,NORD,CM-NO,"North, Cameroon",Mayo-Louti,Guider,Casser,9.3014,13.3977
+532,NORD,CM-NO,"North, Cameroon",Mayo-Louti,Guider,DOUMO GUIDER,9.3014,13.3977
+533,NORD,CM-NO,"North, Cameroon",Mayo-Louti,Guider,GUIDER,9.3014,13.3977
+534,NORD,CM-NO,"North, Cameroon",Mayo-Louti,Guider,Guider,9.3014,13.3977
+535,NORD,CM-NO,"North, Cameroon",Mayo-Louti,Guider,MOUSGOY GUIDER,9.3014,13.3977
+536,NORD,CM-NO,"North, Cameroon",Mayo-Louti,Guider,Ouro Alhadi,9.3014,13.3977
+537,NORD,CM-NO,"North, Cameroon",Mayo-Louti,Guider,Soukoudou,9.3014,13.3977
+538,NORD,CM-NO,"North, Cameroon",Mayo-Louti,Mayo-Oulo,Mayo Oulo,9.3014,13.3977
+539,NORD,CM-NO,"North, Cameroon",Mayo-Louti,Mayo-Oulo,Mayo-Oulo,9.3014,13.3977
+540,NORD,CM-NO,"North, Cameroon",Non renseigné,Non renseigné,Non renseigné,9.3014,13.3977
+541,NORD-OUEST,CM-NW,"North-West, Cameroon",Meme,Kumba I,Meme,5.9597,10.146
+542,NORD-OUEST,CM-NW,"North-West, Cameroon",Non renseigné,Non renseigné,Non renseigné,5.9597,10.146
+543,OUEST,CM-OU,"West, Cameroon",Bamboutos,Babessi,Babessi,5.4778,10.4176
+544,OUEST,CM-OU,"West, Cameroon",Bamboutos,Mbouda,Bamendjo,5.4778,10.4176
+545,OUEST,CM-OU,"West, Cameroon",Bamboutos,Mbouda,Batoula,5.4778,10.4176
+546,OUEST,CM-OU,"West, Cameroon",Bamboutos,Mbouda,Mbouda,5.4778,10.4176
+547,OUEST,CM-OU,"West, Cameroon",Bamboutos,Penka-Michel,Penka-Michel,5.4778,10.4176
+548,OUEST,CM-OU,"West, Cameroon",Hauts-Plateaux,Baham,BATIE,5.4778,10.4176
+549,OUEST,CM-OU,"West, Cameroon",Hauts-Plateaux,Baham,Baham,5.4778,10.4176
+550,OUEST,CM-OU,"West, Cameroon",Koung-Khi,Non renseigné,Bandjoun,5.4778,10.4176
+551,OUEST,CM-OU,"West, Cameroon",Koung-Khi,Non renseigné,Koung-Khi,5.4778,10.4176
+552,OUEST,CM-OU,"West, Cameroon",Koung-Khi,Non renseigné,Urbain,5.4778,10.4176
+553,OUEST,CM-OU,"West, Cameroon",Koung-Khi,Non renseigné,koung khi,5.4778,10.4176
+554,OUEST,CM-OU,"West, Cameroon",Menoua,Baham,Baham,5.4778,10.4176
+555,OUEST,CM-OU,"West, Cameroon",Menoua,Dschang,ABACK NKA,5.4778,10.4176
+556,OUEST,CM-OU,"West, Cameroon",Menoua,Dschang,BAKASSA BANBOA,5.4778,10.4176
+557,OUEST,CM-OU,"West, Cameroon",Menoua,Dschang,BALEVENG,5.4778,10.4176
+558,OUEST,CM-OU,"West, Cameroon",Menoua,Dschang,BAMENDOU,5.4778,10.4176
+559,OUEST,CM-OU,"West, Cameroon",Menoua,Dschang,BATSINLA,5.4778,10.4176
+560,OUEST,CM-OU,"West, Cameroon",Menoua,Dschang,DSCHANG,5.4778,10.4176
+561,OUEST,CM-OU,"West, Cameroon",Menoua,Dschang,Dschang,5.4778,10.4176
+562,OUEST,CM-OU,"West, Cameroon",Menoua,Dschang,FOKAMEZO,5.4778,10.4176
+563,OUEST,CM-OU,"West, Cameroon",Menoua,Dschang,FONDONERA,5.4778,10.4176
+564,OUEST,CM-OU,"West, Cameroon",Menoua,Dschang,FOREKECHA,5.4778,10.4176
+565,OUEST,CM-OU,"West, Cameroon",Menoua,Dschang,FOTETSA,5.4778,10.4176
+566,OUEST,CM-OU,"West, Cameroon",Menoua,Dschang,LIOUNLI DSCHANG,5.4778,10.4176
+567,OUEST,CM-OU,"West, Cameroon",Menoua,Dschang,LITIEU,5.4778,10.4176
+568,OUEST,CM-OU,"West, Cameroon",Menoua,Dschang,MAKONG,5.4778,10.4176
+569,OUEST,CM-OU,"West, Cameroon",Menoua,Dschang,TCHOUPSI ZINTCHEUT,5.4778,10.4176
+570,OUEST,CM-OU,"West, Cameroon",Menoua,Dschang,ZENMEH,5.4778,10.4176
+571,OUEST,CM-OU,"West, Cameroon",Menoua,Dschang,foumban,5.4778,10.4176
+572,OUEST,CM-OU,"West, Cameroon",Mifi,Bafoussam I,Bafoussam I,5.4778,10.4176
+573,OUEST,CM-OU,"West, Cameroon",Mifi,Bafoussam I,Djunang,5.4778,10.4176
+574,OUEST,CM-OU,"West, Cameroon",Mifi,Bafoussam I,NDIENGDAM,5.4778,10.4176
+575,OUEST,CM-OU,"West, Cameroon",Mifi,Bafoussam II,Bafoussam II,5.4778,10.4176
+576,OUEST,CM-OU,"West, Cameroon",Mifi,Bafoussam III,Bafoussam III,5.4778,10.4176
+577,OUEST,CM-OU,"West, Cameroon",Ndé,Bangangte,Bangangte,5.4778,10.4176
+578,OUEST,CM-OU,"West, Cameroon",Non renseigné,Non renseigné,Non renseigné,5.4778,10.4176
+579,OUEST,CM-OU,"West, Cameroon",Noun,Foumban,Foumban,5.4778,10.4176
+580,OUEST,CM-OU,"West, Cameroon",Noun,Foumban,Koupa,5.4778,10.4176
+581,OUEST,CM-OU,"West, Cameroon",Noun,Foumban,Sin Foumban,5.4778,10.4176
+582,OUEST,CM-OU,"West, Cameroon",Noun,Foumbot,Foumbot,5.4778,10.4176
+583,OUEST,CM-OU,"West, Cameroon",Noun,Koutaba,Koutaba,5.4778,10.4176
+584,OUEST,CM-OU,"West, Cameroon",Noun,Koutaba,koutaba,5.4778,10.4176
+585,OUEST,CM-OU,"West, Cameroon",Noun,Mbouda,Bamendjingha,5.4778,10.4176
+586,OUEST,CM-OU,"West, Cameroon",Noun,Non renseigné,Batoufam,5.4778,10.4176
+587,SUD,CM-SU,"South, Cameroon",Dja-et-Lobo,Non renseigné,Meyonmessi,2.9,11.15
+588,SUD,CM-SU,"South, Cameroon",Dja-et-Lobo,Non renseigné,Non renseigné,2.9,11.15
+589,SUD,CM-SU,"South, Cameroon",Dja-et-Lobo,Non renseigné,Sangmelima,2.9,11.15
+590,SUD,CM-SU,"South, Cameroon",Dja-et-Lobo,Non renseigné,Zoétélé,2.9,11.15
+591,SUD,CM-SU,"South, Cameroon",Mvila,Non renseigné,Ebolowa,2.9,11.15
+592,SUD,CM-SU,"South, Cameroon",Mvila,Non renseigné,Efoulan,2.9,11.15
+593,SUD,CM-SU,"South, Cameroon",Mvila,Non renseigné,Non renseigné,2.9,11.15
+594,SUD,CM-SU,"South, Cameroon",Non renseigné,Non renseigné,Non renseigné,2.9,11.15
+595,SUD,CM-SU,"South, Cameroon",Océan,Non renseigné,Non renseigné,2.9,11.15
+596,SUD,CM-SU,"South, Cameroon",Vallée-du-Ntem,Ambam,Ambam,2.9,11.15
+597,SUD,CM-SU,"South, Cameroon",Vallée-du-Ntem,Non renseigné,Non renseigné,2.9,11.15
+598,SUD-OUEST,CM-SW,"South-West, Cameroon",Fako,Buea,Buea,4.1527,9.241
+599,SUD-OUEST,CM-SW,"South-West, Cameroon",Fako,Limbé I,Limbé I,4.1527,9.241
+600,SUD-OUEST,CM-SW,"South-West, Cameroon",Fako,Limbé II,Limbé II,4.1527,9.241
+601,SUD-OUEST,CM-SW,"South-West, Cameroon",Fako,Non renseigné,Non renseigné,4.1527,9.241
+602,SUD-OUEST,CM-SW,"South-West, Cameroon",Fako,Tiko,Tiko,4.1527,9.241
+603,SUD-OUEST,CM-SW,"South-West, Cameroon",Faro,Limbé I,Limbé I,4.1527,9.241
+604,SUD-OUEST,CM-SW,"South-West, Cameroon",Koupé-Manengouba,Bangem,Bangem,4.1527,9.241
+605,SUD-OUEST,CM-SW,"South-West, Cameroon",Koupé-Manengouba,Nguti,Nguti,4.1527,9.241
+606,SUD-OUEST,CM-SW,"South-West, Cameroon",Lebialem,Fontem,Fontem,4.1527,9.241
+607,SUD-OUEST,CM-SW,"South-West, Cameroon",Lebialem,Non renseigné,Non renseigné,4.1527,9.241
+608,SUD-OUEST,CM-SW,"South-West, Cameroon",Manyu,Mamfe,Mamfe,4.1527,9.241
+609,SUD-OUEST,CM-SW,"South-West, Cameroon",Meme,Konye,Konye,4.1527,9.241
+610,SUD-OUEST,CM-SW,"South-West, Cameroon",Meme,Kumba I,Kumba I,4.1527,9.241
+611,SUD-OUEST,CM-SW,"South-West, Cameroon",Meme,Kumba III,Kumba III,4.1527,9.241
+612,SUD-OUEST,CM-SW,"South-West, Cameroon",Meme,Kumba Il,Kumba Il,4.1527,9.241
+613,SUD-OUEST,CM-SW,"South-West, Cameroon",Meme,Mamfe,Mamfe,4.1527,9.241
+614,SUD-OUEST,CM-SW,"South-West, Cameroon",Meme,Mbonge,Mbonge,4.1527,9.241
+615,SUD-OUEST,CM-SW,"South-West, Cameroon",Meme,Non renseigné,Non renseigné,4.1527,9.241
+616,SUD-OUEST,CM-SW,"South-West, Cameroon",Ndian,Ekondo Titi,Ekondo Titi,4.1527,9.241
+617,SUD-OUEST,CM-SW,"South-West, Cameroon",Ndian,Mundemba,Mundemba,4.1527,9.241
+618,SUD-OUEST,CM-SW,"South-West, Cameroon",Non renseigné,Non renseigné,Non renseigné,4.1527,9.241

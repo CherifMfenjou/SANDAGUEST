@@ -1,0 +1,125 @@
+% Package LaTeX pour les documents A4 (Syllabus, Guide formateur, Cahier participant, etc.)
+% Couleurs du logo AEFAS (Vert #006B00, Noir #141414, Gris #5A5A5A), sobre et professionnel.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{aefas_doc}[2026/11/12 Style Document AEFAS UY1]
+
+\RequirePackage[utf8]{inputenc}
+\RequirePackage[T1]{fontenc}
+\RequirePackage[french]{babel}
+\RequirePackage{lmodern}
+\RequirePackage{microtype}
+\RequirePackage[a4paper,top=2.4cm,bottom=2.2cm,left=2.0cm,right=2.0cm,headheight=1.1cm]{geometry}
+\RequirePackage{graphicx}
+\RequirePackage{xcolor}
+\RequirePackage{booktabs}
+\RequirePackage{tabularx}
+\RequirePackage{longtable}
+\RequirePackage{array}
+\RequirePackage{colortbl}
+\RequirePackage{enumitem}
+\RequirePackage{fancyhdr}
+\RequirePackage{titlesec}
+\RequirePackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+\RequirePackage[colorlinks=true,linkcolor=aefasgreen,urlcolor=aefasgreen,citecolor=aefasgreen]{hyperref}
+
+% Palette officielle AEFAS (sobre, sans couleurs criardes)
+\definecolor{aefasgreen}{HTML}{006B00}
+\definecolor{aefasgreendark}{HTML}{004D00}
+\definecolor{aefasgreenlight}{HTML}{F2F7F2}
+\definecolor{aefasblack}{HTML}{141414}
+\definecolor{aefasgrey}{HTML}{5A5A5A}
+\definecolor{aefaslightgrey}{HTML}{F6F6F6}
+\definecolor{aefasborder}{HTML}{CCCCCC}
+
+\color{aefasblack}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlist[itemize]{label=\textcolor{aefasgreen}{\textbullet},topsep=2pt,itemsep=2pt,leftmargin=1.4em}
+\setlist[enumerate]{topsep=2pt,itemsep=2pt,leftmargin=1.6em}
+
+% Titres sobres avec filet vert AEFAS
+\titleformat{\section}
+  {\Large\bfseries\color{aefasgreen}}
+  {\thesection.}{0.5em}{}[\vspace{2pt}{\color{aefasgreen}\titlerule[0.8pt]}]
+\titlespacing*{\section}{0pt}{14pt}{6pt}
+
+\titleformat{\subsection}
+  {\large\bfseries\color{aefasblack}}
+  {\thesubsection.}{0.5em}{}
+\titlespacing*{\subsection}{0pt}{10pt}{4pt}
+
+\titleformat{\subsubsection}
+  {\normalsize\bfseries\color{aefasgrey}}
+  {\thesubsubsection.}{0.5em}{}
+\titlespacing*{\subsubsection}{0pt}{7pt}{3pt}
+
+% En-tête et pied de page institutionnels
+\newcommand{\aefasdoctitle}{AI BOOST CAMP}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{%
+  \raisebox{-0.22cm}{\includegraphics[height=0.75cm]{logo_aefas.png}}\hspace{0.25cm}%
+  {\footnotesize\textbf{\color{aefasgreen}AEFAS $\cdot$ Université de Yaoundé I} $\vert$ \color{aefasgrey}\aefasdoctitle}%
+}
+\fancyhead[R]{%
+  {\footnotesize\color{aefasgrey}SMART STUDENT 2.0}\hspace{0.25cm}%
+  \raisebox{-0.22cm}{\includegraphics[height=0.75cm]{logo_uy1.png}}%
+}
+\fancyfoot[L]{\scriptsize\color{aefasgrey}Séminaire de formation AEFAS $\cdot$ CUTI, Université de Yaoundé I (13 et 14 novembre 2026)}
+\fancyfoot[R]{\scriptsize\textbf{\color{aefasgreen}Page \thepage}}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{aefasgreen}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\footrule}{\hbox to\headwidth{\color{aefasborder}\leaders\hrule height \footrulewidth\hfill}}
+
+% Encadrés sobres
+\newtcolorbox{aefasbox}[1][]{%
+  enhanced,breakable,
+  colback=aefasgreenlight,
+  colframe=aefasgreen,
+  colbacktitle=aefasgreen,
+  coltitle=white,
+  fonttitle=\bfseries\small,
+  title={#1},
+  boxrule=0.6pt,
+  arc=1.5pt,
+  left=8pt,right=8pt,top=6pt,bottom=6pt
+}
+
+\newtcolorbox{promptbox}[1][Prompt]{%
+  enhanced,breakable,
+  colback=aefaslightgrey,
+  colframe=aefasgrey,
+  colbacktitle=aefasgrey,
+  coltitle=white,
+  fonttitle=\bfseries\footnotesize,
+  title={#1},
+  boxrule=0.5pt,
+  arc=1.5pt,
+  left=8pt,right=8pt,top=6pt,bottom=6pt,
+  fontupper=\ttfamily\footnotesize\color{aefasblack}
+}
+
+% Bandeau de couverture institutionnel
+\newcommand{\aefascover}[3]{%
+  \begin{center}
+    \begin{tabularx}{\textwidth}{c X c}
+      \raisebox{-0.9cm}{\includegraphics[height=1.8cm]{logo_aefas.png}} &
+      \centering
+      {\small\textbf{UNIVERSITÉ DE YAOUNDÉ I $\cdot$ FACULTÉ DES SCIENCES}}\\[2pt]
+      {\footnotesize Association des Étudiants de la Faculté des Sciences (AEFAS)}\\[6pt]
+      {\LARGE\bfseries\color{aefasgreen} AI BOOST CAMP : SMART STUDENT 2.0}\\[3pt]
+      {\normalsize\bfseries #1}\\[2pt]
+      {\small\color{aefasgrey} #2}
+      &
+      \raisebox{-0.9cm}{\includegraphics[height=1.8cm]{logo_uy1.png}}
+    \end{tabularx}
+    \vspace{4pt}
+    {\color{aefasgreen}\rule{\textwidth}{1.2pt}}\\[3pt]
+    {\footnotesize\color{aefasgrey} #3}\\[2pt]
+    {\color{aefasborder}\rule{\textwidth}{0.4pt}}
+  \end{center}
+  \vspace{6pt}
+}
+

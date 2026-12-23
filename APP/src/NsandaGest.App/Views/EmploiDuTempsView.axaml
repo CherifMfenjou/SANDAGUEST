@@ -1,0 +1,303 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:NsandaGest.App.ViewModels"
+             xmlns:domain="clr-namespace:NsandaGest.Core.Domain;assembly=NsandaGest.Core"
+             x:Class="NsandaGest.App.Views.EmploiDuTempsView"
+             x:DataType="vm:EmploiDuTempsViewModel">
+    <UserControl.Styles>
+        <Style Selector="Button.celluleEdt">
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+            <Setter Property="HorizontalContentAlignment" Value="Left" />
+            <Setter Property="VerticalAlignment" Value="Stretch" />
+            <Setter Property="VerticalContentAlignment" Value="Top" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="Margin" Value="1" />
+            <Setter Property="CornerRadius" Value="10" />
+            <Setter Property="Background" Value="White" />
+            <Setter Property="BorderBrush" Value="#E4E7F2" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Cursor" Value="Hand" />
+        </Style>
+        <Style Selector="Button.celluleEdt:pointerover /template/ ContentPresenter">
+            <Setter Property="Background" Value="#F4F6FF" />
+            <Setter Property="CornerRadius" Value="10" />
+        </Style>
+        <Style Selector="Button.celluleEdt.vide">
+            <Setter Property="Background" Value="#F8F8FC" />
+            <Setter Property="BorderBrush" Value="#ECECF3" />
+            <Setter Property="BorderThickness" Value="1" />
+        </Style>
+        <Style Selector="Button.celluleEdt.vide:pointerover /template/ ContentPresenter">
+            <Setter Property="Background" Value="#EEF0FF" />
+            <Setter Property="CornerRadius" Value="10" />
+        </Style>
+        <Style Selector="Button.celluleEdt.selectionnee">
+            <Setter Property="Background" Value="#EEF0FF" />
+            <Setter Property="BorderBrush" Value="{StaticResource BrossePrimaire}" />
+            <Setter Property="BorderThickness" Value="2" />
+        </Style>
+        <Style Selector="Border.pauseEdt">
+            <Setter Property="Background" Value="#111827" />
+            <Setter Property="CornerRadius" Value="10" />
+            <Setter Property="Margin" Value="1" />
+            <Setter Property="MinHeight" Value="34" />
+        </Style>
+        <Style Selector="Border.enteteJour">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Padding" Value="8,0" />
+        </Style>
+    </UserControl.Styles>
+
+    <DockPanel Margin="22,8,22,22">
+        <Border DockPanel.Dock="Top" Classes="hero" Margin="0,0,0,12">
+            <Grid ColumnDefinitions="*,Auto">
+                <StackPanel Spacing="4">
+                    <TextBlock Text="{Binding Converter={StaticResource TexteUi}, ConverterParameter=edt.hero}"
+                               FontSize="22" FontWeight="Bold" Foreground="White" />
+                    <TextBlock Text="{Binding Converter={StaticResource TexteUi}, ConverterParameter=edt.lead}"
+                               FontSize="13" Foreground="#E0E7FF" TextWrapping="Wrap" />
+                </StackPanel>
+                <Border Grid.Column="1" Background="#33FFFFFF" CornerRadius="14" Padding="14,8"
+                        VerticalAlignment="Center">
+                    <TextBlock Text="{Binding ConsigneTexte}" FontSize="12" Foreground="White"
+                               TextWrapping="Wrap" MaxWidth="280" />
+                </Border>
+            </Grid>
+        </Border>
+
+        <Border DockPanel.Dock="Top" Classes="carte" Padding="14,12" Margin="0,0,0,12">
+            <Grid ColumnDefinitions="Auto,*,Auto">
+                <StackPanel Orientation="Horizontal" Spacing="12">
+                    <StackPanel>
+                        <TextBlock Text="{Binding Converter={StaticResource TexteUi}, ConverterParameter=edt.classe}"
+                                   Classes="libelleChamp" />
+                        <ComboBox ItemsSource="{Binding Classes}"
+                                  SelectedItem="{Binding ClasseSelectionnee}"
+                                  Width="200"
+                                  MinHeight="40">
+                            <ComboBox.ItemTemplate>
+                                <DataTemplate DataType="domain:ClasseInfo">
+                                    <TextBlock Text="{Binding Libelle}" />
+                                </DataTemplate>
+                            </ComboBox.ItemTemplate>
+                        </ComboBox>
+                    </StackPanel>
+                </StackPanel>
+                <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="8" VerticalAlignment="Bottom">
+                    <Button Classes="secondaire"
+                            Content="{Binding Converter={StaticResource TexteUi}, ConverterParameter=edt.telecharger}"
+                            Command="{Binding TelechargerCommand}"
+                            IsEnabled="{Binding ClasseSelectionnee, Converter={x:Static ObjectConverters.IsNotNull}}" />
+                    <Button Classes="primaire"
+                            Content="{Binding Converter={StaticResource TexteUi}, ConverterParameter=edt.imprimer}"
+                            Command="{Binding ImprimerCommand}"
+                            IsEnabled="{Binding ClasseSelectionnee, Converter={x:Static ObjectConverters.IsNotNull}}" />
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <Border DockPanel.Dock="Top"
+                Classes="alerteInfo"
+                Margin="0,0,0,12"
+                IsVisible="{Binding MessagePortee, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+            <TextBlock Text="{Binding MessagePortee}" TextWrapping="Wrap" />
+        </Border>
+
+        <Border DockPanel.Dock="Top"
+                Classes="alerteSucces"
+                Margin="0,0,0,12"
+                IsVisible="{Binding EstSucces}">
+            <TextBlock Text="{Binding MessageStatut}" Foreground="{StaticResource BrosseSucces}" TextWrapping="Wrap" />
+        </Border>
+
+        <Border DockPanel.Dock="Top"
+                Classes="alerteErreur"
+                Margin="0,0,0,12"
+                IsVisible="{Binding EstEchec}">
+            <TextBlock Text="{Binding MessageStatut}" Foreground="{StaticResource BrosseDanger}" TextWrapping="Wrap" />
+        </Border>
+
+        <Border DockPanel.Dock="Right"
+                Classes="carte"
+                Width="300"
+                Margin="14,0,0,0"
+                Padding="0"
+                IsVisible="{Binding PanneauOuvert}">
+            <DockPanel>
+                <Border DockPanel.Dock="Top"
+                        Background="#0B0B12"
+                        CornerRadius="18,18,0,0"
+                        Padding="16,14">
+                    <StackPanel Spacing="2">
+                        <TextBlock Text="{Binding Converter={StaticResource TexteUi}, ConverterParameter=edt.placer}"
+                                   FontWeight="Bold" FontSize="15" Foreground="White" />
+                        <TextBlock Text="{Binding TitrePanneau}" FontSize="12" Foreground="#C7D2FE" />
+                    </StackPanel>
+                </Border>
+                <StackPanel Margin="16" Spacing="12">
+                    <StackPanel>
+                        <TextBlock Text="{Binding Converter={StaticResource TexteUi}, ConverterParameter=edt.cours}"
+                                   Classes="libelleChamp" />
+                        <ComboBox ItemsSource="{Binding Affectations}"
+                                  SelectedItem="{Binding AffectationChoisie}">
+                            <ComboBox.ItemTemplate>
+                                <DataTemplate DataType="domain:AffectationInfo">
+                                    <TextBlock Text="{Binding LibelleCours}" TextWrapping="Wrap" />
+                                </DataTemplate>
+                            </ComboBox.ItemTemplate>
+                        </ComboBox>
+                        <TextBlock Text="{Binding Converter={StaticResource TexteUi}, ConverterParameter=edt.aucune.aff}"
+                                   FontSize="13"
+                                   Foreground="{StaticResource BrosseMuet}"
+                                   TextWrapping="Wrap"
+                                   Margin="0,6,0,0"
+                                   IsVisible="{Binding AucuneAffectation}" />
+                    </StackPanel>
+                    <StackPanel>
+                        <TextBlock Text="{Binding Converter={StaticResource TexteUi}, ConverterParameter=edt.salle}"
+                                   Classes="libelleChamp" />
+                        <TextBox Text="{Binding SalleSaisie}"
+                                 Watermark="{Binding Converter={StaticResource TexteUi}, ConverterParameter=edt.salle.ph}" />
+                    </StackPanel>
+                    <Button Classes="primaire"
+                            Content="{Binding Converter={StaticResource TexteUi}, ConverterParameter=edt.enregistrer}"
+                            Command="{Binding EnregistrerSeanceCommand}"
+                            HorizontalAlignment="Stretch" />
+                    <Button Classes="secondaire"
+                            Content="{Binding Converter={StaticResource TexteUi}, ConverterParameter=edt.retirer}"
+                            Command="{Binding RetirerSeanceCommand}"
+                            IsVisible="{Binding PeutRetirer}"
+                            HorizontalAlignment="Stretch" />
+                    <Button Classes="secondaire"
+                            Content="{Binding Converter={StaticResource TexteUi}, ConverterParameter=edt.fermer}"
+                            Command="{Binding FermerPanneauCommand}"
+                            HorizontalAlignment="Stretch" />
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <Border Classes="carte" Padding="0" ClipToBounds="True">
+            <DockPanel>
+                <Border DockPanel.Dock="Top"
+                        Background="#0B0B12"
+                        Height="48"
+                        CornerRadius="18,18,0,0">
+                    <Grid ColumnDefinitions="118,*">
+                        <TextBlock Text="{Binding Converter={StaticResource TexteUi}, ConverterParameter=edt.horaire}"
+                                   FontWeight="Bold" FontSize="12" Foreground="#C7D2FE"
+                                   VerticalAlignment="Center" Margin="16,0,0,0" />
+                        <UniformGrid Grid.Column="1" Columns="5">
+                            <TextBlock Text="{Binding Converter={StaticResource TexteUi}, ConverterParameter=edt.lundi}"
+                                       FontWeight="Bold" FontSize="13" Foreground="White"
+                                       HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            <TextBlock Text="{Binding Converter={StaticResource TexteUi}, ConverterParameter=edt.mardi}"
+                                       FontWeight="Bold" FontSize="13" Foreground="White"
+                                       HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            <TextBlock Text="{Binding Converter={StaticResource TexteUi}, ConverterParameter=edt.mercredi}"
+                                       FontWeight="Bold" FontSize="13" Foreground="White"
+                                       HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            <TextBlock Text="{Binding Converter={StaticResource TexteUi}, ConverterParameter=edt.jeudi}"
+                                       FontWeight="Bold" FontSize="13" Foreground="White"
+                                       HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            <TextBlock Text="{Binding Converter={StaticResource TexteUi}, ConverterParameter=edt.vendredi}"
+                                       FontWeight="Bold" FontSize="13" Foreground="White"
+                                       HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </UniformGrid>
+                    </Grid>
+                </Border>
+                <Border Height="3" DockPanel.Dock="Top" Background="{StaticResource BrossePrimaire}" />
+
+                <TextBlock Text="{Binding Converter={StaticResource TexteUi}, ConverterParameter=edt.vide}"
+                           Foreground="{StaticResource BrosseMuet}"
+                           Margin="16"
+                           IsVisible="{Binding AucuneLigne}" />
+
+                <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                    <ItemsControl ItemsSource="{Binding Lignes}" Margin="8">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate DataType="vm:LigneEdtItem">
+                                <Grid ColumnDefinitions="118,*" MinHeight="{Binding HauteurLigne}" Margin="0,2">
+                                    <Border Background="#F4F6FF" CornerRadius="10" Margin="1" Padding="10,6">
+                                        <StackPanel VerticalAlignment="Center">
+                                            <TextBlock Text="{Binding HeureTexte}"
+                                                       FontWeight="Bold" FontSize="12"
+                                                       Foreground="#111827" />
+                                            <TextBlock Text="{Binding LibelleTexte}"
+                                                       FontSize="11"
+                                                       Foreground="#6B7280" />
+                                        </StackPanel>
+                                    </Border>
+
+                                    <Border Grid.Column="1"
+                                            Classes="pauseEdt"
+                                            IsVisible="{Binding EstPause}">
+                                        <TextBlock Text="{Binding PauseTexte}"
+                                                   FontSize="12"
+                                                   FontWeight="SemiBold"
+                                                   Foreground="White"
+                                                   HorizontalAlignment="Center"
+                                                   VerticalAlignment="Center" />
+                                    </Border>
+
+                                    <ItemsControl Grid.Column="1"
+                                                  ItemsSource="{Binding Cellules}"
+                                                  IsVisible="{Binding !EstPause}">
+                                        <ItemsControl.ItemsPanel>
+                                            <ItemsPanelTemplate>
+                                                <UniformGrid Columns="5" Rows="1" />
+                                            </ItemsPanelTemplate>
+                                        </ItemsControl.ItemsPanel>
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate DataType="vm:CelluleEdtItem">
+                                                <Button Classes="celluleEdt"
+                                                        Classes.vide="{Binding EstVide}"
+                                                        Classes.selectionnee="{Binding EstSelectionnee}"
+                                                        Command="{Binding $parent[UserControl].((vm:EmploiDuTempsViewModel)DataContext).SelectionnerCelluleCommand}"
+                                                        CommandParameter="{Binding}">
+                                                    <Grid ColumnDefinitions="4,*">
+                                                        <Border Background="{StaticResource BrossePrimaire}"
+                                                                CornerRadius="10,0,0,10"
+                                                                IsVisible="{Binding EstOccupee}" />
+                                                        <StackPanel Grid.Column="1" Spacing="3" Margin="10,8,8,8">
+                                                            <TextBlock Text="{Binding MatiereTexte}"
+                                                                       FontWeight="Bold"
+                                                                       FontSize="13"
+                                                                       Foreground="#0B0B12"
+                                                                       TextWrapping="Wrap"
+                                                                       IsVisible="{Binding EstOccupee}" />
+                                                            <TextBlock Text="{Binding EnseignantTexte}"
+                                                                       FontSize="11"
+                                                                       Foreground="#6B7280"
+                                                                       TextWrapping="Wrap"
+                                                                       IsVisible="{Binding EstOccupee}" />
+                                                            <Border Background="#EEF0FF"
+                                                                    CornerRadius="8"
+                                                                    Padding="8,2"
+                                                                    HorizontalAlignment="Left"
+                                                                    IsVisible="{Binding SalleTexte, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+                                                                <TextBlock Text="{Binding SalleTexte}"
+                                                                           FontSize="11"
+                                                                           FontWeight="SemiBold"
+                                                                           Foreground="{StaticResource BrossePrimaire}" />
+                                                            </Border>
+                                                            <TextBlock Text="{Binding Converter={StaticResource TexteUi}, ConverterParameter=edt.ajouter}"
+                                                                       FontSize="12"
+                                                                       Foreground="#9CA3AF"
+                                                                       HorizontalAlignment="Center"
+                                                                       Margin="0,10,0,0"
+                                                                       IsVisible="{Binding AfficherAjouter}" />
+                                                        </StackPanel>
+                                                    </Grid>
+                                                </Button>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+            </DockPanel>
+        </Border>
+    </DockPanel>
+</UserControl>

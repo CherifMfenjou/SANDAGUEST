@@ -1,0 +1,43 @@
+#=====================================================================
+# NSANDA-GEST - FEUILLE DE NOTES SEQUENTIELLE (Mode A - collecte par cle USB)
+# COLLEGE POLYVALENT BILINGUE NSANDAMOUN - Excellence - Discipline - Reussite
+#---------------------------------------------------------------------
+# LOT           : LOT-2026-S2-3EMEA-MATH-0007
+# ANNEE         : 2026-2027
+# SEQUENCE      : 2 (du 27/10/2026 au 12/12/2026)
+# CLASSE        : 3eme A            EFFECTIF : 6
+# MATIERE       : Mathematiques     BAREME : 20        COEFFICIENT : 5
+# ENSEIGNANT    : NJOYA Ibrahim
+# GENERE LE     : 27/10/2026 a 08:15 par MFOMO Alice (Censeur)
+# A RETOURNER AU PLUS TARD LE : 19/12/2026
+# SCEAU HMAC    : 9f2c41ae7b6d08e5c3a19f74b2d8e6017c5a93fb4e2d7108a6c9b35f810e4a27
+#---------------------------------------------------------------------
+# COMMENT REMPLIR CETTE FEUILLE - 6 ETAPES
+#  1. Ne modifiez JAMAIS les colonnes MATRICULE, NOM et PRENOMS.
+#     Ne supprimez, n'ajoutez et ne deplacez AUCUNE ligne d'eleve.
+#  2. Saisissez les notes dans les colonnes NOTE_1, NOTE_2 et NOTE_3.
+#  3. Une note est un nombre entre 0 et 20, avec au maximum 2 decimales
+#     (la virgule et le point sont tous deux acceptes : 12,5 ou 12.5).
+#  4. Si l'eleve n'a pas ete note, utilisez UNIQUEMENT l'un de ces codes :
+#       ABS  = absent non justifie        ABJ  = absent justifie
+#       DISP = dispense                   (vide) = pas encore note
+#  5. Vous pouvez ajouter un commentaire libre dans OBSERVATION (optionnel).
+#  6. Enregistrez le fichier SANS CHANGER SON NOM et rapportez la cle
+#     au secretariat. Conservez votre bordereau de remise.
+#
+# ATTENTION : ne remplissez pas deux fois la meme feuille. Une feuille
+# deja importee est refusee par le systeme (protection anti-double saisie).
+# Les colonnes NOTE_1 a NOTE_3 correspondent a : 1 = Interrogation (poids 1),
+# 2 = Devoir (poids 2), 3 = Evaluation sequentielle (poids 2).
+#=====================================================================
+MATRICULE;NOM;PRENOMS;SEXE;NOTE_1;NOTE_2;NOTE_3;OBSERVATION
+CPBN-24-0031;BOUBA;Aminatou;F;;;;
+CPBN-24-0058;DJOUMESSI;Serge Landry;M;;;;
+CPBN-25-0102;KAMGA NANA;Jean Pierre;M;;;;
+CPBN-25-0117;MBOUOMBOUO;Fadimatou;F;;;;
+CPBN-26-0004;NJIKAM;Oumarou;M;;;;
+CPBN-26-0019;TCHOUPO;Ange Michelle;F;;;;
+#=====================================================================
+# FIN DE LA FEUILLE - 6 eleve(s)
+# Signature de l'enseignant : ______________________  Date : __________
+#=====================================================================

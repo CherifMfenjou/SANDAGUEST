@@ -1,0 +1,435 @@
+﻿Source,Ligne_Source,Type_Anomalie,Severite,Region,Structure,Entite_Concernee,Detail
+BD_BCOGM (Brigade),4.0,Poste vacant / Sans CM désigné,Critique,CENTRE,MINSANTE,Hôpital de district de NGOUMOU,Nom CM brut='/' | Autres='pas de comptable matières désigné.'
+BD_BCOGM (Brigade),859.0,Poste vacant / Sans CM désigné,Critique,CENTRE,MIPROMALO,MIPROMALO,"Nom CM brut='JEME NJIE TONGA' | Autres=""Le CM n'est pas désigné"""
+BD_BCOGM (Brigade),1892.0,Poste vacant / Sans CM désigné,Critique,LITTORAL,MINADER,Poste agricole de barre MBENG,Nom CM brut='RAS' | Autres=nan
+BD_BCOGM (Brigade),2047.0,Poste vacant / Sans CM désigné,Critique,CENTRE,MINESEC,CETIC DE NKOLMESSI,Nom CM brut='tekobou Gérard ' | Autres='comptables non désigné'
+BD_BCOGM (Brigade),2211.0,Poste vacant / Sans CM désigné,Critique,CENTRE,MINESEC,Lycée d'Angongo,Nom CM brut=nan | Autres='pas de comptable matières'
+BD_BCOGM (Brigade),2212.0,Poste vacant / Sans CM désigné,Critique,CENTRE,MINPROFF,Conseiller Technique,Nom CM brut=nan | Autres=nan
+BD_BCOGM (Brigade),2213.0,Poste vacant / Sans CM désigné,Critique,CENTRE,MINPOSTEL,Non renseigné,Nom CM brut=nan | Autres=nan
+BD_BCOGM (Brigade),2214.0,Poste vacant / Sans CM désigné,Critique,EXTRÊME-NORD,MINSANTE,Hopital de District de Kaele,Nom CM brut=nan | Autres=nan
+BD_BCOGM (Brigade),2215.0,Poste vacant / Sans CM désigné,Critique,EST,MINDDEVEL,Mairie de NGuelebok,Nom CM brut=nan | Autres=nan
+BD_BCOGM (Brigade),2216.0,Poste vacant / Sans CM désigné,Critique,CENTRE,MINSEP,INSPECTION DE PÉDAGOGIE,Nom CM brut=nan | Autres=nan
+BD_BCOGM (Brigade),2217.0,Poste vacant / Sans CM désigné,Critique,EST,Non renseigné,COMMUNE DE DOUME,Nom CM brut=nan | Autres=nan
+BD_BCOGM (Brigade),2218.0,Poste vacant / Sans CM désigné,Critique,CENTRE,MINAC,Inspection Générale,Nom CM brut=nan | Autres=nan
+BD_BCOGM (Brigade),2219.0,Poste vacant / Sans CM désigné,Critique,NORD,MINEPAT,Non renseigné,Nom CM brut=nan | Autres=nan
+BD_BCOGM (Brigade),2220.0,Poste vacant / Sans CM désigné,Critique,CENTRE,MINAC,Non renseigné,Nom CM brut=nan | Autres=nan
+BD_BCOGM (Brigade),45.0,Incohérence Diplôme vs École,Moyenne,CENTRE,MINDCAF,ABENOYAP MVONDO Patrick,Diplôme='CFCM' vs École='ENAM'
+BD_BCOGM (Brigade),46.0,Incohérence Diplôme vs École,Moyenne,CENTRE,MINDCAF,ABENOYAP MVONDO Patrick,Diplôme='CFCM' vs École='ENAM'
+BD_BCOGM (Brigade),47.0,Incohérence Diplôme vs École,Moyenne,CENTRE,MINDCAF,ABENOYAP MVONDO Patrick,Diplôme='CFCM' vs École='ENAM'
+BD_BCOGM (Brigade),92.0,Incohérence Diplôme vs École,Moyenne,CENTRE,MINMIDT,AFANE NKOUMOU Armelle,Diplôme='Aucun' vs École='CFCM'
+BD_BCOGM (Brigade),94.0,Incohérence Diplôme vs École,Moyenne,CENTRE,MINMIDT,AFANE NKOUMOU Armelle,Diplôme='Aucun' vs École='CFCM'
+BD_BCOGM (Brigade),98.0,Incohérence Diplôme vs École,Moyenne,CENTRE,MINMIDT,AFANE NKOUMOU Armelle,Diplôme='Aucun' vs École='CFCM'
+BD_BCOGM (Brigade),112.0,Incohérence Diplôme vs École,Moyenne,NORD,MINDDEVEL,AHMED MBESSENE,Diplôme='Autre' vs École='CFCM'
+BD_BCOGM (Brigade),115.0,Incohérence Diplôme vs École,Moyenne,NORD,MINDDEVEL,Ahmed MESSEME,Diplôme='Autre' vs École='CFCM'
+BD_BCOGM (Brigade),121.0,Incohérence Diplôme vs École,Moyenne,NORD,MINADER,Ahmed MESSEME,Diplôme='Autre' vs École='CFCM'
+BD_BCOGM (Brigade),158.0,Incohérence Diplôme vs École,Moyenne,CENTRE,MINAT,AKATOUND Mabione Blanche,Diplôme='CFCM' vs École='Aucun'
+BD_BCOGM (Brigade),205.0,Incohérence Diplôme vs École,Moyenne,CENTRE,Non renseigné,Ambassa Patrick,Diplôme='CFCM' vs École='Autre'
+BD_BCOGM (Brigade),217.0,Incohérence Diplôme vs École,Moyenne,EST,MINESEC,Amvela Nestor Roger,Diplôme='Aucun' vs École='CFCM'
+BD_BCOGM (Brigade),224.0,Incohérence Diplôme vs École,Moyenne,EST,Non renseigné,ANABA NATHALIE,Diplôme='Aucun' vs École='CFCM'
+BD_BCOGM (Brigade),349.0,Incohérence Diplôme vs École,Moyenne,NORD,MINESUP,BEHOULM.T J. NATANIEL,Diplôme='Autre' vs École='CFCM'
+BD_BCOGM (Brigade),455.0,Incohérence Diplôme vs École,Moyenne,EST,MINFOF,Bitoto Bitoto,Diplôme='Autre' vs École='CFCM'
+BD_BCOGM (Brigade),458.0,Incohérence Diplôme vs École,Moyenne,EST,MINJUSTICE,Bitoto Bitoto Kevin,Diplôme='Autre' vs École='CFCM'
+BD_BCOGM (Brigade),475.0,Incohérence Diplôme vs École,Moyenne,ADAMAOUA,MINDDEVEL,CHERWICH Joseph,Diplôme='CFCM' vs École='Autre'
+BD_BCOGM (Brigade),555.0,Incohérence Diplôme vs École,Moyenne,EST,DGSN,Doui Mimana Alain Henri,Diplôme='Aucun' vs École='CFCM'
+BD_BCOGM (Brigade),562.0,Incohérence Diplôme vs École,Moyenne,CENTRE,MINEE,Dr KONGEH VINCENT BANEH,Diplôme='CFCM' vs École='ENAM'
+BD_BCOGM (Brigade),563.0,Incohérence Diplôme vs École,Moyenne,CENTRE,ANAFOR,DRUSILLA ENANGA epse ETTA,Diplôme='Aucun' vs École='CFCM'
+BD_BCOGM (Brigade),598.0,Incohérence Diplôme vs École,Moyenne,CENTRE,MINSANTE,Ebongo Ngoh Céline Léonore,Diplôme='CFCM' vs École='ENAM'
+BD_BCOGM (Brigade),629.0,Incohérence Diplôme vs École,Moyenne,EST,MINFOF,Effoa Bekolo Hubert,Diplôme='Aucun' vs École='CFCM'
+BD_BCOGM (Brigade),634.0,Incohérence Diplôme vs École,Moyenne,EST,Non renseigné,Effoa Bekolo Hubert,Diplôme='Aucun' vs École='CFCM'
+BD_BCOGM (Brigade),649.0,Incohérence Diplôme vs École,Moyenne,EST,MINTOUL,Ekanga Marius,Diplôme='Autre' vs École='CFCM'
+BD_BCOGM (Brigade),651.0,Incohérence Diplôme vs École,Moyenne,EST,Non renseigné,Ekanga Marius,Diplôme='Aucun' vs École='CFCM'
+BD_BCOGM (Brigade),710.0,Incohérence Diplôme vs École,Moyenne,SUD,MINDDEVEL,EPANE EWANE Blandine,Diplôme='Autre' vs École='ENAM'
+BD_BCOGM (Brigade),711.0,Incohérence Diplôme vs École,Moyenne,CENTRE,MINFOF,EPANE EWANE Blandine,Diplôme='CFCM' vs École='ENAM'
+BD_BCOGM (Brigade),712.0,Incohérence Diplôme vs École,Moyenne,CENTRE,MINFOF,EPANE EWANE Blandine,Diplôme='CFCM' vs École='ENAM'
+BD_BCOGM (Brigade),713.0,Incohérence Diplôme vs École,Moyenne,CENTRE,MINFOF,EPANE EWANE Blandine,Diplôme='CFCM' vs École='ENAM'
+BD_BCOGM (Brigade),714.0,Incohérence Diplôme vs École,Moyenne,CENTRE,MINFOF,EPANE EWANE Blandine,Diplôme='CFCM' vs École='ENAM'
+BD_BCOGM (Brigade),715.0,Incohérence Diplôme vs École,Moyenne,CENTRE,MINFOF,EPANE EWANE Blandine,Diplôme='CFCM' vs École='ENAM'
+BD_BCOGM (Brigade),716.0,Incohérence Diplôme vs École,Moyenne,CENTRE,MINFOF,EPANE EWANE Blandine,Diplôme='CFCM' vs École='ENAM'
+BD_BCOGM (Brigade),729.0,Incohérence Diplôme vs École,Moyenne,CENTRE,MINEFOP,Essomba dongo brice,Diplôme='Aucun' vs École='CFCM'
+BD_BCOGM (Brigade),737.0,Incohérence Diplôme vs École,Moyenne,CENTRE,MINMAP,EVAN pascal,Diplôme='Aucun' vs École='ENAM'
+BD_BCOGM (Brigade),738.0,Incohérence Diplôme vs École,Moyenne,CENTRE,MINMAP,EVAN pascal,Diplôme='CFCM' vs École='ENAM'
+BD_BCOGM (Brigade),739.0,Incohérence Diplôme vs École,Moyenne,CENTRE,MINMAP,EVAN pascal,Diplôme='CFCM' vs École='ENAM'
+BD_BCOGM (Brigade),740.0,Incohérence Diplôme vs École,Moyenne,CENTRE,MINMAP,Evan pascal,Diplôme='CFCM' vs École='ENAM'
+BD_BCOGM (Brigade),741.0,Incohérence Diplôme vs École,Moyenne,CENTRE,MINMAP,EVAN PASCAL,Diplôme='CFCM' vs École='ENAM'
+BD_BCOGM (Brigade),742.0,Incohérence Diplôme vs École,Moyenne,CENTRE,MINMAP,EVAN PASCAL FONYUG WANYU,Diplôme='CFCM' vs École='ENAM'
+BD_BCOGM (Brigade),743.0,Incohérence Diplôme vs École,Moyenne,CENTRE,MINMAP,EVAN PASCAL FONYUY WANYU,Diplôme='CFCM' vs École='ENAM'
+BD_BCOGM (Brigade),825.0,Incohérence Diplôme vs École,Moyenne,CENTRE,MINSANTE,Gwantang Elias Yang,Diplôme='Aucun' vs École='ENAM'
+BD_BCOGM (Brigade),832.0,Incohérence Diplôme vs École,Moyenne,NORD,MINDDEVEL,Hamada François,Diplôme='Aucun' vs École='CFCM'
+BD_BCOGM (Brigade),864.0,Incohérence Diplôme vs École,Moyenne,CENTRE,MINFOPRA,KAMBALA Antoine,Diplôme='CFCM' vs École='ENAM'
+BD_BCOGM (Brigade),865.0,Incohérence Diplôme vs École,Moyenne,CENTRE,MINFOPRA,KAMBALA Antoine,Diplôme='CFCM' vs École='ENAM'
+BD_BCOGM (Brigade),866.0,Incohérence Diplôme vs École,Moyenne,CENTRE,MINFOPRA,KAMBALA Antoine,Diplôme='CFCM' vs École='ENAM'
+BD_BCOGM (Brigade),867.0,Incohérence Diplôme vs École,Moyenne,LITTORAL,MINESEC,Kambou Kambou Guy,Diplôme='CFCM' vs École='Autre'
+BD_BCOGM (Brigade),868.0,Incohérence Diplôme vs École,Moyenne,LITTORAL,MINADER,Kambou Kambou Guy,Diplôme='CFCM' vs École='Autre'
+BD_BCOGM (Brigade),870.0,Incohérence Diplôme vs École,Moyenne,LITTORAL,MINESEC,Kambou Kambou Guy,Diplôme='CFCM' vs École='Autre'
+BD_BCOGM (Brigade),871.0,Incohérence Diplôme vs École,Moyenne,LITTORAL,MINADER,Kambou Kambou Guy,Diplôme='CFCM' vs École='Autre'
+BD_BCOGM (Brigade),872.0,Incohérence Diplôme vs École,Moyenne,LITTORAL,MINDDEVEL,Kambou Kambou Guy,Diplôme='CFCM' vs École='Autre'
+BD_BCOGM (Brigade),958.0,Incohérence Diplôme vs École,Moyenne,CENTRE,MINFOF,kodak tchimou,Diplôme='Aucun' vs École='CFCM'
+BD_BCOGM (Brigade),961.0,Incohérence Diplôme vs École,Moyenne,CENTRE,MINEE,KONGEH Vincent Baneh,Diplôme='Aucun' vs École='ENAM'
+BD_BCOGM (Brigade),963.0,Incohérence Diplôme vs École,Moyenne,CENTRE,MINEE,KONGEH Vincent Baneh,Diplôme='CFCM' vs École='ENAM'
+BD_BCOGM (Brigade),964.0,Incohérence Diplôme vs École,Moyenne,CENTRE,MINEE,KONKEH VINCENT BANEH,Diplôme='CFCM' vs École='ENAM'
+BD_BCOGM (Brigade),977.0,Incohérence Diplôme vs École,Moyenne,EST,MINPMEESA,KOUNDA ATEBA IRENE,Diplôme='Aucun' vs École='CFCM'
+BD_BCOGM (Brigade),1036.0,Incohérence Diplôme vs École,Moyenne,LITTORAL,MINDCAF,Madia Krystel,Diplôme='Aucun' vs École='CFCM'
+BD_BCOGM (Brigade),1088.0,Incohérence Diplôme vs École,Moyenne,NORD,DGSN,Matta Madou,Diplôme='Autre' vs École='CFCM'
+BD_BCOGM (Brigade),1102.0,Incohérence Diplôme vs École,Moyenne,CENTRE,MINMIDT,MBADJEU FLORENCE,Diplôme='Aucun' vs École='CFCM'
+BD_BCOGM (Brigade),1103.0,Incohérence Diplôme vs École,Moyenne,CENTRE,MINMIDT,MBADJEU FLORENCE,Diplôme='Aucun' vs École='CFCM'
+BD_BCOGM (Brigade),1105.0,Incohérence Diplôme vs École,Moyenne,CENTRE,MINMIDT,MBADJEU Florence,Diplôme='Aucun' vs École='CFCM'
+BD_BCOGM (Brigade),1109.0,Incohérence Diplôme vs École,Moyenne,CENTRE,MINMIDT,MBADJEU FLORENCE,Diplôme='Aucun' vs École='CFCM'
+BD_BCOGM (Brigade),1112.0,Incohérence Diplôme vs École,Moyenne,CENTRE,MINMIDT,MBAJEU Florence,Diplôme='Aucun' vs École='CFCM'
+BD_BCOGM (Brigade),1114.0,Incohérence Diplôme vs École,Moyenne,CENTRE,MINMIDT,MBAJEU FLORENCE,Diplôme='Aucun' vs École='CFCM'
+BD_BCOGM (Brigade),1184.0,Incohérence Diplôme vs École,Moyenne,EST,Non renseigné,Mbessa Mbole Marius,Diplôme='Aucun' vs École='CFCM'
+BD_BCOGM (Brigade),1224.0,Incohérence Diplôme vs École,Moyenne,CENTRE,MINTP,MEDJO Arysthide Joël,Diplôme='Aucun' vs École='CFCM'
+BD_BCOGM (Brigade),1226.0,Incohérence Diplôme vs École,Moyenne,CENTRE,MINTP,MEDJO Arysthide Joël,Diplôme='Aucun' vs École='CFCM'
+BD_BCOGM (Brigade),1243.0,Incohérence Diplôme vs École,Moyenne,CENTRE,MINSANTE,Medzegue Agathe Valentine,Diplôme='CFCM' vs École='ENAM'
+BD_BCOGM (Brigade),1300.0,Incohérence Diplôme vs École,Moyenne,LITTORAL,MINEPDED,Meyong,Diplôme='Aucun' vs École='CFCM'
+BD_BCOGM (Brigade),1481.0,Incohérence Diplôme vs École,Moyenne,CENTRE,CURY,NDONGO ASSAKO Alain,Diplôme='Autre' vs École='ENAM'
+BD_BCOGM (Brigade),1482.0,Incohérence Diplôme vs École,Moyenne,CENTRE,MINTOUL,Ndoua epse Moneze Ernestine,Diplôme='Aucun' vs École='ENAM'
+BD_BCOGM (Brigade),1498.0,Incohérence Diplôme vs École,Moyenne,SUD,MINPROFF,NGANDO ALAIN PREMIER,Diplôme='Autre' vs École='CFCM'
+BD_BCOGM (Brigade),1521.0,Incohérence Diplôme vs École,Moyenne,LITTORAL,MINSANTE,Ngo Ndjayig Yvonne Rose,Diplôme='CFCM' vs École='Autre'
+BD_BCOGM (Brigade),1550.0,Incohérence Diplôme vs École,Moyenne,LITTORAL,MINESEC,NGOMBE MATHIAS,Diplôme='CFCM' vs École='ENAM'
+BD_BCOGM (Brigade),1555.0,Incohérence Diplôme vs École,Moyenne,EST,MINESEC,NGono Enkeng Marceline,Diplôme='Aucun' vs École='CFCM'
+BD_BCOGM (Brigade),1556.0,Incohérence Diplôme vs École,Moyenne,EST,MINESEC,NGono Kendeg Marceline,Diplôme='Autre' vs École='CFCM'
+BD_BCOGM (Brigade),1557.0,Incohérence Diplôme vs École,Moyenne,EST,MINFOF,NGono Kendeg Marceline,Diplôme='Aucun' vs École='CFCM'
+BD_BCOGM (Brigade),1585.0,Incohérence Diplôme vs École,Moyenne,CENTRE,MINTP,NGOSSO AWONO Denis Florent,Diplôme='Aucun' vs École='CFCM'
+BD_BCOGM (Brigade),1602.0,Incohérence Diplôme vs École,Moyenne,CENTRE,MINTP,NGUEYEP Odette epse NGOUBEYOU,Diplôme='Aucun' vs École='CFCM'
+BD_BCOGM (Brigade),1618.0,Incohérence Diplôme vs École,Moyenne,LITTORAL,MINADER,Nguisseu Mirabelle,Diplôme='CFCM' vs École='Autre'
+BD_BCOGM (Brigade),1707.0,Incohérence Diplôme vs École,Moyenne,CENTRE,MINEE,NLEND ANDRÉ,Diplôme='CFCM' vs École='ENAM'
+BD_BCOGM (Brigade),1708.0,Incohérence Diplôme vs École,Moyenne,CENTRE,MINEE,NLEND ANDRÉ,Diplôme='CFCM' vs École='ENAM'
+BD_BCOGM (Brigade),1710.0,Incohérence Diplôme vs École,Moyenne,NORD,MINSANTE,Nouhou Hamadou,Diplôme='Autre' vs École='CFCM'
+BD_BCOGM (Brigade),1712.0,Incohérence Diplôme vs École,Moyenne,NORD,MINSANTE,Nouhou Hamadou,Diplôme='Autre' vs École='CFCM'
+BD_BCOGM (Brigade),1713.0,Incohérence Diplôme vs École,Moyenne,NORD,MINSANTE,Nouhou Hamadou,Diplôme='Autre' vs École='CFCM'
+BD_BCOGM (Brigade),1780.0,Incohérence Diplôme vs École,Moyenne,NORD,MINESUP,OMBOG NGOUMOU M,Diplôme='Autre' vs École='CFCM'
+BD_BCOGM (Brigade),1836.0,Incohérence Diplôme vs École,Moyenne,NORD,MINDDEVEL,OUSSOUMANOU,Diplôme='Autre' vs École='CFCM'
+BD_BCOGM (Brigade),1852.0,Incohérence Diplôme vs École,Moyenne,NORD,MINPOSTEL,PANA APSARA ABOUBAKAR,Diplôme='Aucun' vs École='CFCM'
+BD_BCOGM (Brigade),1853.0,Incohérence Diplôme vs École,Moyenne,NORD,MINPOSTEL,PANA APSARA ABOUBAKAR,Diplôme='Aucun' vs École='CFCM'
+BD_BCOGM (Brigade),1885.0,Incohérence Diplôme vs École,Moyenne,CENTRE,MINEE,Peletique Meguere,Diplôme='Aucun' vs École='ENAM'
+BD_BCOGM (Brigade),1901.0,Incohérence Diplôme vs École,Moyenne,ADAMAOUA,Non renseigné,SADOU Djoulde,Diplôme='Autre' vs École='Aucun'
+BD_BCOGM (Brigade),1902.0,Incohérence Diplôme vs École,Moyenne,ADAMAOUA,MINTOUL,SADOU DJOULDE,Diplôme='CFCM' vs École='Autre'
+BD_BCOGM (Brigade),2006.0,Incohérence Diplôme vs École,Moyenne,LITTORAL,MINSANTE,Sylvain essome,Diplôme='Aucun' vs École='CFCM'
+BD_BCOGM (Brigade),2007.0,Incohérence Diplôme vs École,Moyenne,LITTORAL,MINADER,Sylvain essome nyame,Diplôme='Aucun' vs École='CFCM'
+BD_BCOGM (Brigade),2108.0,Incohérence Diplôme vs École,Moyenne,CENTRE,HGOPY,Unité Elias Gwatang yang,Diplôme='Aucun' vs École='ENAM'
+BD_BCOGM (Brigade),2136.0,Incohérence Diplôme vs École,Moyenne,CENTRE,MINEPAT,Yanga Me Bad,Diplôme='CFCM' vs École='ENAM'
+BD_BCOGM (Brigade),2204.0,Incohérence Diplôme vs École,Moyenne,EST,MINDDEVEL,Zenanga,Diplôme='Aucun' vs École='CFCM'
+BD_BCOGM (Brigade),4.0,Poste sans acte réglementaire,Élevée,CENTRE,MINSANTE,Hôpital de district de NGOUMOU,Colonne Comptable-matières vide | Autres='pas de comptable matières désigné.'
+BD_BCOGM (Brigade),66.0,Poste sans acte réglementaire,Élevée,CENTRE,MINESEC,Lycée classique moderne de Bafia,Colonne Comptable-matières vide | Autres=nan
+BD_BCOGM (Brigade),67.0,Poste sans acte réglementaire,Élevée,CENTRE,MINESEC,CES de Guefigue,Colonne Comptable-matières vide | Autres=nan
+BD_BCOGM (Brigade),70.0,Poste sans acte réglementaire,Élevée,OUEST,UYI,université de Dschang / faculté des sciences économique et de gestion,Colonne Comptable-matières vide | Autres='Acte de désignation'
+BD_BCOGM (Brigade),71.0,Poste sans acte réglementaire,Élevée,OUEST,UYI,université de Dschang / FSEG/DEPT-APE,Colonne Comptable-matières vide | Autres=nan
+BD_BCOGM (Brigade),72.0,Poste sans acte réglementaire,Élevée,OUEST,UYI,université der Dschang /faculté de science economique de Gestion,Colonne Comptable-matières vide | Autres='Acte de désignation'
+BD_BCOGM (Brigade),75.0,Poste sans acte réglementaire,Élevée,OUEST,UYI,UNIVERSITE DE DSCHANG /FSEG/DEPARTEMENT ECONOMIE PUBLIQUE,Colonne Comptable-matières vide | Autres=nan
+BD_BCOGM (Brigade),76.0,Poste sans acte réglementaire,Élevée,OUEST,UYI,UNIVERSITÉ DE DSCHANG /FSEG,Colonne Comptable-matières vide | Autres=nan
+BD_BCOGM (Brigade),82.0,Poste sans acte réglementaire,Élevée,ADAMAOUA,MINDDEVEL,MAIRIE de Meïganga,Colonne Comptable-matières vide | Autres=nan
+BD_BCOGM (Brigade),100.0,Poste sans acte réglementaire,Élevée,CENTRE,MINPOSTEL,Division de la Coopération Internationale (DCI),Colonne Comptable-matières vide | Autres='Acte de désignation'
+BD_BCOGM (Brigade),151.0,Poste sans acte réglementaire,Élevée,CENTRE,MINPROFF,INSPECTEUR N°01,Colonne Comptable-matières vide | Autres=nan
+BD_BCOGM (Brigade),152.0,Poste sans acte réglementaire,Élevée,CENTRE,MINPROFF,Cabinet du Ministre MINPROFF,Colonne Comptable-matières vide | Autres=nan
+BD_BCOGM (Brigade),155.0,Poste sans acte réglementaire,Élevée,CENTRE,MINPROFF,Conseiller technique N°2,Colonne Comptable-matières vide | Autres=nan
+BD_BCOGM (Brigade),156.0,Poste sans acte réglementaire,Élevée,CENTRE,MINPROFF,SECRETARIAT PARTICULIER,Colonne Comptable-matières vide | Autres=nan
+BD_BCOGM (Brigade),162.0,Poste sans acte réglementaire,Élevée,CENTRE,Non renseigné,Lycée technique de Nkolossan,Colonne Comptable-matières vide | Autres=nan
+BD_BCOGM (Brigade),165.0,Poste sans acte réglementaire,Élevée,CENTRE,MINEDUB,Inspection des services N°2,Colonne Comptable-matières vide | Autres=nan
+BD_BCOGM (Brigade),166.0,Poste sans acte réglementaire,Élevée,CENTRE,MINEDUB,Inspection des services N°3,Colonne Comptable-matières vide | Autres=nan
+BD_BCOGM (Brigade),167.0,Poste sans acte réglementaire,Élevée,CENTRE,MINEDUB,Inspection général des services,Colonne Comptable-matières vide | Autres=nan
+BD_BCOGM (Brigade),168.0,Poste sans acte réglementaire,Élevée,CENTRE,MINEDUB,Conseil technique N°2,Colonne Comptable-matières vide | Autres=nan
+BD_BCOGM (Brigade),169.0,Poste sans acte réglementaire,Élevée,CENTRE,MINEDUB,Inspection des services N°1,Colonne Comptable-matières vide | Autres=nan
+BD_BCOGM (Brigade),209.0,Poste sans acte réglementaire,Élevée,CENTRE,MINPMEESA,"Division des Etudes, des Projets et de la Prospective",Colonne Comptable-matières vide | Autres='Acte de désignation'
+BD_BCOGM (Brigade),210.0,Poste sans acte réglementaire,Élevée,CENTRE,MINPMEESA,Direction des Affaires Juridiques (DAJ),Colonne Comptable-matières vide | Autres='Acte de désignation'
+BD_BCOGM (Brigade),211.0,Poste sans acte réglementaire,Élevée,CENTRE,MINPMEESA,Programme d’Appui à la Création et au Développement des PME (PACD),Colonne Comptable-matières vide | Autres='Acte de désignation'
+BD_BCOGM (Brigade),213.0,Poste sans acte réglementaire,Élevée,CENTRE,MINPMEESA,Cellule de Compétitivité et de la Sous-Traitance (CCST),Colonne Comptable-matières vide | Autres='Acte de désignation'
+BD_BCOGM (Brigade),214.0,Poste sans acte réglementaire,Élevée,CENTRE,Non renseigné,Mairie de Monatélé,Colonne Comptable-matières vide | Autres='Acte de désignation'
+BD_BCOGM (Brigade),228.0,Poste sans acte réglementaire,Élevée,CENTRE,MINDEF,Direction de la Santé Militaire (DSM),Colonne Comptable-matières vide | Autres='Arrêté'
+BD_BCOGM (Brigade),267.0,Poste sans acte réglementaire,Élevée,CENTRE,Non renseigné,Commune de Nanga Eboko,Colonne Comptable-matières vide | Autres='Acte de désignation'
+BD_BCOGM (Brigade),289.0,Poste sans acte réglementaire,Élevée,CENTRE,Non renseigné,Mairie d'Obala,Colonne Comptable-matières vide | Autres='Acte de désignation'
+BD_BCOGM (Brigade),347.0,Poste sans acte réglementaire,Élevée,CENTRE,MINDDEVEL,Mairie de NGOUMOU,Colonne Comptable-matières vide | Autres=nan
+BD_BCOGM (Brigade),387.0,Poste sans acte réglementaire,Élevée,CENTRE,MINTP,Contrôle de gestion DGET,Colonne Comptable-matières vide | Autres=nan
+BD_BCOGM (Brigade),403.0,Poste sans acte réglementaire,Élevée,CENTRE,CURY,Non renseigné,Colonne Comptable-matières vide | Autres='Acte de désignation'
+BD_BCOGM (Brigade),439.0,Poste sans acte réglementaire,Élevée,CENTRE,MINCOM,DIVISION DES AFFAIRES JURIDIQUES,Colonne Comptable-matières vide | Autres=nan
+BD_BCOGM (Brigade),493.0,Poste sans acte réglementaire,Élevée,EXTRÊME-NORD,MINHDU,Delegation Departemental du Minduh,Colonne Comptable-matières vide | Autres=nan
+BD_BCOGM (Brigade),496.0,Poste sans acte réglementaire,Élevée,OUEST,MINDDEVEL,Conseil Régional Ouest,Colonne Comptable-matières vide | Autres='Acte de désignation'
+BD_BCOGM (Brigade),641.0,Poste sans acte réglementaire,Élevée,CENTRE,MINHDU,Délégation départemental MINDUH/Lekie,Colonne Comptable-matières vide | Autres='Acte de désignation'
+BD_BCOGM (Brigade),643.0,Poste sans acte réglementaire,Élevée,CENTRE,MINSANTE,École des aides soignant,Colonne Comptable-matières vide | Autres='Acte de désignation'
+BD_BCOGM (Brigade),697.0,Poste sans acte réglementaire,Élevée,CENTRE,MINEDUB,Sous direction de la réglementation des agréments,Colonne Comptable-matières vide | Autres=nan
+BD_BCOGM (Brigade),698.0,Poste sans acte réglementaire,Élevée,CENTRE,MINEDUB,Sous direction d'éducation physique et du sport,Colonne Comptable-matières vide | Autres='Acte de désignation'
+BD_BCOGM (Brigade),701.0,Poste sans acte réglementaire,Élevée,CENTRE,MINEDUB,Sous direction des activités post et périscolaire (SDAPPS),Colonne Comptable-matières vide | Autres=nan
+BD_BCOGM (Brigade),702.0,Poste sans acte réglementaire,Élevée,CENTRE,MINEDUB,MINEDUB/Sous direction de la santé scolaire,Colonne Comptable-matières vide | Autres=nan
+BD_BCOGM (Brigade),710.0,Poste sans acte réglementaire,Élevée,SUD,MINDDEVEL,Communauté Urbaine d'Ebolowa,Colonne Comptable-matières vide | Autres='Décision municipale N /DM/MV/CAB/CUE/24'
+BD_BCOGM (Brigade),717.0,Poste sans acte réglementaire,Élevée,CENTRE,Non renseigné,Mairie de Nkoteng,Colonne Comptable-matières vide | Autres='Acte de désignation'
+BD_BCOGM (Brigade),751.0,Poste sans acte réglementaire,Élevée,CENTRE,Non renseigné,Mairie d'Okola,Colonne Comptable-matières vide | Autres='Acte de désignation'
+BD_BCOGM (Brigade),752.0,Poste sans acte réglementaire,Élevée,CENTRE,Non renseigné,Mairie d'OKOLA,Colonne Comptable-matières vide | Autres='Acte de désignation'
+BD_BCOGM (Brigade),757.0,Poste sans acte réglementaire,Élevée,CENTRE,MINMAP,COMMISSION CENTRALE DE CONTRÔLE DES MARCHÉS DES SERVICES ET PRESTATIONS INTELLECTUELLES,Colonne Comptable-matières vide | Autres='Acte de désignation'
+BD_BCOGM (Brigade),778.0,Poste sans acte réglementaire,Élevée,CENTRE,MINPOSTEL,Direction de la Réglementation des Postes et Télécommunications (DRPT),Colonne Comptable-matières vide | Autres='Acte de désignation'
+BD_BCOGM (Brigade),841.0,Poste sans acte réglementaire,Élevée,CENTRE,MINPOSTEL,Direction des Infrastructures des Equipements et des Réseaux Postaux (DIER),Colonne Comptable-matières vide | Autres='Acte de désignation'
+BD_BCOGM (Brigade),842.0,Poste sans acte réglementaire,Élevée,CENTRE,MINPOSTEL,Direction de la Sécurité des Réseaux et des Systèmes d'Information (DSR),Colonne Comptable-matières vide | Autres='Acte de désignation'
+BD_BCOGM (Brigade),843.0,Poste sans acte réglementaire,Élevée,CENTRE,MINPOSTEL,Secrétariat Général,Colonne Comptable-matières vide | Autres='Acte de désignation'
+BD_BCOGM (Brigade),844.0,Poste sans acte réglementaire,Élevée,CENTRE,MINPOSTEL,Inspection Générale Chargée des questions Techniques,Colonne Comptable-matières vide | Autres='Acte de désignation'
+BD_BCOGM (Brigade),858.0,Poste sans acte réglementaire,Élevée,CENTRE,MINAC,Projet SiGIPES,Colonne Comptable-matières vide | Autres=nan
+BD_BCOGM (Brigade),859.0,Poste sans acte réglementaire,Élevée,CENTRE,MIPROMALO,MIPROMALO,"Colonne Comptable-matières vide | Autres=""Le CM n'est pas désigné"""
+BD_BCOGM (Brigade),913.0,Poste sans acte réglementaire,Élevée,OUEST,MINDDEVEL,Commune de Bafoussam III,Colonne Comptable-matières vide | Autres='Acte de désignation'
+BD_BCOGM (Brigade),921.0,Poste sans acte réglementaire,Élevée,CENTRE,MINPOSTEL,"Division des Projets, des Etudes et de la Prospective (DPEP)",Colonne Comptable-matières vide | Autres='Acte de désignation'
+BD_BCOGM (Brigade),922.0,Poste sans acte réglementaire,Élevée,CENTRE,MINPOSTEL,Cellule de Traduction,Colonne Comptable-matières vide | Autres='Acte de désignation'
+BD_BCOGM (Brigade),923.0,Poste sans acte réglementaire,Élevée,CENTRE,MINPOSTEL,Cellule de Formation,Colonne Comptable-matières vide | Autres='Acte de désignation'
+BD_BCOGM (Brigade),924.0,Poste sans acte réglementaire,Élevée,CENTRE,MINPOSTEL,Sous-Direction Accueil Courrier et Liaison,Colonne Comptable-matières vide | Autres='Acte de désignation'
+BD_BCOGM (Brigade),925.0,Poste sans acte réglementaire,Élevée,CENTRE,MINPOSTEL,Cellule Informatique,Colonne Comptable-matières vide | Autres='Acte de désignation'
+BD_BCOGM (Brigade),965.0,Poste sans acte réglementaire,Élevée,OUEST,MINTRANS,Délégation Régionale,Colonne Comptable-matières vide | Autres=nan
+BD_BCOGM (Brigade),966.0,Poste sans acte réglementaire,Élevée,OUEST,MINDDEVEL,Communauté urbaine de Bafoussam,Colonne Comptable-matières vide | Autres='Acte de désignation'
+BD_BCOGM (Brigade),1085.0,Poste sans acte réglementaire,Élevée,CENTRE,Non renseigné,Mairie de NDIKINIMEKI,Colonne Comptable-matières vide | Autres='Acte de désignation'
+BD_BCOGM (Brigade),1093.0,Poste sans acte réglementaire,Élevée,CENTRE,MINPOSTEL,Cabinet du Ministre,Colonne Comptable-matières vide | Autres='Acte de désignation'
+BD_BCOGM (Brigade),1094.0,Poste sans acte réglementaire,Élevée,CENTRE,MINPOSTEL,Direction des Affaires Générale,Colonne Comptable-matières vide | Autres='Acte de désignation'
+BD_BCOGM (Brigade),1095.0,Poste sans acte réglementaire,Élevée,CENTRE,MINPOSTEL,Fonds Spécial de développement Postal (FSP),Colonne Comptable-matières vide | Autres='Acte de désignation'
+BD_BCOGM (Brigade),1096.0,Poste sans acte réglementaire,Élevée,CENTRE,MINPOSTEL,Fonds Spécial pour la Sécurité Electronique (FSE),Colonne Comptable-matières vide | Autres='Acte de désignation'
+BD_BCOGM (Brigade),1097.0,Poste sans acte réglementaire,Élevée,CENTRE,MINPOSTEL,Conseiller Technique,Colonne Comptable-matières vide | Autres='Acte de désignation'
+BD_BCOGM (Brigade),1098.0,Poste sans acte réglementaire,Élevée,CENTRE,MINPOSTEL,Cellule SIGIPES,Colonne Comptable-matières vide | Autres='Acte de désignation'
+BD_BCOGM (Brigade),1117.0,Poste sans acte réglementaire,Élevée,CENTRE,Non renseigné,Commune de Ntui,Colonne Comptable-matières vide | Autres='Acte de désignation'
+BD_BCOGM (Brigade),1135.0,Poste sans acte réglementaire,Élevée,CENTRE,MINTP,Sous-Direction des routes Communales du Réseau Ouest,Colonne Comptable-matières vide | Autres=nan
+BD_BCOGM (Brigade),1138.0,Poste sans acte réglementaire,Élevée,CENTRE,MINTP,DC 50,Colonne Comptable-matières vide | Autres=nan
+BD_BCOGM (Brigade),1141.0,Poste sans acte réglementaire,Élevée,CENTRE,MINTP,DC30,Colonne Comptable-matières vide | Autres=nan
+BD_BCOGM (Brigade),1142.0,Poste sans acte réglementaire,Élevée,CENTRE,MINTP,DRC 10,Colonne Comptable-matières vide | Autres=nan
+BD_BCOGM (Brigade),1151.0,Poste sans acte réglementaire,Élevée,CENTRE,Non renseigné,HOPITAL DE DISTRICT DE MESSASSI,Colonne Comptable-matières vide | Autres=nan
+BD_BCOGM (Brigade),1159.0,Poste sans acte réglementaire,Élevée,LITTORAL,MINESEC,SAR/SM DE BAJEM,Colonne Comptable-matières vide | Autres=nan
+BD_BCOGM (Brigade),1227.0,Poste sans acte réglementaire,Élevée,CENTRE,MINTP,Division du Suivi,Colonne Comptable-matières vide | Autres=nan
+BD_BCOGM (Brigade),1232.0,Poste sans acte réglementaire,Élevée,CENTRE,MINTP,Cellule de la Coorperation,Colonne Comptable-matières vide | Autres=nan
+BD_BCOGM (Brigade),1235.0,Poste sans acte réglementaire,Élevée,CENTRE,MINTP,Cellule des Contentieux,Colonne Comptable-matières vide | Autres=nan
+BD_BCOGM (Brigade),1236.0,Poste sans acte réglementaire,Élevée,CENTRE,MINTP,DCP,Colonne Comptable-matières vide | Autres=nan
+BD_BCOGM (Brigade),1255.0,Poste sans acte réglementaire,Élevée,LITTORAL,Non renseigné,Commune d'arrondissement de Douala 4e,Colonne Comptable-matières vide | Autres=nan
+BD_BCOGM (Brigade),1264.0,Poste sans acte réglementaire,Élevée,SUD,MINDDEVEL,Maire d'Ambam,Colonne Comptable-matières vide | Autres='Note de service N 05/SG/C/AMB/2024 du 31/mai 2024'
+BD_BCOGM (Brigade),1273.0,Poste sans acte réglementaire,Élevée,CENTRE,MINEE,Fonds de Développement du Secteur de l'Eléctricité,Colonne Comptable-matières vide | Autres='Acte de désignation'
+BD_BCOGM (Brigade),1325.0,Poste sans acte réglementaire,Élevée,CENTRE,MINPOSTEL,Division des Affaires Juridiques,Colonne Comptable-matières vide | Autres='Acte de désignation'
+BD_BCOGM (Brigade),1332.0,Poste sans acte réglementaire,Élevée,CENTRE,MINTOUL,SECRÉTAIRE PERMANENT DU CONSEIL NATIONAL DU TOURISME,Colonne Comptable-matières vide | Autres='Acte de désignation'
+BD_BCOGM (Brigade),1333.0,Poste sans acte réglementaire,Élevée,CENTRE,MINTOUL,DIRECTION DU DÉVELOPPEMENT DES LOISIRS,Colonne Comptable-matières vide | Autres='Acte de désignation'
+BD_BCOGM (Brigade),1334.0,Poste sans acte réglementaire,Élevée,CENTRE,MINTOUL,DIVISION DE LA FORMATION EN TOURISME HÔTELLERIE ET LOISIRS,Colonne Comptable-matières vide | Autres='Acte de désignation'
+BD_BCOGM (Brigade),1340.0,Poste sans acte réglementaire,Élevée,CENTRE,MINDCAF,Sous-direction du courrier et de liaison,Colonne Comptable-matières vide | Autres=nan
+BD_BCOGM (Brigade),1370.0,Poste sans acte réglementaire,Élevée,EXTRÊME-NORD,MINESEC,Faculté des sciences juridiques et politiques,Colonne Comptable-matières vide | Autres='Non forme'
+BD_BCOGM (Brigade),1397.0,Poste sans acte réglementaire,Élevée,CENTRE,MINTOUL,Compte d’affectation spécial/ CABINET,Colonne Comptable-matières vide | Autres='Acte de désignation'
+BD_BCOGM (Brigade),1423.0,Poste sans acte réglementaire,Élevée,CENTRE,MINTOUL,INSPECTION DES SERVICES n°2,Colonne Comptable-matières vide | Autres='Acte de désignation'
+BD_BCOGM (Brigade),1428.0,Poste sans acte réglementaire,Élevée,CENTRE,MINTOUL,CONSEILLER TECHNIQUE n°2,Colonne Comptable-matières vide | Autres='Acte de désignation'
+BD_BCOGM (Brigade),1487.0,Poste sans acte réglementaire,Élevée,CENTRE,Non renseigné,OFFICE DU BACCALAUREAT DU CAMEROUN,Colonne Comptable-matières vide | Autres=nan
+BD_BCOGM (Brigade),1594.0,Poste sans acte réglementaire,Élevée,LITTORAL,MINADER,DAADER-LOUM,Colonne Comptable-matières vide | Autres=nan
+BD_BCOGM (Brigade),1600.0,Poste sans acte réglementaire,Élevée,CENTRE,MINTP,MINTP/SDPSP,Colonne Comptable-matières vide | Autres=nan
+BD_BCOGM (Brigade),1601.0,Poste sans acte réglementaire,Élevée,CENTRE,MINTP,MINTP/CT1,Colonne Comptable-matières vide | Autres=nan
+BD_BCOGM (Brigade),1621.0,Poste sans acte réglementaire,Élevée,LITTORAL,MINADER,Poste agricole de loum cie,Colonne Comptable-matières vide | Autres=nan
+BD_BCOGM (Brigade),1653.0,Poste sans acte réglementaire,Élevée,CENTRE,MINPOSTEL,Inspection Général des Services,Colonne Comptable-matières vide | Autres='Acte de désignation'
+BD_BCOGM (Brigade),1654.0,Poste sans acte réglementaire,Élevée,CENTRE,MINPOSTEL,IG des Services,Colonne Comptable-matières vide | Autres=nan
+BD_BCOGM (Brigade),1663.0,Poste sans acte réglementaire,Élevée,CENTRE,MINPMEESA,Inspection du Travail,Colonne Comptable-matières vide | Autres='Acte de désignation'
+BD_BCOGM (Brigade),1665.0,Poste sans acte réglementaire,Élevée,CENTRE,MINPMEESA,Inspection du Travail,Colonne Comptable-matières vide | Autres='Acte de désignation'
+BD_BCOGM (Brigade),1666.0,Poste sans acte réglementaire,Élevée,CENTRE,MINPMEESA,Conseiller Technique N°2,Colonne Comptable-matières vide | Autres='Acte de désignation'
+BD_BCOGM (Brigade),1667.0,Poste sans acte réglementaire,Élevée,CENTRE,MINPMEESA,Direction des Petites et Moyennes Entreprises,Colonne Comptable-matières vide | Autres='Acte de désignation'
+BD_BCOGM (Brigade),1668.0,Poste sans acte réglementaire,Élevée,CENTRE,MINPMEESA,Direction de l'Economie Sociale,Colonne Comptable-matières vide | Autres='Acte de désignation'
+BD_BCOGM (Brigade),1669.0,Poste sans acte réglementaire,Élevée,CENTRE,MINPMEESA,Inspection Générale,Colonne Comptable-matières vide | Autres='Acte de désignation'
+BD_BCOGM (Brigade),1670.0,Poste sans acte réglementaire,Élevée,CENTRE,MINPMEESA,Cellule de Suivi,Colonne Comptable-matières vide | Autres='Acte de désignation'
+BD_BCOGM (Brigade),1671.0,Poste sans acte réglementaire,Élevée,CENTRE,MINPMEESA,Conseiller Technique N°1,Colonne Comptable-matières vide | Autres='Acte de désignation'
+BD_BCOGM (Brigade),1672.0,Poste sans acte réglementaire,Élevée,CENTRE,MINEE,Délégation départementale des mines,Colonne Comptable-matières vide | Autres='Acte de désignation'
+BD_BCOGM (Brigade),1680.0,Poste sans acte réglementaire,Élevée,CENTRE,MINEFOP,Délégation départementale de la formation professionnelle,Colonne Comptable-matières vide | Autres='Acte de désignation'
+BD_BCOGM (Brigade),1681.0,Poste sans acte réglementaire,Élevée,CENTRE,MINHDU,Délégation Départementale du MINDHU,Colonne Comptable-matières vide | Autres='Acte de désignation'
+BD_BCOGM (Brigade),1683.0,Poste sans acte réglementaire,Élevée,CENTRE,MINCOM,Délégation départementale de la communication,Colonne Comptable-matières vide | Autres='Acte de désignation'
+BD_BCOGM (Brigade),1686.0,Poste sans acte réglementaire,Élevée,CENTRE,MINDDEVEL,Délégation départementale MINDDEVEL,Colonne Comptable-matières vide | Autres='Acte de désignation'
+BD_BCOGM (Brigade),1689.0,Poste sans acte réglementaire,Élevée,CENTRE,MINMAP,Délégation départementale des marchés publics,Colonne Comptable-matières vide | Autres='Acte de désignation'
+BD_BCOGM (Brigade),1703.0,Poste sans acte réglementaire,Élevée,CENTRE,MINEE,Cellule de la traduction,Colonne Comptable-matières vide | Autres='Acte de désignation'
+BD_BCOGM (Brigade),1715.0,Poste sans acte réglementaire,Élevée,NORD,MINESEC,Délégation régionale de sport et de l'éducation physique,Colonne Comptable-matières vide | Autres=nan
+BD_BCOGM (Brigade),1735.0,Poste sans acte réglementaire,Élevée,CENTRE,MINEDUB,SOUS DIRECTION DE LA CERTIFICATION DES ARCHIVES ET DES STATISTIQUES,Colonne Comptable-matières vide | Autres=nan
+BD_BCOGM (Brigade),1750.0,Poste sans acte réglementaire,Élevée,CENTRE,MINCOMMERCE,BRIGADE NATIONALE DES CONTRÔLES ET DE LA RÉPRESSION DES FRAUDES,Colonne Comptable-matières vide | Autres='Acte de désignation;Procès Verbal de passation technique'
+BD_BCOGM (Brigade),1780.0,Poste sans acte réglementaire,Élevée,NORD,MINESUP,Faculte de medecine et science biomedicales,Colonne Comptable-matières vide | Autres='Attestation de fin de formation'
+BD_BCOGM (Brigade),1813.0,Poste sans acte réglementaire,Élevée,CENTRE,Non renseigné,Centre de formation professionnelle,Colonne Comptable-matières vide | Autres=nan
+BD_BCOGM (Brigade),1821.0,Poste sans acte réglementaire,Élevée,CENTRE,MINPMEESA,Approche Genre,Colonne Comptable-matières vide | Autres='Acte de désignation'
+BD_BCOGM (Brigade),1823.0,Poste sans acte réglementaire,Élevée,CENTRE,MINPMEESA,Cellule de Communication,Colonne Comptable-matières vide | Autres='Acte de désignation'
+BD_BCOGM (Brigade),1825.0,Poste sans acte réglementaire,Élevée,CENTRE,MINPMEESA,Secrétariat Général,Colonne Comptable-matières vide | Autres='Acte de désignation'
+BD_BCOGM (Brigade),1826.0,Poste sans acte réglementaire,Élevée,CENTRE,MINPMEESA,Service de la Documentation et des Archives (SAD),Colonne Comptable-matières vide | Autres='Acte de désignation'
+BD_BCOGM (Brigade),1861.0,Poste sans acte réglementaire,Élevée,CENTRE,MINESEC,Lycée bilingue de Mbandjock,Colonne Comptable-matières vide | Autres=nan
+BD_BCOGM (Brigade),1863.0,Poste sans acte réglementaire,Élevée,CENTRE,MINSANTE,Centre de santé de district de Mbandjock,Colonne Comptable-matières vide | Autres=nan
+BD_BCOGM (Brigade),1886.0,Poste sans acte réglementaire,Élevée,CENTRE,MINEE,Direction de la Gestion des Ressources en Eau,Colonne Comptable-matières vide | Autres=nan
+BD_BCOGM (Brigade),1887.0,Poste sans acte réglementaire,Élevée,CENTRE,MINEE,Direction des Affaires Générale,Colonne Comptable-matières vide | Autres='Acte de désignation'
+BD_BCOGM (Brigade),1911.0,Poste sans acte réglementaire,Élevée,ADAMAOUA,MINSANTE,Centre de santé Intégré de Malarba,Colonne Comptable-matières vide | Autres=nan
+BD_BCOGM (Brigade),1928.0,Poste sans acte réglementaire,Élevée,CENTRE,Non renseigné,Commune de Mbandjock,Colonne Comptable-matières vide | Autres='Acte de désignation'
+BD_BCOGM (Brigade),1988.0,Poste sans acte réglementaire,Élevée,OUEST,UYI,UNIVERSITE DE DSCHANG (CELLULE INFORMATIQUE ),Colonne Comptable-matières vide | Autres='Acte de désignation'
+BD_BCOGM (Brigade),1989.0,Poste sans acte réglementaire,Élevée,OUEST,UYI,université de Dschang / IBA/DEG,Colonne Comptable-matières vide | Autres='Acte de désignation'
+BD_BCOGM (Brigade),1990.0,Poste sans acte réglementaire,Élevée,OUEST,UYI,universite de dschang /IBA/ Depart art plastique,Colonne Comptable-matières vide | Autres='Acte de désignation'
+BD_BCOGM (Brigade),1991.0,Poste sans acte réglementaire,Élevée,OUEST,UYI,Université de Dschang / FBA /DSSE,Colonne Comptable-matières vide | Autres='Acte de désignation'
+BD_BCOGM (Brigade),1992.0,Poste sans acte réglementaire,Élevée,OUEST,UYI,université de Dschang /IBA / département art du spectacles,Colonne Comptable-matières vide | Autres='Acte de désignation'
+BD_BCOGM (Brigade),1993.0,Poste sans acte réglementaire,Élevée,OUEST,UYI,Université de Dschang/IBA,Colonne Comptable-matières vide | Autres='Acte de désignation'
+BD_BCOGM (Brigade),1996.0,Poste sans acte réglementaire,Élevée,OUEST,UYI,DIRECTION ADJOUNT /IBAF/ UNIVERSITE DE DSCHANG,Colonne Comptable-matières vide | Autres='Acte de désignation'
+BD_BCOGM (Brigade),2046.0,Poste sans acte réglementaire,Élevée,LITTORAL,MINDDEVEL,Commune d’arrondissement de Douala IVe,Colonne Comptable-matières vide | Autres=nan
+BD_BCOGM (Brigade),2047.0,Poste sans acte réglementaire,Élevée,CENTRE,MINESEC,CETIC DE NKOLMESSI,Colonne Comptable-matières vide | Autres='comptables non désigné'
+BD_BCOGM (Brigade),2058.0,Poste sans acte réglementaire,Élevée,CENTRE,MINTOUL,CELLULE DE LA COMMUNICATION,Colonne Comptable-matières vide | Autres='Acte de désignation'
+BD_BCOGM (Brigade),2059.0,Poste sans acte réglementaire,Élevée,CENTRE,MINTOUL,DIRECTION DES ENTREPRISES TOURISTIQUES,Colonne Comptable-matières vide | Autres='Acte de désignation'
+BD_BCOGM (Brigade),2061.0,Poste sans acte réglementaire,Élevée,CENTRE,MINTOUL,Direction des sites touristiques,Colonne Comptable-matières vide | Autres='Acte de désignation'
+BD_BCOGM (Brigade),2062.0,Poste sans acte réglementaire,Élevée,CENTRE,MINTOUL,SECRÉTARIAT GÉNÉRAL,Colonne Comptable-matières vide | Autres='Acte de désignation'
+BD_BCOGM (Brigade),2066.0,Poste sans acte réglementaire,Élevée,CENTRE,MINPMEESA,Cabinet du Ministre,Colonne Comptable-matières vide | Autres='Acte de désignation'
+BD_BCOGM (Brigade),2068.0,Poste sans acte réglementaire,Élevée,CENTRE,MINESEC,LYCÉE DE BIBEY,Colonne Comptable-matières vide | Autres=nan
+BD_BCOGM (Brigade),2109.0,Poste sans acte réglementaire,Élevée,CENTRE,MINSANTE,Cellule Informatique,Colonne Comptable-matières vide | Autres='Acte de désignation'
+BD_BCOGM (Brigade),2110.0,Poste sans acte réglementaire,Élevée,CENTRE,MINSANTE,"Comité National de lutte contre le Plan,la Leishmaniose,la lèpre et l'ulcère de Buruli",Colonne Comptable-matières vide | Autres='Acte de désignation'
+BD_BCOGM (Brigade),2132.0,Poste sans acte réglementaire,Élevée,EXTRÊME-NORD,MINTRANS,Délégation régionale des transports,Colonne Comptable-matières vide | Autres=nan
+BD_BCOGM (Brigade),2181.0,Poste sans acte réglementaire,Élevée,CENTRE,MINDDEVEL,Mairie dakonolinga,Colonne Comptable-matières vide | Autres='Acte de désignation'
+BD_BCOGM (Brigade),2182.0,Poste sans acte réglementaire,Élevée,CENTRE,Non renseigné,Cetic de Yemkout,Colonne Comptable-matières vide | Autres=nan
+BD_BCOGM (Brigade),2195.0,Poste sans acte réglementaire,Élevée,CENTRE,MINEDUB,MINEDUB/ CABINET,Colonne Comptable-matières vide | Autres=nan
+BD_BCOGM (Brigade),2211.0,Poste sans acte réglementaire,Élevée,CENTRE,MINESEC,Lycée d'Angongo,Colonne Comptable-matières vide | Autres='pas de comptable matières'
+BD_BCOGM (Brigade),2212.0,Poste sans acte réglementaire,Élevée,CENTRE,MINPROFF,Conseiller Technique,Colonne Comptable-matières vide | Autres=nan
+BD_BCOGM (Brigade),2213.0,Poste sans acte réglementaire,Élevée,CENTRE,MINPOSTEL,Non renseigné,Colonne Comptable-matières vide | Autres=nan
+BD_BCOGM (Brigade),2214.0,Poste sans acte réglementaire,Élevée,EXTRÊME-NORD,MINSANTE,Hopital de District de Kaele,Colonne Comptable-matières vide | Autres=nan
+BD_BCOGM (Brigade),2215.0,Poste sans acte réglementaire,Élevée,EST,MINDDEVEL,Mairie de NGuelebok,Colonne Comptable-matières vide | Autres=nan
+BD_BCOGM (Brigade),2216.0,Poste sans acte réglementaire,Élevée,CENTRE,MINSEP,INSPECTION DE PÉDAGOGIE,Colonne Comptable-matières vide | Autres=nan
+BD_BCOGM (Brigade),2220.0,Poste sans acte réglementaire,Élevée,CENTRE,MINAC,Non renseigné,Colonne Comptable-matières vide | Autres=nan
+BD_BCOGM (Brigade),,Hyper-cumul critique (>= 10 postes),Critique,Multi / Nationale,Multi-structures,ABBO ANDRÉ,12 postes contrôlés sur 1 département(s)
+BD_BCOGM (Brigade),,Hyper-cumul critique (>= 10 postes),Critique,Multi / Nationale,Multi-structures,AHMED MESSEME,28 postes contrôlés sur 1 département(s)
+BD_BCOGM (Brigade),,Hyper-cumul critique (>= 10 postes),Critique,Multi / Nationale,Multi-structures,ALIM BAKABE JEAN PIERRE,11 postes contrôlés sur 2 département(s)
+BD_BCOGM (Brigade),,Hyper-cumul critique (>= 10 postes),Critique,Multi / Nationale,Multi-structures,BELLA ODILE CHARLOTTE,11 postes contrôlés sur 2 département(s)
+BD_BCOGM (Brigade),,Hyper-cumul critique (>= 10 postes),Critique,Multi / Nationale,Multi-structures,BENA NICOLE,25 postes contrôlés sur 1 département(s)
+BD_BCOGM (Brigade),,Hyper-cumul critique (>= 10 postes),Critique,Multi / Nationale,Multi-structures,DJIBRILLA MAHAMAT,19 postes contrôlés sur 1 département(s)
+BD_BCOGM (Brigade),,Hyper-cumul critique (>= 10 postes),Critique,Multi / Nationale,Multi-structures,DJIMBE ZAMB CHARLOTTE,10 postes contrôlés sur 1 département(s)
+BD_BCOGM (Brigade),,Hyper-cumul critique (>= 10 postes),Critique,Multi / Nationale,Multi-structures,EBOUDOU MARTHE BRIGITTE,10 postes contrôlés sur 1 département(s)
+BD_BCOGM (Brigade),,Hyper-cumul critique (>= 10 postes),Critique,Multi / Nationale,Multi-structures,EGLE HERVE BOURGES,11 postes contrôlés sur 1 département(s)
+BD_BCOGM (Brigade),,Hyper-cumul critique (>= 10 postes),Critique,Multi / Nationale,Multi-structures,EKOSSONO MEKA NARCISSE,11 postes contrôlés sur 1 département(s)
+BD_BCOGM (Brigade),,Hyper-cumul critique (>= 10 postes),Critique,Multi / Nationale,Multi-structures,FESSAL BAOUHOU,15 postes contrôlés sur 1 département(s)
+BD_BCOGM (Brigade),,Hyper-cumul critique (>= 10 postes),Critique,Multi / Nationale,Multi-structures,FOUDA AMBANI MARCEL THIERRY,13 postes contrôlés sur 1 département(s)
+BD_BCOGM (Brigade),,Hyper-cumul critique (>= 10 postes),Critique,Multi / Nationale,Multi-structures,KANABARDI BERNARD,15 postes contrôlés sur 2 département(s)
+BD_BCOGM (Brigade),,Hyper-cumul critique (>= 10 postes),Critique,Multi / Nationale,Multi-structures,KENGNE TENE LEONIE,12 postes contrôlés sur 1 département(s)
+BD_BCOGM (Brigade),,Hyper-cumul critique (>= 10 postes),Critique,Multi / Nationale,Multi-structures,MAMOUDOU HAMADJODA,21 postes contrôlés sur 1 département(s)
+BD_BCOGM (Brigade),,Hyper-cumul critique (>= 10 postes),Critique,Multi / Nationale,Multi-structures,MBADJEU FLORENCE,11 postes contrôlés sur 1 département(s)
+BD_BCOGM (Brigade),,Hyper-cumul critique (>= 10 postes),Critique,Multi / Nationale,Multi-structures,MBAMA THERESE YVETTE,16 postes contrôlés sur 1 département(s)
+BD_BCOGM (Brigade),,Hyper-cumul critique (>= 10 postes),Critique,Multi / Nationale,Multi-structures,MBENGUE MPESSA FRANÇOIS,13 postes contrôlés sur 1 département(s)
+BD_BCOGM (Brigade),,Hyper-cumul critique (>= 10 postes),Critique,Multi / Nationale,Multi-structures,MBENGUÈ MPESSA FRANÇOIS ALAIN,12 postes contrôlés sur 1 département(s)
+BD_BCOGM (Brigade),,Hyper-cumul critique (>= 10 postes),Critique,Multi / Nationale,Multi-structures,MEDJO ARYSTHIDE JOËL,19 postes contrôlés sur 1 département(s)
+BD_BCOGM (Brigade),,Hyper-cumul critique (>= 10 postes),Critique,Multi / Nationale,Multi-structures,MIDJET EBONLO REGINE,10 postes contrôlés sur 1 département(s)
+BD_BCOGM (Brigade),,Hyper-cumul critique (>= 10 postes),Critique,Multi / Nationale,Multi-structures,MONENDEKA CHRISTELLE,12 postes contrôlés sur 1 département(s)
+BD_BCOGM (Brigade),,Hyper-cumul critique (>= 10 postes),Critique,Multi / Nationale,Multi-structures,NDEDI KOBÉ DAVID,10 postes contrôlés sur 1 département(s)
+BD_BCOGM (Brigade),,Hyper-cumul critique (>= 10 postes),Critique,Multi / Nationale,Multi-structures,NDJOH LUCIEN CÉDRIC,10 postes contrôlés sur 1 département(s)
+BD_BCOGM (Brigade),,Hyper-cumul critique (>= 10 postes),Critique,Multi / Nationale,Multi-structures,NGO NGUE REBECCA,11 postes contrôlés sur 1 département(s)
+BD_BCOGM (Brigade),,Hyper-cumul critique (>= 10 postes),Critique,Multi / Nationale,Multi-structures,NGOSSO AWONO DENIS FLORENT,12 postes contrôlés sur 2 département(s)
+BD_BCOGM (Brigade),,Hyper-cumul critique (>= 10 postes),Critique,Multi / Nationale,Multi-structures,NKANGU LAWRENCIA,13 postes contrôlés sur 1 département(s)
+BD_BCOGM (Brigade),,Hyper-cumul critique (>= 10 postes),Critique,Multi / Nationale,Multi-structures,NKOMO NKOMO LOUIS YVES,10 postes contrôlés sur 1 département(s)
+BD_BCOGM (Brigade),,Hyper-cumul critique (>= 10 postes),Critique,Multi / Nationale,Multi-structures,OLINGA NANA JEANNE MARIE,22 postes contrôlés sur 1 département(s)
+BD_BCOGM (Brigade),,Hyper-cumul critique (>= 10 postes),Critique,Multi / Nationale,Multi-structures,OMBOG NGOUMOU MARIEL,20 postes contrôlés sur 1 département(s)
+BD_BCOGM (Brigade),,Hyper-cumul critique (>= 10 postes),Critique,Multi / Nationale,Multi-structures,OMGBA NÉE NGONO GERMAINE CLAIRE,10 postes contrôlés sur 1 département(s)
+BD_BCOGM (Brigade),,Hyper-cumul critique (>= 10 postes),Critique,Multi / Nationale,Multi-structures,OYONO NDOUM JEAN,11 postes contrôlés sur 2 département(s)
+BD_BCOGM (Brigade),,Hyper-cumul critique (>= 10 postes),Critique,Multi / Nationale,Multi-structures,PATOU YOUSUFU,13 postes contrôlés sur 3 département(s)
+BD_BCOGM (Brigade),,Hyper-cumul critique (>= 10 postes),Critique,Multi / Nationale,Multi-structures,SADOU DJOULDE,15 postes contrôlés sur 1 département(s)
+BD_BCOGM (Brigade),,Hyper-cumul critique (>= 10 postes),Critique,Multi / Nationale,Multi-structures,SOFFO TCHOHO JONAS,26 postes contrôlés sur 1 département(s)
+BD_BCOGM (Brigade),,Hyper-cumul critique (>= 10 postes),Critique,Multi / Nationale,Multi-structures,TCHANA JEAN APÔTRE,12 postes contrôlés sur 1 département(s)
+BD_BCOGM (Brigade),,Hyper-cumul critique (>= 10 postes),Critique,Multi / Nationale,Multi-structures,TSAGUEU SEN YVETTE,10 postes contrôlés sur 1 département(s)
+BD_BCOGM (Brigade),,Hyper-cumul critique (>= 10 postes),Critique,Multi / Nationale,Multi-structures,TSAPI DEDZO THEOPHILE,10 postes contrôlés sur 1 département(s)
+BD_BCOGM (Brigade),,Hyper-cumul critique (>= 10 postes),Critique,Multi / Nationale,Multi-structures,VAGAI BOUBA,15 postes contrôlés sur 2 département(s)
+BD_BCOGM (Brigade),,Hyper-cumul critique (>= 10 postes),Critique,Multi / Nationale,Multi-structures,YOUSSOUFA,15 postes contrôlés sur 1 département(s)
+BD_BCOGM (Brigade),,Hyper-cumul critique (>= 10 postes),Critique,Multi / Nationale,Multi-structures,ZANGA AMOUGOU YVES,10 postes contrôlés sur 1 département(s)
+Collecte d_information (Recensement),,Agent en position Retraité recensé,Élevée,Voir Dim_Localisation,Voir Dim_Structure,ABDOU TANKO,Position=Retraité | Postes déclarés=1.0 | Extraits=1
+Collecte d_information (Recensement),,Agent en position Retraité recensé,Élevée,Voir Dim_Localisation,Voir Dim_Structure,ADAMOU OUMAROU,Position=Retraité | Postes déclarés=4.0 | Extraits=1
+Collecte d_information (Recensement),,Agent en position Retraité recensé,Élevée,Voir Dim_Localisation,Voir Dim_Structure,AGHA-A FIDELIS NTUMFOIN,Position=Retraité | Postes déclarés=3.0 | Extraits=3
+Collecte d_information (Recensement),,Agent en position Retraité recensé,Élevée,Voir Dim_Localisation,Voir Dim_Structure,AMBE GRACE EJANG,Position=Retraité | Postes déclarés=10.0 | Extraits=6
+Collecte d_information (Recensement),,Agent en position Retraité recensé,Élevée,Voir Dim_Localisation,Voir Dim_Structure,AMVAME EPSE BEKONO CATHERINE,Position=Retraité | Postes déclarés=1.0 | Extraits=1
+Collecte d_information (Recensement),,Agent en position Retraité recensé,Élevée,Voir Dim_Localisation,Voir Dim_Structure,ASSEMBE SAMUEL DIEUDONNÉ,Position=Retraité | Postes déclarés=8.0 | Extraits=8
+Collecte d_information (Recensement),,Agent en position Retraité recensé,Élevée,Voir Dim_Localisation,Voir Dim_Structure,BABI DAMA FELIX DE LOIS,Position=Retraité | Postes déclarés=3.0 | Extraits=3
+Collecte d_information (Recensement),,Agent en position Retraité recensé,Élevée,Voir Dim_Localisation,Voir Dim_Structure,BAGUE ZEMENI SABIN,Position=Retraité | Postes déclarés=nan | Extraits=1
+Collecte d_information (Recensement),,Agent en position Retraité recensé,Élevée,Voir Dim_Localisation,Voir Dim_Structure,BATTO JEAN,Position=Retraité | Postes déclarés=21.0 | Extraits=13
+Collecte d_information (Recensement),,Agent en position Retraité recensé,Élevée,Voir Dim_Localisation,Voir Dim_Structure,BOUBA PAUL,Position=Retraité | Postes déclarés=2.0 | Extraits=2
+Collecte d_information (Recensement),,Agent en position Retraité recensé,Élevée,Voir Dim_Localisation,Voir Dim_Structure,CHERWICH JOSEPH,Position=Retraité | Postes déclarés=2.0 | Extraits=1
+Collecte d_information (Recensement),,Agent en position Retraité recensé,Élevée,Voir Dim_Localisation,Voir Dim_Structure,DAVID VONDOU,Position=Retraité | Postes déclarés=2.0 | Extraits=2
+Collecte d_information (Recensement),,Agent en position Retraité recensé,Élevée,Voir Dim_Localisation,Voir Dim_Structure,EYENG MARTIN,Position=Retraité | Postes déclarés=1.0 | Extraits=1
+Collecte d_information (Recensement),,Agent en position Retraité recensé,Élevée,Voir Dim_Localisation,Voir Dim_Structure,FOHOM,Position=Retraité | Postes déclarés=2.0 | Extraits=1
+Collecte d_information (Recensement),,Agent en position Retraité recensé,Élevée,Voir Dim_Localisation,Voir Dim_Structure,FONKAH ATEMBA PUIS,Position=Retraité | Postes déclarés=nan | Extraits=0
+Collecte d_information (Recensement),,Agent en position Retraité recensé,Élevée,Voir Dim_Localisation,Voir Dim_Structure,HALIDOU KANI,Position=Retraité | Postes déclarés=3.0 | Extraits=2
+Collecte d_information (Recensement),,Agent en position Retraité recensé,Élevée,Voir Dim_Localisation,Voir Dim_Structure,HOUSSEINA,Position=Retraité | Postes déclarés=1.0 | Extraits=1
+Collecte d_information (Recensement),,Agent en position Retraité recensé,Élevée,Voir Dim_Localisation,Voir Dim_Structure,IBRAHIMA ABDOULLAHI,Position=Retraité | Postes déclarés=1.0 | Extraits=1
+Collecte d_information (Recensement),,Agent en position Retraité recensé,Élevée,Voir Dim_Localisation,Voir Dim_Structure,JEMELE,Position=Retraité | Postes déclarés=1.0 | Extraits=1
+Collecte d_information (Recensement),,Agent en position Retraité recensé,Élevée,Voir Dim_Localisation,Voir Dim_Structure,KAMDEM MICHEL,Position=Retraité | Postes déclarés=3.0 | Extraits=3
+Collecte d_information (Recensement),,Agent en position Retraité recensé,Élevée,Voir Dim_Localisation,Voir Dim_Structure,KAMDEM VICTOR,Position=Retraité | Postes déclarés=1.0 | Extraits=1
+Collecte d_information (Recensement),,Agent en position Retraité recensé,Élevée,Voir Dim_Localisation,Voir Dim_Structure,KAMGUEING AUGUSTIN,Position=Retraité | Postes déclarés=2.0 | Extraits=2
+Collecte d_information (Recensement),,Agent en position Retraité recensé,Élevée,Voir Dim_Localisation,Voir Dim_Structure,KANA MICHEL,Position=Retraité | Postes déclarés=3.0 | Extraits=1
+Collecte d_information (Recensement),,Agent en position Retraité recensé,Élevée,Voir Dim_Localisation,Voir Dim_Structure,KAYO JOSEPH,Position=Retraité | Postes déclarés=nan | Extraits=0
+Collecte d_information (Recensement),,Agent en position Retraité recensé,Élevée,Voir Dim_Localisation,Voir Dim_Structure,KEMADJOU JOSEPH,Position=Retraité | Postes déclarés=1.0 | Extraits=1
+Collecte d_information (Recensement),,Agent en position Retraité recensé,Élevée,Voir Dim_Localisation,Voir Dim_Structure,KENNE LUCAS,Position=Retraité | Postes déclarés=1.0 | Extraits=1
+Collecte d_information (Recensement),,Agent en position Retraité recensé,Élevée,Voir Dim_Localisation,Voir Dim_Structure,KOUAMO,Position=Retraité | Postes déclarés=1.0 | Extraits=1
+Collecte d_information (Recensement),,Agent en position Retraité recensé,Élevée,Voir Dim_Localisation,Voir Dim_Structure,KUM VALENTINE KUCHAH,Position=Retraité | Postes déclarés=nan | Extraits=0
+Collecte d_information (Recensement),,Agent en position Retraité recensé,Élevée,Voir Dim_Localisation,Voir Dim_Structure,MAGALA CLAUDINE JOSIANE FRANCOISE,Position=Retraité | Postes déclarés=14.0 | Extraits=9
+Collecte d_information (Recensement),,Agent en position Retraité recensé,Élevée,Voir Dim_Localisation,Voir Dim_Structure,MAMBOU ELIAS,Position=Retraité | Postes déclarés=4.0 | Extraits=8
+Collecte d_information (Recensement),,Agent en position Retraité recensé,Élevée,Voir Dim_Localisation,Voir Dim_Structure,MANDJOU MARIE,Position=Retraité | Postes déclarés=30.0 | Extraits=29
+Collecte d_information (Recensement),,Agent en position Retraité recensé,Élevée,Voir Dim_Localisation,Voir Dim_Structure,MANOUNGNOM DAOUDA,Position=Retraité | Postes déclarés=5.0 | Extraits=1
+Collecte d_information (Recensement),,Agent en position Retraité recensé,Élevée,Voir Dim_Localisation,Voir Dim_Structure,MAY JEAN MARIE,Position=Retraité | Postes déclarés=2.0 | Extraits=2
+Collecte d_information (Recensement),,Agent en position Retraité recensé,Élevée,Voir Dim_Localisation,Voir Dim_Structure,MBAH RICHARD TEMBENG,Position=Retraité | Postes déclarés=10.0 | Extraits=9
+Collecte d_information (Recensement),,Agent en position Retraité recensé,Élevée,Voir Dim_Localisation,Voir Dim_Structure,MBOUABABI PHILIPPE,Position=Retraité | Postes déclarés=3.0 | Extraits=1
+Collecte d_information (Recensement),,Agent en position Retraité recensé,Élevée,Voir Dim_Localisation,Voir Dim_Structure,MEKONTCHOU ANATOLE,Position=Retraité | Postes déclarés=1.0 | Extraits=1
+Collecte d_information (Recensement),,Agent en position Retraité recensé,Élevée,Voir Dim_Localisation,Voir Dim_Structure,MEKONTSO JACOB,Position=Retraité | Postes déclarés=3.0 | Extraits=3
+Collecte d_information (Recensement),,Agent en position Retraité recensé,Élevée,Voir Dim_Localisation,Voir Dim_Structure,MENYENG ISABELLE SABINE ÉPSE BALLA,Position=Retraité | Postes déclarés=4.0 | Extraits=4
+Collecte d_information (Recensement),,Agent en position Retraité recensé,Élevée,Voir Dim_Localisation,Voir Dim_Structure,METANMO DAVID,Position=Retraité | Postes déclarés=2.0 | Extraits=2
+Collecte d_information (Recensement),,Agent en position Retraité recensé,Élevée,Voir Dim_Localisation,Voir Dim_Structure,MOÏKOUNG MICHEL,Position=Retraité | Postes déclarés=1.0 | Extraits=1
+Collecte d_information (Recensement),,Agent en position Retraité recensé,Élevée,Voir Dim_Localisation,Voir Dim_Structure,MOTKOUNG MICHEL,Position=Retraité | Postes déclarés=1.0 | Extraits=1
+Collecte d_information (Recensement),,Agent en position Retraité recensé,Élevée,Voir Dim_Localisation,Voir Dim_Structure,MOUMIE ZAKARIAHOU,Position=Retraité | Postes déclarés=4.0 | Extraits=4
+Collecte d_information (Recensement),,Agent en position Retraité recensé,Élevée,Voir Dim_Localisation,Voir Dim_Structure,NDIALA PIERRE,Position=Retraité | Postes déclarés=3.0 | Extraits=2
+Collecte d_information (Recensement),,Agent en position Retraité recensé,Élevée,Voir Dim_Localisation,Voir Dim_Structure,NDONGMO DEMAFO PANTALÉON,Position=Retraité | Postes déclarés=1.0 | Extraits=1
+Collecte d_information (Recensement),,Agent en position Retraité recensé,Élevée,Voir Dim_Localisation,Voir Dim_Structure,NDONGO BENGONO  LÉOPOLD JACOB,Position=Retraité | Postes déclarés=52.0 | Extraits=51
+Collecte d_information (Recensement),,Agent en position Retraité recensé,Élevée,Voir Dim_Localisation,Voir Dim_Structure,NDZIE ELOUNDOU,Position=Retraité | Postes déclarés=1.0 | Extraits=1
+Collecte d_information (Recensement),,Agent en position Retraité recensé,Élevée,Voir Dim_Localisation,Voir Dim_Structure,NEBA WANCHIA SIONA MANKA'A,Position=Retraité | Postes déclarés=2.0 | Extraits=2
+Collecte d_information (Recensement),,Agent en position Retraité recensé,Élevée,Voir Dim_Localisation,Voir Dim_Structure,NGUENG EMAMBO MARTINE,Position=Retraité | Postes déclarés=1.0 | Extraits=1
+Collecte d_information (Recensement),,Agent en position Retraité recensé,Élevée,Voir Dim_Localisation,Voir Dim_Structure,NJIKAM AROUNA,Position=Retraité | Postes déclarés=3.0 | Extraits=3
+Collecte d_information (Recensement),,Agent en position Retraité recensé,Élevée,Voir Dim_Localisation,Voir Dim_Structure,NJUKOUYOU EMMANUEL,Position=Retraité | Postes déclarés=7.0 | Extraits=7
+Collecte d_information (Recensement),,Agent en position Retraité recensé,Élevée,Voir Dim_Localisation,Voir Dim_Structure,NJUWU MEFIRE JOSEPH,Position=Retraité | Postes déclarés=8.0 | Extraits=5
+Collecte d_information (Recensement),,Agent en position Retraité recensé,Élevée,Voir Dim_Localisation,Voir Dim_Structure,NZEKEP DAVID,Position=Retraité | Postes déclarés=1.0 | Extraits=1
+Collecte d_information (Recensement),,Agent en position Retraité recensé,Élevée,Voir Dim_Localisation,Voir Dim_Structure,OLAMA EPSE ABOU'OU ESTHET JEANNAISE,Position=Retraité | Postes déclarés=nan | Extraits=0
+Collecte d_information (Recensement),,Agent en position Retraité recensé,Élevée,Voir Dim_Localisation,Voir Dim_Structure,SADJO TENNE,Position=Retraité | Postes déclarés=2.0 | Extraits=2
+Collecte d_information (Recensement),,Agent en position Retraité recensé,Élevée,Voir Dim_Localisation,Voir Dim_Structure,TANEKE NEE FOMEKONG JOU JUSTINE,Position=Retraité | Postes déclarés=1.0 | Extraits=1
+Collecte d_information (Recensement),,Agent en position Retraité recensé,Élevée,Voir Dim_Localisation,Voir Dim_Structure,TCHOING THEU,Position=Retraité | Postes déclarés=1.0 | Extraits=1
+Collecte d_information (Recensement),,Agent en position Retraité recensé,Élevée,Voir Dim_Localisation,Voir Dim_Structure,TCHONANG,Position=Retraité | Postes déclarés=2.0 | Extraits=2
+Collecte d_information (Recensement),,Agent en position Retraité recensé,Élevée,Voir Dim_Localisation,Voir Dim_Structure,TCHOUAMO DIEUDONNE,Position=Retraité | Postes déclarés=6.0 | Extraits=7
+Collecte d_information (Recensement),,Agent en position Retraité recensé,Élevée,Voir Dim_Localisation,Voir Dim_Structure,TÉGUINDJE GODEFROY,Position=Retraité | Postes déclarés=nan | Extraits=1
+Collecte d_information (Recensement),,Agent en position Retraité recensé,Élevée,Voir Dim_Localisation,Voir Dim_Structure,THOMY EMMANUEL,Position=Retraité | Postes déclarés=4.0 | Extraits=5
+Collecte d_information (Recensement),,Agent en position Retraité recensé,Élevée,Voir Dim_Localisation,Voir Dim_Structure,YAME THEODORE,Position=Retraité | Postes déclarés=1.0 | Extraits=1
+Collecte d_information (Recensement),,Agent en position Retraité recensé,Élevée,Voir Dim_Localisation,Voir Dim_Structure,ZAMBOU ÉTIENNE,Position=Retraité | Postes déclarés=2.0 | Extraits=2
+Collecte d_information (Recensement),,Écart parsing multi-postes (> 1),Faible,Voir Dim_Localisation,Voir Dim_Structure,ABOSSOLO MARTIN PAUL,Déclarés=7 vs Extraits=4
+Collecte d_information (Recensement),,Écart parsing multi-postes (> 1),Faible,Voir Dim_Localisation,Voir Dim_Structure,ADAMOU OUMAROU,Déclarés=4 vs Extraits=1
+Collecte d_information (Recensement),,Écart parsing multi-postes (> 1),Faible,Voir Dim_Localisation,Voir Dim_Structure,AHMED MBESSENE,Déclarés=8 vs Extraits=6
+Collecte d_information (Recensement),,Écart parsing multi-postes (> 1),Faible,Voir Dim_Localisation,Voir Dim_Structure,AMBE GRACE EJANG,Déclarés=10 vs Extraits=6
+Collecte d_information (Recensement),,Écart parsing multi-postes (> 1),Faible,Voir Dim_Localisation,Voir Dim_Structure,AMBI ELOUNDOU,Déclarés=14 vs Extraits=3
+Collecte d_information (Recensement),,Écart parsing multi-postes (> 1),Faible,Voir Dim_Localisation,Voir Dim_Structure,BASSIROU KOMBO WANTOUNA,Déclarés=6 vs Extraits=4
+Collecte d_information (Recensement),,Écart parsing multi-postes (> 1),Faible,Voir Dim_Localisation,Voir Dim_Structure,BATTO JEAN,Déclarés=21 vs Extraits=13
+Collecte d_information (Recensement),,Écart parsing multi-postes (> 1),Faible,Voir Dim_Localisation,Voir Dim_Structure,BESSA GISÈLE,Déclarés=6 vs Extraits=10
+Collecte d_information (Recensement),,Écart parsing multi-postes (> 1),Faible,Voir Dim_Localisation,Voir Dim_Structure,BILOUNGA  MPAL ROSE ZAM JULIETTE VIVIANE,Déclarés=5 vs Extraits=3
+Collecte d_information (Recensement),,Écart parsing multi-postes (> 1),Faible,Voir Dim_Localisation,Voir Dim_Structure,BISSA ABESSOLO TATIANE,Déclarés=18 vs Extraits=15
+Collecte d_information (Recensement),,Écart parsing multi-postes (> 1),Faible,Voir Dim_Localisation,Voir Dim_Structure,BITOTO BITOTO KEVIN ARMEL,Déclarés=9 vs Extraits=2
+Collecte d_information (Recensement),,Écart parsing multi-postes (> 1),Faible,Voir Dim_Localisation,Voir Dim_Structure,DINHA PATEGNE,Déclarés=13 vs Extraits=10
+Collecte d_information (Recensement),,Écart parsing multi-postes (> 1),Faible,Voir Dim_Localisation,Voir Dim_Structure,DJAMBANE AMDOMO ANNE GINETTE,Déclarés=20 vs Extraits=1
+Collecte d_information (Recensement),,Écart parsing multi-postes (> 1),Faible,Voir Dim_Localisation,Voir Dim_Structure,DJENABOU,Déclarés=8 vs Extraits=5
+Collecte d_information (Recensement),,Écart parsing multi-postes (> 1),Faible,Voir Dim_Localisation,Voir Dim_Structure,DJIBRIL LA MAHAMAT ALI,Déclarés=12 vs Extraits=22
+Collecte d_information (Recensement),,Écart parsing multi-postes (> 1),Faible,Voir Dim_Localisation,Voir Dim_Structure,DJOUGEM MARTIN VIALY,Déclarés=14 vs Extraits=1
+Collecte d_information (Recensement),,Écart parsing multi-postes (> 1),Faible,Voir Dim_Localisation,Voir Dim_Structure,DOUANDJI MICHEL,Déclarés=3 vs Extraits=1
+Collecte d_information (Recensement),,Écart parsing multi-postes (> 1),Faible,Voir Dim_Localisation,Voir Dim_Structure,EBOUDOU MARTHE BRIGITTE,Déclarés=16 vs Extraits=14
+Collecte d_information (Recensement),,Écart parsing multi-postes (> 1),Faible,Voir Dim_Localisation,Voir Dim_Structure,ESSOMBA DONGO BRICE PATERNE,Déclarés=8 vs Extraits=1
+Collecte d_information (Recensement),,Écart parsing multi-postes (> 1),Faible,Voir Dim_Localisation,Voir Dim_Structure,ETEME ADEL JULIETTE,Déclarés=11 vs Extraits=8
+Collecte d_information (Recensement),,Écart parsing multi-postes (> 1),Faible,Voir Dim_Localisation,Voir Dim_Structure,ETO EYI WILLIAM,Déclarés=3 vs Extraits=1
+Collecte d_information (Recensement),,Écart parsing multi-postes (> 1),Faible,Voir Dim_Localisation,Voir Dim_Structure,FOMO CYRIAC MADOCHÉ,Déclarés=11 vs Extraits=9
+Collecte d_information (Recensement),,Écart parsing multi-postes (> 1),Faible,Voir Dim_Localisation,Voir Dim_Structure,FOUWA EUGÈNE CLOVIS,Déclarés=5 vs Extraits=2
+Collecte d_information (Recensement),,Écart parsing multi-postes (> 1),Faible,Voir Dim_Localisation,Voir Dim_Structure,HALILOU DJIDDA,Déclarés=4 vs Extraits=2
+Collecte d_information (Recensement),,Écart parsing multi-postes (> 1),Faible,Voir Dim_Localisation,Voir Dim_Structure,IYA IBRAHIMA,Déclarés=12 vs Extraits=14
+Collecte d_information (Recensement),,Écart parsing multi-postes (> 1),Faible,Voir Dim_Localisation,Voir Dim_Structure,KANA MICHEL,Déclarés=3 vs Extraits=1
+Collecte d_information (Recensement),,Écart parsing multi-postes (> 1),Faible,Voir Dim_Localisation,Voir Dim_Structure,KANABARDI BERNARD,Déclarés=13 vs Extraits=6
+Collecte d_information (Recensement),,Écart parsing multi-postes (> 1),Faible,Voir Dim_Localisation,Voir Dim_Structure,KAYE NOUBI FÉLIX,Déclarés=5 vs Extraits=2
+Collecte d_information (Recensement),,Écart parsing multi-postes (> 1),Faible,Voir Dim_Localisation,Voir Dim_Structure,KEBTEBE CHANTALE RPSE BANZWOUMRE,Déclarés=4 vs Extraits=2
+Collecte d_information (Recensement),,Écart parsing multi-postes (> 1),Faible,Voir Dim_Localisation,Voir Dim_Structure,KEMMENE SIME ROSTAND,Déclarés=10 vs Extraits=1
+Collecte d_information (Recensement),,Écart parsing multi-postes (> 1),Faible,Voir Dim_Localisation,Voir Dim_Structure,KOUNDA ATEBA IRENE,Déclarés=5 vs Extraits=3
+Collecte d_information (Recensement),,Écart parsing multi-postes (> 1),Faible,Voir Dim_Localisation,Voir Dim_Structure,LEBONN YAH HAYATOU,Déclarés=8 vs Extraits=5
+Collecte d_information (Recensement),,Écart parsing multi-postes (> 1),Faible,Voir Dim_Localisation,Voir Dim_Structure,LEUYOU NEE TCHAPMO COLETTE,Déclarés=8 vs Extraits=5
+Collecte d_information (Recensement),,Écart parsing multi-postes (> 1),Faible,Voir Dim_Localisation,Voir Dim_Structure,MAGALA CLAUDINE JOSIANE FRANCOISE,Déclarés=14 vs Extraits=9
+Collecte d_information (Recensement),,Écart parsing multi-postes (> 1),Faible,Voir Dim_Localisation,Voir Dim_Structure,MAMBOU ELIAS,Déclarés=4 vs Extraits=8
+Collecte d_information (Recensement),,Écart parsing multi-postes (> 1),Faible,Voir Dim_Localisation,Voir Dim_Structure,MAMOUDOU HAMADJODA,Déclarés=7 vs Extraits=2
+Collecte d_information (Recensement),,Écart parsing multi-postes (> 1),Faible,Voir Dim_Localisation,Voir Dim_Structure,MANGUELLE ANDRÉ BERTRAND,Déclarés=3 vs Extraits=1
+Collecte d_information (Recensement),,Écart parsing multi-postes (> 1),Faible,Voir Dim_Localisation,Voir Dim_Structure,MANOUNGNOM DAOUDA,Déclarés=5 vs Extraits=1
+Collecte d_information (Recensement),,Écart parsing multi-postes (> 1),Faible,Voir Dim_Localisation,Voir Dim_Structure,MBOUABABI PHILIPPE,Déclarés=3 vs Extraits=1
+Collecte d_information (Recensement),,Écart parsing multi-postes (> 1),Faible,Voir Dim_Localisation,Voir Dim_Structure,MEGNA DAOUDA,Déclarés=7 vs Extraits=4
+Collecte d_information (Recensement),,Écart parsing multi-postes (> 1),Faible,Voir Dim_Localisation,Voir Dim_Structure,MENDOUGA BILOA JACQUES,Déclarés=11 vs Extraits=9
+Collecte d_information (Recensement),,Écart parsing multi-postes (> 1),Faible,Voir Dim_Localisation,Voir Dim_Structure,MGUET AMINATOU FLEUR,Déclarés=8 vs Extraits=6
+Collecte d_information (Recensement),,Écart parsing multi-postes (> 1),Faible,Voir Dim_Localisation,Voir Dim_Structure,MME NGUETSÉ NÉE YMELÉ ANASTASIE,Déclarés=5 vs Extraits=3
+Collecte d_information (Recensement),,Écart parsing multi-postes (> 1),Faible,Voir Dim_Localisation,Voir Dim_Structure,MOHAMADOU LAMINOU,Déclarés=3 vs Extraits=1
+Collecte d_information (Recensement),,Écart parsing multi-postes (> 1),Faible,Voir Dim_Localisation,Voir Dim_Structure,MOSSE ZAMB EPSE MPIANG YVONNE,Déclarés=5 vs Extraits=1
+Collecte d_information (Recensement),,Écart parsing multi-postes (> 1),Faible,Voir Dim_Localisation,Voir Dim_Structure,MOTSEBO MONIQUE LOUISE  EPSE TEGUE,Déclarés=5 vs Extraits=3
+Collecte d_information (Recensement),,Écart parsing multi-postes (> 1),Faible,Voir Dim_Localisation,Voir Dim_Structure,NGO IBENLE CAROLE SANDRINE,Déclarés=7 vs Extraits=1
+Collecte d_information (Recensement),,Écart parsing multi-postes (> 1),Faible,Voir Dim_Localisation,Voir Dim_Structure,NGO NTEP PULCHÉRIE,Déclarés=10 vs Extraits=3
+Collecte d_information (Recensement),,Écart parsing multi-postes (> 1),Faible,Voir Dim_Localisation,Voir Dim_Structure,NGUELE ANNE JOEL,Déclarés=7 vs Extraits=4
+Collecte d_information (Recensement),,Écart parsing multi-postes (> 1),Faible,Voir Dim_Localisation,Voir Dim_Structure,NGUENA MARIE LOUISE,Déclarés=2 vs Extraits=7
+Collecte d_information (Recensement),,Écart parsing multi-postes (> 1),Faible,Voir Dim_Localisation,Voir Dim_Structure,NJUWU MEFIRE JOSEPH,Déclarés=8 vs Extraits=5
+Collecte d_information (Recensement),,Écart parsing multi-postes (> 1),Faible,Voir Dim_Localisation,Voir Dim_Structure,NOUHOU HAMADOU,Déclarés=3 vs Extraits=1
+Collecte d_information (Recensement),,Écart parsing multi-postes (> 1),Faible,Voir Dim_Localisation,Voir Dim_Structure,NOUZEZAMBONIFACE,Déclarés=8 vs Extraits=1
+Collecte d_information (Recensement),,Écart parsing multi-postes (> 1),Faible,Voir Dim_Localisation,Voir Dim_Structure,NSANONE EMERIC,Déclarés=4 vs Extraits=1
+Collecte d_information (Recensement),,Écart parsing multi-postes (> 1),Faible,Voir Dim_Localisation,Voir Dim_Structure,NTSAME NTSAME PAUL,Déclarés=7 vs Extraits=2
+Collecte d_information (Recensement),,Écart parsing multi-postes (> 1),Faible,Voir Dim_Localisation,Voir Dim_Structure,OLOKO MARC ROGER,Déclarés=9 vs Extraits=4
+Collecte d_information (Recensement),,Écart parsing multi-postes (> 1),Faible,Voir Dim_Localisation,Voir Dim_Structure,OYONO NDOUM JEAN,Déclarés=13 vs Extraits=5
+Collecte d_information (Recensement),,Écart parsing multi-postes (> 1),Faible,Voir Dim_Localisation,Voir Dim_Structure,PANA APSARA ABOUBAKAR,Déclarés=7 vs Extraits=4
+Collecte d_information (Recensement),,Écart parsing multi-postes (> 1),Faible,Voir Dim_Localisation,Voir Dim_Structure,PELITIQUE MEGUERE,Déclarés=4 vs Extraits=2
+Collecte d_information (Recensement),,Écart parsing multi-postes (> 1),Faible,Voir Dim_Localisation,Voir Dim_Structure,SITCHOU JEAN FRANÇOIS,Déclarés=14 vs Extraits=2
+Collecte d_information (Recensement),,Écart parsing multi-postes (> 1),Faible,Voir Dim_Localisation,Voir Dim_Structure,VANDA LOVIS,Déclarés=8 vs Extraits=4
+Collecte d_information (Recensement),,Écart parsing multi-postes (> 1),Faible,Voir Dim_Localisation,Voir Dim_Structure,WUNDUH JEOFRY FONGO,Déclarés=4 vs Extraits=2
+Collecte d_information (Recensement),,Écart parsing multi-postes (> 1),Faible,Voir Dim_Localisation,Voir Dim_Structure,ZAKINE APPOLINAIRE,Déclarés=8 vs Extraits=5
+Collecte d_information (Recensement),,Écart parsing multi-postes (> 1),Faible,Voir Dim_Localisation,Voir Dim_Structure,ZANGA AMOUGOU YVES,Déclarés=17 vs Extraits=10
+Collecte d_information (Recensement),,Écart parsing multi-postes (> 1),Faible,Voir Dim_Localisation,Voir Dim_Structure,ZOE DAVID,Déclarés=20 vs Extraits=18
+Collecte d_information (Recensement),,Écart parsing multi-postes (> 1),Faible,Voir Dim_Localisation,Voir Dim_Structure,ZRA ISSIYAKOU,Déclarés=2 vs Extraits=7

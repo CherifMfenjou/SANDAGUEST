@@ -1,0 +1,480 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage[french]{babel}
+\setmainfont{Lato}[UprightFont=*-Regular, BoldFont=*-Bold,
+  ItalicFont=*-Italic, BoldItalicFont=*-BoldItalic]
+\newfontfamily\lightfont{Lato Light}
+\newfontfamily\blackfont{Lato Black}
+\usepackage[a4paper,top=2.2cm,bottom=2.2cm,left=1.8cm,right=1.8cm,headheight=24pt]{geometry}
+\usepackage{microtype}
+\usepackage[table]{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{calc,positioning,arrows.meta,babel}
+\usepackage[most]{tcolorbox}
+\usepackage{enumitem}
+\usepackage{booktabs,tabularx,multirow,array}
+\usepackage{fancyhdr,lastpage}
+\usepackage{titlesec}
+\usepackage{fontawesome5}
+\usepackage{amssymb}
+\usepackage[hidelinks]{hyperref}
+
+% Palette de couleurs institutionnelle MINFI
+\definecolor{navy}{HTML}{0B2E4F}
+\definecolor{teal}{HTML}{147A80}
+\definecolor{sky}{HTML}{2F6FB3}
+\definecolor{plum}{HTML}{6B3FA0}
+\definecolor{amber}{HTML}{D9822B}
+\definecolor{ink}{HTML}{23303D}
+\definecolor{mist}{HTML}{F4F7F9}
+\definecolor{line}{HTML}{D5DDE5}
+\definecolor{cmgreen}{HTML}{007A5E}
+\definecolor{cmred}{HTML}{CE1126}
+\definecolor{cmyellow}{HTML}{FCD116}
+\definecolor{lightgreen}{HTML}{E8F5E9}
+\definecolor{darkgreen}{HTML}{1B5E20}
+
+\color{ink}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\renewcommand{\arraystretch}{1.2}
+
+% En-têtes et pieds de page
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{teal}\leaders\hrule height \headrulewidth\hfill}}
+\fancyhead[L]{\small\color{navy}\textbf{MINFI · DSI} \textcolor{gray}{|} Programme de Perfectionnement Informatique}
+\fancyhead[R]{\small\color{cmgreen}\faCheckDouble\ \textbf{CORRIGÉ OFFICIEL} · Test de Positionnement}
+\fancyfoot[L]{\footnotesize\color{gray}Formation Informatique \& Comptabilité Matières · Formateur : Mfenjou Anas Cherif}
+\fancyfoot[R]{\footnotesize\color{navy}\textbf{Page \thepage\,/\,\pageref{LastPage}}}
+
+% Formatage des titres
+\titleformat{\section}{\color{navy}\blackfont\large}
+  {\colorbox{navy}{\color{white}\makebox[1.4em]{\thesection}}}{0.5em}{}
+  [\vspace{1pt}{\color{teal}\titlerule[1pt]}]
+\titlespacing*{\section}{0pt}{10pt}{6pt}
+
+% Boîtes d'exercices et de solutions
+\newtcolorbox{info}[1][]{enhanced,breakable,colback=mist,colframe=teal,
+  boxrule=0pt,leftrule=3.5pt,arc=2pt,left=8pt,right=8pt,top=5pt,bottom=5pt,#1}
+
+\newtcolorbox{terminal}{enhanced,colback=navy!95!black,colupper=white,boxrule=0pt,arc=3pt,
+  left=8pt,right=8pt,top=4pt,bottom=4pt,fontupper=\ttfamily\small}
+
+\newtcolorbox{itembox}[1][]{
+  enhanced,
+  unbreakable,
+  colback=white,
+  colframe=navy,
+  boxrule=0pt,
+  leftrule=3.5pt,
+  arc=2pt,
+  left=8pt,right=8pt,top=5pt,bottom=5pt,
+  #1
+}
+
+\newtcolorbox{solbox}[1][]{
+  enhanced,
+  breakable,
+  colback=lightgreen!60,
+  colframe=cmgreen,
+  arc=2pt,
+  boxrule=0pt,
+  leftrule=3pt,
+  left=8pt,right=8pt,top=4pt,bottom=4pt,
+  #1
+}
+
+\newcommand{\qnum}[2]{{\color{navy}\bfseries #1} \hfill \tcbox[on line,boxrule=0pt,arc=2pt,colback=navy!10,coltext=navy,top=1pt,bottom=1pt,left=4pt,right=4pt]{\footnotesize\bfseries #2}}
+\newcommand{\badgebon}[1]{\tcbox[on line,boxrule=0pt,arc=2pt,colback=cmgreen,coltext=white,top=1pt,bottom=1pt,left=4pt,right=4pt]{\footnotesize\bfseries\faCheck\ Option #1}}
+
+\begin{document}
+
+% ======================================================================
+% BANDEAU TITRE
+% ======================================================================
+\begin{tcolorbox}[enhanced,colback=navy,colframe=navy,arc=3pt,boxrule=0pt,left=12pt,right=12pt,top=8pt,bottom=8pt]
+  \begin{minipage}{0.75\textwidth}
+    {\footnotesize\color{cmyellow}\bfseries RÉPUBLIQUE DU CAMEROUN --- MINISTÈRE DES FINANCES}\\[1pt]
+    {\scriptsize\color{mist}Direction Générale des Impôts \& des Douanes / Services Centraux}\\[3pt]
+    {\LARGE\color{white}\blackfont LIVRET DE CORRECTION OFFICIEL}\\[2pt]
+    {\large\color{mist}\lightfont Test de Positionnement Initial des Acquis (Séance 1)}\\[1pt]
+    {\footnotesize\color{line}Exercices 5.1 (Partie A), 5.2 (Partie B) et 5.3 (Partie C)}
+  \end{minipage}
+  \hfill
+  \begin{minipage}{0.22\textwidth}
+    \begin{tcolorbox}[colback=white,colframe=teal,arc=3pt,boxrule=1pt,center,top=3pt,bottom=3pt]
+      \centering
+      {\scriptsize\color{navy}\bfseries TOTAL PARTIES A-B-C}\\[1pt]
+      {\huge\color{cmgreen}\blackfont 30}\\[-3pt]
+      {\footnotesize\color{gray}/ 30 points}
+    \end{tcolorbox}
+  \end{minipage}
+\end{tcolorbox}
+
+\begin{info}
+  \faInfoCircle\ \textbf{Guide pédagogique} : Ce document regroupe les réponses officielles, le barème détaillé et les commentaires techniques des \textbf{Parties A, B et C (Total : 30 points)} de l'évaluation diagnostique de la séance d'ouverture.
+\end{info}
+
+% ======================================================================
+% PARTIE A
+% ======================================================================
+\section{5.1 Partie A : Bureautique avancée \& Excel (10 points)}
+
+\begin{itembox}
+  \qnum{Question A.1 : Signification du symbole dollar (\texttt{\$}) dans une formule}{1 point}
+  
+  Dans Excel, que signifie la présence du signe dollar (\texttt{\$}) dans la formule \texttt{=\$B\$2 * C4} ?
+  \begin{itemize}[leftmargin=1.5em]
+    \item[\textbf{A.}] Une référence absolue qui bloque la ligne et la colonne lors de l'étirement de la formule.
+    \item[\textbf{B.}] Une conversion automatique de la valeur en monnaie (dollar américain).
+    \item[\textbf{C.}] Une formule de recherche matricielle. \hfill \textbf{D.} Une syntaxe d'erreur de calcul.
+  \end{itemize}
+
+  \begin{solbox}
+    \badgebon{A} \textbf{Une référence absolue qui bloque la ligne et la colonne lors de l'étirement.}
+    
+    \textbf{Commentaire} : Le symbole \texttt{\$} verrouille la coordonnée qui le suit. \texttt{\$B\$2} fige la cellule B2 quelle que soit la direction de copie (raccourci clavier : touche \texttt{F4}). \texttt{C4} reste une référence relative qui se déplacera avec la cellule.
+  \end{solbox}
+\end{itembox}
+
+\begin{itembox}
+  \qnum{Question A.2 : Formule de sommation conditionnelle}{1 point}
+  
+  Quelle formule permet d'additionner les valeurs de la colonne \texttt{D} uniquement si la colonne \texttt{B} contient le texte « Ordinateur » ?
+  \begin{itemize}[leftmargin=1.5em]
+    \item[\textbf{A.}] \texttt{=SOMME(D:D; B:B = "Ordinateur")} \hfill \textbf{B.} \texttt{=SOMME.SI(B:B; "Ordinateur"; D:D)}
+    \item[\textbf{C.}] \texttt{=SI(B:B="Ordinateur"; SOMME(D:D); 0)} \hfill \textbf{D.} \texttt{=RECHERCHEV("Ordinateur"; B:D; 3; FAUX)}
+  \end{itemize}
+
+  \begin{solbox}
+    \badgebon{B} \texttt{=SOMME.SI(B:B; "Ordinateur"; D:D)}
+    
+    \textbf{Commentaire} : La syntaxe standard est \texttt{=SOMME.SI(plage\_critère; critère; [plage\_somme])}. Excel inspecte \texttt{B:B}, filtre les cellules contenant strictement \texttt{"Ordinateur"} et cumule les montants associés situés dans \texttt{D:D}.
+  \end{solbox}
+\end{itembox}
+
+\begin{itembox}
+  \qnum{Question A.3 : Différence entre RECHERCHEV et RECHERCHEX}{2 points}
+  
+  Quelle est la différence majeure entre \texttt{RECHERCHEV} et la fonction moderne \texttt{RECHERCHEX} ?
+
+  \begin{solbox}
+    \faCheckCircle\ \textbf{Éléments clés de correction (1 point par différence distincte, max 2 points)} :
+    \begin{enumerate}[leftmargin=1.5em]
+      \item \textbf{Recherche bidirectionnelle} : \texttt{RECHERCHEV} exige obligatoirement que la clé de recherche soit dans la 1\textsuperscript{re} colonne à gauche. \texttt{RECHERCHEX} recherche indifféremment vers la gauche ou vers la droite.
+      \item \textbf{Stabilité structurelle} : \texttt{RECHERCHEX} utilise des sélections directes de plages plutôt qu'un numéro d'index figé (l'insertion d'une colonne dans la table ne casse pas la formule).
+      \item \textbf{Gestion native des erreurs} : Elle intègre l'argument \texttt{[si\_non\_trouvé]}, rendant inutile l'imbrication dans \texttt{SIERREUR()}.
+      \item \textbf{Recherche exacte par défaut} : Plus besoin d'ajouter \texttt{FAUX} en dernier paramètre.
+    \end{enumerate}
+  \end{solbox}
+\end{itembox}
+
+\begin{itembox}
+  \qnum{Question A.4 : Synthèse de 10\,000 lignes d'inventaire}{1 point}
+  
+  Dans un tableau de 10\,000 lignes, quelle fonctionnalité native permet de résumer en quelques clics le montant total des biens par service et par état (Bon, Usagé, En panne) ?
+  \begin{itemize}[leftmargin=1.5em]
+    \item[\textbf{A.}] Le filtre automatique standard. \hfill \textbf{B.} Le Tableau Croisé Dynamique (TCD).
+    \item[\textbf{C.}] La validation des données. \hfill \textbf{D.} Le gestionnaire de scénarios.
+  \end{itemize}
+
+  \begin{solbox}
+    \badgebon{B} \textbf{Le Tableau Croisé Dynamique (TCD).}
+    
+    \textbf{Commentaire} : Le TCD croise automatiquement les dimensions en lignes (Services) et en colonnes (États) et applique une fonction d'agrégation (\texttt{SOMME}) sans saisie manuelle de formules.
+  \end{solbox}
+\end{itembox}
+
+\begin{itembox}
+  \qnum{Question A.5 : Format d'échange universel brut textuel}{1 point}
+  
+  Parmi ces formats de fichiers, lequel est un format de données brut textuel couramment utilisé pour échanger des données entre Excel et une base de données ?
+  \begin{itemize}[leftmargin=1.5em]
+    \item[\textbf{A.}] \texttt{.docx} \hspace{2cm} \textbf{B.} \texttt{.csv} \hspace{2cm} \textbf{C.} \texttt{.exe} \hspace{2cm} \textbf{D.} \texttt{.pdf}
+  \end{itemize}
+
+  \begin{solbox}
+    \badgebon{B} \texttt{.csv} (\emph{Comma-Separated Values})
+    
+    \textbf{Commentaire} : Format texte brut universel délimité par des virgules ou points-virgules, hautement interopérable avec tous les systèmes informatiques et SGBD.
+  \end{solbox}
+\end{itembox}
+
+\begin{itembox}
+  \qnum{Question A.6 : Règles d'hygiène pour un fichier Excel partagé}{2 points}
+  
+  Un classeur Excel présente des lenteurs majeures et des erreurs de formules. Citez \textbf{deux règles d'hygiène} indispensables pour garantir la fiabilité d'un fichier partagé.
+
+  \begin{solbox}
+    \faCheckCircle\ \textbf{Deux règles parmi les suivantes (1 pt par règle valide)} :
+    \begin{enumerate}[leftmargin=1.5em]
+      \item \textbf{Utiliser des Tableaux Structurés (\texttt{Ctrl + L})} : en-têtes explicites, aucune cellule fusionnée (cause majeure de corruption), propagation dynamique des formules.
+      \item \textbf{Activer la Validation des Données} : imposer des listes déroulantes normées pour éviter les fautes de frappe sur les entités (ex. « DGI », « D.G.I. ») et contrôler les types de données.
+      \item \textbf{Isoler données brutes et restitution} : séparer la feuille d'ingestion brute des feuilles de calcul et de tableaux de bord.
+    \end{enumerate}
+  \end{solbox}
+\end{itembox}
+
+\begin{itembox}
+  \qnum{Question A.7 : Rôle du module Power Query}{2 points}
+  
+  Que permet de réaliser le module \textbf{Power Query} intégré à Excel ?
+  \begin{itemize}[leftmargin=1.5em]
+    \item[\textbf{A.}] Rédiger des courriers automatisés.
+    \item[\textbf{B.}] Extraire, transformer, nettoyer et combiner automatiquement des données issues de multiples sources.
+    \item[\textbf{C.}] Créer des animations 3D. \hfill \textbf{D.} Protéger un classeur par mot de passe chiffré.
+  \end{itemize}
+
+  \begin{solbox}
+    \badgebon{B} \textbf{Extraire, transformer, nettoyer et combiner automatiquement des données issues de multiples sources.}
+    
+    \textbf{Commentaire} : Moteur ETL moderne d'Excel qui mémorise des pipelines de nettoyage de données reproductibles en un clic lors des actualisations périodiques.
+  \end{solbox}
+\end{itembox}
+
+% ======================================================================
+% PARTIE B
+% ======================================================================
+\clearpage
+\section{5.2 Partie B : Logique \& Raisonnement algorithmique (10 points)}
+
+\begin{itembox}
+  \qnum{Question B.1 : Algorithme de permutation de deux variables}{2 points}
+  
+  On dispose de $X = 5$, $Y = 10$, $Z = 0$. On exécute :
+  \begin{center}
+    \begin{minipage}{0.3\textwidth}
+      \begin{tcolorbox}[colback=white,colframe=line,arc=2pt,left=6pt,right=6pt,top=3pt,bottom=3pt]
+        $Z \leftarrow X$\\
+        $X \leftarrow Y$\\
+        $Y \leftarrow Z$
+      \end{tcolorbox}
+    \end{minipage}
+  \end{center}
+  Quelles sont les valeurs finales de $X$ et de $Y$ ? Quelle opération cette séquence réalise-t-elle ?
+
+  \begin{solbox}
+    \faCheckCircle\ \textbf{Valeurs finales} : $\mathbf{X = 10}$ et $\mathbf{Y = 5}$ (1 point).\\
+    \faCheckCircle\ \textbf{Opération} : \textbf{Échange (permutation)} des valeurs de deux variables via une variable temporaire tampon ($Z$) (1 point).\\
+    \emph{Déroulé} : $Z$ reçoit $5$, puis $X$ reçoit $10$, puis $Y$ reçoit la valeur sauvegardée dans $Z$ ($5$).
+  \end{solbox}
+\end{itembox}
+
+\begin{itembox}
+  \qnum{Question B.2 : Logique conditionnelle à branchements}{2 points}
+  
+  Règles d'amortissement d'un matériel :
+  \begin{itemize}[leftmargin=1.5em]
+    \item Si l'\emph{Âge} $\ge 5$ ans, afficher « Amorti ».
+    \item Sinon, si l'\emph{État} est « Hors service », afficher « Réforme précoce ».
+    \item Dans tous les autres cas, afficher « En service actif ».
+  \end{itemize}
+  Quelle mention sera affichée pour un matériel âgé de 3 ans et dont l'état est « Hors service » ?
+
+  \begin{solbox}
+    \faCheckCircle\ \textbf{Mention affichée} : \textbf{« Réforme précoce »} (1 point mention, 1 point justification).
+    
+    \textbf{Justification} : Le premier test ($3 \ge 5$) étant \textbf{FAUX}, l'algorithme bascule dans la branche alternative. La condition secondaire (\emph{État} = « Hors service ») est \textbf{VRAIE}, déclenchant immédiatement l'affichage « Réforme précoce ».
+  \end{solbox}
+\end{itembox}
+
+\begin{itembox}
+  \qnum{Question B.3 : Tracé d'exécution d'une boucle itérative}{2 points}
+  
+  Soit l'algorithme suivant :
+  \begin{center}
+    \begin{minipage}{0.4\textwidth}
+      \begin{tcolorbox}[colback=white,colframe=line,arc=2pt,left=6pt,right=6pt,top=3pt,bottom=3pt]
+        $Total \leftarrow 0$\\
+        \textbf{Pour} $i$ allant de $1$ à $4$ \textbf{faire}\\
+        \hspace*{0.6cm} $Total \leftarrow Total + (i \times 2)$\\
+        \textbf{Fin Pour}
+      \end{tcolorbox}
+    \end{minipage}
+  \end{center}
+  Quelle est la valeur finale de $Total$ ? Détaillez les étapes du calcul.
+
+  \begin{solbox}
+    \faCheckCircle\ \textbf{Valeur finale} : $\mathbf{Total = 20}$ (1 point résultat, 1 point étapes détaillées).
+    
+    \textbf{Tableau de trace pas à pas} :
+    \begin{center}
+    \begin{tabular}{|c|c|c|c|}
+      \hline
+      \rowcolor{navy}\color{white}\bfseries Itération ($i$) & \color{white}\bfseries Valeur ajoutée ($i \times 2$) & \color{white}\bfseries Calcul & \color{white}\bfseries Nouvelle valeur $Total$ \\
+      \hline
+      Départ & --- & --- & $0$ \\
+      \hline
+      $i = 1$ & $1 \times 2 = 2$ & $0 + 2$ & \textbf{2} \\
+      \hline
+      $i = 2$ & $2 \times 2 = 4$ & $2 + 4$ & \textbf{6} \\
+      \hline
+      $i = 3$ & $3 \times 2 = 6$ & $6 + 6$ & \textbf{12} \\
+      \hline
+      $i = 4$ & $4 \times 2 = 8$ & $12 + 8$ & \textbf{20} \\
+      \hline
+    \end{tabular}
+    \end{center}
+  \end{solbox}
+\end{itembox}
+
+\begin{itembox}
+  \qnum{Question B.4 : Recherche dans une liste non ordonnée}{1 point}
+  
+  Dans une liste non ordonnée de 1\,000 biens, combien d'éléments devrons-nous examiner dans le pire des cas pour vérifier si un numéro de série particulier s'y trouve ?
+  \begin{itemize}[leftmargin=1.5em]
+    \item[\textbf{A.}] 1 élément \hfill \textbf{B.} 10 éléments \hfill \textbf{C.} 500 éléments \hfill \textbf{D.} 1\,000 éléments
+  \end{itemize}
+
+  \begin{solbox}
+    \badgebon{D} \textbf{1\,000 éléments.}
+    
+    \textbf{Commentaire} : Sans ordre préalable, la recherche est linéaire ($O(N)$). Si l'élément est en dernière position ou inexistant, il faut parcourir la totalité des 1\,000 entrées.
+  \end{solbox}
+\end{itembox}
+
+\begin{itembox}
+  \qnum{Question B.5 : Notion de modularité en programmation}{1 point}
+  
+  Comment appelle-t-on le concept qui consiste à découper un traitement complexe en un bloc d'instructions réutilisable, portant un nom, avec paramètres et résultat ?
+  \begin{itemize}[leftmargin=1.5em]
+    \item[\textbf{A.}] Une boucle \hfill \textbf{B.} Une fonction \hfill \textbf{C.} Une constante \hfill \textbf{D.} Un pointeur
+  \end{itemize}
+
+  \begin{solbox}
+    \badgebon{B} \textbf{Une fonction} (ou procédure / sous-programme).
+  \end{solbox}
+\end{itembox}
+
+\begin{itembox}
+  \qnum{Question B.6 : Structure de données clé-valeur}{2 points}
+  
+  Pour enregistrer les données d'un équipement (Numéro de série, Marque, Année, Prix), quelle structure Python associe une clé textuelle à chaque valeur ?
+  \begin{itemize}[leftmargin=1.5em]
+    \item[\textbf{A.}] Entier (\texttt{int}) \hfill \textbf{B.} Booléen (\texttt{bool}) \hfill \textbf{C.} Dictionnaire (\texttt{dict}) \hfill \textbf{D.} Tuple
+  \end{itemize}
+
+  \begin{solbox}
+    \badgebon{C} \textbf{Dictionnaire (\texttt{dict}).}
+    
+    \textbf{Exemple} : \texttt{\{"num\_serie": "MINFI-042", "marque": "Dell", "prix": 500000\}}. Structure idéale pour modéliser des objets à attributs nommés.
+  \end{solbox}
+\end{itembox}
+
+% ======================================================================
+% PARTIE C
+% ======================================================================
+\clearpage
+\section{5.3 Partie C : Vocabulaire informatique, Systèmes \& Bases de données (10 points)}
+
+\begin{itembox}
+  \qnum{Question C.1 : Échelle des unités d'information binaire}{1 point}
+  
+  Classez les unités de la plus petite à la plus grande : \texttt{Go}, \texttt{o}, \texttt{To}, \texttt{Mo}, \texttt{Ko}.
+
+  \begin{solbox}
+    \faCheckCircle\ \textbf{Classement ordonné} :
+    $$\text{Octet (o)} < \text{Kilooctet (Ko)} < \text{Mégaoctet (Mo)} < \text{Gigaoctet (Go)} < \text{Téraoctet (To)}$$
+    \emph{Facteurs décimaux} : $1\text{ Ko} = 10^3\text{ o}$, $1\text{ Mo} = 10^6\text{ o}$, $1\text{ Go} = 10^9\text{ o}$, $1\text{ To} = 10^{12}\text{ octets}$.
+  \end{solbox}
+\end{itembox}
+
+\begin{itembox}
+  \qnum{Question C.2 : Mémoire vive (RAM) vs Stockage permanent (SSD)}{2 points}
+  
+  Quelle est la différence fondamentale entre la mémoire vive (RAM) et le disque dur (SSD) ?
+
+  \begin{solbox}
+    \faCheckCircle\ \textbf{Différences clés (1 point par volet)} :
+    \begin{enumerate}[leftmargin=1.5em]
+      \item \textbf{RAM (mémoire vive)} : Mémoire de travail temporaire, ultra-rapide et \textbf{volatile} (son contenu s'efface entièrement dès l'extinction du poste).
+      \item \textbf{SSD (stockage permanent)} : Mémoire de masse \textbf{non-volatile} conservant durablement les données et applications après mise hors tension.
+    \end{enumerate}
+  \end{solbox}
+\end{itembox}
+
+\begin{itembox}
+  \qnum{Question C.3 : Définition de l'Open Source}{1 point}
+  
+  Que signifie le terme « Open Source » appliqué à un logiciel (comme Linux ou PostgreSQL) ?
+  \begin{itemize}[leftmargin=1.5em]
+    \item[\textbf{A.}] Le logiciel fonctionne obligatoirement sans connexion Internet.
+    \item[\textbf{B.}] Le code source est accessible, librement modifiable et redistribuable.
+    \item[\textbf{C.}] Le logiciel n'a aucun créateur connu. \hfill \textbf{D.} Réservé aux écoles et universités.
+  \end{itemize}
+
+  \begin{solbox}
+    \badgebon{B} \textbf{Le code source est accessible, librement modifiable et redistribuable.}
+  \end{solbox}
+\end{itembox}
+
+\begin{itembox}
+  \qnum{Question C.4 : Clé primaire et exemple métier}{2 points}
+  
+  Qu'est-ce qu'une \textbf{clé primaire} dans une table de base de données relationnelle ? Donnez un exemple concret pour la comptabilité matières.
+
+  \begin{solbox}
+    \faCheckCircle\ \textbf{Définition (1 pt)} : Champ unique et non nul (\texttt{NOT NULL}) garantissant l'identification sans équivoque de chaque enregistrement d'une table.\\
+    \faCheckCircle\ \textbf{Exemple métier (1 pt)} : Le \textbf{Numéro d'immatriculation d'inventaire} ou le \textbf{Numéro de série constructeur} attribué à un équipement.
+  \end{solbox}
+\end{itembox}
+
+\begin{itembox}
+  \qnum{Question C.5 : Requête SQL d'extraction conditionnelle}{2 points}
+  
+  Quelle instruction SQL permet de récupérer le libellé et le prix des matériels dont le prix dépasse 500\,000 FCFA ?
+  \begin{itemize}[leftmargin=1.5em]
+    \item[\textbf{A.}] \texttt{FIND libelle, prix FROM Equipements IF prix > 500000}
+    \item[\textbf{B.}] \texttt{SELECT libelle, prix FROM Equipements WHERE prix > 500000;}
+    \item[\textbf{C.}] \texttt{GET ALL Equipements WITH prix > 500000}
+    \item[\textbf{D.}] \texttt{INSERT INTO Equipements (libelle, prix) VALUES (> 500000)}
+  \end{itemize}
+
+  \begin{solbox}
+    \badgebon{B} \texttt{SELECT libelle, prix FROM Equipements WHERE prix > 500000;}
+    
+    \textbf{Commentaire} : \texttt{SELECT} filtre les colonnes, \texttt{FROM} cible la table et \texttt{WHERE} applique le critère de comparaison numérique.
+  \end{solbox}
+\end{itembox}
+
+\begin{itembox}
+  \qnum{Question C.6 : Utilité d'un outil de gestion de versions (Git)}{2 points}
+  
+  À quoi sert un outil de gestion de versions comme \textbf{Git} dans le travail d'un service informatique ?
+  \begin{itemize}[leftmargin=1.5em]
+    \item[\textbf{A.}] À supprimer les virus sur les serveurs de fichiers.
+    \item[\textbf{B.}] À conserver l'historique de chaque modification de code, travailler en équipe sans écraser les fichiers et revenir à une version antérieure stable en cas de bogue.
+    \item[\textbf{C.}] À mesurer le débit de la connexion Internet.
+    \item[\textbf{D.}] À envoyer automatiquement des courriels d'alerte aux utilisateurs.
+  \end{itemize}
+
+  \begin{solbox}
+    \badgebon{B} \textbf{À conserver l'historique des modifications, collaborer sans écraser les fichiers et revenir à une version stable en cas d'anomalie.}
+  \end{solbox}
+\end{itembox}
+
+% ======================================================================
+% TABLEAU RÉCAPITULATIF
+% ======================================================================
+\vspace{6pt}
+\section*{Récapitulatif des scores et compétences (30 points)}
+
+\begin{center}
+\begin{tabularx}{\linewidth}{|X|c|c|p{4.5cm}|}
+  \hline
+  \rowcolor{navy}\color{white}\bfseries Domaine évalué & \color{white}\bfseries Barème & \color{white}\bfseries Seuil attendu & \color{white}\bfseries Notions fondamentales \\
+  \hline
+  \textbf{Partie A : Bureautique avancée \& Excel} & 10 pts & $\ge 7{,}0$ / 10 & Références absolues, TCD, formules conditionnelles, Power Query. \\
+  \hline
+  \textbf{Partie B : Logique \& Raisonnement algorithmique} & 10 pts & $\ge 6{,}5$ / 10 & Permutations, arbres logiques, boucles, complexité pire cas, dictionnaires. \\
+  \hline
+  \textbf{Partie C : Vocabulaire, Systèmes \& Bases de données} & 10 pts & $\ge 7{,}0$ / 10 & Unités binaires, RAM/SSD, requêtage SQL, clé primaire, Git. \\
+  \hline
+  \rowcolor{mist}\textbf{TOTAL CUMULÉ (Parties A + B + C)} & \textbf{30 pts} & \textbf{$\ge 20{,}5$ / 30} & \textbf{Socle requis pour les modules de développement applicatif} \\
+  \hline
+\end{tabularx}
+\end{center}
+
+\end{document}

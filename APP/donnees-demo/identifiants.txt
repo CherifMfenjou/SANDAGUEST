@@ -1,0 +1,48 @@
+NSANDA-GEST — Identifiants de démonstration
+===========================================
+
+Où les trouver
+--------------
+Ils ne sont pas dans le navigateur. Ce sont les comptes créés dans
+l’application bureau : menu « Comptes utilisateurs ».
+
+Au premier démarrage, un seul compte existe : admin.
+Les comptes ci-dessous sont créés automatiquement s’ils manquent
+(au lancement du bureau ou du hotspot enseignants).
+
+Vous pouvez aussi les créer vous-même : Comptes utilisateurs → Nouveau.
+
+
+Application bureau (poste principal)
+------------------------------------
+Identifiant     Mot de passe      Rôle
+admin           Admin123456!      Principal
+                                  (au premier lancement, le logiciel
+                                   peut exiger de changer ce mot de passe)
+censeur         Censeur123        Censeur
+econome         Econome123        Économe
+survgen         SurvGen123        Surveillant général
+secretaire      Secretaire123     Secrétaire
+enseignant      Enseignant123     Enseignant
+promoteur       Promoteur123      Promoteur
+
+
+Hotspot enseignants  (http://127.0.0.1:8443)
+--------------------------------------------
+Page : NSANDA-GEST — Saisie Enseignants
+
+Identifiant     Mot de passe
+enseignant      Enseignant123
+censeur         Censeur123
+admin           Admin123456!
+
+
+Portail parents / promoteur  (http://127.0.0.1:8080)
+----------------------------------------------------
+Identifiant     Mot de passe      Accès
+parent          Parent123         Parent (lier l’élève dans Comptes)
+promoteur       Promoteur123      Promoteur
+
+
+À ne pas laisser tel quel en production.
+Changez ces mots de passe après la présentation.

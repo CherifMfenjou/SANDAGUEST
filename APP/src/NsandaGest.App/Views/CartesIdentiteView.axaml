@@ -1,0 +1,63 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:NsandaGest.App.ViewModels"
+             x:Class="NsandaGest.App.Views.CartesIdentiteView"
+             x:DataType="vm:CartesIdentiteViewModel">
+    <Grid RowDefinitions="Auto,*" Margin="8">
+        <Border Classes="carte" Margin="0,0,0,12">
+            <StackPanel Spacing="12">
+                <TextBlock Text="{Binding Converter={StaticResource TexteUi}, ConverterParameter=cartes.hero}"
+                           FontSize="18" FontWeight="Bold"
+                           Foreground="{StaticResource BrosseTitre}" />
+                <TextBlock Text="{Binding Converter={StaticResource TexteUi}, ConverterParameter=cartes.lead}"
+                           FontSize="13" Foreground="{StaticResource BrosseMuet}" TextWrapping="Wrap" />
+                <Grid ColumnDefinitions="*,Auto,Auto,Auto,Auto">
+                    <ComboBox ItemsSource="{Binding Classes}"
+                              SelectedItem="{Binding ClasseSelectionnee, Mode=TwoWay}"
+                              HorizontalAlignment="Stretch" Margin="0,0,10,0">
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate DataType="vm:ClasseOptionItem">
+                                <TextBlock Text="{Binding Libelle}" />
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                    </ComboBox>
+                    <Button Grid.Column="1" Classes="secondaire" Content="{Binding Converter={StaticResource TexteUi}, ConverterParameter=cartes.cocher}"
+                            Command="{Binding ToutCocherCommand}" Margin="0,0,8,0" />
+                    <Button Grid.Column="2" Classes="secondaire" Content="{Binding Converter={StaticResource TexteUi}, ConverterParameter=cartes.decocher}"
+                            Command="{Binding ToutDecocherCommand}" Margin="0,0,8,0" />
+                    <Button Grid.Column="3" Classes="secondaire" Content="{Binding Converter={StaticResource TexteUi}, ConverterParameter=cartes.dl}"
+                            Command="{Binding TelechargerCommand}" Margin="0,0,8,0" />
+                    <Button Grid.Column="4" Classes="primaire" Content="{Binding Converter={StaticResource TexteUi}, ConverterParameter=cartes.print}"
+                            Command="{Binding ImprimerCommand}" />
+                </Grid>
+                <TextBlock Text="{Binding MessageStatut}" FontSize="13" TextWrapping="Wrap"
+                           Foreground="{StaticResource BrosseSucces}"
+                           IsVisible="{Binding EstSucces}" />
+                <TextBlock Text="{Binding MessageStatut}" FontSize="13" TextWrapping="Wrap"
+                           Foreground="#B91C1C"
+                           IsVisible="{Binding EstEchec}" />
+            </StackPanel>
+        </Border>
+
+        <Border Grid.Row="1" Classes="carte">
+            <ScrollViewer>
+                <ItemsControl ItemsSource="{Binding Eleves}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate DataType="vm:CarteEleveItem">
+                            <Border BorderBrush="#E5E7EB" BorderThickness="0,0,0,1" Padding="8,10">
+                                <Grid ColumnDefinitions="Auto,140,160,*,140,90">
+                                    <CheckBox IsChecked="{Binding EstSelectionne, Mode=TwoWay}" />
+                                    <TextBlock Grid.Column="1" Text="{Binding Matricule}" VerticalAlignment="Center" Margin="10,0,0,0" />
+                                    <TextBlock Grid.Column="2" Text="{Binding MatriculeMinistere}" VerticalAlignment="Center" />
+                                    <TextBlock Grid.Column="3" Text="{Binding NomComplet}" FontWeight="SemiBold" VerticalAlignment="Center" />
+                                    <TextBlock Grid.Column="4" Text="{Binding ClasseLibelle}" VerticalAlignment="Center" />
+                                    <TextBlock Grid.Column="5" Text="{Binding PhotoLibelle}" Foreground="#6B7280" VerticalAlignment="Center" />
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </ScrollViewer>
+        </Border>
+    </Grid>
+</UserControl>

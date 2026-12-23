@@ -1,0 +1,213 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:NsandaGest.App.ViewModels"
+             xmlns:views="clr-namespace:NsandaGest.App.Views"
+             x:Class="NsandaGest.App.Views.ShellView"
+             x:DataType="vm:ShellViewModel">
+    <Border Background="{StaticResource BrosseFondPage}" Padding="14">
+        <Border CornerRadius="28"
+                ClipToBounds="True"
+                Background="White"
+                BoxShadow="0 18 48 0 #1A0B0B0B">
+            <Grid ColumnDefinitions="228,*">
+                <Border Grid.Column="0" Background="{StaticResource BrosseEncre}">
+                    <Grid RowDefinitions="Auto,*,Auto">
+                        <StackPanel Grid.Row="0" Margin="22,22,22,12" Spacing="6">
+                            <Border Width="64" Height="64" CornerRadius="18" Background="#FFFFFF"
+                                    HorizontalAlignment="Left" ClipToBounds="True"
+                                    BoxShadow="0 6 18 0 #44000000" Margin="0,0,0,6">
+                                <Image Source="avares://NsandaGest/Assets/logo.png"
+                                       Stretch="Uniform" Margin="3" />
+                            </Border>
+                            <TextBlock Text="NSANDA-GEST"
+                                       FontSize="18"
+                                       FontWeight="Bold"
+                                       Foreground="White"
+                                       LetterSpacing="1.1" />
+                            <TextBlock Text="{Binding AnneeScolaireTexte}"
+                                       FontSize="12"
+                                       Foreground="#9CA3AF" />
+                            <TextBlock Text="{Binding LibelleContexte}"
+                                       FontSize="11"
+                                       Foreground="#93C5FD"
+                                       TextWrapping="Wrap" />
+                        </StackPanel>
+
+                        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                            <ItemsControl ItemsSource="{Binding MenuItems}" Margin="0,4,0,8">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate DataType="vm:ItemMenuViewModel">
+                                        <Panel>
+                                            <TextBlock Text="{Binding Libelle}"
+                                                       IsVisible="{Binding EstEnTete}"
+                                                       FontSize="11"
+                                                       FontWeight="SemiBold"
+                                                       Foreground="#6B7280"
+                                                       Margin="24,14,16,4" />
+                                            <Button Classes="menu"
+                                                    Classes.actif="{Binding EstSelectionne}"
+                                                    Command="{Binding ActionCommande}"
+                                                    IsVisible="{Binding !EstEnTete}">
+                                                <StackPanel Orientation="Horizontal" Spacing="10">
+                                                    <Path Width="16"
+                                                          Height="16"
+                                                          Stretch="Uniform"
+                                                          Fill="{Binding $parent[Button].Foreground}"
+                                                          Data="{Binding Icone}"
+                                                          VerticalAlignment="Center" />
+                                                    <TextBlock Text="{Binding Libelle}"
+                                                               Foreground="{Binding $parent[Button].Foreground}"
+                                                               FontSize="13"
+                                                               VerticalAlignment="Center" />
+                                                </StackPanel>
+                                            </Button>
+                                        </Panel>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </ScrollViewer>
+
+                        <StackPanel Grid.Row="2" Margin="16,8,16,22" Spacing="10">
+                            <Button Classes="primaire"
+                                    Content="{Binding LibelleDeconnexion}"
+                                    Command="{Binding SeDeconnecterCommand}"
+                                    HorizontalAlignment="Stretch" />
+                            <Button Background="Transparent"
+                                    BorderThickness="0"
+                                    Foreground="#9CA3AF"
+                                    Content="{Binding LibelleFermer}"
+                                    Command="{Binding QuitterCommand}"
+                                    HorizontalAlignment="Stretch"
+                                    Cursor="Hand" />
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <Grid Grid.Column="1" RowDefinitions="Auto,*" Background="{StaticResource BrosseTravail}">
+                    <Border Grid.Row="0" Padding="22,16,22,10" Background="{StaticResource BrosseTravail}">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <StackPanel Grid.Column="0" Spacing="2" VerticalAlignment="Center">
+                                <TextBlock Text="{Binding TitrePageCourante}"
+                                           FontSize="22" FontWeight="Bold"
+                                           Foreground="{StaticResource BrosseTitre}" />
+                                <TextBlock Text="{Binding SousTitrePage}"
+                                           FontSize="13"
+                                           Foreground="{StaticResource BrosseMuet}" />
+                            </StackPanel>
+
+                            <StackPanel Grid.Column="1"
+                                        Orientation="Horizontal"
+                                        Spacing="10"
+                                        VerticalAlignment="Center">
+                                <Button Classes="secondaire"
+                                        Content="{Binding LibelleLangueBouton}"
+                                        Command="{Binding BasculerLangueCommand}"
+                                        IsVisible="{Binding AfficherBasculeLangue}"
+                                        Padding="14,4"
+                                        MinHeight="32"
+                                        MinWidth="48"
+                                        FontSize="12"
+                                        FontWeight="Bold" />
+                                <StackPanel Spacing="2"
+                                            IsVisible="{Binding PeutSynchroniser}"
+                                            VerticalAlignment="Center">
+                                    <StackPanel Orientation="Horizontal" Spacing="6">
+                                        <Button Classes="secondaire"
+                                                Content="{Binding LibellePublier}"
+                                                Command="{Binding SynchroniserCommand}"
+                                                IsEnabled="{Binding !EstSynchroEnCours}"
+                                                Padding="14,4"
+                                                MinHeight="32"
+                                                FontSize="12" />
+                                        <Button Classes="primaire"
+                                                Content="{Binding LibellePortail}"
+                                                Command="{Binding OuvrirPortailCommand}"
+                                                Padding="14,4"
+                                                MinHeight="32"
+                                                FontSize="12" />
+                                    </StackPanel>
+                                    <TextBlock Text="{Binding MessageSynchro}"
+                                               FontSize="11"
+                                               Foreground="{StaticResource BrossePrimaire}"
+                                               HorizontalAlignment="Right"
+                                               IsVisible="{Binding MessageSynchro, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                                </StackPanel>
+
+                                <Border Background="{StaticResource BrossePrimaire}"
+                                        CornerRadius="22"
+                                        Height="44"
+                                        Padding="8,0,14,0">
+                                    <StackPanel Orientation="Horizontal" Spacing="8">
+                                        <Grid Width="28" Height="28">
+                                            <Ellipse Fill="White" />
+                                            <TextBlock Text="{Binding Initiales}"
+                                                       FontSize="10"
+                                                       FontWeight="Bold"
+                                                       Foreground="{StaticResource BrossePrimaire}"
+                                                       HorizontalAlignment="Center"
+                                                       VerticalAlignment="Center" />
+                                        </Grid>
+                                        <StackPanel VerticalAlignment="Center" Spacing="0">
+                                            <TextBlock Text="{Binding NomUtilisateur}"
+                                                       Foreground="White"
+                                                       FontWeight="SemiBold"
+                                                       FontSize="12"
+                                                       MaxWidth="160"
+                                                       TextTrimming="CharacterEllipsis" />
+                                            <TextBlock Text="{Binding LibelleRole}"
+                                                       Foreground="#C7D2FE"
+                                                       FontSize="10" />
+                                        </StackPanel>
+                                    </StackPanel>
+                                </Border>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+
+                    <ContentControl Grid.Row="1"
+                                    Content="{Binding VueCourante}"
+                                    Background="{StaticResource BrosseTravail}">
+                        <ContentControl.DataTemplates>
+                            <DataTemplate DataType="vm:TableauDeBordViewModel">
+                                <views:TableauDeBordView />
+                            </DataTemplate>
+                            <DataTemplate DataType="vm:ScolariteViewModel">
+                                <views:ScolariteView />
+                            </DataTemplate>
+                            <DataTemplate DataType="vm:CaisseViewModel">
+                                <views:CaisseView />
+                            </DataTemplate>
+                            <DataTemplate DataType="vm:UtilisateursViewModel">
+                                <views:UtilisateursView />
+                            </DataTemplate>
+                            <DataTemplate DataType="vm:SauvegardeViewModel">
+                                <views:SauvegardeView />
+                            </DataTemplate>
+                            <DataTemplate DataType="vm:NotesViewModel">
+                                <views:NotesView />
+                            </DataTemplate>
+                            <DataTemplate DataType="vm:PaieViewModel">
+                                <views:PaieView />
+                            </DataTemplate>
+                            <DataTemplate DataType="vm:VieScolaireViewModel">
+                                <views:VieScolaireView />
+                            </DataTemplate>
+                            <DataTemplate DataType="vm:EmploiDuTempsViewModel">
+                                <views:EmploiDuTempsView />
+                            </DataTemplate>
+                            <DataTemplate DataType="vm:TransportViewModel">
+                                <views:TransportView />
+                            </DataTemplate>
+                            <DataTemplate DataType="vm:CartesIdentiteViewModel">
+                                <views:CartesIdentiteView />
+                            </DataTemplate>
+                            <DataTemplate DataType="vm:ParametrageViewModel">
+                                <views:ParametrageView />
+                            </DataTemplate>
+                        </ContentControl.DataTemplates>
+                    </ContentControl>
+                </Grid>
+            </Grid>
+        </Border>
+    </Border>
+</UserControl>

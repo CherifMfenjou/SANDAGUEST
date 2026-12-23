@@ -1,0 +1,831 @@
+\documentclass[11pt,a4paper]{article}
+
+% ============================================================================
+% PACKAGES ET CONFIGURATION TYPOGRAPHIQUE DE HAUTE QUALITÉ
+% ============================================================================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{microtype}
+
+\usepackage[
+  a4paper,
+  top=2.6cm,
+  bottom=2.2cm,
+  left=2.0cm,
+  right=2.0cm,
+  headheight=36pt,
+  headsep=12pt,
+  footskip=24pt
+]{geometry}
+
+\usepackage[table]{xcolor}
+\usepackage{graphicx}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{needspace}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+\usepackage{hyperref}
+
+% ============================================================================
+% CHARTE GRAPHIQUE OFFICIELLE DE PROPENTATECH SAVING SOLUTIONS SARL
+% Harmonisation : Bleu nuit, Bleu cyan technologique, Orange dynamique
+% ============================================================================
+\definecolor{PTSNavy}{HTML}{142948}        % Bleu nuit profond et institutionnel
+\definecolor{PTSCyan}{HTML}{0088CC}        % Bleu cyan technologique
+\definecolor{PTSOrange}{HTML}{D96B27}      % Orange corporate chaleureux
+\definecolor{PTSLightBlue}{HTML}{F3F7FA}   % Fond bleu pastel très doux
+\definecolor{PTSLightOrange}{HTML}{FEF8F2} % Fond orange pastel pour encadrés clés
+\definecolor{PTSGray}{HTML}{4A5568}        % Gris ardoise pour texte secondaire
+\definecolor{PTSRuleGray}{HTML}{CBD5E0}    % Gris filet pour séparateurs
+\definecolor{PTSDarkText}{HTML}{1A202C}    % Gris très sombre pour confort de lecture
+
+\color{PTSDarkText}
+
+% Liens hypertextes discrets et professionnels
+\hypersetup{
+  colorlinks=true,
+  linkcolor=PTSNavy,
+  urlcolor=PTSCyan,
+  citecolor=PTSNavy,
+  pdftitle={Règlement Intérieur Officiel - PROPENTATECH SAVING SOLUTIONS SARL},
+  pdfauthor={Direction Générale - P.T.S SARL},
+  pdfsubject={Document cadre complétant les Statuts constitutifs du 17 mai 2026}
+}
+
+% Espacements des paragraphes et listes
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlist[itemize]{
+  label=\textcolor{PTSCyan}{\small\textbullet},
+  leftmargin=1.4em,
+  itemsep=2.5pt,
+  topsep=2.5pt,
+  parsep=1pt
+}
+\setlist[enumerate]{
+  leftmargin=1.5em,
+  itemsep=3pt,
+  topsep=2.5pt,
+  parsep=1pt
+}
+
+% Case à cocher typographique pour formulaires administratifs
+\newcommand{\CaseCocher}{\raisebox{-1pt}{\tikz\draw[PTSNavy,line width=0.6pt] (0,0) rectangle (2.8mm,2.8mm);}\hspace{3pt}}
+
+% ============================================================================
+% EN-TÊTE ET PIED DE PAGE AUTHENTIQUES
+% ============================================================================
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\fancyhead[C]{%
+  \footnotesize
+  \textbf{\textcolor{PTSNavy}{PROPENTATECH SAVING SOLUTIONS SARL}} \textcolor{PTSGray}{| Capital : 995~000 FCFA | Siège : Yaoundé / Obili |} \textbf{\textcolor{PTSCyan}{P.T.S SARL}}\\[2.5pt]
+  \textcolor{PTSNavy}{\rule{\textwidth}{1pt}}
+}
+
+\fancyfoot[C]{%
+  \textcolor{PTSRuleGray}{\rule{\textwidth}{0.5pt}}\\[3.5pt]
+  \footnotesize\textcolor{PTSGray}{Règlement Intérieur Officiel — PROPENTATECH SAVING SOLUTIONS SARL — Page \thepage\ / \pageref*{LastPage}}
+}
+
+% ============================================================================
+% COMMANDES DE TITRAGE STRUCTURÉ
+% ============================================================================
+\newcommand{\TitreMajeur}[2]{%
+  \vspace{8pt}
+  \needspace{12\baselineskip}
+  \begin{center}
+    \textcolor{PTSRuleGray}{\rule{\textwidth}{0.5pt}}\\[5pt]
+    {\large\bfseries\textcolor{PTSNavy}{#1 — #2}}\\[3pt]
+    \textcolor{PTSOrange}{\rule{\textwidth}{1.2pt}}
+  \end{center}
+  \vspace{1pt}\nopagebreak
+}
+
+\newcommand{\Chapitre}[2]{%
+  \vspace{5pt}
+  \needspace{8\baselineskip}
+  \begin{tcolorbox}[
+    enhanced,
+    colback=PTSLightBlue,
+    colframe=PTSCyan,
+    boxrule=0pt,
+    leftrule=3.5pt,
+    arc=1pt,
+    top=3.5pt,
+    bottom=3.5pt,
+    left=7pt,
+    right=7pt
+  ]
+    {\normalsize\bfseries\textcolor{PTSNavy}{#1 : #2}}
+  \end{tcolorbox}
+  \vspace{1pt}\nopagebreak
+}
+
+\newcommand{\Article}[2]{%
+  \vspace{4.5pt}
+  \needspace{5\baselineskip}
+  {\normalsize\bfseries\textcolor{PTSNavy}{ARTICLE #1 : #2}}\par\vspace{1.5pt}\nopagebreak
+}
+
+% Colonnes personnalisées
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\renewcommand{\arraystretch}{1.3}
+
+% ============================================================================
+% DÉBUT DU DOCUMENT OFFICIEL
+% ============================================================================
+\begin{document}
+
+% ----------------------------------------------------------------------------
+% PAGE DE COUVERTURE & IDENTIFICATION OFFICIELLE DE L'ENTREPRISE
+% ----------------------------------------------------------------------------
+\begin{center}
+  \vspace*{2pt}
+  \includegraphics[height=3.3cm]{logo_propentatech.png}\\[6pt]
+  {\footnotesize\bfseries\textcolor{PTSCyan}{« SAVING SOLUTIONS »} \quad\textcolor{PTSGray}{|}\quad \textcolor{PTSOrange}{« INNOVER. CRÉER. TRANSFORMER. »}}\\[8pt]
+
+  \textcolor{PTSOrange}{\rule{\textwidth}{1.3pt}}\\[7pt]
+  {\LARGE\bfseries\textcolor{PTSNavy}{RÈGLEMENT INTÉRIEUR OFFICIEL}}\\[5pt]
+  {\Large\bfseries\textcolor{PTSCyan}{« PROPENTATECH SAVING SOLUTIONS SARL »}}\\[5pt]
+  \textcolor{PTSOrange}{\rule{\textwidth}{1.3pt}}\\[7pt]
+
+  {\normalsize\bfseries\textcolor{PTSNavy}{Société à Responsabilité Limitée (SARL) — Sigle usuel : P.T.S SARL}}\\[2.5pt]
+  {\normalsize\bfseries Capital Social : 995~000 (Neuf Cent Quatre-Vingt-Quinze Mille) Francs CFA}\\[2pt]
+  {\normalsize Siège Social : Yaoundé / Obili — République du Cameroun}\\[2pt]
+  {\normalsize Téléphones : (+237) 690-232-120 / 650-970-526 / 657-097-369 \quad|\quad Web : \href{https://propentatech.com/fr}{https://propentatech.com/fr}}\\[3pt]
+  {\itshape\small Document cadre adopté par l'Assemblée Générale Constitutive le 17 mai 2026 complétant les Statuts de la Société}
+\end{center}
+
+\vspace{4pt}
+
+% ----------------------------------------------------------------------------
+% PRÉAMBULE & FONDEMENTS JURIDIQUES
+% ----------------------------------------------------------------------------
+\begin{tcolorbox}[
+  enhanced,
+  colback=PTSLightBlue,
+  colframe=PTSNavy,
+  boxrule=0.8pt,
+  arc=2pt,
+  title={\textbf{PRÉAMBULE ET CADRE LÉGISLATIF DE RÉFÉRENCE}},
+  coltitle=white,
+  colbacktitle=PTSNavy,
+  fonttitle=\bfseries\small,
+  top=6pt,bottom=6pt,left=10pt,right=10pt
+]
+\small
+Le présent Règlement Intérieur s'inscrit dans le cadre des textes législatifs et réglementaires suivants :
+\begin{itemize}[itemsep=2pt,topsep=2pt]
+  \item L'\textbf{Acte Uniforme de l'OHADA relatif au droit des Sociétés Commerciales et du Groupement d'Intérêt Économique (AUSCGIE)}, révisé le 30 janvier 2014 ;
+  \item La \textbf{Loi n° 92/007 du 14 août 1992 portant Code du Travail de la République du Cameroun}, singulièrement ses articles 29, 30 et suivants relatifs au règlement d'entreprise, à l'organisation du travail et au pouvoir disciplinaire ;
+  \item L'\textbf{Accord de Bangui révisé instituant l'Organisation Africaine de la Propriété Intellectuelle (OAPI)}, régissant la protection des logiciels, bases de données, œuvres de l'esprit et signes distinctifs ;
+  \item La \textbf{Loi n° 2010/012 du 21 décembre 2010 relative à la cybersécurité et la cybercriminalité au Cameroun}, ainsi que la \textbf{Loi n° 2024/017 du 23 décembre 2024 portant protection des données à caractère personnel} ;
+  \item Les \textbf{Statuts constitutifs de la société PROPENTATECH SAVING SOLUTIONS SARL}, signés à Yaoundé le 17 mai 2026, notamment leur article 11 confiant au Règlement Intérieur la fixation des attributions opérationnelles au sein des départements.
+\end{itemize}
+\vspace{2pt}
+Réunis au siège social à Yaoundé / Obili, les cinq (5) associés fondateurs, mus par une volonté commune d'allier rigueur professionnelle, innovation technologique et respect des personnes, ont établi et approuvé les dispositions qui suivent.
+\end{tcolorbox}
+
+% ============================================================================
+% TITRE I : DISPOSITIONS GÉNÉRALES, GOUVERNANCE & CHAMP D'APPLICATION
+% ============================================================================
+\TitreMajeur{TITRE PREMIER}{DISPOSITIONS GÉNÉRALES, GOUVERNANCE \& CHAMP D'APPLICATION}
+
+\Chapitre{CHAPITRE 1}{OBJET, VALEURS DE L'ENTREPRISE ET FORCE OBLIGATOIRE}
+
+\Article{1}{OBJET DU DOCUMENT ET CULTURE D'ENTREPRISE}
+Le présent Règlement Intérieur formalise les règles de vie collective, d'organisation technique et de bonne gouvernance au sein de \textbf{PROPENTATECH SAVING SOLUTIONS SARL (P.T.S SARL)}.
+
+P.T.S SARL rassemble des compétences technologiques et managériales autour d'une ambition partagée, incarnée par sa signature : \textit{« Saving Solutions — Innover. Créer. Transformer. »}. L'entreprise valorise le travail d'équipe, la responsabilité individuelle, le respect mutuel, la rigueur méthodologique et la bienveillance dans les relations professionnelles.
+
+Le document fixe :
+\begin{itemize}
+  \item L'organisation du travail en présentiel au siège social et les modalités de collaboration à distance (télétravail agile) ;
+  \item La répartition des responsabilités de direction opérationnelle entre les associés fondateurs et les responsables de pôles ;
+  \item Les règles de continuité de service, d'intérim et de suppléance pour sécuriser l'activité à tout instant ;
+  \item Les circuits d'engagement des dépenses, de suivi budgétaire et d'assurance qualité des projets clients et sessions de formation ;
+  \item La protection des actifs immatériels, du secret professionnel, de la confidentialité des clients et la cybersécurité ;
+  \item L'hygiène, la sécurité des installations et la préservation d'un cadre de travail sain et respectueux de chacun ;
+  \item La discipline professionnelle, l'écoute mutuelle, les garanties des droits de la défense et les voies de conciliation amiable.
+\end{itemize}
+
+\Article{2}{FORCE OBLIGATOIRE ET PRIMAUTÉ DES NORMES}
+Le présent règlement s'impose de plein droit à l'ensemble du personnel, aux dirigeants et aux partenaires opérationnels. Il complète les Statuts du 17 mai 2026 sans s'y substituer. En matière sociétaire, les Statuts et l'Acte Uniforme OHADA prévalent en toute circonstance. En matière de relations salariales individuelles et collectives, les dispositions d'ordre public du Code du Travail camerounais s'appliquent avec pleine autorité.
+
+\Chapitre{CHAPITRE 2}{PERSONNES ASSUJETTIES ET PÉRIMÈTRE D'APPLICATION}
+
+\Article{3}{PERSONNES ASSUJETTIES}
+Sont soumis aux dispositions du présent document :
+\begin{itemize}
+  \item \textbf{Les cinq (5) Associés Fondateurs}, dans l'exercice de leurs fonctions de gérance ou de responsabilités opérationnelles ;
+  \item \textbf{Les salariés de l'entreprise}, qu'ils soient sous contrat à durée indéterminée (CDI), à durée déterminée (CDD), à temps plein ou partiel, ou en période d'essai ;
+  \item \textbf{Les stagiaires} (académiques, d'immersion ou professionnels), accompagnés dans le cadre de leur parcours de formation ;
+  \item \textbf{Les apprenants accueillis au sein du Département Training}, pour toutes les règles relatives à la sécurité, la discipline dans les locaux, l'usage du matériel et le respect d'autrui ;
+  \item \textbf{Les consultants, formateurs vacataires et prestataires externes}, pour l'ensemble des clauses de confidentialité, de sécurité informatique, de dévolution de propriété intellectuelle et de tenue dans les locaux.
+\end{itemize}
+
+\Article{4}{PÉRIMÈTRE SPATIAL ET NUMÉRIQUE D'APPLICATION}
+Les règles édictées s'appliquent au siège social situé à \textbf{Yaoundé / Obili}, dans tout établissement secondaire ou succursale future, sur tout site client où interviennent nos collaborateurs, ainsi que dans l'\textbf{espace de travail numérique de l'entreprise} (dépôts de code Git, serveurs de production, plateformes de visioconférence et outils collaboratifs).
+
+\Chapitre{CHAPITRE 3}{GOUVERNANCE, CAPITAL SOCIAL ET RÉPARTITION DES PÔLES}
+
+\Article{5}{CAPITAL SOCIAL ET RÉPARTITION DES PARTS SOCIALES}
+Conformément aux articles 6 et 7 des Statuts constitutifs signés le 17 mai 2026, le capital social de la société est fixé à la somme de \textbf{995~000 Francs CFA}. Il est divisé en \textbf{199 parts sociales} d'une valeur nominale de \textbf{5~000 Francs CFA} chacune, intégralement souscrites et libérées par les cinq (5) associés fondateurs :
+
+\begin{center}
+\small
+\begin{tabularx}{\textwidth}{|L{5.5cm}|C{2.5cm}|C{3.0cm}|C{3.0cm}|}
+\hline
+\rowcolor{PTSNavy}
+\textbf{\textcolor{white}{ASSOCIÉ FONDATEUR}} & \textbf{\textcolor{white}{PARTS}} & \textbf{\textcolor{white}{VALEUR (FCFA)}} & \textbf{\textcolor{white}{QUOTE-PART}} \\
+\hline
+\textbf{M. NOUBISSIE KAMGA WILFRIED} & 42 parts & 210~000 FCFA & 21,11 \% \\
+\hline
+\rowcolor{PTSLightBlue}
+\textbf{M. NEUSSI NJIETCHEU PATRICE EUGÈNE} & 42 parts & 210~000 FCFA & 21,11 \% \\
+\hline
+\textbf{M. MFENJOU ANAS CHÉRIF} & 42 parts & 210~000 FCFA & 21,11 \% \\
+\hline
+\rowcolor{PTSLightBlue}
+\textbf{M. NGUEAGHO TIODONG ROBERTO LANDRY} & 42 parts & 210~000 FCFA & 21,11 \% \\
+\hline
+\textbf{M. CHAMENI LEUDJIEU MIDREL STIVE} & 31 parts & 155~000 FCFA & 15,58 \% \\
+\hline
+\rowcolor{PTSOrange!15}
+\textbf{TOTAL DU CAPITAL SOCIAL} & \textbf{199 parts} & \textbf{995~000 FCFA} & \textbf{100,00 \%} \\
+\hline
+\end{tabularx}
+\end{center}
+
+Chaque part confère une voix délibérative lors des Assemblées Générales d'associés. La collégialité, la transparence et la recherche du consensus guident les décisions stratégiques.
+
+\Article{6}{RESPONSABILITÉS OPÉRATIONNELLES DES ASSOCIÉS-DIRIGEANTS}
+En application de l'Article 11 des Statuts, la direction opérationnelle de l'entreprise s'organise selon la répartition suivante :
+
+\begin{center}
+\small
+\begin{tabularx}{\textwidth}{|L{4.2cm}|L{3.7cm}|Y|}
+\hline
+\rowcolor{PTSNavy}
+\textbf{\textcolor{white}{ASSOCIÉ FONDATEUR}} & \textbf{\textcolor{white}{PÔLE DE DIRECTION}} & \textbf{\textcolor{white}{MISSIONS PRINCIPALES \& PRÉROGATIVES}} \\
+\hline
+\textbf{1. M. NOUBISSIE KAMGA WILFRIED}\par{\scriptsize CNI N° AA15624663}\par{\scriptsize Détention : 21,11 \% (42 parts)} &
+\textbf{\textcolor{PTSNavy}{Gérant Principal}}\par Directeur Général\par \textbf{(DG / CEO)} &
+Représentant légal principal de la société auprès des tiers et des institutions. Convoque et préside les comités de direction, supervise la stratégie globale de développement et engage la société pour toute opération courante n'excédant pas 500~000 FCFA (Art. 12 des Statuts). \\
+\hline
+\rowcolor{PTSLightBlue}
+\textbf{2. M. NEUSSI NJIETCHEU PATRICE EUGÈNE}\par{\scriptsize CNI N° 202400622810551}\par{\scriptsize Détention : 21,11 \% (42 parts)} &
+\textbf{\textcolor{PTSOrange}{Co-Gérant}}\par Directeur Général Adjoint\par \textbf{(DGA / CTHRO)} &
+Bras droit du DG. Supervise la coordination inter-départements, les équipes techniques de développement (Web, Mobile, Desktop, SaaS, IA, DevOps), les choix d'architecture logicielle et pilote la politique des Ressources Humaines. \textbf{Assure la suppléance légale du DG en cas d'absence} (Art. 11 des Statuts). \\
+\hline
+\textbf{3. M. NGUEAGHO TIODONG ROBERTO LANDRY}\par{\scriptsize CNI N° AA14836371}\par{\scriptsize Détention : 21,11 \% (42 parts)} &
+\textbf{\textcolor{PTSNavy}{Associé Opérationnel}}\par Directeur Financier\par \textbf{(CFO)} &
+Garant de la rigueur comptable (normes SYSCOHADA) et de la conformité fiscale. Établit le budget prévisionnel, assure le suivi de trésorerie, la facturation, le recouvrement et délivre le visa financier préalable à tout engagement de dépense. \\
+\hline
+\rowcolor{PTSLightBlue}
+\textbf{4. M. MFENJOU ANAS CHÉRIF}\par{\scriptsize CNI N° CE05027I5JAWYWTL1P86}\par{\scriptsize Détention : 21,11 \% (42 parts)} &
+\textbf{\textcolor{PTSNavy}{Associé Opérationnel}}\par Directeur Commercial \& Marketing \textbf{(CBMO)} &
+Conçoit et déploie la stratégie d'acquisition et de fidélisation clients, pilote le marketing digital, négocie les partenariats d'affaires et veille au rayonnement de la marque et à la cohérence de la charte visuelle de PROPENTATECH. \\
+\hline
+\textbf{5. M. CHAMENI LEUDJIEU MIDREL STIVE}\par{\scriptsize CNI N° CE11254IJ04X731EkY0}\par{\scriptsize Détention : 15,58 \% (31 parts)} &
+\textbf{\textcolor{PTSNavy}{Associé Opérationnel}}\par Directeur du Pôle Formation \textbf{(CTO - Training)} &
+Associé en charge de l'académie de formation professionnelle : ingénierie des cursus (IA, développement, automatisation, bureautique), logistique des séminaires et bootcamps, sélection des formateurs vacataires et encadrement des apprenants. \\
+\hline
+\end{tabularx}
+\end{center}
+
+\Article{7}{FONCTIONNEMENT ET ARTICULATION DU DÉPARTEMENT TRAINING}
+Le Département Training incarne l'engagement de PROPENTATECH dans la transmission des compétences numériques et l'accompagnement des talents :
+\begin{enumerate}
+  \item \textbf{Pilotage académique :} Sous la direction de \textbf{M. CHAMENI LEUDJIEU MIDREL STIVE}, le pôle conçoit des formations pratiques de haute valeur, orientées vers l'emploi et l'acquisition de compétences réelles. Il élabore les syllabus, coordonne les évaluations et prépare les sessions d'ateliers pratiques.
+  \item \textbf{Participation sociétaire :} En sa qualité d'associé fondateur détenant 31 parts sociales, M. CHAMENI LEUDJIEU MIDREL STIVE participe pleinement aux décisions d'Assemblée Générale.
+  \item \textbf{Coordination avec la Gérance :} Le contenu pédagogique et les besoins matériels sont coordonnés avec le Co-Gérant / DGA / CTHRO (\textbf{M. NEUSSI NJIETCHEU PATRICE EUGÈNE}) pour la mise à disposition des laboratoires et serveurs. Le Gérant Principal (\textbf{M. NOUBISSIE KAMGA WILFRIED}) et le Chef de Département co-signent les parchemins et attestations officielles de formation.
+  \item \textbf{Discipline financière et commerciale :}
+  \begin{itemize}
+    \item \textit{Régularité des encaissements :} Tous les frais de formation ou de certification sont versés directement et exclusivement sur les comptes bancaires ou numéros marchands officiels de l'entreprise gérés par le CFO (\textbf{M. NGUEAGHO TIODONG ROBERTO LANDRY}). Aucun instructeur ou collaborateur n'est habilité à recevoir des paiements de la main à la main.
+    \item \textit{Promotion des sessions :} Les actions de communication, affichages et campagnes digitales sont validés avec le CBMO (\textbf{M. MFENJOU ANAS CHÉRIF}) afin de valoriser l'image de marque de l'académie.
+  \end{itemize}
+\end{enumerate}
+
+% ============================================================================
+% TITRE II : ORGANISATION DU TRAVAIL, PRÉSENCE & TÉLÉTRAVAIL
+% ============================================================================
+\TitreMajeur{TITRE II}{ORGANISATION DU TRAVAIL, PRÉSENCE \& TÉLÉTRAVAIL}
+
+\Chapitre{CHAPITRE 1}{HORAIRES DE TRAVAIL, PONCTUALITÉ ET VIE AU SIÈGE}
+
+\Article{8}{HORAIRES DE TRAVAIL ET TEMPS DE PRÉSENCE AU SIÈGE D'OBILI}
+Conformément à l'article 80 du Code du Travail camerounais, la durée hebdomadaire de travail effectif est de \textbf{quarante (40) heures}.
+
+Les horaires réguliers d'ouverture des locaux au siège social de \textbf{Yaoundé / Obili} sont fixés du \textbf{lundi au vendredi} :
+\begin{itemize}
+  \item \textbf{Matinée de travail :} de \textbf{08h00 à 12h30} (soit 4 heures 30 minutes de travail effectif) ;
+  \item \textbf{Pause déjeuner :} de \textbf{12h30 à 13h30} (pause libre favorisant la convivialité d'équipe, non décomptée du temps de travail) ;
+  \item \textbf{Après-midi de travail :} de \textbf{13h30 à 17h00} (soit 3 heures 30 minutes de travail effectif) ;
+  \item \textbf{Permanence du samedi (Département Training \& Déploiements urgents) :} Lorsque des sessions d'académie, bootcamps ou mises en production planifiées l'exigent, les équipes concernées interviennent de \textbf{08h30 à 13h30}. Ces heures font l'objet d'un repos compensateur équivalent ou d'une rémunération légale conformément aux textes en vigueur.
+\end{itemize}
+
+\Article{9}{RESPECT DU TEMPS COLLECTIF ET PONCTUALITÉ}
+Le respect des horaires de travail traduit le respect du travail de ses collègues et des engagements pris envers les clients :
+\begin{enumerate}
+  \item \textbf{Émargement quotidien :} Tout collaborateur ou membre de l'équipe travaillant au siège émarge personnellement à l'arrivée et au départ sur le registre tenu sous la responsabilité de la direction des Ressources Humaines (DGA/CTHRO).
+  \item \textbf{Interdiction formelle de substitution :} Émarger ou pointer pour un collègue absent est strictement prohibé et nuit à la confiance réciproque indispensable au sein de l'équipe.
+  \item \textbf{Gestion prévenante des retards :} Un retard imprévu peut survenir (aléas de circulation urbaine, contraintes familiales soudaines). Dès constat d'un contretemps, le collaborateur en informe sans délai son responsable d'équipe ou la direction RH avant 08h15. La répétition de retards non justifiés (au-delà de trois dans un même mois) donne lieu à un entretien individuel pour comprendre la situation et convenir des ajustements nécessaires avant toute mesure disciplinaire.
+\end{enumerate}
+
+\Chapitre{CHAPITRE 2}{MODALITÉS OPÉRATIONNELLES ET SUIVI DU TÉLÉTRAVAIL}
+
+\Article{10}{ORGANISATION SOUPLE ET TRAVAIL HYBRIDE}
+Attentive aux spécificités des métiers technologiques, P.T.S SARL encourage un modèle hybride qui concilie autonomie, flexibilité et efficacité collective :
+\begin{itemize}
+  \item Le travail à distance est organisé en concertation avec le Co-Gérant / DGA / CTHRO (\textbf{M. NEUSSI NJIETCHEU PATRICE EUGÈNE}) selon les impératifs des projets clients et la nature des tâches ;
+  \item La présence physique au siège reste privilégiée pour les réunions d'arbitrage, les lancements de projets, les sessions collaboratives de conception et les ateliers pédagogiques nécessitant le matériel du laboratoire.
+\end{itemize}
+
+\Article{11}{RÈGLES DE BONNE COLLABORATION À DISTANCE}
+Pour préserver la cohésion des équipes et le bon avancement des réalisations, le collaborateur en télétravail veille aux dispositions suivantes :
+\begin{enumerate}
+  \item \textbf{Disponibilité et esprit d'équipe :} Durant les plages de service (08h00--12h30 et 13h30--17h00), chacun reste joignable sur les canaux de discussion professionnels (messagerie instantanée d'équipe, messagerie électronique, téléphone). Un accusé de réception rapide (idéalement sous trente minutes) permet de maintenir la fluidité des échanges.
+  \item \textbf{Point de synchronisation matinal (\textit{Daily Stand-up}) :} Chaque matin à \textbf{08h30 précises}, l'équipe technique et commerciale se réunit en présentiel ou visioconférence pour un point court (15 minutes). Ce moment d'échange permet de partager les avancées de la veille, les priorités du jour et de lever ensemble d'éventuels points de blocage.
+  \item \textbf{Transparence des livrables :} Les tâches sont documentées au fur et à mesure sur notre outil de gestion de projet (tableaux agiles), et le code source est synchronisé régulièrement sur le dépôt Git officiel par des révisions claires et testées.
+  \item \textbf{Prise en compte bienveillante des réalités techniques locales :} Les aléas de distribution électrique ou les perturbations de réseaux de télécommunication constituent des réalités tangibles à Yaoundé. Dès la survenance d'une interruption d'énergie ou d'Internet excédant une (1) heure à domicile, le collaborateur avertit son responsable par message ou appel téléphonique et rejoint les locaux d'Obili pour poursuivre ses missions dans des conditions optimales d'alimentation et de connectivité.
+\end{enumerate}
+
+\Chapitre{CHAPITRE 3}{RÉUNIONS DE COORDINATION ET INSTANCES DE CONCERTATION}
+
+\Article{12}{RYTHME DES ÉCHANGES ET DIALOGUE INTERNE}
+La fluidité de l'information et la co-décision s'appuient sur des rendez-vous réguliers et structurés :
+\begin{itemize}
+  \item \textbf{Le point matinal quotidien (15 minutes) :} Synchronisation opérationnelle rapide chaque jour à 08h30 ;
+  \item \textbf{La réunion hebdomadaire de coordination :} Réunit les cinq associés et chefs d'équipes pour examiner l'état des livrables, les retours clients, le calendrier des formations et l'état des encaissements ;
+  \item \textbf{La revue mensuelle de direction :} Réunion bilancielle examinant les indicateurs d'activité, la situation financière présentée par le CFO et les orientations commerciales et technologiques du mois à venir ;
+  \item \textbf{Les Assemblées Générales d'associés :} Convoquées par écrit au moins \textbf{quinze (15) jours à l'avance} conformément aux Statuts constitutifs.
+\end{itemize}
+Chaque réunion importante donne lieu à un compte-rendu clair consigné dans notre base documentaire partagée afin que chaque membre de l'équipe partage les mêmes priorités.
+
+% ============================================================================
+% TITRE III : GESTION DES ABSENCES, CONGÉS & INTÉRIM (CONTINUITÉ DE SERVICE)
+% ============================================================================
+\TitreMajeur{TITRE III}{GESTION DES ABSENCES, CONGÉS \& INTÉRIM (CONTINUITÉ DE SERVICE)}
+
+\Chapitre{CHAPITRE 1}{JUSTIFICATION DES ABSENCES ET CONFIANCE MUTUELLE}
+
+\Article{13}{INFORMATION PRÉALABLE ET JUSTIFICATIFS}
+La continuité de service repose sur l'anticipation et la solidarité d'équipe :
+\begin{enumerate}
+  \item \textbf{Absence prévue :} Toute absence prévisible pour démarches personnelles ou familiales doit être signalée à la direction RH (DGA/CTHRO) au moins \textbf{quarante-huit (48) heures à l'avance}, afin d'organiser sereinement la relève sur les projets en cours.
+  \item \textbf{Urgence de santé ou imprévu grave :} En cas de maladie subite ou de cas de force majeure, le collaborateur ou un proche prévient la direction dès le matin avant 09h00. Un certificat délivré par un médecin agréé ou une pièce probante est transmis dans les \textbf{quarante-huit (48) heures}.
+  \item \textbf{Absences non signalées :} Une absence prolongée sans aucune nouvelle désorganise l'équipe et inquiète légitimement l'entreprise. À défaut de justification après relance, la situation est traitée conformément aux dispositions légales (suspension de rémunération pour les jours non travaillés, puis mise en demeure écrite).
+\end{enumerate}
+
+\Chapitre{CHAPITRE 2}{CONGÉS ANNUELS, REPOS ET ÉVÉNEMENTS FAMILIAUX}
+
+\Article{14}{CONGÉS PAYÉS ANNUELS}
+Le repos est indispensable à la santé, à l'équilibre personnel et à la créativité de chacun :
+\begin{itemize}
+  \item Chaque collaborateur acquiert \textbf{un jour et demi (1,5) ouvrable de congé payé par mois de service effectif} (soit 18 jours par an, augmentés des majorations d'ancienneté ou de situation familiale prévues par le Code du Travail) ;
+  \item Le droit de jouissance est ouvert après \textbf{douze (12) mois} d'activité dans l'entreprise ;
+  \item Le planning des départs est élaboré de manière concertée avec le DGA/CTHRO, en veillant à concilier les souhaits du collaborateur et le maintien d'une équipe opérationnelle sur les contrats clients critiques et les programmes de formation. La demande est soumise au moins \textbf{trente (30) jours} avant la date envisagée.
+\end{itemize}
+
+\Article{15}{ÉVÉNEMENTS DE FAMILLE ET CONGÉS DE SANTÉ}
+\begin{enumerate}
+  \item \textbf{Permissions exceptionnelles payées :} Dans la limite annuelle de \textbf{dix (10) jours ouvrables}, des congés exceptionnels avec maintien de salaire sont accordés lors des temps forts de la vie personnelle (mariage de l'employé, naissance au foyer, deuil touchant les ascendants, descendants directs ou le conjoint), sur présentation d'une pièce d'état civil, conformément à l'article 89 alinéa 4 du Code du Travail camerounais.
+  \item \textbf{Protection de la maternité et congés maladie :} La société applique scrupuleusement les protections du Code du Travail garantissant les congés de maternité (14 semaines rémunérées) et la suspension bienveillante du contrat lors des périodes de convalescence prescrites médicalement (art. 32 et 84 du Code du Travail).
+\end{enumerate}
+
+\Chapitre{CHAPITRE 3}{MÉCANISMES DE SUPPLÉANCE ET INTÉRIM OPÉRATIONNEL}
+
+\Article{16}{EXIGENCE DE CONTINUITÉ DU SERVICE CLIENT}
+Nos clients et apprenants comptent sur la disponibilité permanente de nos solutions numériques (infrastructures hébergées, maintenance d'applications, continuité pédagogique des formations). En conséquence, le départ en mission, l'absence ou le congé d'un dirigeant fait systématiquement l'objet d'un intérim désigné.
+
+\Article{17}{INTÉRIM DE LA GÉRANCE PRINCIPALE (M. NOUBISSIE KAMGA WILFRIED)}
+Conformément aux termes explicites de l'\textbf{Article 11 des Statuts constitutifs} :
+\begin{enumerate}
+  \item \textbf{Dévolution statutaire immédiate :} En cas d'indisponibilité, de déplacement ou d'empêchement temporaire du Gérant Principal (\textbf{M. NOUBISSIE KAMGA WILFRIED}), l'intérim de la Direction Générale revient \textbf{automatiquement et de plein droit au Co-Gérant / Directeur Général Adjoint (M. NEUSSI NJIETCHEU PATRICE EUGÈNE)}.
+  \item \textbf{Attributions de l'intérimaire :} Le Co-Gérant prend toutes décisions conservatoires et urgentes requises pour la bonne marche de l'entreprise, dans la limite du seuil statutaire d'engagement courant de \textbf{500~000 FCFA} (les décisions excédant ce montant requérant la concertation préalable des associés).
+  \item \textbf{Compte-rendu de gestion :} Un point récapitulatif des dossiers traités est partagé dès le retour du Gérant Principal.
+\end{enumerate}
+
+\Article{18}{MATRICE DE SUPPLÉANCE ET RELÈVE OPÉRATIONNELLE}
+Pour l'ensemble des pôles de direction, la continuité opérationnelle est garantie selon la matrice ordonnée suivante :
+
+\begin{center}
+\small
+\begin{tabularx}{\textwidth}{|L{3.5cm}|L{3.8cm}|Y|}
+\hline
+\rowcolor{PTSNavy}
+\textbf{\textcolor{white}{PÔLE CONCERNÉ}} & \textbf{\textcolor{white}{SUPPLÉANT DÉSIGNÉ}} & \textbf{\textcolor{white}{MODALITÉS DE GESTION DE L'INTÉRIM}} \\
+\hline
+\textbf{Direction DGA / CTHRO}\par M. NEUSSI NJIETCHEU Patrice Eugène &
+\textbf{Volet RH \& Général :} M. NOUBISSIE KAMGA Wilfried (DG)\par \textbf{Appui Technique :} Un Lead Developer senior &
+Le DG assure directement le pilotage des Ressources Humaines et l'animation des équipes. Le Lead Developer senior veille à la revue quotidienne de code et à la supervision technique des déploiements. \\
+\hline
+\rowcolor{PTSLightBlue}
+\textbf{Direction Financière (CFO)}\par M. NGUEAGHO TIODONG Roberto Landry &
+\textbf{Suppléance conjointe :}\par M. NOUBISSIE KAMGA Wilfried (DG) et M. NEUSSI NJIETCHEU Patrice Eugène (DGA) &
+La trésorerie opérationnelle ne doit connaître aucun blocage. Durant l'absence du CFO, tout décaissement courant n'excédant pas 500~000 FCFA requiert la \textbf{double signature obligatoire du DG et du DGA}. L'imputation comptable finale est opérée par le CFO à son retour. \\
+\hline
+\textbf{Direction Commerciale (CBMO)}\par M. MFENJOU ANAS Chérif &
+\textbf{Suppléant :}\par M. NOUBISSIE KAMGA Wilfried (DG / CEO) &
+Le DG assure le suivi des négociations B2B en cours, la validation des devis urgents et veille au maintien de la relation commerciale de confiance avec les clients partenaires. \\
+\hline
+\rowcolor{PTSLightBlue}
+\textbf{Direction du Training}\par M. CHAMENI LEUDJIEU Midrel Stive &
+\textbf{Supervision :}\par M. NEUSSI NJIETCHEU Patrice Eugène (DGA / CTHRO)\par \textbf{Pédagogie :} Un Formateur Référent &
+Le DGA/CTHRO supervise les aspects administratifs et logistiques des bootcamps. Un formateur référent expérimenté prend en charge l'animation pédagogique des ateliers afin de garantir aux apprenants une formation ininterrompue. \\
+\hline
+\end{tabularx}
+\end{center}
+
+\Article{19}{PASSATION BIENVEILLANTE ET MÉTHODIQUE DES DOSSIERS}
+Pour toute absence prévisible dépassant quarante-huit (48) heures, une \textbf{fiche de passation concise} est partagée avec le suppléant désigné, récapitulant les échéances prioritaires, les contacts utiles et l'accès sécurisé aux documents de travail.
+
+% ============================================================================
+% TITRE IV : PROCÉDURES OPÉRATIONNELLES, FINANCIÈRES & PROJETS
+% ============================================================================
+\TitreMajeur{TITRE IV}{PROCÉDURES OPÉRATIONNELLES, FINANCIÈRES \& PROJETS}
+
+\Chapitre{CHAPITRE 1}{TRANSPARENCE FINANCIÈRE ET CIRCUIT DES DÉPENSES}
+
+\Article{20}{RESPECT STRICT DU SEUIL STATUTAIRE DE 500 000 FCFA}
+La transparence dans la gestion financière garantit la pérennité de l'entreprise et la confiance entre associés. Conformément à l'\textbf{Article 12 des Statuts} :
+\begin{enumerate}
+  \item \textbf{Gestion courante (montants n'excédant pas 500 000 FCFA) :} Les dépenses d'exploitation courantes nécessaires au fonctionnement de l'entreprise (hébergements cloud, petit matériel, fournitures, frais de déplacement justifiés) sont engagées par la Gérance (DG ou Co-Gérant), après \textbf{avis et visa financier préalable du Directeur Financier (CFO, M. NGUEAGHO TIODONG ROBERTO LANDRY)}.
+  \item \textbf{Investissements majeurs (opérations excédant 500 000 FCFA) :} Toute acquisition de matériel lourd, bail immobilier commercial, souscription d'emprunt ou contrat fournisseur d'un montant supérieur à \textbf{cinq cent mille (500~000) Francs CFA} est obligatoirement soumise à l'\textbf{accord préalable et formel de la collectivité des associés}. Il est formellement interdit de procéder au fractionnement artificiel d'une commande pour contourner cette règle de collégialité.
+\end{enumerate}
+
+\Article{21}{CIRCUIT CLAIR ET TRAÇABLE DE RÈGLEMENT}
+Chaque règlement financier respecte les étapes de bonne gestion suivantes :
+\begin{enumerate}
+  \item Émission d'une demande d'achat avec pièces justificatives ou devis comparatifs ;
+  \item Contrôle budgétaire et visa par le CFO (\textbf{M. NGUEAGHO TIODONG ROBERTO LANDRY}) ;
+  \item Ordonnancement par la Gérance (« Bon pour règlement » signé du DG ou du DGA) ;
+  \item Paiement effectif par virement, chèque ou compte de paiement mobile d'entreprise (\textit{Orange Money / MTN MoMo Enterprise}), suivi du classement de la facture officielle acquittée.
+\end{enumerate}
+En application de l'Article 14 des Statuts, les fonds sociaux demeurent exclusivement réservés à l'intérêt social : aucun emprunt personnel ni avance non autorisée ne peut être consenti sur la caisse de la société.
+
+\Chapitre{CHAPITRE 2}{ASSURANCE QUALITÉ DES PROJETS ET EXCELLENCE DU TRAINING}
+
+\Article{22}{EXIGENCE QUALITÉ DANS LE CYCLE DE DÉVELOPPEMENT LOGICIEL}
+Pour honorer notre promesse d'innovation et préserver la réputation de PROPENTATECH, chaque projet technologique (développement web, mobile, SaaS, intégration IA, automatisation RPA) est conduit selon des étapes rigoureuses :
+\begin{enumerate}
+  \item \textbf{Cadrage et faisabilité :} Analyse des besoins clients menée par le CBMO (\textbf{M. MFENJOU ANAS CHÉRIF}) et chiffrage technique validé par la direction technique ; signature du cahier des charges et versement de l'acompte contractuel préalable ;
+  \item \textbf{Développement par itérations :} Travail collaboratif coordonné par le Co-Gérant / DGA / CTHRO (\textbf{M. NEUSSI NJIETCHEU PATRICE EUGÈNE}) ;
+  \item \textbf{Contrôle qualité systématique :} Avant toute livraison client, le code fait l'objet d'une revue technique contradictoire et de tests fonctionnels et de sécurité approfondis ;
+  \item \textbf{Validation et livraison :} La mise en production n'intervient qu'après délivrance du quitus qualité interne, aboutissant à la signature du Procès-Verbal de recette avec le client et à la facturation du solde.
+\end{enumerate}
+
+\Article{23}{STANDARDS D'EXCELLENCE DE L'ACADÉMIE DE FORMATION}
+Le Département Training, conduit par \textbf{M. CHAMENI LEUDJIEU MIDREL STIVE}, veille à la haute valeur pratique de ses cursus :
+\begin{itemize}
+  \item Les supports didactiques et travaux pratiques sont mis à jour régulièrement pour refléter l'état de l'art du marché technologique ;
+  \item L'évaluation continue des apprenants garantit l'acquisition effective des compétences ;
+  \item Les certificats et attestations d'aptitude délivrés par P.T.S SARL sanctionnent une assiduité et une réussite réelles, et portent la double signature du Directeur du Département Training et du Gérant Principal.
+\end{itemize}
+
+\Chapitre{CHAPITRE 3}{RESPECT DU MATÉRIEL ET DES INSTALLATIONS}
+
+\Article{24}{SOIN DU MATÉRIEL ET DES ESPACES DE TRAVAIL}
+Le matériel informatique de haute performance (serveurs, écrans, ordinateurs, composants réseau, mobilier d'atelier) constitue le poumon opérationnel de P.T.S SARL :
+\begin{enumerate}
+  \item Chaque collaborateur veille à l'entretien scrupuleux des équipements mis à sa disposition pour l'accomplissement de ses missions ;
+  \item Le déplacement de matériel hors des locaux d'Obili nécessite un bon d'accord préalable de la direction technique ;
+  \item En cas de panne ou de défaillance, le problème est immédiatement signalé pour prise en charge rapide par nos soins ;
+  \item En fin de contrat ou de stage, la restitution ordonnée des outils de travail, badges et identifiants conditionne la délivrance du quitus de fin de mission.
+\end{enumerate}
+
+% ============================================================================
+% TITRE V : PROPRIÉTÉ INTELLECTUELLE, CONFIDENTIALITÉ & SÉCURITÉ INFORMATIQUE
+% ============================================================================
+\TitreMajeur{TITRE V}{PROPRIÉTÉ INTELLECTUELLE, CONFIDENTIALITÉ \& SÉCURITÉ INFORMATIQUE}
+
+\Chapitre{CHAPITRE 1}{PATRIMOINE INTELLECTUEL ET CRÉATIONS DE L'ENTREPRISE}
+
+\Article{25}{DÉVOLUTION DE LA PROPRIÉTÉ INTELLECTUELLE À LA SOCIÉTÉ}
+Conformément aux règles de l'Accord de Bangui (OAPI) et aux lois camerounaises relatives au droit d'auteur et à la propriété industrielle :
+\begin{tcolorbox}[
+  enhanced,
+  colback=PTSLightOrange,
+  colframe=PTSOrange,
+  boxrule=0.8pt,
+  leftrule=4pt,
+  arc=1pt,
+  top=5pt,bottom=5pt,left=8pt,right=8pt
+]
+\small
+\textbf{Clause de Dévolution Intégrale :} L'ensemble des développements informatiques, codes sources, architectures logicielles, algorithmes d'Intelligence Artificielle, robots RPA, documentations techniques, créations graphiques, bases de données, ainsi que tous les \textbf{supports de cours, exercices et référentiels conçus dans le cadre de l'académie de formation}, réalisés par un associé, salarié, chef de pôle, stagiaire ou intervenant dans l'exercice de ses fonctions ou avec les moyens de la société, constituent la \textbf{propriété exclusive, entière et directe de PROPENTATECH SAVING SOLUTIONS SARL (P.T.S SARL)}.
+\end{tcolorbox}
+Cette protection patrimoniale collective valorise l'entreprise et protège les investissements communs. Nul ne peut s'approprier ces réalisations, les publier sans autorisation sur un compte personnel ou les exploiter à des fins privées en dehors de P.T.S SARL.
+
+\Chapitre{CHAPITRE 2}{SECRET PROFESSIONNEL, CONFIDENTIALITÉ \& LOYAUTÉ}
+
+\Article{26}{SECRET PROFESSIONNEL ET OBLIGATION DE NON-DIVULGATION}
+Chaque collaborateur et associé est le gardien de la confiance accordée par nos clients et partenaires :
+\begin{itemize}
+  \item Les codes sources, secrets d'affaires, choix architecturaux et clés d'accès aux infrastructures de nos clients ;
+  \item Les informations stratégiques internes, tarifs, projets en R\&D et documents comptables ;
+  \item Les données personnelles et dossiers des apprenants et collaborateurs.
+\end{itemize}
+Cette obligation de réserve et de discrétion absolue s'applique pendant toute la durée de présence au sein de l'entreprise et demeure en vigueur pendant une durée de \textbf{cinq (5) années} après le départ, sous peine des sanctions civiles et pénales prévues par la législation camerounaise.
+
+\Article{27}{DEVOIR DE LOYAUTÉ ET PRÉSERVATION DES CLIENTS}
+\begin{enumerate}
+  \item \textbf{Loyauté durant l'activité :} Les membres de l'équipe consacrent leur savoir-faire professionnel au développement des projets de la société. Nul ne peut exercer d'activité concurrente, ni détourner à son profit personnel un prospect, un projet ou un contrat entré en relation avec P.T.S SARL.
+  \item \textbf{Non-concurrence et non-débauchage post-contractuels :} À l'issue de son parcours dans la société, et conformément aux dispositions de l'article 31 du Code du Travail camerounais, tout partant s'abstient formellement de démarcher la clientèle de l'entreprise ou d'inciter ses collaborateurs ou formateurs à rompre leurs engagements, pendant une durée d'\textbf{un (1) an} dans le périmètre de Yaoundé et de sa région.
+\end{enumerate}
+
+\Chapitre{CHAPITRE 3}{CHARTE DE CYBERSÉCURITÉ ET PROTECTION DES DONNÉES}
+
+\Article{28}{BONNES PRATIQUES ET SÉCURITÉ DU SYSTÈME D'INFORMATION}
+Sous la responsabilité technique du \textbf{Co-Gérant / DGA / CTHRO (M. NEUSSI NJIETCHEU PATRICE EUGÈNE)} :
+\begin{enumerate}
+  \item Le code source officiel est hébergé exclusivement sur l'espace d'organisation sécurisé de P.T.S SARL. Les branches de production sont protégées par revue obligatoire ;
+  \item Aucune clé d'API, mot de passe de base de données ou certificat ne doit figurer en clair dans le code (utilisation rigoureuse des coffres de secrets et fichiers d'environnement protégés) ;
+  \item L'\textbf{authentification à deux facteurs (2FA/MFA)} est activée sur tous les accès professionnels indispensables (comptes cloud, dépôts, messageries professionnelles) ;
+  \item Chaque utilisateur veille au verrouillage de sa session de travail dès qu'il s'absente de son poste ;
+  \item Tout comportement anormal, suspicion de piratage, tentative de hameçonnage (\textit{phishing}) ou perte d'un équipement professionnel est signalé \textbf{sans délai (en moins de 15 minutes)} à la direction technique, conformément aux exigences de la Loi camerounaise de 2010 sur la cybersécurité et de la Loi de 2024 sur la protection des données personnelles.
+\end{enumerate}
+
+% ============================================================================
+% TITRE VI : HYGIÈNE, SÉCURITÉ & CADRE DE VIE AU TRAVAIL
+% ============================================================================
+\TitreMajeur{TITRE VI}{HYGIÈNE, SÉCURITÉ \& CADRE DE VIE AU TRAVAIL}
+
+\Chapitre{CHAPITRE 1}{SÉCURITÉ ÉLECTRIQUE, INCENDIE ET INSTALLATIONS}
+
+\Article{29}{SÉCURITÉ DU MATÉRIEL ET PRÉVENTION DES RISQUES AU SIÈGE D'OBILI}
+Conformément au Titre VI du Code du Travail camerounais :
+\begin{itemize}
+  \item Les serveurs, baies de communication et ordinateurs de travail sont reliés à des prises protégées par des onduleurs et régulateurs de tension pour faire face aux variations électriques du réseau urbain ;
+  \item Les postes de travail sont mis hors tension en fin de journée (à l'exception des équipements serveurs programmés pour tourner en continu). Le dernier collaborateur à quitter les locaux vérifie l'extinction des climatiseurs, luminaires et s'assure du bon verrouillage des portes ;
+  \item Les extincteurs et les couloirs de circulation doivent rester dégagés en tout temps, particulièrement lors des journées de formation réunissant un effectif d'apprenants plus élevé.
+\end{itemize}
+
+\Chapitre{CHAPITRE 2}{CADRE DE VIE, BIENVEILLANCE ET DIGNITÉ AU TRAVAIL}
+
+\Article{30}{PROPRETÉ DES ESPACES ET IMAGE PROFESSIONNELLE}
+Chacun prend soin de son espace de travail (politique de bureau propre), favorisant un environnement serein et productif. Une tenue vestimentaire soignée, décente et professionnelle est de mise, notamment lors des rendez-vous clients et de l'animation des sessions de formation où notre image reflète notre sérieux.
+
+\Article{31}{TOLÉRANCE ZÉRO : RESPECT DE LA DIGNITÉ, ALCOOL ET HARCÈLEMENT}
+Parce que l'épanouissement humain est au cœur de notre projet d'entreprise :
+\begin{enumerate}
+  \item \textbf{Substances interdites :} L'introduction, la distribution ou la consommation d'alcool, de tabac ou de drogues dans les locaux est rigoureusement interdite.
+  \item \textbf{Refus absolu de toute forme de harcèlement :} Le harcèlement moral, l'intimidation verbale, les menaces et le \textbf{harcèlement sexuel} sous toutes ses formes sont intolérables. L'entreprise protège toute personne qui signale de bonne foi un comportement inapproprié. De tels actes constituent une faute lourde justifiant une rupture immédiate des relations contractuelles, sans préjudice de poursuites pénales.
+  \item \textbf{Égalité et respect mutuel :} Aucune discrimination fondée sur l'origine régionale, le genre, la croyance religieuse ou la situation personnelle n'est tolérée au sein de nos équipes.
+\end{enumerate}
+
+% ============================================================================
+% TITRE VII : DISCIPLINE, SANCTIONS & RÉSOLUTION DES CONFLITS
+% ============================================================================
+\TitreMajeur{TITRE VII}{DISCIPLINE, SANCTIONS \& RÉSOLUTION DES CONFLITS}
+
+\Chapitre{CHAPITRE 1}{ÉCHELLE PROGRESSIVE DES SANCTIONS DISCIPLINAIRES}
+
+\Article{32}{PRINCIPE DE LÉGALITÉ ET INTERDICTION DES SANCTIONS PÉCUNIAIRES}
+Conformément aux prescriptions d'ordre public de l'\textbf{article 30 alinéa 1 du Code du Travail camerounais}, \textbf{aucune amende ni retenue financière sur salaire ne peut être prononcée à titre de sanction disciplinaire} (seule la déduction légale pour temps non travaillé en cas d'absence injustifiée demeurant applicable).
+
+\Article{33}{GRADATION PÉDAGOGIQUE DES SANCTIONS}
+La sanction vise d'abord à corriger un dysfonctionnement et à rappeler les règles communes. Les mesures disciplinaires applicables aux salariés s'échelonnent comme suit :
+\begin{enumerate}
+  \item \textbf{1° L'Avertissement écrit :} Rappel à l'ordre motivé en cas de manquement ponctuel (retards non signalés, oubli récurrent de pointage) ;
+  \item \textbf{2° Le Blâme avec versement au dossier administratif :} Observation formelle notifiée en cas de récidive ou de négligence plus caractérisée ;
+  \item \textbf{3° La Mise à pied disciplinaire sans traitement (1 à 8 jours ouvrables) :} Prononcée pour faute grave dans le strict respect de l'\textbf{article 30 alinéas 2 et 3 du Code du Travail} : notification écrite circonstanciée remise au travailleur et communication sous \textbf{quarante-huit (48) heures} à l'Inspection du Travail de Yaoundé ;
+  \item \textbf{4° Le Licenciement avec préavis et indemnités légales :} Notifié en cas d'insuffisance ou d'inadaptation persistante après dialogue infructueux ;
+  \item \textbf{5° Le Licenciement pour faute lourde sans préavis ni indemnité de départ :} Réservé aux actes d'une gravité telle qu'ils rendent impossible tout maintien de la collaboration (vol, détournement financier, perception occulte de frais d'étudiants, atteinte délibérée aux données et codes sources, violence physique ou harcèlement avéré).
+\end{enumerate}
+
+\Chapitre{CHAPITRE 2}{MANQUEMENTS CONCERNANT LES ASSOCIÉS MANDATAIRES SOCIAUX}
+
+\Article{34}{TRAITEMENT COLLÉGIAL DES MANQUEMENTS D'ASSOCIÉS}
+Les associés fondateurs sont liés par le pacte social et le droit des sociétés :
+\begin{enumerate}
+  \item Tout différend grave ou manquement opérationnel imputable à un associé est inscrit à l'ordre du jour d'une réunion du \textbf{Collège des Associés réuni en assemblée extraordinaire} ;
+  \item Les mesures statutaires prévues comportent : le rappel à l'ordre solennel consigné au procès-verbal, la suspension temporaire de la délégation de signature avec transfert au suppléant, l'obligation de restitution des fonds engagés en méconnaissance du seuil statutaire de 500~000 FCFA, la révocation motivée du mandat de gérance pour juste motif (Art. 11 des Statuts) et, le cas échéant, la mise en œuvre de l'action en responsabilité (Art. 13 des Statuts et Acte Uniforme OHADA).
+\end{enumerate}
+
+\Chapitre{CHAPITRE 3}{DROITS DE LA DÉFENSE ET MÉDIATION INTERNE}
+
+\Article{35}{GARANTIE DES DROITS DE LA DÉFENSE ET ÉCOUTE CONTRADICTOIRE}
+Aucune sanction ne peut intervenir sans que la personne concernée n'ait été préalablement entendue :
+\begin{itemize}
+  \item Adressage d'une \textbf{Demande d'Explications Écrite (DEE)} précisant clairement les faits constatés ;
+  \item Octroi d'un délai utile de réflexion et de réponse de \textbf{quarante-huit (48) à soixante-douze (72) heures} ;
+  \item Entretien individuel approfondi en présence, si le salarié le souhaite, d'un collègue d'entreprise de son choix pour toute mesure de second ou troisième degré ;
+  \item Notification écrite et motivée de la décision finale prise par la Gérance.
+\end{itemize}
+
+\Article{36}{CONCILIATION AMIABLE ET VOIES DE RECOURS}
+L'écoute et l'apaisement doivent toujours primer. Les désaccords interpersonnels sont soumis à la médiation bienveillante du Co-Gérant / DGA / CTHRO sous soixante-douze (72) heures. En cas de différend entre associés, une Commission Interne de Conciliation est réunie au siège social dans les sept (7) jours. En cas de désaccord persistant, les contestations individuelles du travail relèvent de la tentative de conciliation de l'Inspection du Travail de Yaoundé (art. 138 du Code du Travail), et les litiges sociétaires relèvent des juridictions commerciales compétentes de Yaoundé.
+
+% ============================================================================
+% TITRE VIII : ENTRÉE EN VIGUEUR, PUBLICITÉ & RÉVISION
+% ============================================================================
+\TitreMajeur{TITRE VIII}{ENTRÉE EN VIGUEUR, PUBLICITÉ \& RÉVISION}
+
+\Chapitre{CHAPITRE UNIQUE}{FORMALITÉS LÉGALES, DIFFUSION ET ÉVOLUTION}
+
+\Article{37}{ADOPTION, COMMUNICATION ET PRISE D'EFFET}
+Le présent Règlement Intérieur, adopté à l'unanimité des cinq (5) associés fondateurs le \textbf{17 mai 2026}, prend effet immédiatement pour l'organisation interne de l'entreprise. Il est communiqué pour visa de conformité à l'Inspection du Travail du ressort de Yaoundé conformément à l'article 29 du Code du Travail camerounais.
+
+\Article{38}{AFFICHAGE ET ACCUSÉ DE RÉCEPTION INDIVIDUEL}
+Un exemplaire physique complet est affiché de façon continue dans un espace accessible au siège de Yaoundé / Obili. Le document est accessible sur l'espace partagé de la société, et un exemplaire individuel est remis à chaque nouvel arrivant contre signature de l'accusé de réception joint en annexe.
+
+\Article{39}{MODIFICATIONS ULTÉRIEURES}
+Toute mise à jour du présent document requiert une décision collective des associés adoptée à la majorité qualifiée d'au moins les \textbf{trois quarts (3/4) du capital social} (soit au moins 150 parts sur 199), dans le respect de l'Article 17 des Statuts constitutifs.
+
+\vspace{10pt}
+\begin{center}
+  {\normalsize\bfseries Fait et arrêté à Yaoundé, en cinq (05) exemplaires originaux, le 17 mai 2026.}
+\end{center}
+
+\newpage
+% ============================================================================
+% PAGE SOLENNELLE DES SIGNATURES DES CINQ (05) ASSOCIÉS FONDATEURS
+% ============================================================================
+\begin{center}
+  \textcolor{PTSRuleGray}{\rule{\textwidth}{0.5pt}}\\[3pt]
+  {\large\bfseries\textcolor{PTSNavy}{APPROBATION SOLENNELLE — SIGNATURES DES ASSOCIÉS FONDATEURS}}\\[2pt]
+  \textcolor{PTSOrange}{\rule{\textwidth}{1.2pt}}\\[4pt]
+  {\footnotesize\itshape Les cinq (05) associés fondateurs soussignés, réunissant la totalité des 199 parts sociales (995~000 FCFA de capital social), certifient avoir lu, approuvé et adopté le présent Règlement Intérieur Officiel de \textbf{PROPENTATECH SAVING SOLUTIONS SARL (P.T.S SARL)}, et s'engagent à en respecter et faire respecter toutes les dispositions.}
+\end{center}
+\vspace{-3pt}
+
+% Bloc Associé 1
+\begin{tcolorbox}[enhanced,colback=PTSLightBlue,colframe=PTSRuleGray,boxrule=0.6pt,arc=1pt,top=2pt,bottom=2pt,left=8pt,right=8pt,after skip=3.5pt]
+\renewcommand{\arraystretch}{1.05}
+\begin{tabularx}{\textwidth}{L{0.58\textwidth}|Y}
+\textbf{\small\textcolor{PTSNavy}{Associé Fondateur N° 1 : M. NOUBISSIE KAMGA WILFRIED}}\par
+{\scriptsize\itshape\textcolor{PTSGray}{Gérant Principal — Directeur Général (DG / CEO) — CNI N° AA15624663}}\par
+{\scriptsize\textcolor{PTSNavy}{42 parts sociales (210~000 FCFA — 21,11 \%)}}\par\vspace{3pt}
+{\footnotesize Signature : \rule{4.8cm}{0.5pt}}\par\vspace{1pt}
+{\scriptsize\itshape À Yaoundé, le 17 mai 2026 (Mention manuscrite « Lu et approuvé »)}
+&
+\textbf{\footnotesize\textcolor{PTSNavy}{Cachet / Empreinte de la Gérance :}}\par\vspace{16pt}
+\end{tabularx}
+\end{tcolorbox}
+
+% Bloc Associé 2
+\begin{tcolorbox}[enhanced,colback=PTSLightBlue,colframe=PTSRuleGray,boxrule=0.6pt,arc=1pt,top=2pt,bottom=2pt,left=8pt,right=8pt,after skip=3.5pt]
+\renewcommand{\arraystretch}{1.05}
+\begin{tabularx}{\textwidth}{L{0.58\textwidth}|Y}
+\textbf{\small\textcolor{PTSNavy}{Associé Fondateur N° 2 : M. NEUSSI NJIETCHEU PATRICE EUGÈNE}}\par
+{\scriptsize\itshape\textcolor{PTSGray}{Co-Gérant — DGA / CTHRO — CNI N° 202400622810551}}\par
+{\scriptsize\textcolor{PTSNavy}{42 parts sociales (210~000 FCFA — 21,11 \%)}}\par\vspace{3pt}
+{\footnotesize Signature : \rule{4.8cm}{0.5pt}}\par\vspace{1pt}
+{\scriptsize\itshape À Yaoundé, le 17 mai 2026 (Mention manuscrite « Lu et approuvé »)}
+&
+\textbf{\footnotesize\textcolor{PTSNavy}{Cachet / Empreinte :}}\par\vspace{16pt}
+\end{tabularx}
+\end{tcolorbox}
+
+% Bloc Associé 3
+\begin{tcolorbox}[enhanced,colback=PTSLightBlue,colframe=PTSRuleGray,boxrule=0.6pt,arc=1pt,top=2pt,bottom=2pt,left=8pt,right=8pt,after skip=3.5pt]
+\renewcommand{\arraystretch}{1.05}
+\begin{tabularx}{\textwidth}{L{0.58\textwidth}|Y}
+\textbf{\small\textcolor{PTSNavy}{Associé Fondateur N° 3 : M. MFENJOU ANAS CHÉRIF}}\par
+{\scriptsize\itshape\textcolor{PTSGray}{Associé — Directeur Marketing \& Business (CBMO) — CNI N° CE05027I5JAWYWTL1P86}}\par
+{\scriptsize\textcolor{PTSNavy}{42 parts sociales (210~000 FCFA — 21,11 \%)}}\par\vspace{3pt}
+{\footnotesize Signature : \rule{4.8cm}{0.5pt}}\par\vspace{1pt}
+{\scriptsize\itshape À Yaoundé, le 17 mai 2026 (Mention manuscrite « Lu et approuvé »)}
+&
+\textbf{\footnotesize\textcolor{PTSNavy}{Cachet / Empreinte :}}\par\vspace{16pt}
+\end{tabularx}
+\end{tcolorbox}
+
+% Bloc Associé 4
+\begin{tcolorbox}[enhanced,colback=PTSLightBlue,colframe=PTSRuleGray,boxrule=0.6pt,arc=1pt,top=2pt,bottom=2pt,left=8pt,right=8pt,after skip=3.5pt]
+\renewcommand{\arraystretch}{1.05}
+\begin{tabularx}{\textwidth}{L{0.58\textwidth}|Y}
+\textbf{\small\textcolor{PTSNavy}{Associé Fondateur N° 4 : M. NGUEAGHO TIODONG ROBERTO LANDRY}}\par
+{\scriptsize\itshape\textcolor{PTSGray}{Associé — Directeur Financier (CFO) — CNI N° AA14836371}}\par
+{\scriptsize\textcolor{PTSNavy}{42 parts sociales (210~000 FCFA — 21,11 \%)}}\par\vspace{3pt}
+{\footnotesize Signature : \rule{4.8cm}{0.5pt}}\par\vspace{1pt}
+{\scriptsize\itshape À Yaoundé, le 17 mai 2026 (Mention manuscrite « Lu et approuvé »)}
+&
+\textbf{\footnotesize\textcolor{PTSNavy}{Cachet / Empreinte :}}\par\vspace{16pt}
+\end{tabularx}
+\end{tcolorbox}
+
+% Bloc Associé 5
+\begin{tcolorbox}[enhanced,colback=PTSLightOrange,colframe=PTSOrange,boxrule=0.8pt,arc=1pt,top=2pt,bottom=2pt,left=8pt,right=8pt,after skip=2pt]
+\renewcommand{\arraystretch}{1.05}
+\begin{tabularx}{\textwidth}{L{0.58\textwidth}|Y}
+\textbf{\small\textcolor{PTSOrange}{Associé Fondateur N° 5 : M. CHAMENI LEUDJIEU MIDREL STIVE}}\par
+{\scriptsize\itshape\textcolor{PTSGray}{Associé — Chef de Département Training (Pôle Formation) — CNI N° CE11254IJ04X731EkY0}}\par
+{\scriptsize\textcolor{PTSNavy}{31 parts sociales (155~000 FCFA — 15,58 \%)}}\par\vspace{3pt}
+{\footnotesize Signature : \rule{4.8cm}{0.5pt}}\par\vspace{1pt}
+{\scriptsize\itshape À Yaoundé, le 17 mai 2026 (Mention manuscrite « Lu et approuvé »)}
+&
+\textbf{\footnotesize\textcolor{PTSNavy}{Cachet / Empreinte :}}\par\vspace{16pt}
+\end{tabularx}
+\end{tcolorbox}
+
+\newpage
+% ============================================================================
+% ANNEXE OFFICIELLE : FICHE D'ACCUSÉ DE RÉCEPTION ET D'ADHÉSION
+% ============================================================================
+\begin{center}
+  \textcolor{PTSRuleGray}{\rule{\textwidth}{0.5pt}}\\[3pt]
+  {\large\bfseries\textcolor{PTSNavy}{ANNEXE OFFICIELLE — FICHE D'ACCUSÉ DE RÉCEPTION ET D'ADHÉSION}}\\[2pt]
+  \textcolor{PTSOrange}{\rule{\textwidth}{1.2pt}}
+\end{center}
+\vspace{-2pt}
+
+\begin{tcolorbox}[
+  enhanced,
+  colback=white,
+  colframe=PTSNavy,
+  boxrule=0.9pt,
+  arc=2pt,
+  title={\textbf{ENGAGEMENT INDIVIDUEL DE RESPECT DU RÈGLEMENT INTÉRIEUR ET DE CONFIDENTIALITÉ}},
+  coltitle=white,
+  colbacktitle=PTSNavy,
+  fonttitle=\bfseries\scriptsize,
+  top=4pt,bottom=4pt,left=8pt,right=8pt
+]
+\footnotesize
+\begin{center}
+  \textbf{\small\textcolor{PTSNavy}{PROPENTATECH SAVING SOLUTIONS SARL (P.T.S SARL)}}\\
+  {\scriptsize Capital social : 995~000 FCFA — Siège social : Yaoundé / Obili, République du Cameroun}\\
+  {\scriptsize Contacts : (+237) 690-232-120 / 650-970-526 / 657-097-369 — Site web : \href{https://propentatech.com/fr}{https://propentatech.com/fr}}
+\end{center}
+\vspace{1pt}
+\textcolor{PTSOrange}{\rule{\textwidth}{0.6pt}}
+\vspace{2pt}
+
+\textbf{\textcolor{PTSNavy}{1. RENSEIGNEMENTS PERSONNELS}}
+
+\vspace{1pt}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabularx}{\textwidth}{L{4.8cm} Y}
+\textbf{Nom(s) et Prénom(s) :} & \dotfill \\[1pt]
+\textbf{Date et lieu de naissance :} & \dotfill \\[1pt]
+\textbf{N° CNI ou Passeport :} & \dotfill \\[1pt]
+\textbf{Qualité au sein de l'entreprise :} & \CaseCocher Salarié(e) \quad \CaseCocher Responsable de pôle \quad \CaseCocher Stagiaire \quad \CaseCocher Formateur / Consultant \\[1pt]
+\textbf{Fonction / Intitulé du poste :} & \dotfill \\[1pt]
+\textbf{Pôle de rattachement :} & \CaseCocher Direction \quad \CaseCocher Pôle Tech / CTHRO \quad \CaseCocher Finance \quad \CaseCocher Commercial \quad \CaseCocher Training \\[1pt]
+\textbf{Téléphone et Email :} & \dotfill \\[1pt]
+\end{tabularx}
+
+\vspace{2pt}
+\textcolor{PTSRuleGray}{\rule{\textwidth}{0.4pt}}
+\vspace{2pt}
+
+\textbf{\textcolor{PTSNavy}{2. DÉCLARATION SOLENNELLE DU COLLABORATEUR}}
+
+\vspace{1pt}
+Je soussigné(e), désigné(e) ci-dessus, atteste sur l'honneur :
+\begin{enumerate}[itemsep=1pt,topsep=1pt]
+  \item \textbf{Prise de connaissance intégrale :} Avoir reçu ce jour un exemplaire complet du \textbf{Règlement Intérieur de PROPENTATECH SAVING SOLUTIONS SARL}, en avoir pris attentivement connaissance et en comprendre le sens et la portée ;
+  \item \textbf{Adhésion aux règles communes :} M'engager à respecter les règles relatives aux horaires de présence, aux obligations de disponibilité et de suivi agile lors du travail à distance, aux consignes d'assurance qualité des projets et aux normes d'hygiène et de sécurité au siège de Yaoundé / Obili ;
+  \item \textbf{Dévolution de la propriété intellectuelle (Article 25) :} Reconnaître sans réserve que l'ensemble des créations, codes sources, architectures, composants d'automatisation, algorithmes et supports pédagogiques développés dans le cadre de mes fonctions appartient \textbf{exclusivement à PROPENTATECH SAVING SOLUTIONS SARL} ;
+  \item \textbf{Confidentialité et cybersécurité (Articles 26 à 28) :} M'engager à observer le secret le plus strict sur toutes les données techniques, commerciales, financières ou personnelles de l'entreprise et de ses clients, tant pendant ma présence qu'au cours des \textbf{cinq (5) années} suivant mon départ, et à appliquer la charte de sécurité informatique ;
+  \item \textbf{Esprit d'équipe et loyauté :} Contribuer activement à un climat de respect, d'intégrité et de bienveillance collective.
+\end{enumerate}
+
+\vspace{2pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{|Y|Y|}
+\hline
+\rowcolor{PTSLightBlue}
+\textbf{\textcolor{PTSNavy}{LE COLLABORATEUR}} & \textbf{\textcolor{PTSNavy}{POUR LA DIRECTION RH (DGA / CTHRO)}} \\
+\hline
+Fait à Yaoundé, le \dotfill / \dotfill / 202\dots\par\vspace{1pt}
+{\scriptsize\itshape Mention manuscrite obligatoire :}\par
+{\scriptsize\bfseries « Lu et approuvé, bon pour accord et engagement de confidentialité »}\par\vspace{18pt}
+Signature :
+&
+Fiche enregistrée au dossier administratif par :\par
+\textbf{M. NEUSSI NJIETCHEU PATRICE EUGÈNE}\par
+{\scriptsize\itshape Co-Gérant — DGA / CTHRO}\par\vspace{22pt}
+Date, Signature et Cachet :
+\\
+\hline
+\end{tabularx}
+\end{tcolorbox}
+
+\vspace{2pt}
+\begin{center}
+  \textcolor{PTSRuleGray}{\rule{0.75\textwidth}{0.5pt}}\\[2pt]
+  {\footnotesize\bfseries\textcolor{PTSOrange}{$\star$ PROPENTATECH SAVING SOLUTIONS SARL $\star$}}\\[1pt]
+  {\scriptsize\itshape\textcolor{PTSGray}{« Saving Solutions » | « Innover. Créer. Transformer. » — Yaoundé / Obili, République du Cameroun}}
+\end{center}
+
+\end{document}
